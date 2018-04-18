@@ -1,0 +1,98 @@
+\ProvidesPackage{preamble}
+
+%% Preamble
+\usepackage[utf8]{inputenc}
+
+%% Page Dimensions
+\usepackage{geometry} % change page dimensions
+\geometry{letterpaper}
+\geometry{margin=1in} % set margins
+
+%% Tables
+%\usepackage{booktabs} % improve table quality
+%\usepackage{tabularx} % allow for dynamic table sizing
+
+%% Columns
+%\usepackage{multicol} % allow multiple columns of text
+
+%% Math
+\usepackage{amsmath} % improve math output
+\usepackage{amssymb} % additional math symbols
+\usepackage{mathtools} % add additional math symbols
+\usepackage{siunitx} % improve typesetting of SI units
+\usepackage{bm} % improve bold rendering of math symbols
+
+%% Figures
+\usepackage{graphicx} % improve graphics inclusion
+%\usepackage{float} % allow for floating graphics
+\usepackage{caption} % add figure captions
+\usepackage{svg} % allow for inclusion of svg vector images
+\usepackage{tikz} % allow programatically-created graphics
+\usepackage{pgfplots} % improve Tikz plot handling
+\pgfplotsset{compat=1.15} % use newer features
+\usepackage{xifthen} % improve Tikz conditional logic
+
+%% Source Code
+%\usepackage{listings} % add display of source code
+
+%% Lorem Ipsum
+%\usepackage[latin, english]{babel} % add latin for lorem ipsum
+%\usepackage{blindtext} % add lorem ipsum
+%\usepackage{lipsum} % add lorem ipsum
+
+%% Special Symbols
+%\usepackage{ar} % add the aspect ratio symbol
+\usepackage{physics} % common symbols used in physics
+\usepackage[abbreviations, xlatin]{foreign} % define commands \ie \eg and more
+\newcommand*{\vs}{vs.\@} % Define abbreviation of versus
+
+
+%% Formatting
+%\usepackage[onehalfspacing]{setspace} % change line spacing
+\usepackage{microtype} % improved kerning and formating
+
+%% Comments
+%\usepackage{verbatim} % add block comments
+
+%% Emphasis
+%\usepackage{color} % add colored text
+
+%% Citations and References
+\usepackage{csquotes} % smart quotes, recommended for use with biblatex
+%\usepackage[backend=biber,
+%            style=numeric-comp,
+%            sorting=none,
+%            bibencoding=utf8]{biblatex} % improved bibliography
+\usepackage{hyperref} % hyperlink references. Make sure to load last
+\hypersetup{colorlinks, % remove borders, but color links
+            linkcolor=red,
+            citecolor=black,
+            urlcolor=blue,
+            pdfencoding=auto, %enable unicode characters in bookmarks
+            }
+\usepackage{cleveref} % improve references (load laster than hyperref)
+\crefname{subsubsection}{subsection}{subsections} % redefine
+%  subsubsection to print as just subsection, which is less ugly
+\Crefname{subsubsection}{Subsection}{Subsections}
+
+\crefname{equation}{Eq.}{Eqs.} % redefine equation to always be capitalized
+\Crefname{equation}{Equation}{Equations}
+
+\crefname{equations}{Eqs.}{Eqs.} % define plural equations
+\Crefname{equations}{Equations}{Equations}
+
+%% Glossaries
+%\usepackage[acronym, xindy, nonumberlist, nopostdot, nomain]{glossaries} % add glossaries and nomenclature lists
+%\newglossary[slg]{symbols}{symb}{sbl}{List of Symbols} % define new glossary for symbols
+%\makeglossaries % generate glossaries
+
+%% Set miscellaneous parameters
+\setcounter{tocdepth}{3} % increase TOC depth to include subsubsections
+%\setlength{\columnseprule}{0.4pt} % set thickness of rule separating columns
+\delimitershortfall=-2pt % cause nested parentheses to be smaller
+
+
+%% Redefine commands
+\renewcommand*{\vec}[1]{\mathbf{\bm{#1}}}
+\renewcommand*{\vu}[1]{\mathbf{\bm{\hat{#1}}}}
+\newcommand*{\subfive}{\texorpdfstring{\textsubscript{5}}{\textfiveinferior}}

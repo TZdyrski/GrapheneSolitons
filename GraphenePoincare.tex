@@ -1,0 +1,201 @@
+\documentclass[%
+ reprint,
+%preprint,
+aps,
+%pra,
+ prb,
+%pre,
+%prl,
+%rmp,
+%prstab,
+%prstper,
+ nobibnotes,
+ nofootinbib
+]{revtex4-1}
+
+% Unload natbib so biblatex can be used
+%\usepackage{ignore_natbib}
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+%\addbibresource{./references.bib}
+
+% Define custom commands
+\newcommand{\energy}{\epsilon}
+
+\begin{document}
+% Start of 'ignore natbib' hack
+%\renewcommand{\bibliography}[1]{}
+% End of 'ignore natbib' hack
+
+\title{Graphene Stationary Waves}
+
+\author{Tom Zdyrski}
+\email{tzdyrski@ucsd.edu}
+\author{John McGreevy}
+\email{mcgreevy@physics.ucsd.edu}
+\affiliation{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{abstract}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+The hydrodynamics of graphene has attracted a good deal of attention
+recently owing to many of its desirable
+properties~\cite{lucas2018hydrodynamics}.
+
+\section{Derivation of Equations}
+Following the example of \textcite{lucas2018hydrodynamics}, we begin
+with the conserved currents of our system:
+\begin{gather*}
+  \partial_\mu J^{\mu} = 0,\\
+  \partial_\mu T^{\mu \nu} = F^{\mu \nu} J_{\nu}.
+\end{gather*}
+Here, $J^{\mu} = (n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
+is the energy-momentum tensor, and $F^{\mu \nu}$ is the electromagnetic
+tensor.
+Here, $n = (n_{el} - n_{hol})$ is the charge density with $e$ the
+charge of an electron, and $n_{el}$ ($n_{hol}$) the number density of
+electrons (holes).
+As usual, the energy-momentum tensor is required to be symmetric.
+It is often preferably to write these equations in terms of more conventional
+quantities such as velocity $\vec{u}$.
+To do so, $J^{\mu}$ and
+$T^{\mu \nu}$ are expanded in a small parameter.
+Usually, this is taken to be $l_{ee} \delta$
+with $l_{ee}$ the electron-electron scattering mean free path and
+$\delta$ a characteristic length scale of the observables; since $\delta
+\sim \partial$, with the partial derivative acting on slow observables,
+this is usually called the derivative expansion (see
+\textcite{lucas2018hydrodynamics} for more details).
+
+The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
+at higher orders; however, if we restrict our attention to
+dissipation-less flows, they simplify considerably:
+\begin{gather*}
+  J^{\mu} = e n u^\mu + \order{\partial^2},\\
+  T^{\mu \nu} = \energy u^{\mu} u^{\nu} + P g^{\mu \nu} +
+  \order{\partial^2},
+\end{gather*}
+with $\energy$ the energy density and $P$ the pressure in the rest
+frame.
+Here, we have used $u^{\mu} u_{\mu} = -1$%
+\footnote{
+  Here, we use a spacelike sign convention.
+}
+to write the four-velocity as $u^{\mu} = \gamma(1,\vec{u})$, with
+$\gamma$ the Lorentz factor.
+Further, we have expressed these equations in the Landau frame, where
+\[
+  u_{\mu} J^{\mu} = -n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}.
+\]
+
+In order to facilitate comparison with the existing literature, it is
+useful to re-write the spacelike components of the energy-momentum
+equation.
+Using the timelike component to re-write the spacelike components, our
+system of equations (with $c=1$)
+\begin{gather}
+  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,
+    \label{eq:charge_cons}\\
+  \pdv{t}(\gamma (\energy+P)) + \div(\gamma
+    (\energy + P) \vec{u}) - \pdv{P}{t}= \gamma n e \vec{E} \vdot \vec{u},
+    \label{eq:energy_cons}\\
+  \begin{aligned}
+  &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
+    \vec{u}\vdot\grad\vec{u}\right) =\\
+  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) +
+    n e \left(\vec{E} + \vec{u} \cross \vec{B}\right)
+    \label{eq:mom_cons},
+  \end{aligned}
+\end{gather}
+with $\beta = \abs{\vec{u}}^2/c^2$.
+In this clear, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
+represent charge, energy, and momentum conservation, respectively.
+
+It is interesting to compare these governing equations with those
+utilized in the existing literature on graphene solitons.
+For instance, \textcite{akbari2013universal} uses similar equations in
+his analysis of solitons in Fermi liquids and Dirac fluids.
+However, there are two small differences between
+\crefrange{eq:charge_cons}{eq:mom_cons} and those of
+\textcite{akbari2013universal}.
+First, \textcite{akbari2013universal} drops approximates $\gamma = 1$ in
+the charge conservation equation.
+Second, he includes an additional electromagnetic force $\vec{u} (\vec{u}
+\vdot \vec{E})$ in the momentum equation.
+The original of the additional force is not clear, but it does not
+materially affect his derivation because he drops terms of higher order
+in $\vec{u}$; likewise for the neglect of additional $\gamma$ terms.
+% Akbari shows large amplitude, strongly nonlinear; since \Order{n} =
+% \Order(u) , he should include relativistic corrections for Dirac (for
+% Fermi, even if \Order{n} = 1, then \Order{u} = v_F << 1 (so can still
+% be neglected), whereas for Dirac, v_F ~ 1
+% Dirac
+
+\section{Fermi and Dirac Limits}
+In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
+four equations, so the system is underdetermined.
+Even when augmented by Maxwell's equations (determining, for instance,
+$\vec{E}$ and $\vec{B}$), there are five remaining unknowns, so one more
+equation is needed.
+Namely, a thermodynamic equation of state is necessary to relate
+$\energy$ and $P$.
+
+For Fermi liquids, $P \ll \energy$ and, further, $p \ll mc$ so that
+$\energy \approx nmc^2$.
+This simplifies the governing equations greatly, though we still require
+
+%% TODO: what are energy and pressure (exactly) for Fermi and Dirac
+\textcite{svintsov2013hydrodynamic} analyzes the Fermi liquid case
+(where $\mu \gg T$).
+In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
+Thus, taking $\gamma \sim 1$ mostly reproduces the equations used by
+\textcite{akbari2013universal}.
+
+For Dirac fluids, the photon-like dispersion relation for the electrons
+gives the pressure as $P = \energy d$, with $d$ the dimension of the
+system (here $d=2$).
+% TODO: justify
+
+\section{Electromagnetic Force}
+
+
+\section{Perturbation Expansion}
+In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
+useful to expand the dependent variables in a perturbation series:
+\begin{align*}
+  \vec{u} &= \vec{u}_0 + \epsilon \vec{u}_1 + \epsilon^2 \vec{u}_2 +
+    \ldots,\\
+  P &= P_0 + \epsilon P_1 + \epsilon^2 P_2 + \ldots,
+\end{align*}
+
+
+Test
+
+\footnote{
+  Note: if we had not used $u^{\mu} u_{\mu} = -1$ to write $u^{\mu}$ as
+  $\gamma(1,\vec{u})$, we would need to augment our system of equations
+  with $u^{\mu} u_{\mu} = -1$ to handle the additional degree of freedom
+  $u^0$.
+}
+
+
+% Convert covariant form to standard form
+% Compare to Akbari's
+
+% Try to derive KdV for gated Dirac (ref Solvintov)
+% Try to derive analytic solitons for ungated Dirac and Fermi (ref
+% Akbari)
+
+% Modify Akbari's analysis of unique features of Dirac solitons
+
+%\printbibliography
+\bibliography{references}
+
+\end{document}
