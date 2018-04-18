@@ -9,24 +9,22 @@ aps,
 %rmp,
 %prstab,
 %prstper,
- nobibnotes,
- nofootinbib
 ]{revtex4-1}
 
 % Unload natbib so biblatex can be used
-%\usepackage{ignore_natbib}
+\usepackage{ignore_natbib}
 % Import custom style file containing common packages and options
 \usepackage{preamble}
 
 % Add references
-%\addbibresource{./references.bib}
+\addbibresource{./references.bib}
 
 % Define custom commands
 \newcommand{\energy}{\epsilon}
 
 \begin{document}
 % Start of 'ignore natbib' hack
-%\renewcommand{\bibliography}[1]{}
+\renewcommand{\bibliography}[1]{}
 % End of 'ignore natbib' hack
 
 \title{Graphene Stationary Waves}
@@ -47,7 +45,7 @@ aps,
 \section{Introduction}
 The hydrodynamics of graphene has attracted a good deal of attention
 recently owing to many of its desirable
-properties~\cite{lucas2018hydrodynamics}.
+properties~\autocite{lucas2018hydrodynamics}.
 
 \section{Derivation of Equations}
 Following the example of \textcite{lucas2018hydrodynamics}, we begin
@@ -152,7 +150,7 @@ $\energy \approx nmc^2$.
 This simplifies the governing equations greatly, though we still require
 
 %% TODO: what are energy and pressure (exactly) for Fermi and Dirac
-\textcite{svintsov2013hydrodynamic} analyzes the Fermi liquid case
+\Textcite{svintsov2013hydrodynamic} analyzes the Fermi liquid case
 (where $\mu \gg T$).
 In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
 Thus, taking $\gamma \sim 1$ mostly reproduces the equations used by
@@ -195,7 +193,6 @@ Test
 
 % Modify Akbari's analysis of unique features of Dirac solitons
 
-%\printbibliography
-\bibliography{references}
+\printbibliography
 
 \end{document}
