@@ -13,7 +13,7 @@
 %\usepackage{tabularx} % allow for dynamic table sizing
 
 %% Columns
-%\usepackage{multicol} % allow multiple columns of text
+\usepackage{multicol} % allow multiple columns of text
 
 %% Math
 \usepackage{amsmath} % improve math output
@@ -46,7 +46,6 @@
 \usepackage[abbreviations, xlatin]{foreign} % define commands \ie \eg and more
 \newcommand*{\vs}{vs.\@} % Define abbreviation of versus
 
-
 %% Formatting
 %\usepackage[onehalfspacing]{setspace} % change line spacing
 \usepackage{microtype} % improved kerning and formating
@@ -58,10 +57,15 @@
 %\usepackage{color} % add colored text
 
 %% Citations and References
+\usepackage{authblk} % allow author/affiliation-style in author block
 \usepackage{csquotes} % smart quotes, recommended for use with biblatex
 \usepackage[backend=biber,
-            style=numeric-comp,
-            sorting=none,
+            style=phys,
+            articletitle=false,
+            biblabel=brackets,
+            chaptertitle=false,
+            pageranges=false,
+%            sorting=none,
             bibencoding=utf8]{biblatex} % improved bibliography
 \usepackage{hyperref} % hyperlink references. Make sure to load last
 \hypersetup{colorlinks, % remove borders, but color links

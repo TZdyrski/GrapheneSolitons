@@ -1,18 +1,5 @@
-\documentclass[%
- reprint,
-%preprint,
-aps,
-%pra,
- prb,
-%pre,
-%prl,
-%rmp,
-%prstab,
-%prstper,
-]{revtex4-1}
+\documentclass[11pt, letterpaper]{article}
 
-% Unload natbib so biblatex can be used
-\usepackage{ignore_natbib}
 % Import custom style file containing common packages and options
 \usepackage{preamble}
 
@@ -22,25 +9,24 @@ aps,
 % Define custom commands
 \newcommand{\energy}{\epsilon}
 
-\begin{document}
-% Start of 'ignore natbib' hack
-\renewcommand{\bibliography}[1]{}
-% End of 'ignore natbib' hack
-
 \title{Graphene Stationary Waves}
 
-\author{Tom Zdyrski}
-\email{tzdyrski@ucsd.edu}
-\author{John McGreevy}
-\email{mcgreevy@physics.ucsd.edu}
-\affiliation{Department of Physics, University of California San Diego}
+\author[1]{Tom Zdyrski
+  \thanks{tzdyrski@ucsd.edu}}
+\author[1]{John McGreevy
+  \thanks{mcgreevy@physics.ucsd.edu}}
+\affil[1]{Department of Physics, University of California San Diego}
 
 \date{\today}
+
+\begin{document}
+
+\maketitle
 
 \begin{abstract}
 \end{abstract}
 
-\maketitle
+\begin{multicols}{2}
 
 \section{Introduction}
 The hydrodynamics of graphene has attracted a good deal of attention
@@ -194,5 +180,7 @@ Test
 % Modify Akbari's analysis of unique features of Dirac solitons
 
 \printbibliography
+
+\end{multicols}
 
 \end{document}
