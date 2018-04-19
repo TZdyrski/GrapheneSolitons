@@ -95,8 +95,16 @@
 %\setlength{\columnseprule}{0.4pt} % set thickness of rule separating columns
 \delimitershortfall=-2pt % cause nested parentheses to be smaller
 
-
 %% Redefine commands
 \renewcommand*{\vec}[1]{\mathbf{\bm{#1}}}
 \renewcommand*{\vu}[1]{\mathbf{\bm{\hat{#1}}}}
 \newcommand*{\subfive}{\texorpdfstring{\textsubscript{5}}{\textfiveinferior}}
+
+%% New commands
+% Force bibliography title to take up full page even though citations
+% are in two columns
+\newcommand\twocolprintbibliography[2][0pt]{%
+  \begingroup\setlength{\multicolsep}{#1}%
+  \begin{multicols}{2}[{\printbibheading[title={#2}]}]
+  \printbibliography[heading=none]
+  \end{multicols}\endgroup}

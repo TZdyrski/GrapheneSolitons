@@ -1,4 +1,4 @@
-\documentclass[11pt, letterpaper]{article}
+\documentclass[10pt, letterpaper]{article}
 
 % Import custom style file containing common packages and options
 \usepackage{preamble}
@@ -7,7 +7,7 @@
 \addbibresource{./references.bib}
 
 % Define custom commands
-\newcommand{\energy}{\epsilon}
+\newcommand{\energy}{\varepsilon}
 
 \title{Graphene Stationary Waves}
 
@@ -85,18 +85,20 @@ system of equations (with $c=1$)
 \begin{gather}
   \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,
     \label{eq:charge_cons}\\
-  \pdv{t}(\gamma (\energy+P)) + \div(\gamma
-    (\energy + P) \vec{u}) - \pdv{P}{t}= \gamma n e \vec{E} \vdot \vec{u},
-    \label{eq:energy_cons}\\
+  \begin{aligned}
+  &\pdv{t}(\gamma (\energy+P)) + \div(\gamma
+    (\energy + P) \vec{u}) - \pdv{P}{t}=\\
+  &\qquad \gamma n e \vec{E} \vdot \vec{u},
+    \label{eq:energy_cons}
+  \end{aligned}\\
   \begin{aligned}
   &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
     \vec{u}\vdot\grad\vec{u}\right) =\\
   &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) +
     n e \left(\vec{E} + \vec{u} \cross \vec{B}\right)
-    \label{eq:mom_cons},
+    \label{eq:mom_cons}.
   \end{aligned}
 \end{gather}
-with $\beta = \abs{\vec{u}}^2/c^2$.
 In this clear, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and momentum conservation, respectively.
 
@@ -146,20 +148,57 @@ system (here $d=2$).
 % TODO: justify
 
 \section{Electromagnetic Force}
+The electric and magnetic fields can be specified via Maxwell's
+equations.
+Now, we restrict our attention to one-dimensional propagation in the
+$x$-direction.
+Considering gated graphene, the electric field takes the form (see
+references \parencites{svintsov2013hydrodynamic,govorov1999solitons})
+\begin{equation}
+  E_x = 4 \pi e \frac{d_1 d_2}{\kappa (d_1 + d_2)} \left( 1 + d_1 d_2
+    \pdv[2]{x} \right) \pdv{n}{x},
+    \label{eq:electric_field}
+  \end{equation}
+with $d_i$ the distance from the graphene to the top/bottom gate and
+$kappa$ the gate-dielectric permittivity.
+Here, it is assumed that $d_i \partial_x \ll 1$.
 
+The first term on the right-hand side of \cref{eq:electric_field}
+represents the electric field from a uniform charge density.
+The second term is a weakly non-local correction that causes a weak
+dispersion.
+
+If the electron flow is one-dimensional, then the current is in the
+$x$-direction and the vector potential (in the Lorentz gauge) is
+$\vec{A} = A(x) \vu{x}$.
+Therefore, the electron flow generates no $B$ field.
+
+\section{Traveling Wave Solutions}
+In the remainder of the paper, we will restrict our attention to
+traveling wave solutions.
+That is, we will look for solutions of the form $f(x,t) = f(x-vt)$ with
+$v$ speed of the perturbation.
 
 \section{Perturbation Expansion}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
-  \vec{u} &= \vec{u}_0 + \epsilon \vec{u}_1 + \epsilon^2 \vec{u}_2 +
+  \vec{u} &= \vec{u}_0 + \alpha \vec{u}_1 + \alpha^2 \vec{u}_2 +
     \ldots,\\
-  P &= P_0 + \epsilon P_1 + \epsilon^2 P_2 + \ldots,
+  P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots,\\
+  n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots.
 \end{align*}
+In addition to the small parameters $\alpha$, $\beta$, and $\epsilon$,
+we also have $l_{ee} \partial_x$, as mentioned above.
+% TODO: talk about \Order{v} = 1
+Dominant balance for the conservation of charge shows that $\alpha =
+\epsilon$ and for conservation of energy gives.
+Further, we will assume that $l_{ee} \partial_x = \beta = \epsilon$ for
+simplicity.
 
-
-Test
-
+We assume an equilibrium solutions with $P_0(x,t) = P_0$ and $n_0(t,x) =
+n_0$ both constant and $\vec{u}_0 = 0$.
+Then, we obtain a series of equations:%
 \footnote{
   Note: if we had not used $u^{\mu} u_{\mu} = -1$ to write $u^{\mu}$ as
   $\gamma(1,\vec{u})$, we would need to augment our system of equations
@@ -167,6 +206,50 @@ Test
   $u^0$.
 }
 
+\end{multicols}
+\[
+\begin{array}{l c}
+  \order{\epsilon}:&\\
+  &\begin{gathered}
+    \pdv{n_1}{t} + n_0 \pdv{u_1}{x} = 0,\\
+    \pdv{\energy_1}{t} + (\energy_0 + P_0) \pdv{u_1}{x} = 0,\\
+      (\energy_0 + P_0) \pdv{u_1}{t} = -\pdv{P_1}{x}
+    \end{gathered}\\
+  \order{\epsilon^2}:&\\
+  &\begin{gathered}
+    \pdv{n_2}{t} + u_1 \pdv{n_1}{t} + n_0 \pdv{u_1^2}{t} +
+      n_0\pdv{u_2}{x} + n_1 \pdv{u_1}{x} = 0,\\
+    (\energy_0 + P_0) \left(\pdv{u_1^2}{t} + \pdv{u_2}{x} \right) +
+      \pdv{\energy_2}{t} + \pdv{x} \left((\energy_1 + P_1) u_1 \right)
+      = 0,\\
+    (\energy_0 + P_0) \left(\pdv{u_2}{t} + \pdv{u_1^2}{x} \right) +
+      (\energy_1 + P_1) \pdv{u_1}{t} = -\pdv{P_2}{x} - u_1 \pdv{P_1}{t}
+      + 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa (d_1 + d_2)}
+      \left(\pdv{n_1}{x} + d_1 d_2 \pdv[3]{n_1}{x}\right)
+  \end{gathered}
+\end{array}
+\]
+\begin{multicols}{2}
+
+\section{First-Order}
+The first-order equations can be re-arranged to yield%
+\footnote{
+  Note: we used the fact that the solutions must be periodic to obtain
+  these results.
+}
+\begin{align*}
+  n_1 &= \frac{n_0}{\energy_0 + P_0} \energy_1,\\
+  u_1 &= -\frac{c_0}{\energy_0 + P_0} \energy_1,\\
+  0 &= \pdv[2]{\energy_1}{t} - \pdv[2]{P}{x}.
+\end{align*}
+
+\subsection{Dirac Fluid}
+Substituting the equation of state for Dirac fluids yields $c_0^2 =
+1/d$.
+We choose the negative root for right-moving waves.
+
+\section{Second-Order}
+Proceeding to the next order, we find
 
 % Convert covariant form to standard form
 % Compare to Akbari's
@@ -177,8 +260,8 @@ Test
 
 % Modify Akbari's analysis of unique features of Dirac solitons
 
-\printbibliography
-
 \end{multicols}
+
+\twocolprintbibliography{References}
 
 \end{document}
