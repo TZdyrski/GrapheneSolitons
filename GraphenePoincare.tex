@@ -8,6 +8,7 @@
 
 % Define custom commands
 \newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
 
 \title{Graphene Stationary Waves}
 
@@ -213,19 +214,20 @@ Then, we obtain a series of equations:%
   &\begin{gathered}
     \pdv{n_1}{t} + n_0 \pdv{u_1}{x} = 0,\\
     \pdv{\energy_1}{t} + (\energy_0 + P_0) \pdv{u_1}{x} = 0,\\
-      (\energy_0 + P_0) \pdv{u_1}{t} = -\pdv{P_1}{x}
+      (\energy_0 + P_0) \pdv{u_1}{t} + \pdv{P_1}{x} = 0
     \end{gathered}\\
   \order{\epsilon^2}:&\\
   &\begin{gathered}
-    \pdv{n_1}{\tau} + \pdv{n_2}{t} + u_1 \pdv{n_1}{t} + n_0 \pdv{u_1^2}{t} +
-      n_0\pdv{u_2}{x} + n_1 \pdv{u_1}{x} = 0,\\
-    (\energy_0 + P_0) \left(\pdv{u_1^2}{t} + \pdv{u_2}{x} \right) +
-      \pdv{\energy_2}{t} + \pdv{\energy_1}{\tau} + \pdv{x}
-      \left((\energy_1 + P_1) u_1 \right) = 0,\\
-    (\energy_0 + P_0) \left(\pdv{u_2}{t} + \pdv{u_1}{\tau} + \pdv{u_1^2}{x} \right) +
-      (\energy_1 + P_1) \pdv{u_1}{t} = -\pdv{P_2}{x} - u_1 \pdv{P_1}{t}
-      + 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa (d_1 + d_2)}
-      \left(\pdv{n_1}{x} + d_1 d_2 \pdv[3]{n_1}{x}\right)
+    \pdv{n_2}{t} + n_0\pdv{u_2}{x} = -\pdv{n_1}{\tau} - u_1 \pdv{n_1}{t} - n_0 \pdv{u_1^2}{t}
+      -n_1 \pdv{u_1}{x},\\
+    \pdv{\energy_2}{t} + (\energy_0 + P_0) \pdv{u_2}{x} = -(\energy_0
+      + P_0)\pdv{u_1^2}{t} - \pdv{\energy_1}{\tau} - \pdv{x} \left((\energy_1 + P_1) u_1 \right),\\
+    (\energy_0 + P_0)\pdv{u_2}{t} +\pdv{P_2}{x} = -(\energy_0 +
+      P_0)\left(\pdv{u_1}{\tau} + \pdv{u_1^2}{x} \right) - (\energy_1 +
+      P_1) \pdv{u_1}{t} - u_1 \pdv{P_1}{t} +\\
+      4 \pi n_0 e^2 \frac{d_1
+      d_2}{\kappa (d_1 + d_2)} \left(\pdv{n_1}{x} + d_1 d_2
+      \pdv[3]{n_1}{x}\right)
   \end{gathered}
 \end{array}
 \]
@@ -249,7 +251,18 @@ Substituting the equation of state for Dirac fluids yields $c_0^2 =
 We choose the negative root for right-moving waves.
 
 \section{Second-Order}
-Proceeding to the next order, we find
+\subsection{Dirac Fluid}
+Proceeding to the next order, we substitute the equation of
+state into the energy and momentum equations.
+Using the fact that $\partial_t = c_0 \partial_x = -\partial_x/\sqrt{d}$, we find
+\begin{gather*}
+  -\sqrt{d} \pdv{P_2}{x} + (d+1) P_0 \pdv{u_2}{x} = \rhs,\\
+  -\frac{(d+1)}{\sqrt{d}} P_0 \pdv{u_2}{x} + \pdv{P_2}{x} = \rhs.
+\end{gather*}
+Then, it becomes clear that multiplying the momentum equation by
+$\sqrt{d}$ and adding the two equations causes all second-order terms to
+drop out.
+This is now a compatibility equation for the order-one terms:
 
 % Convert covariant form to standard form
 % Compare to Akbari's
