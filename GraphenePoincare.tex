@@ -217,12 +217,12 @@ Then, we obtain a series of equations:%
     \end{gathered}\\
   \order{\epsilon^2}:&\\
   &\begin{gathered}
-    \pdv{n_2}{t} + u_1 \pdv{n_1}{t} + n_0 \pdv{u_1^2}{t} +
+    \pdv{n_1}{\tau} + \pdv{n_2}{t} + u_1 \pdv{n_1}{t} + n_0 \pdv{u_1^2}{t} +
       n_0\pdv{u_2}{x} + n_1 \pdv{u_1}{x} = 0,\\
     (\energy_0 + P_0) \left(\pdv{u_1^2}{t} + \pdv{u_2}{x} \right) +
-      \pdv{\energy_2}{t} + \pdv{x} \left((\energy_1 + P_1) u_1 \right)
-      = 0,\\
-    (\energy_0 + P_0) \left(\pdv{u_2}{t} + \pdv{u_1^2}{x} \right) +
+      \pdv{\energy_2}{t} + \pdv{\energy_1}{\tau} + \pdv{x}
+      \left((\energy_1 + P_1) u_1 \right) = 0,\\
+    (\energy_0 + P_0) \left(\pdv{u_2}{t} + \pdv{u_1}{\tau} + \pdv{u_1^2}{x} \right) +
       (\energy_1 + P_1) \pdv{u_1}{t} = -\pdv{P_2}{x} - u_1 \pdv{P_1}{t}
       + 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa (d_1 + d_2)}
       \left(\pdv{n_1}{x} + d_1 d_2 \pdv[3]{n_1}{x}\right)
