@@ -10,7 +10,7 @@
 \newcommand{\energy}{\varepsilon}
 \newcommand{\rhs}{\text{rhs}}
 
-\title{Graphene Stationary Waves}
+\title{Perturbative Analysis of Dirac Solitons in Graphene}
 
 \author[1]{Tom Zdyrski}
 \author[1]{John McGreevy}
@@ -23,14 +23,121 @@
 \maketitle
 
 \begin{abstract}
+  Graphene is an incredibly rich environment for studying strongly
+  interacting systems.
+  It's simple band structures and relative ease of manufacturing permit
+  detailed studies of the strongly coupled regime.
+  In this study, hydrodynamic techniques are used to analyze the one-dimensional
+  propagation of solitons in graphene.
+  This paper specifically focuses on the Dirac fluid regime ($\mu \ll
+  T$), as previous studies have addressed the Fermi liquid case.
+  Perturbative hydrodynamics is applied, and special attention is paid
+  to the correct ordering of small terms.
+  Finally, some unique properties of the Dirac solitons are highlighted
+  to contrast this case with the Fermi liquid states.
 \end{abstract}
 
 \begin{multicols}{2}
 
 \section{Introduction}
 The hydrodynamics of graphene has attracted a good deal of attention
-recently owing to many of its desirable
+recently owing to its many desirable
 properties~\autocite{lucas2018hydrodynamics}.
+Graphene serves as a good model system for theorists due to its
+relatively simple Fermi surface; likewise, it is utilized by
+experimentalists for the relative ease of manufacturing pure samples.
+Hydrodynamics is a useful tool to study strongly interacting systems not
+amenable to ordinary perturbation methods.
+It is most useful when systems rapidly thermalize and mean-free paths
+($l_{ee}$) and mean-free time ($\tau_{ee}$) are both short compared to
+relevant length scales of the problem~\autocite{lucas2018hydrodynamics}.
+When a system is in this regime, the main observables are conserved
+quantities: these are precisely the objects tracked by hydrodynamics.
+
+Graphene has two different electron regimes.
+When the chemical potential $\mu$ is much larger than the temperature $T
+\ll \mu$, then graphene behaves like an ordinary conductor and is
+described by Fermi liquid theory.
+First discovered by \textcite{landau1959theory} in 1959,
+Fermi liquid theory treats the electrons as a non-interacting Fermi
+gas and then adiabatically turns on interactions.
+The excitations, no longer pure electron states, are instead described
+by quasiparticles.
+Graphene can actually exhibit hydrodynamic effects in this regime.
+Though weak interactions imply long mean-free paths, electrons in
+graphene only weakly interact with phonons, so it is still possible to
+have $l_{ee} \ll l_{phonon}$.
+Likewise, graphene samples can be made very pure; therefore, the
+impurity scattering distances can be made large compared to the
+mean-free path as well ($l_{ee} \ll l_{imp}$).
+
+In the opposite limit---\ie when $\mu \ll T$---graphene enters a
+strongly coupled state known as a Dirac fluid.
+In the Fermi liquid regime, the presences of a Fermi surface imposed
+strong kinematic constraints on the possible scattering pathways.
+This prevents electrons far from the Fermi surface from interacting
+strongly.
+However, near charge neutrality (\ie one electron per atom), the Fermi
+surface disappears.
+Then, electrons are allowed to interact strongly.
+The bare coupling constant $\alpha_0$ in graphene can be of order unity;
+renormalization reveals the coupling to be marginally irrelevant, but
+for many laboratory conditions, it can still be on the order of
+\numrange{0.1}{0.5}: see \textcite{lucas2018hydrodynamics} for more
+details.
+This strong coupling makes Dirac fluids ideal candidates for
+hydrodynamic analysis.
+
+Solitons---disturbances that propagate without changing shape, even
+after interacting with other solitons---serve as a useful toy model
+amenable to analytic tools.
+Solitons are made possible when dispersion balances
+focusing-nonlinearities.
+\Textcite{akbari2013universal} analyzed solitons and solitary waves in
+both 2D and 3D Fermi and Dirac regimes.
+He discovered that Dirac solitons have a number of interesting
+properties: only rarefactive solitons are permitted, propagation
+velocity is independent of system parameters, and amplitude is
+independent of background electron density.
+Solitons are permitted owing to the inherently nonlinear nature of the
+hydrodynamic equations; to capture this behavior,
+\citeauthor{akbari2013universal} used a Bernoulli pseudo-potential to
+analyze the fully nonlinear equations.
+However, while this method predicted some parameters, such as propagation
+velocity, it did not generate a propagation profile.
+Additionally, while the Bernoulli pseudopotential method allowed
+\citeauthor{akbari2013universal} to tackle the fully nonlinear problem,
+some terms were still dropped from his equations.
+As we will discuss in \cref{sec:pert_exp}, this may not be justified.
+
+A different approach to studying solitons is presented by
+\textcite{svintsov2013hydrodynamic}.
+There, he study solitons in Fermi liquids using standard perturbation
+theory.
+He produces a Korteweg-de Vries (KdV) equation to describe the
+propagation and therefore generates an analytic approximation to the
+disturbance.
+Unlike the system studied by \citeauthor{akbari2013universal},
+the linearized system of \citeauthor{svintsov2013hydrodynamic} lacks a
+dispersive term to balance the nonlinearities.
+Instead, he analyzes graphene in a gated substrate; this provides a
+weak dispersive force that permits the formation of solitons.
+
+While the method of \citeauthor{svintsov2013hydrodynamic} provided a more
+concrete result, it was limited to Fermi liquids.
+This study will extend the results to Dirac fluids to highlight some of
+the unique features observed by \citeauthor{akbari2013universal}.
+Furthermore, \citeauthor{svintsov2013hydrodynamic} begin from kinetic
+theory and therefore derive an ``effective mass'' for
+the quasiparticles.
+Dirac fluid do not have long-lived quasiparticles; hence, we will
+instead follow the methodology of \textcite{lucas2018hydrodynamics} and
+derive the necessary equations in a derivative expansion starting from
+conservation laws.
+In additional to facilitating the transition to Dirac fluids, this will
+also serve to highlight the size of various terms in our perturbation
+series; this seems to have caused some inconstancies in the literature,
+and therefore will be addressed here.
 
 \section{Derivation of Equations}
 Following the example of \textcite{lucas2018hydrodynamics}, we begin
@@ -47,19 +154,19 @@ charge of an electron, and $n_{el}$ ($n_{hol}$) the number density of
 electrons (holes).
 As usual, the energy-momentum tensor is required to be symmetric.
 It is often preferably to write these equations in terms of more conventional
-quantities such as velocity $\vec{u}$.
+quantities such as the velocity $\vec{u}$.
 To do so, $J^{\mu}$ and
 $T^{\mu \nu}$ are expanded in a small parameter.
 Usually, this is taken to be $l_{ee} \delta$
 with $l_{ee}$ the electron-electron scattering mean free path and
 $\delta$ a characteristic length scale of the observables; since $\delta
-\sim \partial$, with the partial derivative acting on slow observables,
-this is usually called the derivative expansion (see
-\textcite{lucas2018hydrodynamics} for more details).
+\sim \partial$ (with the partial derivative acting on slow observables)
+this is usually called the derivative expansion: see
+\textcite{lucas2018hydrodynamics} for more details.
 
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
 at higher orders; however, if we restrict our attention to
-dissipation-less flows, they simplify considerably:
+dissipationless flows, they simplify considerably:
 \begin{gather*}
   J^{\mu} = e n u^\mu + \order{\partial^2},\\
   T^{\mu \nu} = \energy u^{\mu} u^{\nu} + P g^{\mu \nu} +
@@ -82,7 +189,7 @@ In order to facilitate comparison with the existing literature, it is
 useful to re-write the spacelike components of the energy-momentum
 equation.
 Using the timelike component to re-write the spacelike components, our
-system of equations (with $c=1$)
+system of equations becomes
 \begin{gather}
   \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,
     \label{eq:charge_cons}\\
@@ -100,7 +207,7 @@ system of equations (with $c=1$)
     \label{eq:mom_cons}.
   \end{aligned}
 \end{gather}
-In this clear, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
+In this, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and momentum conservation, respectively.
 
 It is interesting to compare these governing equations with those
@@ -109,21 +216,18 @@ For instance, \textcite{akbari2013universal} uses similar equations in
 his analysis of solitons in Fermi liquids and Dirac fluids.
 However, there are two small differences between
 \crefrange{eq:charge_cons}{eq:mom_cons} and those of
-\textcite{akbari2013universal}.
-First, \textcite{akbari2013universal} drops approximates $\gamma = 1$ in
+\citeauthor{akbari2013universal}.
+First, \citeauthor{akbari2013universal} approximates $\gamma = 1$ in
 the charge conservation equation.
 Second, he includes an additional electromagnetic force $\vec{u} (\vec{u}
 \vdot \vec{E})$ in the momentum equation.
-The original of the additional force is not clear, but it does not
-materially affect his derivation because he drops terms of higher order
-in $\vec{u}$; likewise for the neglect of additional $\gamma$ terms.
-% Akbari shows large amplitude, strongly nonlinear; since \Order{n} =
-% \Order(u) , he should include relativistic corrections for Dirac (for
-% Fermi, even if \Order{n} = 1, then \Order{u} = v_F << 1 (so can still
-% be neglected), whereas for Dirac, v_F ~ 1
-% Dirac
+The origin of this additional force is not clear, but it does not
+materially affect his derivation because he drops higher-order
+terms in $\vec{u}$.
+The importance of these relativistic corrections will be discussed in
+\cref{sec:pert_exp}.
 
-\section{Fermi and Dirac Limits}
+\subsection{Fermi and Dirac Limits}
 In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
 four equations, so the system is underdetermined.
 Even when augmented by Maxwell's equations (determining, for instance,
@@ -134,21 +238,15 @@ $\energy$ and $P$.
 
 For Fermi liquids, $P \ll \energy$ and, further, $p \ll mc$ so that
 $\energy \approx nmc^2$.
-This simplifies the governing equations greatly, though we still require
-
 %% TODO: what are energy and pressure (exactly) for Fermi and Dirac
-\Textcite{svintsov2013hydrodynamic} analyzes the Fermi liquid case
-(where $\mu \gg T$).
 In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
-Thus, taking $\gamma \sim 1$ mostly reproduces the equations used by
-\textcite{akbari2013universal}.
-
 For Dirac fluids, the photon-like dispersion relation for the electrons
 gives the pressure as $P = \energy d$, with $d$ the dimension of the
-system (here $d=2$).
-% TODO: justify
+system (here $d=2$)~\autocite{lucas2018hydrodynamics}.
+For the remainder of this paper, we will restrict our attention to Dirac
+fluids.
 
-\section{Electromagnetic Force}
+\subsection{Electromagnetic Force}
 The electric and magnetic fields can be specified via Maxwell's
 equations.
 Now, we restrict our attention to one-dimensional propagation in the
@@ -161,11 +259,11 @@ references \parencites{svintsov2013hydrodynamic,govorov1999solitons})
     \label{eq:electric_field}
   \end{equation}
 with $d_i$ the distance from the graphene to the top/bottom gate and
-$kappa$ the gate-dielectric permittivity.
+$\kappa$ the gate-dielectric permittivity.
 Here, it is assumed that $d_i \partial_x \ll 1$.
 
 The first term on the right-hand side of \cref{eq:electric_field}
-represents the electric field from a uniform charge density.
+represents the electric field from a uniform charge gradient.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
 
@@ -174,13 +272,14 @@ $x$-direction and the vector potential (in the Lorentz gauge) is
 $\vec{A} = A(x) \vu{x}$.
 Therefore, the electron flow generates no $B$ field.
 
-\section{Traveling Wave Solutions}
+\subsection{Traveling Wave Solutions}
 In the remainder of the paper, we will restrict our attention to
 traveling wave solutions.
 That is, we will look for solutions of the form $f(x,t) = f(x-vt)$ with
-$v$ speed of the perturbation.
+$v$ the speed of the perturbation.
 
 \section{Perturbation Expansion}
+\label{sec:pert_exp}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
@@ -191,15 +290,39 @@ useful to expand the dependent variables in a perturbation series:
 \end{align*}
 In addition to the small parameters $\alpha$, $\beta$, and $\epsilon$,
 we also have $l_{ee} \partial_x$, as mentioned above.
-% TODO: talk about \Order{v} = 1
-Dominant balance for the conservation of charge shows that $\alpha =
-\epsilon$ and for conservation of energy gives.
-Further, we will assume that $l_{ee} \partial_x = \beta = \epsilon$ for
+We will be perturbing against a uniform
+equilibrium solution with $P_0(x,t) = P_0$ and $n_0(t,x) =
+n_0$, both constant, and $\vec{u}_0 = 0$.
+
+In order to constrain the relative sizes of these parameters, we can
+utilize dominant balance.
+Applying dominant balance%
+\footnote{
+  Recall that Dirac fluids satisfy $\energy = P d$; thus
+  $\order{\energy} = \order{P}$.
+}
+to the charge conservation equation yields
+\[
+  \order{v} \order{n_1} = \order{u_1}.
+\]
+Additionally, the energy equation gives
+\[
+  \order{v} \order{P_1} = \order{u_1},
+\]
+and the momentum equation gives a dominant balance
+\[
+  \order{v} \order{n_1} = \order{P_1}.
+\]
+Since $n_1$ must be order 1 (we take $n_0$ as a reference value), $n_1$
+must enter at sub-leading order.
+The only way to satisfy these three equations is to have $\order{v} =
+\order{1}$ and $\order{n_1} = \order{u_1} = \order{P_1}$; that is, we
+require $\alpha = \beta = \epsilon$.
+Finally, we will assume that $l_{ee} \partial_x = \epsilon$ for
 simplicity.
 
-We assume an equilibrium solutions with $P_0(x,t) = P_0$ and $n_0(t,x) =
-n_0$ both constant and $\vec{u}_0 = 0$.
-Then, we obtain a series of equations:%
+Substituting these expansions into the governing equations, we obtain a
+series of equations:%
 \footnote{
   Note: if we had not used $u^{\mu} u_{\mu} = -1$ to write $u^{\mu}$ as
   $\gamma(1,\vec{u})$, we would need to augment our system of equations
@@ -231,9 +354,31 @@ Then, we obtain a series of equations:%
 \]
 \begin{multicols}{2}
 
+It is worth discussing the importance of the relativistic corrections we
+have included here.
+As mentioned previously, dominant balance requires that $\order{n} =
+\order{u}$.
+This imposes a strong constraint on permitted solutions: often,
+relativistic corrections can be safely neglected because they are second
+order effects ($\gamma \sim 1 - \beta^2$).
+However, by retaining the full nonlinear equations,
+\textcite{akbari2013universal} explicitly retains higher-order terms in
+$n$.
+Therefore, we cannot \apriori justify neglecting relativistic effects.
+Indeed, \citeauthor{akbari2013universal} provides numerical results of
+solitons with amplitudes of $\num{0.8} n_0$.
+This is nearly an order-one quantity, so if $\order{n} = \order{u}$,
+relativistic effects could become very important.
+This is particularly important to address in the Dirac regime; fluid
+velocities in Fermi liquids are generally orders of magnitude smaller
+than the Fermi velocity, but this need not be the case in Dirac
+fluids~\autocite{lucas2018hydrodynamics}.
+It is for this reason that such care was taken in balancing the size of
+terms in this derivation.
+
 \section{First-Order}
 \label{sec:first_order}
-The first-order equations can be re-arranged to yield%
+The first-order equations can be partially solved to yield%
 \footnote{
   Note: we used the fact that the solutions must be periodic to obtain
   these results.
@@ -244,13 +389,11 @@ The first-order equations can be re-arranged to yield%
   0 &= \pdv[2]{\energy_1}{t} - \pdv[2]{P}{x}.
 \end{align*}
 
-\subsection{Dirac Fluid}
 Substituting the equation of state for Dirac fluids yields $c_0^2 =
 1/d$.
 We choose the negative root for right-moving waves.
 
 \section{Second-Order}
-\subsection{Dirac Fluid}
 Proceeding to the next order, we substitute the equation of
 state into the energy and momentum equations.
 Using the fact that $\partial_t = c_0 \partial_x = -\partial_x/\sqrt{d}$, we find
@@ -262,28 +405,71 @@ Then, it becomes clear that multiplying the momentum equation by
 $\sqrt{d}$ and adding the two equations causes all second-order terms to
 drop out.
 This is now a compatibility equation for the order-one terms:
-\[
-  0 = (1 + d + d n_0 C)n_1^{'} + \frac{n_0 d}{(d+1)P_0} n_1 n_1^{'} + d n_0
-    d_1 d_1 C n_1^{'''}
-\]
-with
-\[
-  C = 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa(d_1 + d_2)}.
-\]
+\begin{align*}
+  0 &= - 2 d \pi d_1 d_2 e^2 n_0^2 n_1^{'} + \kappa (d_1 + d_2) (d-1) n_1
+  n_1^{'}\\
+  &\qquad- 2d \pi n_0^2 e^2 d_1^2 d_2^2 n_1^{'''}.
+\end{align*}
 This is the KdV equation for $n_1$ (equivalently, for $P_1$, $u_1$, or
 $\energy_1$ using the relations in \cref{sec:first_order}).
 It is well known that the solution to this equation is given by
 \[
-  n_1 = \frac{3 n_0 d(1 + d + n_0 d C)}{(d+1)P_0}
-  \sech[2](\sqrt{\frac{d_1 d_2 n_0 d C}{1 + d + n_0 d C}} \left(x -
-  \frac{t}{\sqrt{d}}\right)).
+  n_1 = \frac{6 d \pi d_1 d_2 e^2 n_0^2}{\kappa(d_1 + d_2)(d-1)}
+    \sinh[2](\frac{x - t/\sqrt{d}}{\sqrt{d_1 d_2}}).
 \]
 Since the coefficient is positive, this is a bright soliton.
 
-% Convert covariant form to standard form
+\section{Analysis}
+It is interesting that, to second order, the propagation velocity
+$v=1/\sqrt{d} = 1/\sqrt{2}$ is independent of any parameters in the
+problem.
+This in agreement with the results obtained by \citeauthor{akbari2013universal}
+for ungated graphene.
+However, it is unclear if this parameter-independence would continue to
+higher orders.
+It was shown by Stokes
+% TODO: add reference
+in the 1850s that the dispersion of deep-water ocean waves becomes
+amplitude-dependent at third order (due to three-wave mixing).
+Though the graphene hydrodynamics is more similar to shallow-water fluid
+dynamics (waves are non-dispersive at leading order),
+it is possible that a similar phenomena could occur here as well.
+
+One key difference between this work and
+\citeauthor{akbari2013universal} is that we observe a compressive
+(bright) soliton in gated graphene, whereas he only observed rarefactive
+(dark) solitons in ungated graphene.
+Another difference involves the soliton's dependence on the
+electron density $n_0$.
+\Citeauthor{akbari2013universal} found that the amplitude of the soliton
+did not depend on $n_0$, whereas our analysis indicates a quadratic
+dependence.
+These conflicts could arise from the different setups:
+\citeauthor{akbari2013universal} analyzed ungated graphene, but this
+study focused on gated graphene.
+Further analysis will be necessary to determine if this was the
+contributing factor to this difference.
+
+\section{Conclusion}
+Graphene offers a fantastic environment for studying the effects of
+strongly coupled systems.
+Hydrodynamic analysis presents a useful set of tools for analyzing the
+conserved quantities in such a system.
+In particular, the Dirac fluid regime hosts a number of intriguing
+phenomena; this paper focused on the propagation of solitons.
+Using a perturbative expansion, a leading-order approximation to the
+waveform was derived.
+This showed a number of interesting properties previously mentioned in
+the literature, such as a propagation velocity independent of the
+experimental parameters.
+Further study is necessary to determine the cause of discrepancies
+regarding the functional dependence of the soliton on the background
+electron density $n_0$.
+Attempting higher-order expansions could be fruitful as it might reveal
+amplitude dispersion similar to water-waves.
+
 % Compare to Akbari's
 
-% Try to derive KdV for gated Dirac (ref Solvintov)
 % Try to derive analytic solitons for ungated Dirac and Fermi (ref
 % Akbari)
 
