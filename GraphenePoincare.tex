@@ -232,6 +232,7 @@ Then, we obtain a series of equations:%
 \begin{multicols}{2}
 
 \section{First-Order}
+\label{sec:first_order}
 The first-order equations can be re-arranged to yield%
 \footnote{
   Note: we used the fact that the solutions must be periodic to obtain
@@ -261,6 +262,23 @@ Then, it becomes clear that multiplying the momentum equation by
 $\sqrt{d}$ and adding the two equations causes all second-order terms to
 drop out.
 This is now a compatibility equation for the order-one terms:
+\[
+  0 = (1 + d + d n_0 C)n_1^{'} + \frac{n_0 d}{(d+1)P_0} n_1 n_1^{'} + d n_0
+    d_1 d_1 C n_1^{'''}
+\]
+with
+\[
+  C = 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa(d_1 + d_2)}.
+\]
+This is the KdV equation for $n_1$ (equivalently, for $P_1$, $u_1$, or
+$\energy_1$ using the relations in \cref{sec:first_order}).
+It is well known that the solution to this equation is given by
+\[
+  n_1 = \frac{3 n_0 d(1 + d + n_0 d C)}{(d+1)P_0}
+  \sech[2](\sqrt{\frac{d_1 d_2 n_0 d C}{1 + d + n_0 d C}} \left(x -
+  \frac{t}{\sqrt{d}}\right)).
+\]
+Since the coefficient is positive, this is a bright soliton.
 
 % Convert covariant form to standard form
 % Compare to Akbari's
