@@ -144,14 +144,13 @@ Following the example of \textcite{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
   \partial_\mu J^{\mu} = 0,\\
-  \partial_\mu T^{\mu \nu} = F^{\mu \nu} J_{\nu}.
+  \partial_\mu T^{\mu \nu} = -e F^{\mu \nu} J_{\nu}.
 \end{gather*}
 Here, $J^{\mu} = (n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
 is the energy-momentum tensor, and $F^{\mu \nu}$ is the electromagnetic
 tensor.
-Here, $n = (n_{el} - n_{hol})$ is the charge density with $e$ the
-charge of an electron, and $n_{el}$ ($n_{hol}$) the number density of
-electrons (holes).
+Here, $n = (n_{el} - n_{hol})$ is the number density of charge carriers
+and $n_{el}$ ($n_{hol}$) the number density of electrons (holes).
 As usual, the energy-momentum tensor is required to be symmetric.
 It is often preferably to write these equations in terms of more conventional
 quantities such as the velocity $\vec{u}$.
@@ -168,7 +167,7 @@ The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
 at higher orders; however, if we restrict our attention to
 dissipationless flows, they simplify considerably:
 \begin{gather*}
-  J^{\mu} = e n u^\mu + \order{\partial^2},\\
+  J^{\mu} = n u^\mu + \order{\partial^2},\\
   T^{\mu \nu} = (\energy+P) u^{\mu} u^{\nu} + P g^{\mu \nu} +
   \order{\partial^2},
 \end{gather*}
@@ -202,13 +201,13 @@ system of equations becomes%
   \begin{aligned}
   &\pdv{t}(\gamma (\energy+P)) + \div(\gamma
     (\energy + P) \vec{u}) - \pdv{P}{t}=\\
-  &\qquad \gamma n e \vec{E} \vdot \vec{u},
+  & \qquad -\gamma n e \vec{E} \vdot \vec{u},
     \label{eq:energy_cons}
   \end{aligned}\\
   \begin{aligned}
   &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
     \vec{u}\vdot\grad\vec{u}\right) =\\
-  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) +
+  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
     n e \left(\vec{E} + \vec{u} \cross \vec{B}\right)
     \label{eq:mom_cons}.
   \end{aligned}
@@ -353,7 +352,7 @@ series of equations:%
       + P_0)\pdv{u_1^2}{t} - \pdv{x} \left((\energy_1 + P_1) u_1 \right),\\
     (\energy_0 + P_0)\pdv{u_2}{t} +\pdv{P_2}{x} = -(\energy_0 +
       P_0)\pdv{u_1^2}{x} - (\energy_1 + P_1) \pdv{u_1}{t} - u_1
-      \pdv{P_1}{t} + 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa (d_1 + d_2)}
+      \pdv{P_1}{t} - 4 \pi n_0 e^2 \frac{d_1 d_2}{\kappa (d_1 + d_2)}
       \left(\pdv{n_1}{x} + d_1 d_2 \pdv[3]{n_1}{x}\right)
   \end{gathered}
 \end{array}
@@ -412,18 +411,18 @@ $\sqrt{d}$ and adding the two equations causes all second-order terms to
 drop out.
 This is now a compatibility equation for the order-one terms:
 \begin{align*}
-  0 &= - 2 d \pi d_1 d_2 e^2 n_0^2 n_1^{'} + \kappa (d_1 + d_2) (d-1) n_1
+  0 &= 2 d \pi d_1 d_2 e^2 n_0^2 n_1^{'} + \kappa (d_1 + d_2) (d-1) n_1
   n_1^{'}\\
-  &\qquad- 2d \pi n_0^2 e^2 d_1^2 d_2^2 n_1^{'''}.
+  &\qquad 2d \pi n_0^2 e^2 d_1^2 d_2^2 n_1^{'''}.
 \end{align*}
 This is the KdV equation for $n_1$ (equivalently, for $P_1$, $u_1$, or
 $\energy_1$ using the relations in \cref{sec:first_order}).
 It is well known that the solution to this equation is given by
 \[
-  n_1 = \frac{6 d \pi d_1 d_2 e^2 n_0^2}{\kappa(d_1 + d_2)(d-1)}
+  n_1 = -\frac{6 d \pi d_1 d_2 e^2 n_0^2}{\kappa(d_1 + d_2)(d-1)}
     \sinh[2](\frac{x - t/\sqrt{d}}{\sqrt{d_1 d_2}}).
 \]
-Since the coefficient is positive, this is a bright soliton.
+Since the coefficient is negative, this is a dark soliton.
 
 \section{Analysis}
 It is interesting that, to second order, the propagation velocity
@@ -441,15 +440,10 @@ Though the graphene hydrodynamics is more similar to shallow-water fluid
 dynamics (waves are non-dispersive at leading order),
 it is possible that a similar phenomena could occur here as well.
 
-One key difference between this work and
-\citeauthor{akbari2013universal} is that we observe a compressive
-(bright) soliton in gated graphene, whereas he only observed rarefactive
-(dark) solitons in ungated graphene.
-Another difference involves the soliton's dependence on the
-electron density $n_0$.
-\Citeauthor{akbari2013universal} found that the amplitude of the soliton
-did not depend on $n_0$, whereas our analysis indicates a quadratic
-dependence.
+One key difference between this work and that of
+\citeauthor{akbari2013universal} is that he found that the amplitude of
+the soliton did not depend on $n_0$, whereas our analysis indicates a
+quadratic dependence.
 These conflicts could arise from the different setups:
 \citeauthor{akbari2013universal} analyzed ungated graphene, but this
 study focused on gated graphene.
