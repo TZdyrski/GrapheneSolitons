@@ -138,7 +138,8 @@ First, recall the governing equations:
 Then, applying dominant balance to the charge conservation equation
 yields
 \[
-  \order{v} \order{n_1} = \order{n_0} \order{u_1}.
+  \order{v} \order{n_1} + \order{n_0} \order{u_1} + \order{n_1}
+  \order{u_1}= 0.
 \]
 Additionally, the energy equation gives
 \[
@@ -154,12 +155,17 @@ from appearing in the dominant balance.
 
 The energy and momentum equations imply $\order{v} = \order{1}$.
 Then, taking $\order{P_0} = \order{1}$ (since we are using $P_0$ as a
-reference value), we find $\order{u_1} = \order{P_1} = \order{n_1}$ as
-well as $\order{n_0} = \order{1}$.
+reference value), we find $\order{u_1} = \order{P_1}$.
+Charge conservation implies $\order{n_1} = \order{n_0} \order{u_1}$;
+this can be satisfied by $\order{n_0} = \order{1}$ and $\order{n_1} =
+\order{u_1}$ or by $\order{n_0} = \order{u_1}$ and $\order{n_1} =
+\order{u_1}^2$.
+Given that, near charge neutrality, $n_0 \to 0$, the second option seems
+to be a better choice.
+This implies $P(x,t) = P_0 + \epsilon P_1(x,t)$, $u(x,t) = \epsilon
+u_1(x,t)$, and $n(x,t) = \epsilon n_0 + \epsilon^2 n_1(x,t)$.
 Finally, we will assume that $l_{ee} \partial_x = d_i \partial_x =
 \epsilon$ for simplicity.
-
-% TODO: add discussion of n_0
 
 % TODO: add cross-over for P(T/\mu)
 
