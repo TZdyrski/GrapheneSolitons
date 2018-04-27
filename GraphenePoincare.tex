@@ -308,23 +308,23 @@ Applying dominant balance%
 }
 to the charge conservation equation yields
 \[
-  \order{v} \order{n_1} = \order{u_1}.
+  \order{v} \order{n_1} = \order{n_0} \order{u_1}.
 \]
 Additionally, the energy equation gives
 \[
-  \order{v} \order{P_1} = \order{u_1},
+  \order{v} \order{P_1} = \order{P_0} \order{u_1},
 \]
 and the momentum equation gives a dominant balance
 \[
-  \order{v} \order{n_1} = \order{P_1}.
+  \order{v} \order{P_0} \order{u_1} = \order{P_1}.
 \]
-Since $n_0$ must be order 1 (we take $n_0$ as a reference value), $n_1$
-must enter at sub-leading order.
-The only way to satisfy these three equations is to have $\order{v} =
-\order{1}$ and $\order{n_1} = \order{u_1} = \order{P_1}$; that is, we
-require $\alpha = \beta = \epsilon$.
-Finally, we will assume that $l_{ee} \partial_x = d_i \partial_x = \epsilon$ for
-simplicity.
+The energy and momentum equations imply $\order{v} = \order{1}$.
+Then, taking $\order{P_0} = \order{1}$ (since we are using $P_0$ as a
+reference value), we find $\order{u_1} = \order{P_1} = \order{n_1}$ as
+well as $\order{n_0} = \order{1}$.
+That is, we require $\alpha = \beta = \epsilon$.
+Finally, we will assume that $l_{ee} \partial_x = d_i \partial_x =
+\epsilon$ for simplicity.
 
 Substituting these expansions into the governing equations, we obtain a
 series of equations:%
