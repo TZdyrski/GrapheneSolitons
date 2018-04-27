@@ -1,0 +1,187 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+
+\title{Perturbative Analysis of Dirac Solitons in Graphene: Addendum}
+
+\author[1]{Tom Zdyrski}
+\author[1]{John McGreevy}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\begin{multicols}{2}
+
+\section{Corrections}
+A number of errors were found in the original work.
+Corrections are detailed below.
+
+\subsection{Sign of Charge}
+The current density was originally defined as
+\[
+  J^{\mu} = n u^{\mu} = e (n_{el} - n_{hol}) u^{\mu}.
+\]
+However, $e$ is conventionally taken to be positive (indeed, this
+convention was used in the formula for $E$, causing an inconsistency).
+If this convention is followed, then $J^{\mu}$ should be defined as
+\[
+  J^{\mu} = n u^{\mu} = -e (n_{el} - n_{hol}) u^{\mu}.
+\]
+to be consistent.
+
+Making this change flips the sign of th soliton; this causes the
+solution to have the form of a \textit{dark} soliton---\ie, a
+rarefactive solution.
+This is now in agreement with the finding by
+\textcite{akbari2013universal}.
+
+\subsection{Gated nonlinearity}
+\label{sec:gated}
+In the previous work, the graphene sheet was placed between two
+conductors and was therefore ``gated''.
+As described in the appendix of \textcite{svintsov2013hydrodynamic}, the
+electric potential is derived by imposing boundary conditions on the
+grounded conductors at $z=d_1$ and $z=-d_2$, as well as at the surface
+of the charged graphene:
+\begin{gather*}
+    \phi(z=d_1) = \phi(z=-d_2) = 0,\\
+    \phi(z=+0) = \phi(z=-0),\\
+    \kappa \eval{\pdv{\phi}{z}}_{z=+0} - \kappa
+    \eval{\pdv{\phi}{z}}_{z=-0} = 4 \pi e n
+\end{gather*}
+Then, Laplace's equation $\partial^2_x \phi + \partial^2_z \phi = 0$ can
+be solved by taking the Fourier transform in the $x$-direction to give
+\[
+  -k^2 \phi_k + \pdv[2]{\phi_k}{z} = 0.
+\]
+Applying the boundary conditions gives
+\[
+  \phi_k = \frac{4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}
+  \begin{cases}
+    \frac{e^{k z} - e^{-k z + 2 k d_1}}{e^{2k d_1} - 1} & z \ge 0\\
+    \\
+    \frac{e^{-k z} - e^{k z + 2 k d_2}}{e^{2k d_2} - 1} & z \le 0
+  \end{cases}
+\]
+with $n_k$ the $x$-Fourier transform of $n(x,t)$.
+We are only concerned with $\phi(z=0)$, so we find
+\[
+  \phi_k = \frac{-4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}.
+\]
+
+In order to perform the inverse Fourier transform, it is necessary to
+approximate this solution.
+\Textcite{svintsov2013hydrodynamic} made the approximation $k d_i \ll
+1$, which yields
+\[
+  \phi = \frac{-4 \pi n e d_1 d_2}{k\kappa(d_1 + d_2)} \left( 1 + d_1
+    d_2 \pdv[2]{z} \right) \pdv{n}{z} + \order{k d_i}^3.
+\]
+
+Notice that this derivation required that $k d_i \ll 1$.
+In the previous work, we mentioned this; however, when collecting term
+order-by-order, the $\pdv{n}{z}$ term and the $d_1 d_2 \pdv[3]{n}{z}$
+term were treated as being the same order.
+Therefore, at second order, there is no dispersive $\pdv[3]{n}{z}$ term;
+\ie there is no KdV equation at \nth{2}-order.
+
+This also raises concerns about the treatment presented by
+\textcite{svintsov2013hydrodynamic}.
+Though their analysis does not explicitly specify the order of terms,
+they do make a linearizing approximation by expanding $n$ in $n = n_0 +
+\epsilon n$.
+It is unclear how this approximation is consistent if $n$ is accurate to
+$\order{\epsilon^2}$ but $\order{\epsilon^3}$ terms are retained in
+$\phi$.
+
+\section{Order of Small Parameters}
+To ensure the consistency of our perturbation expansion in the previous
+work, we paid close attention to the size of all terms in the expansion.
+
+There was concern regarding the order of $n_0$; near charge neutrality,
+it is unclear that this should be an $\order{1}$ term.
+A modified dominant-balance argument is presented here.
+
+First, recall the governing equations:
+\begin{gather}
+  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,
+    \label{eq:charge_cons}\\
+  \begin{aligned}
+  &\pdv{t}(\gamma (\energy+P)) + \div(\gamma
+    (\energy + P) \vec{u}) - \pdv{P}{t}=\\
+  & \qquad -\gamma n e \vec{E} \vdot \vec{u},
+    \label{eq:energy_cons}
+  \end{aligned}\\
+  \begin{aligned}
+  &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
+    \vec{u}\vdot\grad\vec{u}\right) =\\
+  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
+    n e \left(\vec{E} + \vec{u} \cross \vec{B}\right)
+    \label{eq:mom_cons}.
+  \end{aligned}
+\end{gather}
+Then, applying dominant balance to the charge conservation equation
+yields
+\[
+  \order{v} \order{n_1} = \order{n_0} \order{u_1}.
+\]
+Additionally, the energy equation gives
+\[
+  \order{v} \order{P_1} = \order{P_0} \order{u_1},
+\]
+and the momentum equation gives a dominant balance
+\[
+  \order{v} \order{P_0} \order{u_1} = \order{P_1}.
+\]
+Here, we made use of the fact that $\order{\vec{E}} \sim \order{\epsilon}$
+(see discussion in \cref{sec:gated}) to preclude $\vec{E}$
+from appearing in the dominant balance.
+
+The energy and momentum equations imply $\order{v} = \order{1}$.
+Then, taking $\order{P_0} = \order{1}$ (since we are using $P_0$ as a
+reference value), we find $\order{u_1} = \order{P_1} = \order{n_1}$ as
+well as $\order{n_0} = \order{1}$.
+Finally, we will assume that $l_{ee} \partial_x = d_i \partial_x =
+\epsilon$ for simplicity.
+
+Furthermore, \textcite{lucas2016transport} gives $n_0$ not as the constant background
+charge-carrier density (which should be close to zero near the Dirac
+point).
+Instead, it is defined as
+\[
+  n_0 \coloneqq \frac{1}{e v_F} \sqrt{\frac{\mathcal{H}
+  \sigma_q}{\tau}},
+\]
+with $\mathcal{H}$ the enthalpy density, $\sigma_Q$ the quantum critical
+effect, and $\tau$ the momentum relaxation time.
+For an experimental realization at $T = \SI{75}{\kelvin}$,
+\citeauthor{lucas2016transport} give a value of $n_0 =
+\SI{1.1e-2}{\per\nano\meter\squared}$.
+However, it is unclear if equation should be used to define $n_0$ in the
+perturbation expansion of $n$.
+
+% TODO: add discussion of n_0
+
+% TODO: add cross-over for P(T/\mu)
+
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}
