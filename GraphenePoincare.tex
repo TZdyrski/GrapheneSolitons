@@ -390,18 +390,18 @@ The first-order equations can be partially solved to yield%
 }
 \begin{align*}
   n_1 &= \frac{n_0}{\energy_0 + P_0} \energy_1,\\
-  u_1 &= -\frac{c_0}{\energy_0 + P_0} \energy_1,\\
+  u_1 &= -\frac{v}{\energy_0 + P_0} \energy_1,\\
   0 &= \pdv[2]{\energy_1}{t} - \pdv[2]{P}{x}.
 \end{align*}
 
-Substituting the equation of state for Dirac fluids yields $c_0^2 =
+Substituting the equation of state for Dirac fluids yields $v^2 =
 1/d$.
 We choose the negative root for right-moving waves.
 
 \section{Second-Order}
 Proceeding to the next order, we substitute the equation of
 state into the energy and momentum equations.
-Using the fact that $\partial_t = c_0 \partial_x = -\partial_x/\sqrt{d}$, we find
+Using the fact that $\partial_t = v \partial_x = -\partial_x/\sqrt{d}$, we find
 \begin{gather*}
   -\sqrt{d} \pdv{P_2}{x} + (d+1) P_0 \pdv{u_2}{x} = \rhs,\\
   -\frac{(d+1)}{\sqrt{d}} P_0 \pdv{u_2}{x} + \pdv{P_2}{x} = \rhs.
