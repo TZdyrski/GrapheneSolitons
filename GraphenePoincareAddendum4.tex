@@ -86,37 +86,12 @@ Then, any combination of terms appearing in L.O.T.\ must also be solely
 a function $g(x-v_0 t)$ of $x-v_0 t$.
 Hence, the inhomogeneous terms are \emph{always} resonant and we must
 set them equal to zero.
-This is the origin of the compatibility condition we derived previously.
 
-One small technicality needs to be addressed.
-It should be noted that, even after replacing $\partial_{t_0} \to v_0
-\partial_x$, \cref{eq:combine_eqns} still differs from our previous:
-\begin{align*}
-  &-\frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 (1) + d v_0
-    (3) + (2) = \\
-  & \quad d (d+1) P_0 \left(\pdv[2]{u_2}{t} - v_0^2 \pdv[2]{u_2}{t_0}
-    \right) = \text{L.O.T.}
-\end{align*}
-This difference arise from the fact that---in the previous
-discussion---we assumed travelling wave solutions first and could
-immediately convert $\partial_{t_0}$ to $\partial_x$.
-Without making that assumption \apriori, we instead needed to
-cross-differentiate, introducing an extra derivative.
-This means that, this time, we didn't derive the KdV equation for $n_1$;
-instead, we derived the derivative of the KdV equation for $n_1$:
-\[
-  \left(-\mathcal{A} n_1' + \mathcal{C} n_1''' + \mathcal{B} n_1
-  n_1'\right)' = 0.
-\]
-Of course, differentiating once gives the original KdV equation with an
-extra inhomogeneous constant of integration $C$.
-However, we can argue this constant must be zero: using our previous
-discussion that the L.O.T.\ must vanish, the fully general solution to
-$u_2$ is $f(x-v_0 t) + g(x + v_0 t)$, just like the leading-order terms.
+This means the fully general solution to $u_2$ is $f(x-v_0 t) + g(x +
+v_0 t)$, just like the leading-order terms.
 If we once more restrict to only right-moving waves, then
 $\partial_{t_0} u_2 = -v_0 \partial_x u_2$, and the same argument from
-the previous write-up derives the actual KdV equation (without a
-constant of integration).
+the previous write-up derives the KdV equation.
 
 \subsection{Derivative version of KdV}
 Now we have the KdV equation for $n_1$%
