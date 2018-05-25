@@ -1,0 +1,311 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+
+\title{Perturbative Analysis of Dirac Solitons in Graphene: Addendum 4}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\begin{multicols}{2}
+
+\section{KdV Equation Sans Travelling-Wave Ansatz}
+In the previous discussion, we derived the Korteweg-de Vries (KdV) by
+making a travelling wave assumption.
+That is, we posited that all variables evolved as $f(x - v t)$ with a
+single speed $v$.
+It is interesting to determine if the equations can be similarly derived
+while relaxing this assumption.
+
+As previously shown, the $\order{\epsilon^2}$ equation can be solved to
+give
+\begin{align*}
+  n_1 &= \frac{n_0}{\energy_0 + P_0} \energy_1,\\
+  u_1 &= \frac{v_0}{\energy_0 + P_0} \energy_1,\\
+  0 &= \pdv[2]{P}{x} - \pdv[2]{\energy_1}{t} - \frac{4 \pi n_0 e^2 d_1
+    d_2}{\kappa (d_1 + d_2)(\energy_0 + P_0)} \pdv[2]{\energy_1}{x}.
+\end{align*}
+Crucially, this was completely general and didn't involve any
+assumptions.
+Then, imposing the relativistic equation of state $\energy = P d$ gives
+a wave equation
+\begin{equation}
+  0 = \left ( 1 - \frac{4 \pi n_0 e^2 d_1 d_2}{\kappa (d_1 +
+    d_2)(\energy_0 + P_0)} \right) \pdv[2]{P_1}{x} - \pdv[2]{P_1}{t}.
+\end{equation}
+Thus, we see that the second-order equations impose travelling wave
+solutions $f(x \pm v_0 t)$ on $P_1$---and $\energy_1$, $n_1$, and $u_1$
+by extension.
+
+Proceeding to $\order{\epsilon^3}$ terms, we label the charge conservation equation $(1)$, the energy conservation as equation $(2)$, and the
+momentum conservation as $(3)$.
+Then, the higher-order terms can be mostly eliminated as
+\begin{align*}
+  &-\frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 \partial_x (1) - d
+    \partial_{t_0} (3) + \partial_x (2) = \\
+  & \quad d (d+1) P_0 \left(\pdv[2]{u_2}{t} - v_0^2 \pdv[2]{u_2}{t_0}
+    \right) = \text{L.O.T.}
+  \label{eq:combine_eqns}
+\end{align*}
+Now, we see that homogeneous equation also furnishes travelling waves as
+complementary solutions; indeed, they even travel at the same speed
+$v_0$ as the lower order terms.
+
+\subsection{Inhomogeneous Terms}
+Now, we will consider the lower-order terms.
+As is well-known from the theory of differential equations, $u_2$ will
+have secular growth in $t_0$ (or equivalently, $x$) if the
+inhomogeneous forcing contains terms proportional to the complementary
+solutions $f(x \pm v_0 t)$.
+Since this secularity will cause our perturbation expansion to become
+disordered, it must be avoided.
+This is the essence of the Poincar\'{e}-Lindstedt we introduced by
+writing $v = v_0 + \epsilon v_1 + \ldots$.
+
+If we assume that the leading order solutions ($n_1$, $u_1$, \etc) are
+\emph{only} right-moving, then each depends only on the combination $x - v_0 t$.
+Then, any combination of terms appearing in L.O.T.\ must also be solely
+a function $g(x-v_0 t)$ of $x-v_0 t$.
+Hence, the inhomogeneous terms are \emph{always} resonant and we must
+set them equal to zero.
+This is the origin of the compatibility condition we derived previously.
+
+One small technicality needs to be addressed.
+It should be noted that, even after replacing $\partial_{t_0} \to v_0
+\partial_x$, \cref{eq:combine_eqns} still differs from our previous:
+\begin{align*}
+  &-\frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 (1) + d v_0
+    (3) + (2) = \\
+  & \quad d (d+1) P_0 \left(\pdv[2]{u_2}{t} - v_0^2 \pdv[2]{u_2}{t_0}
+    \right) = \text{L.O.T.}
+\end{align*}
+This difference arise from the fact that---in the previous
+discussion---we assumed travelling wave solutions first and could
+immediately convert $\partial_{t_0}$ to $\partial_x$.
+Without making that assumption \apriori, we instead needed to
+cross-differentiate, introducing an extra derivative.
+This means that, this time, we didn't derive the KdV equation for $n_1$;
+instead, we derived the derivative of the KdV equation for $n_1$:
+\[
+  \left(-\mathcal{A} n_1' + \mathcal{C} n_1''' + \mathcal{B} n_1
+  n_1'\right)' = 0.
+\]
+Of course, differentiating once gives the original KdV equation with an
+extra inhomogeneous constant of integration $C$.
+However, we can argue this constant must be zero: using our previous
+discussion that the L.O.T.\ must vanish, the fully general solution to
+$u_2$ is $f(x-v_0 t) + g(x + v_0 t)$, just like the leading-order terms.
+If we once more restrict to only right-moving waves, then
+$\partial_{t_0} u_2 = -v_0 \partial_x u_2$, and the same argument from
+the previous write-up derives the actual KdV equation (without a
+constant of integration).
+
+\subsection{Derivative version of KdV}
+Now we have the KdV equation for $n_1$%
+\footnote{
+  The coefficient $\mathcal{A}$ is defined slightly different than last
+  time to highlight its dependence on $v_0$.
+}
+\[
+  -\mathcal{A} v_0 n_1' + \mathcal{C} n_1''' + \mathcal{B} n_1
+  n_1' = 0.
+\]
+Since we have $\partial_{t_0} n_1 = -v_0 \partial_x n_1 = -v_0 n_1'$, we
+can choose to convert factors of $v_0$ into time-derivatives.
+Thus, we can choose (among other possibilities) to re-write the KdV
+equation as
+\[
+  \mathcal{A} \partial_{t_0} n_1 + \mathcal{C}\partial^3_x n_1 +
+  \mathcal{B} n_1 \partial_x n_1 = 0.
+\]
+
+\section{Dissipation}
+\subsection{Abstract Vector Notation}
+Previously, we simply stated the conservation laws $\partial_{\mu}
+J^{\mu} = 0$ and $\partial_{\nu} T^{\mu \nu} = F^{\mu \nu} J_{\nu}$ as
+well as the definitions of $J^{\mu}$ and $T^{\mu \nu}$:
+\begin{gather*}
+  J^{\mu} = n u^{\mu} + \sigma_Q \proj^{\mu \nu} \left[ \partial_{\nu}
+    \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu \rho} u^{\rho} \right],\\
+  \begin{aligned}
+    T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
+    - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
+    u_{\alpha} \\
+  & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\big] - \zeta \proj^{\mu
+    \nu} \partial_{\alpha} u^{\alpha}.
+  \end{aligned}
+\end{gather*}
+However, it is often more useful to rewrite these in terms of abstract
+vector notation like $\grad$ and $\curl$.
+Thus, we first note
+\begin{align*}
+  J^0 &= \gamma n + \gamma \sigma_Q \left[ \left( \pdv{t} + \gamma^2 D
+     \right) \left( \frac{\mu}{T} \right) +
+    \vec{E} \vdot \vec{u} \right] \\
+  J^i &= \gamma n \vec{u} + \sigma_Q \left[ \left(\grad +
+    \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - \vec{E} -
+    \vec{u} \cross \vec{B} \right].
+\end{align*}
+where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
+\vec{u} \vdot \grad$ is a material derivative.
+
+In theory, the energy-momentum tensor can also be written this way;
+however, it is clear it will quickly become unwieldy and does not appear
+to be particularly enlightening.
+
+\subsection{Energy Conservation}
+Previously, we derived the third-order energy-conservation equation:
+\begin{align*}
+  & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
+    -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
+  & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) + A u_1 n_0
+    \pdv{n_1}{x}.
+\end{align*}
+It is interesting to note that there are no dissipative terms $\eta$,
+$\zeta$, or $\sigma_Q$ to do work.
+Thus, it seems that---to $\order{\epsilon^2}$---one-dimensional motion
+is conservative even in the presence of dissipative forces.
+
+In order to investigate this further, it is helpful to also analyze the
+entropy current $s^{\mu}$.
+According to \textcite{lucas2018hydrodynamics}, the local entropy
+current is given by
+\[
+  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
+    \order{\partial^2}.
+\]
+Making the same assumptions as we did in our original derivation
+($\partial \sim \epsilon$, \etc), we find
+\begin{align*}
+  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \\
+  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \\
+  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
+    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \\
+  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
+    s_0^0 \vec{u}_1.
+\end{align*}
+
+We are most interested in the $s_2$ term as that is where the
+dissipative terms should enter.
+However, there exist a large number of terms; a much better method is to
+directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
+\Textcite{lucas2018hydrodynamics} provides the following formula
+\begin{align*}
+  &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \eta  \big( \partial_{\rho}
+    u_{\alpha} + \partial_{\alpha} u_{\rho} - \frac{2}{d}
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
+  & \quad - \zeta \proj^{\mu
+\nu} \partial_{\alpha} u^{\alpha} \big] - \sigma_Q T \proj^{\mu \nu}
+\partial_{\nu} \left( \frac{\mu}{T} \right).
+\end{align*}
+
+Next, we must impose our various simplifications (1D-propagation,
+perturbation expansion, \etc).
+This will be done next time.
+
+\subsection{Thermodynamic Relations}
+Previously, we derived a compatibility equation
+\begin{equation}
+\begin{aligned}
+  & \frac{1}{2} A v_0 d (d+1)^3 P_0^3 n_0 d_1 d_2 n_1''' +
+    \frac{v_0^2 P_0^4 (d+1)^4 v_1 d}{n_0} n_1' \\
+  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(A^2 n_0^4
+    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
+  & \quad -P_0^2 (d+1) (d^2-1)\big) n_1 n_1'
+  + A d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2 e}
+    \big(\frac{\mu''_1}{T_0}\\
+  & \quad -\frac{\mu_0 T''_1}{T_0^2}+\frac{A n''_1}{e} \big)
+    +\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
+  \big(\frac{\zeta}{(d-1)}+\frac{2 \eta}{d}\big) n''_1
+\end{aligned}
+\label{eq:partial_kdv}
+\end{equation}
+In order to finish this analysis, we need to relate $\mu_1$ and $T_1$ to
+$n_1$.
+This can be done using the thermodynamic potential (in this case,
+pressure) $P(\mu, T)$.
+
+According to \textcite{lucas2018hydrodynamics}, the pressure can be
+approximated (for $\alpha_G \ll 1$) as
+\[
+  P = \frac{2}{\pi} \frac{(k_B T)^3}{(\hbar v_F)^2} \left[
+  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B t}) \right]
+\]
+Re-imposing our unit system with $\hbar = k_B = \hbar = 1$ and
+considering the Dirac regime ($\mu \ll k_B T$) gives
+\[
+  P = T^3 \left( \frac{3 \zeta(3)}{\pi} + \frac{2 \ln(2)}{\pi}
+    \left(\frac{\mu}{T}\right)^2 + \ldots \right).
+\]
+with $\zeta(z)$ the Riemann zeta function.
+Additionally, $n = (\partial P / \partial \mu)_T$, so
+\[
+  n = T \mu \frac{4 \ln(2)}{\pi} \implies n_1 = (T_0 \mu_1 + T_1
+  \mu_0)\frac{4 \ln(2)}{\pi}.
+\]
+This one equation involves two variables; we need one more equation.
+We already know $P(\mu,T)$, and we can relate $P_1$ to $n_1$ using the
+leading order solution $P_1 = P_0 (d+1) n_1/(d n_0)$.
+Thus,
+\[
+  P_1 = 3 T_1 T_0^2 \frac{3 \zeta(3)}{\pi} = \frac{d+1}{d n_0} P_0 n_1
+\]
+where we only kept the leading order term since we assume $\mu/T \sim
+\epsilon$.
+Hence, we find
+\[
+  T_1 = n_1 \frac{\pi P_0 (d+1)}{9 \zeta(3) d n_0}
+\]
+and
+\[
+  \mu_1 = n_1 \frac{\pi}{4 \ln(2)}.
+\]
+Substituting these expressions into \cref{eq:partial_kdv} gives an
+equation of the form
+\[
+  \mathcal{A} f' + \mathcal{C}f''' + \mathcal{B} f f' + \mathcal{G}
+    f''.
+\]
+This is known as the KdV-Burgers (KdVB) equation.
+The general solution has the form of a wave~\autocite{feng2003first}; the right-moving solution
+is
+\[
+  f(X) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
+  \left( \sech^2{\Phi} - 2 \tanh{\Phi} + 2 \right)
+\]
+with
+\[
+  \Phi = \frac{-\mathcal{G}}{10\mathcal{C}}X.
+\]
+However, this solution is only valid if
+\[
+  \frac{\mathcal{G}}{\mathcal{C} \mathcal{A}} = - \frac{25}{6}.
+\]
+In general, this is not satisfied, so this solution is not applicable.
+It is currently unclear if a closed-form solution exists to the KdVB
+equation.
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}
