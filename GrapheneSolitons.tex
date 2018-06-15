@@ -700,8 +700,39 @@ Likewise, we are assuming that the velocity is small
 \]
 Hence, we see that $\order{\delta u'}$ is indeed order $\order{1}$.
 
+Now, expanding \crefrange{eq:charge_cons}{eq:mom_cons} in our
+perturbation series and collecting term-by-term in $\epsilon$ gives
+\end{multicols}
+\[
+\begin{array}{l c}
+  \order{\epsilon^2}:&\\
+  &\begin{aligned}
+    \pdv{n_1}{t} + n_0 \pdv{u_1}{x} &= 0,\\
+    \pdv{\energy_1}{t} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
+      (\energy_0 + P_0) \pdv{u_1}{t} + \pdv{P_1}{x} - \frac{4 \pi
+      e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
+    \end{aligned}\\
+  \order{\epsilon^3}:&\\
+  &\begin{aligned}
+    \pdv{n_2}{t} + n_0\pdv{u_2}{x} &= -u_1 \pdv{n_1}{x} - \frac{1}{2}
+      n_0 \pdv{u_1^2}{t} -n_1 \pdv{u_1}{x} ,\\
+    \pdv{\energy_2}{t} + (\energy_0 + P_0) \pdv{u_2}{x} &=
+      -(\energy_0 + P_0)\pdv{u_1^2}{t} - \pdv{x}
+      \left((\energy_1 + P_1) u_1 \right) + A u_1 n_0
+      \pdv{n_1}{x},\\
+    (\energy_0 + P_0)\pdv{u_2}{t} +\pdv{P_2}{x} - A n_0 \pdv{n_2}{x} &=
+      - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
+      (\energy_1 + P_1) \pdv{u_1}{t} - u_1 \pdv{P_1}{t}\\
+      & \qquad  + A \left(n_1 \pdv{n_1}{x} + d_1 d_2
+      n_0 \pdv[3]{n_1}{x}\right)
+  \end{aligned}
+\end{array}
+\]
+\begin{multicols}{2}
+
 \subsubsection{Second-Order}
-The first two equations can be used to relate $n_1$ and $\energy_1$ as
+The first two equations at $\order{\epsilon^2}$ can be used to relate
+$n_1$ and $\energy_1$ as
 \[
   n_1 = \frac{n_0}{\energy_0 + P_0} \energy_1 + h(x),
 \]
