@@ -711,13 +711,13 @@ Given that we wish $\energy_1 \to 0$ if $n_1 \to 0$, we choose $h(x) =
 
 Then, using the thermodynamic relation $\energy_1 = P d$, we find
 \[
-  0 = \pdv[2]{P_1}{x} - d \frac{4 \pi n_0 e^2 d_1 d_2}{\kappa (d_1 +
+  0 = \pdv[2]{P_1}{x} - d \frac{4 \pi n_0^2 e^2 d_1 d_2}{\kappa (d_1 +
     d_2) (d+1) P_0} \pdv[2]{P_1}{x} - d \pdv[2]{P_1}{t}.
 \]
 This wave equation has solutions $P_1(x,t) = f(x-vt) + g(x+vt)$ with
 $f$ and $g$ arbitrary functions and
 \[
-  v = \sqrt{\frac{1}{d} \left( 1 - \frac{d}{d+1} \frac{4 \pi n_0 e^2 d_1
+  v = \sqrt{\frac{1}{d} \left( 1 - \frac{d}{d+1} \frac{4 \pi n_0^2 e^2 d_1
     d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
 \]
 Likewise, $u_1$ satisfies a wave equation, and it can be shown that
@@ -1280,7 +1280,7 @@ is
 with
 \[
   \Phi = \frac{-\mathcal{G}}{10\mathcal{C}}r \pm \frac{3
-  \mathcal{G}^3}{125\mathcal{C}^2}t_1.
+  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}}t_1.
 \]
 In fact, this is the same solution we would have found if we had
 attempted the strained-coordinate method (since it is in fact exactly
