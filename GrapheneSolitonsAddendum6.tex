@@ -27,9 +27,8 @@
 \begin{multicols}{2}
 
 \section{Values of Parameters}
-While non-dimensionalizing in \cref{sec:normalization}, we chose
-normalization constants such that all variables entering the equation
-were roughly order unity.
+While non-dimensionalizing, we chose normalization constants such that
+all variables entering the equation were roughly order unity.
 It is useful to check this using some experimentally accessible
 parameters.
 
@@ -48,29 +47,44 @@ is usually of the order $n_0 = \pm \SI{10e10}{\per\square\centi\meter}$
 in the Dirac regime~\autocite{lucas2018hydrodynamics}.
 This corresponds to a nondimensional $n'_0 = n_0 l_{ee}^2 = 1$.
 
+Now, we need an estimate of the nonlinearity parameter $\epsilon$.
+We assumed the mean free path $l_{ee}$ was also order $\epsilon$
+smaller than the characteristic length-scale of disturbances $\xi$; \ie
+$l_{ee} = \epsilon \xi$.
+For graphene, $l_{ee} \sim
+\SI{100}{\nano\meter}$~\autocite{lucas2018hydrodynamics}.
+For many of these experiments, gate electrodes (for generating the
+disturbance) have a width $\xi \sim \SI{1}{\micro\meter}$.
+This gives $\epsilon = 0.1$.
+
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
-\SI{30}{\nano\meter}~\autocite{dmitriev2001plasma};
-thus, $d'_i = l_{ee} d_i = 0.1$.
-This is slightly at odds with our assumption in \cref{sec:gating_dist}
-that $d'_i = \epsilon^{-1/2}$ is slightly larger than unity.
+\SI{300}{\nano\meter}~\autocite{dmitriev2001plasma}.
+Recall that the normalized $d'_i$ differed from the dimensionful
+quantity by a factor of $\epsilon^{1/2}$ as $ d'_i = \epsilon^{1/2} d_i
+/ l_{ee}$.
+Using $\epsilon = 0.1$, we find $d'_i = 0.95$.
 The static dielectric constant $\kappa$ is already dimensionless; as
 discussed previously, its value must be chosen relative to $d_1$ and
-$d_2$; we will consider $\kappa = 135$.
+$d_2$.
+In order for the remaining normalizations to be consistent, we require
+$\kappa \approx 35$.
 
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
-Most experiments with graphene occur somewhere near $T_0 =
-\SI{100}{\kelvin}$.
-This corresponds to $T'_0 = (k_B T l_{ee})/(\hbar v_F) = 1.5$.
+Most experiments with graphene occur in the range of
+\SIrange{10}{200}{\kelvin}; we will choose $T_0 = \SI{48}{\kelvin}$.
+This corresponds to $T'_0 = (k_B T l_{ee})/(\hbar v_F) = 0.63$.
 The pressure for Dirac fluids is given by $P_0 = 3 \zeta(3) (k_B
-T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{100}{\kelvin}$ this means $P =
-\SI{2.4e-7}{\newton\per\meter}$%
+T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{48}{\kelvin}$ this means $P =
+\SI{3e-8}{\newton\per\meter}$%
 \footnote{
   Note the units of pressure in a 2D environment are force-per-length,
   contrasted with the usual force-per-area in 3D spaces.
 }.
-This gives $P'_0 = 3.4$.
+This gives $P'_0 = 0.29$.
+The combination we denoted by $A$ as the electromagnetic coupling
+strength is also order unity at $A = 0.41$.
 
 Estimating the dissipative parameters $\sigma_Q$, $\eta$, and $\zeta$ is
 more difficulty.
@@ -90,20 +104,21 @@ This has nondimensional value $\sigma'_Q = 2 \pi 0.760/{e'}^2 = 2.2$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity.
-One final check is to determine the value of the combinations of these
+It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
 equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
 $\mathcal{G}$).
-Using the above values, we find $\mathcal{A} = -54$, $\mathcal{B} =
-1.0$, $\mathcal{C} = 3.8$, and $\mathcal{G} = 180$.
+Using the above values, we find $\mathcal{A} = -0.02$, $\mathcal{B} =
+0.01$, $\mathcal{C} = 0.03$, and $\mathcal{G} = 0.7$.
 The negative sign on $\mathcal{A}$ simply indicates the $t_1$ velocity
 correction is negative---in other words, the phase speed is slightly
 less than the linear case.
-The large value of the dissipative coefficient $\mathcal{G}$ causes the
-KdV-Burgers to behave like a heat-equation; electrons tend to simply
-diffuse away from high concentrations.
+This quantities are somewhat smaller than unity.
 It is possible that tuning some of the experimental parameters above can
-change the balance of these terms.
+change the balance of these terms; however, this should
+not matter.
+Instead, we see that they are all roughly the same order, implying
+dispersion, dissipation, and nonlinearity are equally important.
 
 \end{multicols}
 
