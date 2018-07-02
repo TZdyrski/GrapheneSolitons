@@ -1451,23 +1451,23 @@ The static dielectric constant $\kappa$ is already dimensionless; as
 discussed previously, its value must be chosen relative to $d_1$ and
 $d_2$.
 In order for the remaining normalizations to be consistent, we require
-$\kappa \approx 35$.
+$\kappa \approx 15$.
 
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
 Most experiments with graphene occur in the range of
-\SIrange{10}{200}{\kelvin}; we will choose $T_0 = \SI{48}{\kelvin}$.
-This corresponds to $T'_0 = (k_B T l_{ee})/(\hbar v_F) = 0.63$.
+\SIrange{10}{200}{\kelvin}; we will choose $T_0 = \SI{50}{\kelvin}$.
+This corresponds to $T'_0 = (k_B T l_{ee})/(\hbar v_F) = 0.65$.
 The pressure for Dirac fluids is given by $P_0 = 3 \zeta(3) (k_B
-T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{48}{\kelvin}$ this means $P =
-\SI{3e-8}{\newton\per\meter}$%
+T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{50}{\kelvin}$ this means%
 \footnote{
   Note the units of pressure in a 2D environment are force-per-length,
   contrasted with the usual force-per-area in 3D spaces.
-}.
-This gives $P'_0 = 0.29$.
+}
+$P = \SI{3.4e-8}{\newton\per\meter}$
+This gives $P'_0 = 0.31$.
 The combination we denoted by $A$ as the electromagnetic coupling
-strength is also order unity at $A = 0.41$.
+strength is also order unity at $A = 0.94$.
 
 Estimating the dissipative parameters $\sigma_Q$, $\eta$, and $\zeta$ is
 more difficulty.
@@ -1491,17 +1491,11 @@ It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
 equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
 $\mathcal{G}$).
-Using the above values, we find $\mathcal{A} = -0.02$, $\mathcal{B} =
-0.01$, $\mathcal{C} = 0.03$, and $\mathcal{G} = 0.7$.
-The negative sign on $\mathcal{A}$ simply indicates the $t_1$ velocity
-correction is negative---in other words, the phase speed is slightly
-less than the linear case.
-This quantities are somewhat smaller than unity.
-It is possible that tuning some of the experimental parameters above can
-change the balance of these terms; however, this should
-not matter.
-Instead, we see that they are all roughly the same order, implying
-dispersion, dissipation, and nonlinearity are equally important.
+Using the above values, we find $\mathcal{A} = 2.3$, $\mathcal{B} =
+0.47$, $\mathcal{C} = 0.85$, and $\mathcal{G} = 0.75$.
+This quantities are roughly order unity.
+More importantly, we see that they are all roughly the same order,
+implying dispersion, dissipation, and nonlinearity are equally important.
 
 \section{Analysis}
 It was shown by \textcite{stokes1880theory} in the 1880s that the
