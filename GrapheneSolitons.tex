@@ -1094,7 +1094,7 @@ Now, we will include dissipative terms in our analysis.
 Following \textcite{lucas2018hydrodynamics}, the density current and
 stress-energy tensor are given by
 \begin{gather*}
-  J^{\mu} = n u^{\mu} + \sigma_Q \proj^{\mu \nu} \left[ \partial_{\nu}
+  J^{\mu} = n u^{\mu} - \sigma_Q \proj^{\mu \nu} \left[ \partial_{\nu}
     \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu \rho} u^{\rho} \right],\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
@@ -1114,10 +1114,10 @@ write-out four-vectors in terms of their three-vector and time-like
 components.
 Doing this for $J^{\mu}$ yields
 \begin{align*}
-  J^0 &= \gamma n + \gamma \sigma_Q \left[ \left( \pdv{t} + \gamma^2 D
+  J^0 &= \gamma n - \gamma \sigma_Q \left[ \left( \pdv{t} + \gamma^2 D
      \right) \left( \frac{\mu}{T} \right) +
     \vec{E} \vdot \vec{u} \right] \\
-  J^i &= \gamma n \vec{u} + \sigma_Q \left[ \left(\grad +
+  J^i &= \gamma n \vec{u} - \sigma_Q \left[ \left(\grad +
     \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - \vec{E} -
     \vec{u} \cross \vec{B} \right].
 \end{align*}
