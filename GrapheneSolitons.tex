@@ -1508,9 +1508,16 @@ conductivity%
 Previous studies~\autocite{fritz2008quantum} have found the asymptotic
 form
 \[
-  \sigma_Q = \frac{2 \pi e^2 c^2}{\hbar \alpha^2 v_F^2} 0.760
+   \sigma_Q = \frac{e^2}{\hbar} \ln(\frac{\Lambda}{k_B T})^2
+     \num{3.02e-2}
 \]
-This has nondimensional value $\sigma'_Q = 2 \pi 0.760/{e'}^2 = 2.2$.
+with $\Lambda$ an energy cutoff-scale where the transport is
+collision-dominated, on the order of a few \si{\electronvolt}.
+Then, with our temperature choice of $T = \SI{50}{\kelvin} =
+\SI{4.3e-3}{\electronvolt}$, we find $\Lambda/(k_B T) \approx
+\num{e-3}$.
+Thus, the nondimensional conductivity is $\sigma'_Q/e'^2 = \sigma_Q
+\hbar \approx 1$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity.
