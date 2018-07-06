@@ -995,6 +995,7 @@ Namely, we require
     width/height half the requisite ratio.}
   \label{fig:solitons}
 \end{figure}
+\hrule
 \begin{multicols}{2}
 
 \section{Dissipation}
@@ -1024,6 +1025,10 @@ shown in \cref{fig:bore}, this is a bore-like solution that extends
 infinitely far to the left.
 We are instead interested in localized soliton solutions.
 
+If instead we try to solve the KdV-Burgers equation numerically, we find
+the expected behavior~\cref{fig:soliton,fig:soliton3d}.
+That is, the soliton slowly decays as it progresses.
+
 \end{multicols}
 \begin{figure}
   \centering
@@ -1033,12 +1038,7 @@ We are instead interested in localized soliton solutions.
   \caption{Bore-like exact solution to KdV-Burgers.}
   \label{fig:bore}
 \end{figure}
-\begin{multicols}{2}
 
-If instead we try to solve the KdV-Burgers equation numerically, we find
-the expected behavior~\cref{fig:soliton,fig:soliton3d}.
-That is, the soliton slowly decays as it progresses.
-\end{multicols}
 \begin{figure}
   \centering
   \includegraphics[width=0.8\linewidth]{soliton}
@@ -1054,6 +1054,7 @@ That is, the soliton slowly decays as it progresses.
     $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=-4$.}
   \label{fig:soliton3d}
 \end{figure}
+  \hrule
 \begin{multicols}{2}
 
 \subsection{Energy Conservation}
