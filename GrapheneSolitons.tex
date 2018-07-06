@@ -360,251 +360,77 @@ represents the electric field from a uniform charge gradient.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
 
-\section{Normalization}
+\section{Dimensions and Units}
 \label{sec:normalization}
 It will be helpful in the following sections to be absolutely clear
 regarding the nondimensionalization scheme chosen.
-Hence, here we briefly lay out the choice of constants to
-normalize.
-
-First, we choose units where $k_B = k_e = \hbar = 1$, with $k_e$ is
-Coulomb's constant.
+First, we choose units where $k_B = \hbar = 1$.
 Additionally, we will impose $v_F=1$ to normalize the Fermi velocity.
-At this point, everything can be expressed in terms of a single unit,
-\eg mass or length.
 Finally, we will normalize the electron-electron mean free path $l_{ee}
 = 1$.
-Now, every quantity is dimensionless and the relative magnitude of
-different terms can be directly compared.
+Note: the choice of constants to normalize is arbitrary and simply makes
+the equations less cluttered.
 
-Denoting the normalized variables with a prime, we have $n =
-n'/l_{ee}^2$, $u = u' v_F$, $\energy = \energy' \hbar v_F/l_{ee}^3$, and
-$P = P' \hbar v_F/l_{ee}^3$.
+In later sections, we will be performing a perturbation expansion to
+solve the nonlinear system of equations.
+Here, we will define the small, nondimensional $\epsilon$ that
+will be used as an expansion parameter: $f = f_0 + \epsilon f_1 + f_2
+\epsilon^2 + \ldots$.
 
-\subsection{Derivative Expansion}
-\label{sec:deriv_expan}
+Choosing the order of the problem's variables is very important.
+When collecting terms in perturbation theory, it is assumed that all
+variables and constants are order $\order{1}$; the relative magnitude of
+terms is given solely by powers of $\epsilon$.
+
+Using a bit of foresight, we choose to nondimensionalize the dynamical
+variables as
+$n = \sqrt{\epsilon} n' l_{ee}^{-d}$, $u = \epsilon u' v_F$, $\energy =
+\energy' \hbar v_F l_{ee}^{-d-1}$, and $P = P' \hbar v_F l_{ee}^{-d-1}$,
+$\mu = \sqrt{\epsilon} \mu' \hbar v_F l_{ee}^{-d-1}$, and $T = T' \hbar
+v_F l_{ee}^{-d-1} k_B^{-1}$.
+
+The parameters of the problem will be normalized as $d_i = l_{ee} d'_i
+\epsilon^{-3/2}$ and $\kappa = \epsilon^{-1/2} \kappa'$.
+It is important to recognize that the relative permittivity is a
+function of frequency.
+However, we are making the quasistatic approximation here, and the
+static relative permittivity $\kappa$ is always at least unity.
+
+For the dissipative ``intrinsic'' conductivity, we will write
+$\sigma/e^2 = \sigma' \hbar^{-1}$.
+This is justified as~\autocite{fritz2008quantum}
+\[
+  \frac{\sigma_Q}{e^2} \approx \frac{1}{32 \pi \hbar}
+    \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
+  \approx \frac{1}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
+\]
+We see that $\sigma \approx 1$ for a huge range of temperatures,
+$T \approx \text{\SIrange{e-1}{e9}{\kelvin}}$.
+According to \textcite{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
+$\zeta \approx 0$, so we write $\eta = \eta' \hbar l_{ee}^{-d}$ and
+$\zeta = \zeta' \epsilon \hbar l_{ee}^{-d}$.
+
 In performing a derivative expansion, it is assumed that the relevant
 variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
 l_{ee}$.
-Therefore, the normalization of derivatives is
+We will normalize the derivatives as
 \begin{gather*}
   \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{x'} = \epsilon \frac{1}{l_{ee}} \pdv{x'}
+  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^2 \frac{1}{l_{ee}} \pdv{x'}.
 \end{gather*}
-where $\epsilon \coloneqq l_{ee}/\xi \ll 1$.
-Using this normalization, $\partial_{x'}$ is now an order-1 quantity, as
-required.
 This is precisely why the derivative expansion works: each derivative
-carries a factor of $\epsilon$ with it, making higher-derivative terms
+carries a factor of $\epsilon^2$ with it, making higher-derivative terms
 less relevant.
 For the remainder of this paper, primes denoting normalized variables
 will be dropped for convenience.
 
-\subsection{Dominant Balance}
-As we have seen, the governing equations are nonlinear; therefore, in
-order to make progress in solving them, it is helpful to consider the
-evolution of small perturbations.
-
-First, we consider a ``zeroth-order'' basic solution with $n(x,t) =
-n_0$, $\energy(x,t) = \energy_0$, $P(x,t) = P_0$, and $u(x,t) = 0$.
-Then, we introduce perturbations $\delta n(x,t)$, $\delta u(x,t)$, \etc.
-Additionally, we introduce a characteristic propagation velocity $v$
-(not to be confused with the flow velocity $u$) such that $\partial_x
-\sim v \partial_t$.
-
-Now, we must relate the sizes of these various perturbations to one
-another.
-We will accomplish this via a dominant balance argument.
-
-First, recall the governing equations:
-\begin{gather*}
-  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,\\
-  \begin{aligned}
-  &\pdv{t}(\gamma (\energy+P)) + \div(\gamma
-    (\energy + P) \vec{u}) - \pdv{P}{t}=\\
-  & \qquad -\gamma n e \vec{E} \vdot \vec{u},
-  \end{aligned}\\
-  \begin{aligned}
-  &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
-    \vec{u}\vdot\grad\vec{u}\right) =\\
-  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
-    n e \left(\vec{E} + \vec{u} \cross \vec{B}\right)
-  \end{aligned}
-\end{gather*}
-Then, applying dominant balance to the charge conservation equation
-yields
-\[
-  \order{v} \order{\delta n} = \order{n_0} \order{\delta u}.
-\]
-Additionally, the energy equation gives
-\[
-  \order{v} \order{\delta \energy} = \order{\energy_0} \order{\delta u},
-\]
-and the momentum equation gives a dominant balance
-\[
-  \order{v} \order{\energy_0} \order{\delta u} = \order{\delta \energy}.
-\]
-Here, we made use of the fact that $\order{\vec{E}} \sim \order{\delta n}$
-(see discussion in \cref{sec:electrodynamics}) to preclude $\vec{E}$ from
-appearing in the dominant balance.
-We also used the fact that $\energy = P d$ to write $\order{\energy}
-= \order{P}$.
-
-First, considering the background density, we see%
-\footnote{
-  Here, we revert temporarily to the notation that unprimed variables
-  are dimensionful and primed variables are dimensionless.
-}
-\[
-  \order{n_0'} = \order{n'} = \order{l_{ee}^2 n} = \order{1}.
-\]
-This follows because we expect there to be roughly one electron or hole
-per mean-free-path-area $l_{ee}^2$.
-Thus, $n'_0$ is order unity.
-Likewise, for the background energy density,
-\[
-  \order{\energy_0} = \order{\energy'} = \order{\frac{\energy
-  l_{ee}^3}{\hbar v_F}} = \order{\frac{\energy}{n} \frac{l_{ee}}{\hbar
-  v_F }}= \order{1},
-\]
-where the last equality follows from the fact that the energy of a
-single electron $\energy/n$ is roughly the Fermi energy $\hbar
-v_F/l_{ee}$.
-
-The energy and momentum equations imply $\order{v} = \order{1}$.
-Then, taking $\order{\energy_0} = \order{1}$, we find $\order{\delta u}
-= \order{\delta \energy}$.
-Charge conservation implies $\order{\delta n} = \order{\delta u}$;
-Taken together, this implies $\order{\delta \energy} = \order{\delta P}
-= \order{\delta n} = \order{\delta u}$.
-Finally, we will assume that $\order{\delta n} = \epsilon$ (recall
-$\epsilon = l_{ee} \partial_x$) for simplicity.
-
-One interesting point to consider is the case of charge neutrality, $n_0
-= 0$.
-This scenario only changes the charge conservation dominant-balance;
-now, we require that $\delta n$ be independent of time, as seen from
-the leading-order equation $\partial_t (\delta n) + n_0 \partial_x
-(\delta u) = 0$.
-This means that any density perturbations (at first order) are frozen in
-place.
-This matches with the findings of \textcite{lucas2018hydrodynamics} who
-found---when including dissipation---that density only disperses via
-diffusion at charge neutrality.
-Since we haven't yet included dissipation, this pathway is unavailable
-and thus density cannot disperse.
-
-\subsection{Gating Distances}
-\label{sec:gating_dist}
-We have normalized all of the relevant quantities except the gating
-distances $d_1$ and $d_2$.
-This is a subtle point, so it will be covered in detail here.
-For this section only, we revert to writing dimension variables as
-unprimed and dimensionless variables as primed.
-
-In deriving the gated potential $\phi$, we assumed that $d_i \partial_x
-\ll 1$.
-However, it is important to note this does \emph{not} imply that
-$d_i/l_{ee} \ll 1$.
-Indeed, we see the requirement $d_i \partial_x \ll 1$ is equivalent to
-\[
-  d_i \partial_x \sim \frac{d_i}{\xi} \sim \epsilon
-  \frac{d_i}{l_{ee}} \ll 1.
-\]
-Notice that this  is satisfied even if $d'_i \coloneqq d_i/l_{ee} \sim
-\order{1}$.
-Therefore, we will simply write $d_i = \beta l_{ee} d_i'$ where $\beta$
-is a nondimensional term whose exact size is to be determined.
-
-Keeping in mind that derivatives are order $\order{\epsilon}$ (\cf
-\cref{sec:deriv_expan}), the leading order equations are order
-$\order{\epsilon^2}$.
-For instance, charge conservation---to leading order---gives
-\begin{align*}
-  0 &= \pdv{n}{t} + \pdv{x} (n u)
-  = \pdv{\delta n}{t} + \pdv{x} (n_0 \delta u) \\
-  &= \epsilon \pdv{\delta n'}{t'} + \epsilon \pdv{x'} (n'_0 \delta u')
-\end{align*}
-which is $\order{\epsilon^2}$ since the perturbations ($\delta n$,
-$\delta u$, \etc are each $\order{\epsilon}$).
-
-Recall that the electrostatic terms appear as
-\[
-  \frac{4 \pi e^2 d_1 d_2}{\kappa (d_1 + d_2)} n \left(1 + d_1 d_2
-    \pdv[2]{x} \right) \pdv{n}{x}
-\]
-We still desire that the dispersive term $d_1 d_2 \partial_x^3 (\epsilon
-n_1)$ enters at the next order---namely, $\order{\epsilon^3}$.
-Clearly, the nondispersive term $\partial_x (\epsilon n_1)$ must enter
-at a higher order, since we cannot have $d_1 d_2 \partial_x^2 \sim
-\order{1}$.
-This would invalidate our Taylor expansion of the
-electrostatic potential where it was assumed that $d_i \partial_x \ll 1$.
-
-We must be very careful when choosing the order of the nondispersive
-electrostatic term proportional to $\partial_x (\delta n)$.
-If it enters at any order except $\order{\epsilon^2}$---for instance,
-$\order{\epsilon}$ or $\order{\epsilon^{3/2}}$---then it would be the
-only relevant term at that order.
-That is, we would necessarily have $\partial_x (\delta n) = 0$ implying a
-spatially constant $\delta n$.
-However, this contradicts our original dominant balance (indeed, this
-would imply $\delta n$ could simply be absorbed into the background
-density $n_0$).
-Thus, we must have the term proportional to $\partial_x (\delta n)$ be
-of order $\order{\epsilon^2}$ to balance other terms.
-
-Then, if the $\partial_x(\delta n)$ term is $\order{\epsilon^2}$ and
-we want $d_1 d_2 \partial_x^3(\delta n)$ to be $\order{\epsilon^3}$,
-we must have $d_i \partial_x \sim \epsilon^{1/2}$.
-Using the notation introduced in the previous section, we see that
-\[
-  \epsilon^{1/2} = d_i \pdv{x} = \beta d_i' \epsilon \pdv{x'}.
-\]
-Hence, $\beta = d_i/l_{ee} = \epsilon^{-1/2}$; that is, the inter-gate
-spacing is slightly larger than the mean-free-path.
-
-\subsection{Relative Permittivity}
-\label{sec:permit}
-Now, we must ensure it is possible to make the nondispersive term
-$\partial_x(\delta n)$ be order $\order{\epsilon^2}$.
-Imposing this constraint, we have
-\begin{align*}
-  & \frac{4 \pi e^2 d_1 d_2 n_0}{\kappa (d_1 + d_2)} \pdv{n}{x} =
-  \frac{4 \pi (e')^2 d_1' d_2' \beta n'}{\kappa (d_1' + d_2')} \epsilon
-    \pdv{n'}{x'} \\
-  & \qquad \sim \frac{4 \pi (e')^2 \beta n_0}{\kappa} \epsilon \pdv{x'}
-    (\delta n') \sim \frac{4 \pi (e')^2 \beta \epsilon^2}{\kappa}
-    \sim \epsilon^2.
-\end{align*}
-Using $\beta = \epsilon^{-1/2}$, as found in the previous section, and
-$(e')^2 = \alpha c/v_F$, we find
-\[
-  \kappa \sim 4 \pi \alpha \epsilon^{-1/2} \frac{c}{v_F} \approx 9
-  \epsilon^{-1/2}
-\]
-with $\alpha \sim 1/137$ the fine-structure constant and $v_F/c \approx
-100$~\autocite{lucas2018hydrodynamics}.
-
-The relative permittivity is a function of frequency.
-However, we are making the quasistatic approximation here, and the
-static relative permittivity is always at least unity.
-Luckily, we see this is always the case for $\epsilon \le 1$.
-Choosing a fairly strong nonlinearity of $\epsilon = 0.1$, we would need
-a dielectric constant $\kappa \approx 29$.
-This is experimentally realizable; for instance, ammonia or methanol
-have $\kappa \approx 30$~\autocite{sears1982university}.
-Even weaker nonlinearities, like $\epsilon \sim \num{e-2}$, would
-require large $\kappa$ on the order of $\sim 90$, allowing the use of
-common dielectrics like titanium dioxide~\autocite{sears1982university}.
-
-\subsection{Additional Corrections}
+\section{Additional Corrections}
 In deriving the perturbation expansions of the governing equations, we
 paid special attention to the small corrections to most quantities.
 Nevertheless, there were a few quantities that were not expanded beyond
 leading order.
 
-\subsubsection{Dispersion Relation}
+\subsection{Dispersion Relation}
 First, the dispersion relation $\energy(\vec{k}) = \pm v_F \hbar \vec{k}$
 can be taken to higher order.
 This equation is derived from a tight-binding model
@@ -628,7 +454,7 @@ Furthermore, the exact form of the dispersion relation doesn't seem to
 enter our calculation for this problem.
 Thus, we won't expand these terms.
 
-\subsubsection{Thermodynamic Equation of State}
+\subsection{Thermodynamic Equation of State}
 Additionally, we used the approximation that $\energy = P d$ with $d=2$
 the spatial dimension.
 In fact, this holds for both Fermi and Dirac liquids to leading order.
@@ -687,33 +513,19 @@ useful to expand the dependent variables in a perturbation series:
   P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots,\\
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots.
 \end{align*}
-When performing a perturbation expansion, we collect terms in powers of
-a small parameter $\epsilon$.
-Implicit in this grouping is the assumption that all other quantities
-($n'_0$, $\delta P'$, $\energy'_0$, \etc) are $\order{1}$; otherwise, such
-a selection would not be valid.
-
-Likewise, we are assuming that the velocity is small
-($\order{\epsilon}$) compared to $v_F$, so we have
-\[
-  \epsilon \order{\delta u'} = \order{u'} = \order{u / v_F} =
-  \order{\epsilon}.
-\]
-Hence, we see that $\order{\delta u'}$ is indeed order $\order{1}$.
-
 Now, expanding \crefrange{eq:charge_cons}{eq:mom_cons} in our
 perturbation series and collecting term-by-term in $\epsilon$ gives
 \end{multicols}
 \[
 \begin{array}{l c}
-  \order{\epsilon^2}:&\\
+  \text{Leading Order}:&\\
   &\begin{aligned}
     \pdv{n_1}{t} + n_0 \pdv{u_1}{x} &= 0,\\
     \pdv{\energy_1}{t} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
       (\energy_0 + P_0) \pdv{u_1}{t} + \pdv{P_1}{x} + \frac{4 \pi
       e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
     \end{aligned}\\
-  \order{\epsilon^3}:&\\
+  \text{Sub-leading Order}:&\\
   &\begin{aligned}
     \pdv{n_2}{t} + n_0\pdv{u_2}{x} &= -u_1 \pdv{n_1}{x} - \frac{1}{2}
       n_0 \pdv{u_1^2}{t} -n_1 \pdv{u_1}{x} ,\\
@@ -733,7 +545,7 @@ perturbation series and collecting term-by-term in $\epsilon$ gives
 For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)]$.
 
-\subsubsection{Second-Order}
+\subsubsection{Leading Order Equations}
 The first two equations at $\order{\epsilon^2}$ can be used to relate
 $n_1$ and $\energy_1$ as
 \[
@@ -763,7 +575,7 @@ and
   n_1(x,t) = \frac{d n_0}{(d+1)P_0} \left( f(x-vt) + g(x+vt) \right).
 \]
 
-\subsubsection{Third-Order}
+\subsubsection{Sub-leading Order Equations}
 Going to third-order, we wish to eliminate $n_2$, $\energy_2$, and $P_2$
 from our system.
 First, we label the charge conservation equation $(1)$, the energy
@@ -853,14 +665,14 @@ derivatives with respect to $r$ by primes, we have
 \end{multicols}
 \[
 \begin{array}{l c}
-  \order{\epsilon^2}:&\\
+  \text{Leading Order}:&\\
   &\begin{aligned}
     -v_0 n'_1 + n_0 u'_1 &= 0,\\
     -v_0 \energy'_1 + (\energy_0 + P_0) u'_1 &= 0,\\
     -v_0 (\energy_0 + P_0) u'_1 + P'_1 + \frac{4 \pi
       e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 n'_1 &= 0,
     \end{aligned}\\
-  \order{\epsilon^3}:&\\
+  \text{Sub-leading Order}:&\\
   &\begin{aligned}
     -v_0 n'_2 + n_0 u'_2 &= v_1 n'_1 - u_1 n'_1
       + v_0 \frac{1}{2} n_0 (u_1^2)' - n_1 u'_1,\\
@@ -903,7 +715,7 @@ fluids~\autocite{lucas2018hydrodynamics}.
 It is for this reason that such care was taken in balancing the size of
 terms in this derivation.
 
-\subsubsection{Second-Order}
+\subsubsection{Leading Order Equations}
 The second-order equations are exactly the same as those from naive
 perturbation theory.
 Therefore, the solutions are
@@ -914,7 +726,7 @@ Therefore, the solutions are
 \end{align*}
 with $f$ an arbitrary function and $v_0$ the same as before.
 
-\subsubsection{Third-Order}
+\subsubsection{Sub-leading Order Equations}
 Now considering the $\order{\epsilon^3}$ equations, we notice that the
 left-hand sides (\ie those terms depending on $n_2$, $u_2$, $\energy_2$,
 or $P_2$) are not linearly independent.
@@ -1094,7 +906,7 @@ Now, we will include dissipative terms in our analysis.
 Following \textcite{lucas2016transport}, the
 density current and stress-energy tensor are given by
 \begin{gather*}
-  J^{\mu} = n u^{\mu} - \frac{\sigma_Q}{e^2} \proj^{\mu \nu} \left[
+  J^{\mu} = n u^{\mu} - \sigma_Q \proj^{\mu \nu} \left[
     \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
     F_{\nu \rho} u^{\rho} \right],\\
   \begin{aligned}
@@ -1107,6 +919,7 @@ density current and stress-energy tensor are given by
   \end{aligned}
 \end{gather*}
 with $\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu} u^{\nu}$.
+
 Substituting these into our conservation equations $\partial_{\mu}
 J^{\mu} = 0$ and $\partial_{\nu} T^{\mu \nu} = -e F^{\mu \nu} J_{\mu}$
 and collecting terms order-by-order yields a new set of equations.
@@ -1116,10 +929,10 @@ write-out four-vectors in terms of their three-vector and time-like
 components.
 Doing this for $J^{\mu}$ yields
 \begin{align*}
-  J^0 &= \gamma n - \gamma \frac{\sigma_Q}{e^2} \left[ \left( \pdv{t} +
+  J^0 &= \gamma n - \gamma \sigma_Q \left[ \left( \pdv{t} +
     \gamma^2 D \right) \left( \frac{\mu}{T} \right) + e \vec{E} \vdot
     \vec{u} \right] \\
-  J^i &= \gamma n \vec{u} - \frac{\sigma_Q}{e^2} \left[ \left(\grad +
+  J^i &= \gamma n \vec{u} - \sigma_Q \left[ \left(\grad +
     \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - e \vec{E} -
     e \vec{u} \cross \vec{B} \right].
 \end{align*}
@@ -1163,19 +976,18 @@ $\epsilon$ we get the following equations:
 \end{multicols}
 \[
 \begin{array}{l c}
-  \order{\epsilon^2}:&\\
+  \text{Leading Order}:&\\
   &\begin{aligned}
     \pdv{n_1}{t_0} + n_0 \pdv{u_1}{x} &= 0,\\
     \pdv{\energy_1}{t_0} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
       (\energy_0 + P_0) \pdv{u_1}{t_0} + \pdv{P_1}{x} + \frac{4 \pi
       e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
     \end{aligned}\\
-  \order{\epsilon^3}:&\\
+  \text{Sub-leading Order}:&\\
   &\begin{aligned}
     \pdv{n_2}{t_0} + n_0\pdv{u_2}{x} &= -\pdv{n_1}{t_1} -u_1
       \pdv{n_1}{x} - \frac{1}{2} n_0 \pdv{u_1^2}{t_0} -n_1 \pdv{u_1}{x}
-      -\frac{\sigma_Q}{e^2} \pdv[2]{x}\left(\frac{\mu_1}{T_0}-\frac{\mu_0
-      T_1}{T_0^2} - A n_1\right) ,\\
+      +\sigma_Q A \pdv[2]{n_1}{x},\\
     \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} &=
       -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \pdv{x}
       \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
@@ -1195,7 +1007,7 @@ d_2/[\kappa(d_1 + d_2)]$.
 It is interesting to note that the energy conservation equation is not
 changed to this order.
 
-\subsection{Second-Order}
+\subsection{Leading Order Equations}
 The second order equations are identical to those from the
 dissipationless case.
 Therefore, we can directly copy the solutions
@@ -1211,7 +1023,7 @@ zero as $\abs{x} \to \infty$.
 Notice that the solution $f(x-v_0 t_0,t_1)$ is currently allowed to have
 an arbitrary dependence on $t_1$.
 
-\subsection{Third-Order}
+\subsection{Sub-leading Order Equations}
 As usual, these can be combined to generate a compatibility equation:
 \begin{align*}
   &\frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 \partial_x (1) - d
@@ -1249,12 +1061,9 @@ desired compatibility equation:%
   & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(-A^2 n_0^4
     d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
   & \quad +P_0^2 (d+1) (d^2-1)\big) n_1 \pdv{n_1}{r_0}
-    + A d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2 e^2} \\
-  & \quad \cross \big(\frac{1}{T_0}\pdv[2]{\mu_1}{r_0}
-    -\frac{\mu_0}{T_0^2}\pdv[2]{T_1}{r_0}- A \pdv[2]{n_1}{r_0}
-    \big) \\
+    - A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0} \\
   & \quad -\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
-    \big(\frac{\zeta}{(d-1)}+\frac{2 \eta}{d}\big) \pdv[2]{n_1}{r_0}=0
+    \frac{2 \eta}{d} \pdv[2]{n_1}{r_0}=0
 \end{aligned}
 \label{eq:dissipation}
 \end{equation}
@@ -1277,10 +1086,6 @@ considering the Dirac regime ($\mu \ll k_B T$) gives
     \left(\frac{\mu}{T}\right)^2 + \ldots \right).
 \]
 with $\zeta(z)$ the Riemann zeta function.
-It is interesting to note that this is the first time we have made a
-distinction between the Fermi and Dirac regimes.
-Indeed, it appears---to order $\order{\epsilon^3}$---the
-dissipationaless case is insensitive to the Dirac \vs Fermi regime.
 
 Additionally, $n = (\partial P / \partial \mu)_T$, so
 \[
@@ -1302,7 +1107,8 @@ Hence, we find
 \]
 and
 \[
-  \mu_1 = n_1 \frac{\pi}{4 T_0 \ln(2)}.
+  \mu_1 = n_1 \frac{\pi}{4 T_0 \ln(2)} - n_1 \frac{P_0 \mu_0 (d+1)}{9
+    \zeta(3) d n_0 T_0^2}.
 \]
 Finally, we can also relate the $\order{1}$ expressions:
 \[
@@ -1318,17 +1124,15 @@ Substituting these expressions into \cref{eq:dissipation} gives
   & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(-A^2 n_0^4
     d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
   & \quad +P_0^2 (d+1) (d^2-1)\big) n_1 \pdv{n_1}{r_0}
-    + A d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2 e^2} \\
-    & \quad \cross \big(\frac{\pi(2d-1)}{12 d T_0^2 \ln{2}} -
-    A \big) \pdv[2]{n_1}{r_0} \\
-  & \quad -\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
-    \big(\frac{\zeta}{(d-1)}+\frac{2 \eta}{d}\big) \pdv[2]{n_1}{r_0}=0
+    = A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0} \\
+  & \quad +\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
+    \frac{2 \eta}{d} \pdv[2]{n_1}{r_0}
 \end{aligned}
 \end{equation}
 This is an equation of the form
 \[
   \mathcal{A} \partial_{t_1}f + \mathcal{C} \partial^3_r f + \mathcal{B}
-  f \partial_r f + \mathcal{G} \partial^2_r f=0.
+  f \partial_r f = \mathcal{G} \partial^2_r f.
 \]
 and is known as the KdV-Burgers (KdVB) equation.
 
@@ -1342,7 +1146,7 @@ is
 \]
 with
 \[
-  \Phi = \frac{-\mathcal{G}}{10\mathcal{C}}r \pm \frac{3
+  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}r \mp \frac{3
   \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}}t_1.
 \]
 In fact, this is the same solution we would have found if we had
@@ -1482,6 +1286,10 @@ discussed previously, its value must be chosen relative to $d_1$ and
 $d_2$.
 In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 15$.
+This is experimentally realizable; for instance, ammonia or methanol
+have $\kappa \approx 30$~\autocite{sears1982university}.
+As stated previously, over a broad range of temperatures (including
+$\SI{100}{\kelvin}$), both $\sigma_Q$ and $\eta$ are order-$1$.
 
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
@@ -1498,27 +1306,6 @@ $P = \SI{3.4e-8}{\newton\per\meter}$
 This gives $P'_0 = 0.31$.
 The combination we denoted by $A$ as the electromagnetic coupling
 strength is also order unity at $A = 0.94$.
-
-Estimating the dissipative parameters $\sigma_Q$, $\eta$, and $\zeta$ is
-more difficulty.
-However, assuming that each of the dissipative terms enters at roughly
-the same order, we can consider just the intrinsic electrical
-conductivity%
-\footnote{
-  Also known as the quantum critical conductivity or incoherent
-  conductivity~\autocite{lucas2018hydrodynamics}.
-}.
-Previous studies~\autocite{fritz2008quantum} have found
-\[
-   \sigma_Q = \frac{e^2}{\hbar} \ln(\frac{\Lambda}{k_B T})^2
-\]
-with $\Lambda$ an energy cutoff-scale where the transport is
-collision-dominated, on the order of a few \si{\electronvolt}.
-Then, with our temperature choice of $T = \SI{50}{\kelvin} =
-\SI{4.3e-3}{\electronvolt}$, we find $\Lambda/(k_B T) \approx
-\num{e-3}$.
-Thus, the nondimensional conductivity is $\sigma'_Q/e'^2 = \sigma_Q
-\hbar \approx 1$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity.
