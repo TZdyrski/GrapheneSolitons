@@ -586,7 +586,6 @@ first-order corrections.
 
 \section{Perturbation Expansion}
 \label{sec:dissipationless}
-\subsection{Naive Perturbation theory}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
@@ -595,108 +594,6 @@ useful to expand the dependent variables in a perturbation series:
   P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots,\\
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots.
 \end{align*}
-Now, expanding \crefrange{eq:charge_cons}{eq:mom_cons} in our
-perturbation series and collecting term-by-term in $\epsilon$ gives
-\end{multicols}
-\[
-\begin{array}{l c}
-  \text{Leading Order}:&\\
-  &\begin{aligned}
-    \pdv{n_1}{t} + n_0 \pdv{u_1}{x} &= 0,\\
-    \pdv{\energy_1}{t} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
-      (\energy_0 + P_0) \pdv{u_1}{t} + \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0,
-    \end{aligned}\\
-  \text{Sub-leading Order}:&\\
-  &\begin{aligned}
-    \pdv{n_2}{t} + n_0\pdv{u_2}{x} &= -u_1 \pdv{n_1}{x} - \frac{1}{2}
-      n_0 \pdv{u_1^2}{t} -n_1 \pdv{u_1}{x} +\sigma_Q A \pdv[2]{n_1}{x},\\
-    \pdv{\energy_2}{t} + (\energy_0 + P_0) \pdv{u_2}{x} &=
-      -(\energy_0 + P_0)\pdv{u_1^2}{t} - \pdv{x} \left((\energy_1 + P_1)
-      u_1 \right) - A u_1 n_0 \pdv{n_1}{x},\\
-    (\energy_0 + P_0)\pdv{u_2}{t} +\pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &=
-      - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} - (\energy_1 + P_1)
-      \pdv{u_1}{t} \\
-      & \qquad - u_1 \pdv{P_1}{t} - A \left(n_1 \pdv{n_1}{x} + d_1 d_2
-      n_0 \pdv[3]{n_1}{x}\right) + \left(\zeta -\frac{2 \eta}{d}\right)
-      \pdv[2]{u_1}{x}
-  \end{aligned}
-\end{array}
-\]
-\begin{multicols}{2}
-For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
-d_2/[\kappa(d_1 + d_2)]$.
-
-\subsubsection{Leading Order Equations}
-The first two equations at $\order{\epsilon^2}$ can be used to relate
-$n_1$ and $\energy_1$ as
-\[
-  n_1 = \frac{n_0}{\energy_0 + P_0} \energy_1 + h(x),
-\]
-with $h(x)$ and arbitrary function.
-Given that we wish $\energy_1 \to 0$ if $n_1 \to 0$, we choose $h(x) =
-0$.
-
-Then, using the thermodynamic relation $\energy_1 = P d$, we find
-\[
-  0 = \pdv[2]{P_1}{x} + d \frac{4 \pi n_0^2 e^2 d_1 d_2}{\kappa (d_1 +
-    d_2) (d+1) P_0} \pdv[2]{P_1}{x} - d \pdv[2]{P_1}{t}.
-\]
-This wave equation has solutions $P_1(x,t) = f(x-vt) + g(x+vt)$ with
-$f$ and $g$ arbitrary functions and
-\[
-  v = \sqrt{\frac{1}{d} \left( 1 + \frac{d}{d+1} \frac{4 \pi n_0^2 e^2 d_1
-    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
-\]
-Likewise, $u_1$ satisfies a wave equation, and it can be shown that
-\[
-  u_1(x,t) = \frac{d v}{(d+1)P_0} \left( f(x-vt) - g(x+vt) \right).
-\]
-and
-\[
-  n_1(x,t) = \frac{d n_0}{(d+1)P_0} \left( f(x-vt) + g(x+vt) \right).
-\]
-
-\subsubsection{Sub-leading Order Equations}
-Going to third-order, we wish to eliminate $n_2$, $\energy_2$, and $P_2$
-from our system.
-First, we label the charge conservation equation $(1)$, the energy
-conservation as equation $(2)$, and the momentum conservation as $(3)$.
-Then, the desired higher-order terms can be eliminated as
-\begin{align*}
-  &\frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 \partial_x (1) - d
-    \partial_{t_0} (3) + \partial_x (2) = \\
-  & \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t}
-    \right) = \text{L.O.T.}
-  \label{eq:combine_eqns}
-\end{align*}
-where L.O.T.\ stand for lower-order terms (\ie $n_1$, $u_1$, \etc).
-
-It is instructive here to change variables to $r=x-vt$ and $s=x+vt$.
-Then, the equation becomes
-\[
-  4 \pdv{u_2}{r}{s} = \text{L.O.T.}.
-\]
-This is where we encounter a problem.
-Upon inserting our solutions for th lower-order terms, we find the
-right-hand side depends on products and derivatives of $f(r)$ and
-$g(s)$.
-In general, this is not a problem; however, there exist some terms on
-the right-hand side that are functions of solely $r$ or solely $s$ (\eg
-$(f^{(4)}(r)$).
-However, we know the solution to the homogeneous equation
-$\pdv{u_2}{r}{s}=0$ is $m(r) + n(s)$.
-These terms appearing appearing as inhomogeneous forcing terms give rise
-to secular terms.
-For instance, terms proportional to $f^{(4)}(r)$ give rise to solutions
-of the form $s f^{(3)}(r)$.
-This grows unbounded in $s$---and hence, in time $t$.
-This is bad and will eventually cause $\abs{u_2} > \abs{u_1}$, causing
-our perturbation expansion to breakdown.
-Note: later, we will restrict our attention to only right-moving waves
-for simplicity.
-These secular terms would still arise even after restricting to
-unidirectional solutions, and hence the naive perturbation attempt would
-still fail.
 
 \subsection{Multiple Scales Expansion}
 Ordinary perturbation theory attempts to construct progressively better
@@ -788,10 +685,8 @@ $\epsilon$ we get the following equations:
 \end{array}
 \]
 \begin{multicols}{2}
-Again, we have used $A \coloneqq 4 \pi e^2 d_1
+For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)]$.
-It is interesting to note that the energy conservation equation is not
-changed to this order.
 
 It is worth discussing the importance of the relativistic corrections we
 have included here.
@@ -816,22 +711,47 @@ It is for this reason that such care was taken in balancing the size of
 terms in this derivation.
 
 \subsection{Leading Order Equations}
-The second order equations are identical to those from the
-dissipationless case.
-Therefore, we can directly copy the solutions
-\begin{align*}
-  P_1 &= f(x - v_0 t_0, t_1),\\
-  n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
-  u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
-\end{align*}
-where we again restricted to right-moving solutions and with $f$ an
-arbitrary function and $v_0$ the same as before.
+The leading order charge- and energy-conservation equations can be used
+to relate $n_1$ and $\energy_1$ as
+\[
+  n_1 = \frac{n_0}{\energy_0 + P_0} \energy_1 + h(x),
+\]
+with $h(x)$ and arbitrary function.
+Given that we wish $\energy_1 \to 0$ if $n_1 \to 0$, we choose $h(x) =
+0$.
+
+Then, using the thermodynamic relation $\energy_1 = P d$, we find
+\[
+  0 = \pdv[2]{P_1}{x} + d \frac{4 \pi n_0^2 e^2 d_1 d_2}{\kappa (d_1 +
+    d_2) (d+1) P_0} \pdv[2]{P_1}{x} - d \pdv[2]{P_1}{t}.
+\]
+This wave equation has solutions $P_1(x,t) = f(x-vt) + g(x+vt)$ with
+$f$ and $g$ arbitrary functions and
+\[
+  v = \sqrt{\frac{1}{d} \left( 1 + \frac{d}{d+1} \frac{4 \pi n_0^2 e^2 d_1
+    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
+\]
+Likewise, $u_1$ satisfies a wave equation, and it can be shown that
+\[
+  u_1(x,t) = \frac{d v}{(d+1)P_0} \left( f(x-vt) - g(x+vt) \right).
+\]
+and
+\[
+  n_1(x,t) = \frac{d n_0}{(d+1)P_0} \left( f(x-vt) + g(x+vt) \right).
+\]
 
 Technically, each variable can have an arbitrary function $g(t_1)$ added
 to it; however, we neglect these since we require each function to go to
 zero as $\abs{x} \to \infty$.
 Notice that the solution $f(x-v_0 t_0,t_1)$ is currently allowed to have
 an arbitrary dependence on $t_1$.
+
+We will now restrict to right-moving waves, so that
+\begin{align*}
+  P_1 &= f(x - v_0 t_0, t_1),\\
+  n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
+  u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
+\end{align*}
 
 \subsection{Sub-leading Order Equations}
 Now considering the sub-leading order equations, we notice preventing
@@ -849,14 +769,27 @@ $(1)$, the second (energy conservation) as equation $(2)$, and the third
 \end{align*}
 where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
 
-If we consider only right-moving solutions for order $\order{\epsilon}$
-quantities (\ie $n_1$, $p_1$, \etc), then each is only a function of the
-right-moving coordinate $r_0 = x -v _0 t_0$.
+It is instructive here to change variables to $r_0=x-v_0 t_0$ and
+$s_0=x+v_0 t_0$.
+Then, the equation becomes
+\[
+  4 \pdv{u_2}{r}{s} = \text{L.O.T.}.
+\]
+This is where we encounter a problem.
+Upon inserting our solutions for the lower-order terms, we find the
+right-hand side depends on products and derivatives of $f(r)$.
 This implies that the entirety of the L.O.T.\ is also solely a function
 of $r_0$.
-However, as we showed previously, any function $f(r_0)$ depending on
-just the right-moving coordinate satisfies the homogeneous equation
-$\partial^2_{t_0} - v^2 \partial^2_x = 0$.
+
+However, we know the solution to the homogeneous equation
+$\pdv{u_2}{r}{s}=0$ is $m(r) + n(s)$.
+So, products/derivatives of $f(r)$ appear as inhomogeneous forcing
+terms that give rise to secular terms.
+For instance, terms proportional to $f^{(4)}(r)$ give rise to solutions
+of the form $s f^{(3)}(r)$.
+This grows unbounded in $s$---and hence, in time $t$.
+This is bad and will eventually cause $\abs{u_2} > \abs{u_1}$, causing
+our perturbation expansion to breakdown.
 Thus, unless L.O.T.\ vanishes identically, it will give rise to
 $r_0$-secular terms in $u_2$---that is, solutions growing unbounded in
 $t_0$ or $x$.
