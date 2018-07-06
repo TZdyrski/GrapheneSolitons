@@ -1116,9 +1116,31 @@ parameters.
 
 Again, we will choose units where $k_B = k_e = \hbar = v_F = l_{ee} =
 1$.
-Here, the electron mean free path is taken to be $l_{ee} =
-\SI{100}{\nano\meter}$~\autocite{lucas2018hydrodynamics}.
 It is useful to note that the speed of light is $c \approx v_F$.
+Here, the electron mean free path is taken to be $l_{ee} =
+\SI{100}{\nano\meter}$~\autocite{lucas2018hydrodynamics}%
+\footnote{
+  According to \textcite{lucas2018hydrodynamics}, the $l_{ee} \approx
+  \SI{100}{\nano\meter} \SI{100}{\kelvin}/T$.
+  We will be considering $T = \SI{50}{\kelvin}$, but
+  \textcite{yiugen2013electronic} found impurities decreased $l_{ee}$ by
+  a factor of roughly $1/3$.
+  Coincidentally, our $\epsilon \approx 0.3$, so we see that the
+  impurity scattering length satisfies $l_{ee}/l_{e-imp} \approx \epsilon$.
+}
+
+Naturally, the smaller $\epsilon$ is, the more accurate the expansion
+will be.
+The limiting factor on $\epsilon$ tends to be the characteristic length
+$\xi$ relative to the mean free path $l_{ee}$.
+Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^2 l_{ee}$, we find
+our nonlinearity parameter $\epsilon \sim \sqrt{l_{ee}/\xi}$.
+The larger graphene samples have lengths on the order of
+\SI{10}{\micro\meter}.
+In order to record propagation of a soliton in this sample, the
+width of the soliton can't be larger than about $1/10$ the sample size,
+or roughly \SI{1}{\micro\meter}.
+This would imply an $\epsilon \sim \sqrt{1/10} \approx 0.3$.
 
 Now, we will begin verifying that the various free parameters take
 nondimensional values close to unity.
@@ -1127,34 +1149,24 @@ normalizing gives $e' = \sqrt{\alpha c/v_F} = \num{1.48}$.
 The mean number density of electrons $n_0$ relative to the Dirac point
 is usually of the order $n_0 = \pm \SI{10e10}{\per\square\centi\meter}$
 in the Dirac regime~\autocite{lucas2018hydrodynamics}.
-This corresponds to a nondimensional $n'_0 = n_0 l_{ee}^2 = 1$.
-
-Now, we need an estimate of the nonlinearity parameter $\epsilon$.
-We assumed the mean free path $l_{ee}$ was also order $\epsilon$
-smaller than the characteristic length-scale of disturbances $\xi$; \ie
-$l_{ee} = \epsilon \xi$.
-For graphene, $l_{ee} \sim
-\SI{100}{\nano\meter}$~\autocite{lucas2018hydrodynamics}.
-For many of these experiments, gate electrodes (for generating the
-disturbance) have a width $\xi \sim \SI{1}{\micro\meter}$.
-This gives $\epsilon = 0.1$.
+This corresponds to a nondimensional $n'_0 = n_0 l_{ee}^2
+\epsilon^{-1/2} \approx 3$.
 
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\autocite{dmitriev2001plasma}.
-Recall that the normalized $d'_i$ differed from the dimensionful
-quantity by a factor of $\epsilon^{1/2}$ as $ d'_i = \epsilon^{1/2} d_i
-/ l_{ee}$.
+We require a larger gate distance of \SI{3}{\micrometer} to achieve the
+correct normalization  $d'_i = \epsilon^{3/2} d_i / l_{ee} = 0.95$.
 Using $\epsilon = 0.1$, we find $d'_i = 0.95$.
 The static dielectric constant $\kappa$ is already dimensionless; as
 discussed previously, its value must be chosen relative to $d_1$ and
 $d_2$.
 In order for the remaining normalizations to be consistent, we require
-$\kappa \approx 15$.
+$\kappa \approx 50$.
 This is experimentally realizable; for instance, ammonia or methanol
 have $\kappa \approx 30$~\autocite{sears1982university}.
 As stated previously, over a broad range of temperatures (including
-$\SI{100}{\kelvin}$), both $\sigma_Q$ and $\eta$ are order-$1$.
+$\SI{100}{\kelvin}$), $\sigma'_Q$ is are order-$1$.
 
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
@@ -1169,17 +1181,16 @@ T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{50}{\kelvin}$ this means%
 }
 $P = \SI{3.4e-8}{\newton\per\meter}$
 This gives $P'_0 = 0.31$.
-The combination we denoted by $A$ as the electromagnetic coupling
-strength is also order unity at $A = 0.94$.
 
 Thus, we see that all of the parameters are approximately equal to
-unity.
+unity, as required.
 It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
 equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
 $\mathcal{G}$).
-Using the above values, we find $\mathcal{A} = 2.3$, $\mathcal{B} =
-0.47$, $\mathcal{C} = 0.85$, and $\mathcal{G} = 0.75$.
+Using the above values, we find $\mathcal{A} = 2.0$, $\mathcal{B} =
+-0.83$, $\mathcal{C} = 1.4$, and $\mathcal{G} = 0.27$.
+The negative sign on $\mathcal{B}$ corresponds to a rarefactive soliton.
 This quantities are roughly order unity.
 More importantly, we see that they are all roughly the same order,
 implying dispersion, dissipation, and nonlinearity are equally important.
