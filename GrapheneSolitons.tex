@@ -12,6 +12,7 @@
 \newcommand{\rhs}{\text{rhs}}
 \newcommand{\proj}{\mathcal{P}}
 \DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
 
 \title{Solitons in the Dirac Regime of Graphene}
 
@@ -182,16 +183,25 @@ this is usually called the derivative expansion: see
 \textcite{lucas2018hydrodynamics} for more details.
 
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
-at higher orders; however, if we restrict our attention to
-dissipationless flows, they simplify considerably:
+at higher orders; however, truncating at order $l_{ee} \delta$ we
+find~\autocite{lucas2018hydrodynamics}
 \begin{gather*}
-  J^{\mu} = -e n u^{\mu} + \order{\partial^2},\\
-  T^{\mu \nu} = (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu} +
-  \order{\partial^2}.
+  J^{\mu} = n u^{\mu} - \sigma_Q \proj^{\mu \nu} \left[
+    \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
+    F_{\nu \rho} u^{\rho} \right],\\
+  \begin{aligned}
+    T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
+    - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
+    u_{\alpha} \\
+  & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\big] - \zeta \proj^{\mu
+    \nu} \partial_{\alpha} u^{\alpha}
+  \end{aligned}
 \end{gather*}
 with $\energy$ the energy density and $P$ the pressure in the rest
 frame.
-Here, we have used $u^{\mu} u_{\mu} = -1$%
+Here we have defined $\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu}
+u^{\nu}$ and used $u^{\mu} u_{\mu} = -1$%
 \footnote{
   We are utilizing a spacelike sign convention.
 }
@@ -202,19 +212,50 @@ Further, we have expressed these equations in the Landau frame, where
   u_{\mu} J^{\mu} = e n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}.
 \]
 
+It is sometimes instructive to write-out four-vectors in terms of their
+three-vector and time-like components.
+Doing this for $J^{\mu}$ yields
+\begin{align*}
+  J^0 &= \gamma n - \gamma \sigma_Q \left[ \left( \pdv{t} +
+    \gamma^2 D \right) \left( \frac{\mu}{T} \right) + e \vec{E} \vdot
+    \vec{u} \right] \\
+  J^i &= \gamma n \vec{u} - \sigma_Q \left[ \left(\grad +
+    \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - e \vec{E} -
+    e \vec{u} \cross \vec{B} \right].
+\end{align*}
+where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
+\vec{u} \vdot \grad$ is a material derivative.
+In theory, the energy-momentum tensor can also be written this way;
+however, it will quickly become unwieldy and does not appear to be
+particularly enlightening.
+
 In order to facilitate comparison with the existing literature, it is
 useful to re-write the spacelike components of the energy-momentum
-equation.
-Using the timelike component to re-write the spacelike components, our
-system of equations becomes%
+equation by subtracting $u_i$ times the timelike component:
+$\partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} = F^{\mu i}
+J_{\mu} - u^i F^{\mu 0} J_{\mu}$.
+Thus, our system becomes
 \begin{gather}
-  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,
-    \label{eq:charge_cons}\\
+  \partial_{\mu} J^{\mu} = 0,
+  \label{eq:charge_cons}\\
+  \partial_{\nu} T^{0 \nu} = F^{\mu 0} J_{\mu},
+  \label{eq:energy_cons}\\
+  \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} = F^{\mu i}
+    J_{\mu} - u^i F^{\mu 0} J_{\mu}
+  \label{eq:mom_cons}.
+\end{gather}
+
+\subsection{Ideal Fluid}
+It can be instructive to temporarily consider the dissipationless case
+$\sigma_Q = \eta = \zeta = 0$.
+We can then write out \crefrange{eq:charge_cons}{eq:mom_cons} in
+$3$-vector notation as
+\begin{gather*}
+  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,\\
   \begin{aligned}
   &\pdv{t}(\gamma^2 (\energy+P)) + \div(\gamma^2
     (\energy + P) \vec{u}) - \pdv{P}{t}=\\
   & \qquad -\gamma n e \vec{E} \vdot \vec{u},
-    \label{eq:energy_cons}
   \end{aligned}\\
   \begin{aligned}
   &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
@@ -222,11 +263,10 @@ system of equations becomes%
   &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
     n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u} \vec{E}
     \vdot \vec{u}\right)
-    \label{eq:mom_cons}.
   \end{aligned}
-\end{gather}
-In this, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
-represent charge, energy, and momentum conservation, respectively.
+\end{gather*}
+Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
+represent charge, energy, and $3$-momentum conservation, respectively.
 
 It is interesting to compare these governing equations with those
 utilized in the existing literature on graphene solitons.
@@ -564,22 +604,21 @@ perturbation series and collecting term-by-term in $\epsilon$ gives
   &\begin{aligned}
     \pdv{n_1}{t} + n_0 \pdv{u_1}{x} &= 0,\\
     \pdv{\energy_1}{t} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
-      (\energy_0 + P_0) \pdv{u_1}{t} + \pdv{P_1}{x} + \frac{4 \pi
-      e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
+      (\energy_0 + P_0) \pdv{u_1}{t} + \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0,
     \end{aligned}\\
   \text{Sub-leading Order}:&\\
   &\begin{aligned}
     \pdv{n_2}{t} + n_0\pdv{u_2}{x} &= -u_1 \pdv{n_1}{x} - \frac{1}{2}
-      n_0 \pdv{u_1^2}{t} -n_1 \pdv{u_1}{x} ,\\
+      n_0 \pdv{u_1^2}{t} -n_1 \pdv{u_1}{x} +\sigma_Q A \pdv[2]{n_1}{x},\\
     \pdv{\energy_2}{t} + (\energy_0 + P_0) \pdv{u_2}{x} &=
-      -(\energy_0 + P_0)\pdv{u_1^2}{t} - \pdv{x}
-      \left((\energy_1 + P_1) u_1 \right) + A u_1 n_0
-      \pdv{n_1}{x},\\
+      -(\energy_0 + P_0)\pdv{u_1^2}{t} - \pdv{x} \left((\energy_1 + P_1)
+      u_1 \right) - A u_1 n_0 \pdv{n_1}{x},\\
     (\energy_0 + P_0)\pdv{u_2}{t} +\pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &=
-      - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
-      (\energy_1 + P_1) \pdv{u_1}{t} - u_1 \pdv{P_1}{t}\\
-      & \qquad  - A \left(n_1 \pdv{n_1}{x} + d_1 d_2
-      n_0 \pdv[3]{n_1}{x}\right)
+      - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} - (\energy_1 + P_1)
+      \pdv{u_1}{t} \\
+      & \qquad - u_1 \pdv{P_1}{t} - A \left(n_1 \pdv{n_1}{x} + d_1 d_2
+      n_0 \pdv[3]{n_1}{x}\right) + \left(\zeta -\frac{2 \eta}{d}\right)
+      \pdv[2]{u_1}{x}
   \end{aligned}
 \end{array}
 \]
@@ -659,8 +698,7 @@ These secular terms would still arise even after restricting to
 unidirectional solutions, and hence the naive perturbation attempt would
 still fail.
 
-\subsection{Strained-Coordinates}
-\label{sec:strained}
+\subsection{Multiple Scales Expansion}
 Ordinary perturbation theory attempts to construct progressively better
 approximations of a function by expanding it in a sum of smaller and
 smaller terms.
@@ -695,313 +733,19 @@ The expansion will become disordered after a period of time of the order $t
 
 One way to remedy this is to perturbatively correct the frequency as
 well as the amplitude $y$.
-This is done by writing the solution $y(t) = y(\omega t')$ with $\omega
-= \omega_0 + \epsilon \omega_1 + \ldots$.
+This is known as the strained-coordinate method and is done by writing
+the solution $y(t) = y(\omega t')$ with $\omega = \omega_0 + \epsilon
+\omega_1 + \ldots$.
 Then, the true frequency can be approximated and the solution will
 remain well-ordered for longer time periods.
-
-For our problem, this prescription translates into expanding $v$ as $v =
-v_0 + \epsilon v_1 + \ldots$.
-Restricting to right moving solutions $f(r)$ (with $r=x-vt$) and denoting
-derivatives with respect to $r$ by primes, we have
-\end{multicols}
-\[
-\begin{array}{l c}
-  \text{Leading Order}:&\\
-  &\begin{aligned}
-    -v_0 n'_1 + n_0 u'_1 &= 0,\\
-    -v_0 \energy'_1 + (\energy_0 + P_0) u'_1 &= 0,\\
-    -v_0 (\energy_0 + P_0) u'_1 + P'_1 + \frac{4 \pi
-      e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 n'_1 &= 0,
-    \end{aligned}\\
-  \text{Sub-leading Order}:&\\
-  &\begin{aligned}
-    -v_0 n'_2 + n_0 u'_2 &= v_1 n'_1 - u_1 n'_1
-      + v_0 \frac{1}{2} n_0 (u_1^2)' - n_1 u'_1,\\
-    -v_0 \energy'_2 + (\energy_0 + P_0) u'_2 &=
-      v_1 \energy'_1 + v_0 (\energy_0 + P_0)(u_1^2)' -
-      \left((\energy_1 + P_1) u_1 \right)' \\
-      & \qquad - \frac{4 \pi e^2 d_1 d_2}{\kappa (d_1 + d_2)} u_1 n_0
-      n'_1,\\
-    -v_0(\energy_0 + P_0)u'_2 + P'_2 + \frac{4 \pi e^2
-      d_1 d_2}{\kappa (d_1 + d_2)} n_0 n'_2 &= v_1 (\energy_0 +
-      P_0) u'_1 - \frac{1}{2}(\energy_0 + P_0)(u_1^2)' + v_0
-      (\energy_1 + P_1) u'_1 \\
-      & \qquad + v_0 u_1 P'_1 - \frac{4 \pi e^2 d_1 d_2}{\kappa
-      (d_1 + d_2)} \left(n_1 n'_1 + d_1 d_2 n_0
-      n'''_1\right)
-  \end{aligned}
-\end{array}
-\]
-\begin{multicols}{2}
-
-It is worth discussing the importance of the relativistic corrections we
-have included here.
-As mentioned previously, dominant balance requires that $\order{n} =
-\order{u}$.
-This imposes a strong constraint on permitted solutions: often,
-relativistic corrections can be safely neglected because they are second
-order effects ($\gamma \sim 1 - \beta^2$).
-However, by retaining the full nonlinear equations,
-\textcite{akbari2013universal} explicitly retains higher-order terms in
-$n$.
-Therefore, we cannot \apriori justify neglecting relativistic effects.
-Indeed, \citeauthor{akbari2013universal} provides numerical results of
-solitons with amplitudes of $\num{0.8} n_0$.
-This is nearly an order-one quantity, so if $\order{n} = \order{u}$,
-relativistic effects could become very important.
-This is particularly important to address in the Dirac regime; fluid
-velocities in Fermi liquids are generally orders of magnitude smaller
-than the Fermi velocity, but this need not be the case in Dirac
-fluids~\autocite{lucas2018hydrodynamics}.
-It is for this reason that such care was taken in balancing the size of
-terms in this derivation.
-
-\subsubsection{Leading Order Equations}
-The second-order equations are exactly the same as those from naive
-perturbation theory.
-Therefore, the solutions are
-\begin{align*}
-  P_1 &= f(x - v_0 t - \epsilon v_1 t),\\
-  n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
-  u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
-\end{align*}
-with $f$ an arbitrary function and $v_0$ the same as before.
-
-\subsubsection{Sub-leading Order Equations}
-Now considering the $\order{\epsilon^3}$ equations, we notice that the
-left-hand sides (\ie those terms depending on $n_2$, $u_2$, $\energy_2$,
-or $P_2$) are not linearly independent.
-Indeed, labeling the first equation (charge conservation) as equation
-$(1)$, the second (energy conservation) as equation $(2)$, and the third
-(momentum conservation as $(3)$, we see the higher-order terms can be
-eliminated as
-\[
-  \frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 (1) + d v_0 (3) +
-  (2) \implies 0 = \text{L.O.T}
-\]
-where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
-This observation leads to a constraint; in order for this to be
-satisfied, we have a new requirement on the lower-order terms.
-Writing these lower-order terms out in full, we find
-\begin{align*}
-  & -\frac{v_0^2 P_0^4 (d+1)^4 \abs{v_1} d}{n_0} n_1' + \frac{1}{2} A v_0 d
-    (d+1)^3 P_0^3 n_0 d_1 d_2 n_1''' \\
-  & \quad + \frac{v_0 (d+1)^2 P_0^2}{2 d n_0^2} \big(-A^2 n_0^4
-    d^2 + A P_0 n_0^2 d (3 d-4) (d+1) \\
-  & \quad + 2 P_0^2 (d+1) (d^2-1)\big) n_1 n_1',
-\end{align*}
-with $A \coloneqq 4 \pi e^2 d_1 d_2/[\kappa(d_1 + d_2)]$.
-This has the form of a KdV equation since we assumed $v_1 > 0$.%
-\footnote{
-  If $v_1 < 0$, the solutions would be unbounded, which is clearly
-  undesirable.
-}
-The solution to a KdV equation of the form
-\[
-  0 = - \abs{v_1} \mathcal{A} f' + \mathcal{C} f''' + \mathcal{B} f f'
-\]
-is
-\[
-  f(r) = 3 \frac{\abs{v_1}\mathcal{A}}{\mathcal{B}} \sech[2](\frac{1}{2}
-    \sqrt{\frac{\abs{v_1}\mathcal{A}}{\mathcal{C}}} r).
-\]
-Applying this to our equation gives
-\end{multicols}
-\begin{equation}
-  n_1(x,t)=\frac{6 v_0 (d+1)^2 P_0^2 d^2 n_0
-  \abs{v_1}}{A P_0 n_0^2 d (3d-4) (d+1) + 2 P_0^2 (d+1)(d^2 - 1) - A^2
-  n_0^4 d^2} \sech[2](\sqrt{\frac{2v_0 P_0 (d+1)
-  \abs{v_1}}{A n_0^2 d_1 d_2}} \frac{(x-v_0 t - \epsilon v_1 t)}{2}).
-  \label{eq:solution}
-\end{equation}
-\begin{multicols}{2}
-
-\subsection{Velocity Correction}
-At this point, we still have one undetermined constant, $v_1$.
-We can fix this by specifying the width of the soliton.
-If we specify the half-width $W$ of the soliton, then
-we find
-\[
-  v_1 = \frac{W A n_0^2 d_1 d_2}{2 v_0 P_0 (d+1)}.
-\]
-Recall that $v_1$ is assumed to be $\order{1}$.
-Therefore, $W$ must also be roughly $\order{1}$; or, in dimensional
-variables, we must have
-\[
-  \frac{W}{\delta} = \frac{W}{l_{ee} \epsilon} \sim \order{1}.
-\]
-where we recall that $\delta = l_{ee}/\epsilon$ was the length-scale
-over which the perturbation vary.
-Thus, we should have $W \sim l_{ee} \epsilon^{-1}$, as expected.
-
-It is worthwhile to consider for a moment what this represents.
-The shape of the soliton is fixed by the parameters of the problem.
-That is, we must always have
-\[
-  \frac{W^2}{H} = \frac{\mathcal{B}}{3 \mathcal{C}}
-\]
-with $H$ the height of the soliton.
-If an initial disturbance does not have this profile, it will rapidly
-break apart into a sum of solitons satisfying this property.
-Furthermore, since we see $v_1 \propto W$, the wider/taller solitons
-move faster and hence move ahead of the rest.
-This can be seen in \cref{fig:solitons}; there, the width/height was
-$1/2$ the required ratio.
-Therefore, it split into a main soliton and a smaller, trailing soliton.
-In shallow water theory, solitons are also present and satisfy this same
-behavior.
-\end{multicols}
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\linewidth]{multisoliton}
-  \caption{Two solitons generated from an initial disturbance with
-    width/height half the requisite ratio.}
-  \label{fig:solitons}
-\end{figure}
-\begin{multicols}{2}
-
-\subsection{Clean-Up}
-We have one more parameter we can tune in order to make our expression
-nicer.
-Namely, the small parameter $\epsilon$ is still free---at least, up to
-$\order{1}$ changes.
-Therefore, we will define a new nonlinearity parameter $\epsilon'
-\coloneqq \abs{n_1/n_0}$.
-From this definition, we have our old $\epsilon$ as
-\[
-  \epsilon = \frac{A P_0 n_0^2 d (3d-4) (d+1) - 2 P_0^2 (d+1)(d^2 - 1) -
-    A^2 n_0^4 d^2}{6 v_0 (d+1)^2 P_0^2 d^2 n_0 \abs{v_1}} \epsilon'
-\]
-By construction, that prefactor (the coefficient of $n_1$) should be
-order $\order{1}$; hence, we are justified in making the substitution
-$\epsilon \to \epsilon'$.
-Making this substitution and re-dimensionalizing our solution, we find
-\[
-  n = n_0 + \epsilon' \sech[2](\epsilon' \frac{x-vt}{2 W'}),
-\]
-and
-\[
-  v = v_f \left(v_0 + \epsilon' \frac{W' A n_0^2 d_1 d_2}{2 v_0 P_0
-    (d+1)}\right),
-\]
-with
-\[
-  v_0 = \sqrt{\frac{1}{d} \left(1 + \frac{d}{d+1} \frac{4 \pi n_0 e^2 d_1
-    d_2}{\kappa P_0 (d_1 + d_2)}\right)},
-\]
-and $W'$ and $\epsilon'$ free dynamical parameters.
-
-\subsection{Bright or Dark?}
-\Textcite{akbari2013universal} showed that for (ungated) graphene, only
-dark (rarefactive) solitons are permitted.
-However, our solution---for gated graphen---appears to permit both types
-of solitons; that is, $n_1$ can be either positive (bright) or negative
-(dark).
-Using $d=2$, we see the condition for a bright soliton is
-\begin{equation}
-  9 P_0^2 + 6 A P_0 n_0^2 > 2 A^2 n_0^4
-  \label{eq:blowup}
-\end{equation}
-otherwise, it will be dark.
-Given that both $A$ and $P_0$ are tunable parameters, this can be chosen
-to have either sign.
-
-\subsection{Blow-up?}
-Our soliton solution \cref{eq:solution} appears to blow up if
-\[
-  9 P_0^2 + 3 A P_0 n_0^2 = 4 A^2 n_0^4.
-\]
-Given that these are freely controlled parameters, this is rather
-surprising.
-In performing our perturbation expansion, we require that each term
-$n_0$, $n_1$, $n_2$ \etc be of order $\order{1}$ and all scale
-dependence is placed in the $\epsilon^n$ prefactors.
-
-Thus, it appears that we add an additional constraint to our choice of
-$An_0^2$ and $P_0$.
-Namely, we require
-\[
-  9 P_0^2 + 3 A P_0 n_0^2 - 4 A^2 n_0^4 \sim \order{1}.
-\]
-
-First, it is useful to notice that the soliton's amplitude is
-inversely proportional to $\mathcal{B}$, the coefficient of the
-nonlinear term.
-Thus, if $\mathcal{B}$ decreases, nonlinearity is weakened and the
-soliton must grow to compensate.
-Likewise, if $\mathcal{C}$ decreases, dispersion is weakened and the
-soliton must become compressed (increasing $\partial_x n$) to compensate.
-
-Now, we see why $9 P_0^2 + 6 A P_0 n_0^2 = 2 A^2 n_0^4$ causes a
-singularity.
-When this is satisfied, $\mathcal{B} \to 0$ and the nonlinearity
-disappears.
-As we already described, the amplitude would have to grow infinitely
-large to compensate.
-Of course, once $\mathcal{B}$ become too small, the ordering of our
-terms breaks down and the solution is no longer valid.
-
-\section{Dissipation}
-\label{sec:dissipation}
-Now, we will include dissipative terms in our analysis.
-Following \textcite{lucas2016transport}, the
-density current and stress-energy tensor are given by
-\begin{gather*}
-  J^{\mu} = n u^{\mu} - \sigma_Q \proj^{\mu \nu} \left[
-    \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
-    F_{\nu \rho} u^{\rho} \right],\\
-  \begin{aligned}
-    T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
-    - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
-    u_{\alpha} \\
-  & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
-    g_{\rho \alpha} \partial_{\beta} u^{\beta}\big] - \zeta \proj^{\mu
-    \nu} \partial_{\alpha} u^{\alpha}
-  \end{aligned}
-\end{gather*}
-with $\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu} u^{\nu}$.
-
-Substituting these into our conservation equations $\partial_{\mu}
-J^{\mu} = 0$ and $\partial_{\nu} T^{\mu \nu} = -e F^{\mu \nu} J_{\mu}$
-and collecting terms order-by-order yields a new set of equations.
-
-As we did for the dissipationless case, it is sometimes instructive to
-write-out four-vectors in terms of their three-vector and time-like
-components.
-Doing this for $J^{\mu}$ yields
-\begin{align*}
-  J^0 &= \gamma n - \gamma \sigma_Q \left[ \left( \pdv{t} +
-    \gamma^2 D \right) \left( \frac{\mu}{T} \right) + e \vec{E} \vdot
-    \vec{u} \right] \\
-  J^i &= \gamma n \vec{u} - \sigma_Q \left[ \left(\grad +
-    \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - e \vec{E} -
-    e \vec{u} \cross \vec{B} \right].
-\end{align*}
-where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
-\vec{u} \vdot \grad$ is a material derivative.
-In theory, the energy-momentum tensor can also be written this way;
-however, it is clear it will quickly become unwieldy and does not appear
-to be particularly enlightening.
-
-\subsection{Derivation of Equations}
-While it is tempting to use the strained-coordinate method again, such a
-technique would be too restrictive in this case.
-The strained coordinate method relies on the periodicity of the
+However, the strained coordinate method relies on the periodicity of the
 true solution.
-Attempting this method on the dissipative case will only select
-solutions that are exactly periodic (\ie solutions of the form
-$f(x-vt)$).
+Attempting this method with dissipative terms will only select solutions
+that are exactly periodic (\ie solutions of the form $f(x-vt)$).
 While it turns it there is a special case where this is valid, we are
 interested in the more general scenario where solutions dissipate energy
 (and thus are \emph{not} exactly periodic).
-Therefore, we will instead turn to the method of multiple scales.%
-\footnote{
-  Multiple scales analysis would have worked equally well in the
-  dissipationless case.
-  We chose to use the strained-coordinate method instead to highlight
-  the differences.
-}
+Therefore, we will instead turn to the method of multiple scales.
 
 Now, if we introduce a series of timescales $t_0 = t$, $t_1 = \epsilon
 t$, $t_2 = \epsilon^2 t$, \ldots each presumed independent, the chain
@@ -1044,10 +788,32 @@ $\epsilon$ we get the following equations:
 \end{array}
 \]
 \begin{multicols}{2}
-Again, we have defined $A \coloneqq 4 \pi e^2 d_1
+Again, we have used $A \coloneqq 4 \pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)]$.
 It is interesting to note that the energy conservation equation is not
 changed to this order.
+
+It is worth discussing the importance of the relativistic corrections we
+have included here.
+As mentioned previously, dominant balance requires that $\order{n}^{2/3} =
+\order{u}$.
+This imposes a strong constraint on permitted solutions: often,
+relativistic corrections can be safely neglected because they are second
+order effects ($\gamma \sim 1 - \beta^2$).
+However, by retaining the full nonlinear equations,
+\textcite{akbari2013universal} explicitly retains higher-order terms in
+$n$.
+Therefore, we cannot \apriori justify neglecting relativistic effects.
+Indeed, \citeauthor{akbari2013universal} provides numerical results of
+solitons with amplitudes of $\num{0.8} n_0$.
+This is nearly an order-one quantity, so if $\order{u} = \order{n}^{3/2}$,
+relativistic effects could become relevant.
+This is particularly important to address in the Dirac regime; fluid
+velocities in Fermi liquids are generally orders of magnitude smaller
+than the Fermi velocity, but this need not be the case in Dirac
+fluids~\autocite{lucas2018hydrodynamics}.
+It is for this reason that such care was taken in balancing the size of
+terms in this derivation.
 
 \subsection{Leading Order Equations}
 The second order equations are identical to those from the
@@ -1058,7 +824,9 @@ Therefore, we can directly copy the solutions
   n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
   u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
 \end{align*}
-where we again restricted to right-moving solutions.
+where we again restricted to right-moving solutions and with $f$ an
+arbitrary function and $v_0$ the same as before.
+
 Technically, each variable can have an arbitrary function $g(t_1)$ added
 to it; however, we neglect these since we require each function to go to
 zero as $\abs{x} \to \infty$.
@@ -1066,15 +834,21 @@ Notice that the solution $f(x-v_0 t_0,t_1)$ is currently allowed to have
 an arbitrary dependence on $t_1$.
 
 \subsection{Sub-leading Order Equations}
-As usual, these can be combined to generate a compatibility equation:
+Now considering the sub-leading order equations, we notice preventing
+secular growth of the higher-terms (\ie $n_2$, $u_2$, \etc) requires
+imposing a compatibility condition on the lower order terms
+(\ie $n_1$, $u_1$, \etc).
+Indeed, labeling the first equation (charge conservation) as equation
+$(1)$, the second (energy conservation) as equation $(2)$, and the third
+(momentum conservation as $(3)$, we can manipulate the system to obtain
 \begin{align*}
-  &\frac{4 \pi e^2 d_1 d_2}{\kappa(d_1 + d_2)} d n_0 \partial_x (1) - d
-    \partial_{t_0} (3) + \partial_x (2) = \\
+  & A d n_0 \partial_x (1) - d \partial_{t_0} (3) + \partial_x (2) = \\
   & \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
     \right) = \text{L.O.T.}
   \label{eq:combine_eqns}
 \end{align*}
-where L.O.T.\ stand for lower-order terms (\ie $n_1$, $u_1$, \etc).
+where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
+
 If we consider only right-moving solutions for order $\order{\epsilon}$
 quantities (\ie $n_1$, $p_1$, \etc), then each is only a function of the
 right-moving coordinate $r_0 = x -v _0 t_0$.
@@ -1103,9 +877,7 @@ desired compatibility equation:%
   & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(-A^2 n_0^4
     d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
   & \quad +P_0^2 (d+1) (d^2-1)\big) n_1 \pdv{n_1}{r_0}
-    - A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0} \\
-  & \quad -\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
-    \frac{2 \eta}{d} \pdv[2]{n_1}{r_0}=0
+    = A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0}
 \end{aligned}
 \label{eq:dissipation}
 \end{equation}
@@ -1117,6 +889,117 @@ This is an equation of the form
 \]
 and is known as the KdV-Burgers (KdVB) equation.
 
+\section{Ideal Fluid}
+\label{sec:strained}
+Before tackling the full KdVB equation, it is beneficial to consider the
+simpler inviscid problem with $\sigma_Q = 0$.
+In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
+reduces to the KdV equation.
+The KdV equation has solutions of the form
+\[
+  f(r) = c_1 \sgn{\mathcal{B}} \sech[2]( \sqrt{\frac{c_1
+    \abs{\mathcal{B}}}{12 \mathcal{C}}} \left(r - \frac{c_1^2
+    \mathcal{B}}{3 \mathcal{A}} t_1\right)).
+\]
+for arbitrary, order-$1$ constant $c_1$.
+Note that we require $\mathcal{A} \mathcal{C} > 0$ to have bounded
+solutions.
+
+Making this substitution, we find
+\begin{equation}
+  n = n_0 + \epsilon' \sgn{\mathcal{B}} \sech[2](\frac{x-vt}{W}),
+  \label{eq:ideal_solution}
+\end{equation}
+with $\epsilon' \coloneqq c_1 \epsilon$,
+\[
+  v = v_F \left(v_0 + \epsilon'^2 \frac{W^2 A n_0^2 d_1 d_2}{2 v_0 P_0
+    (d+1)}\right),
+\]
+\[
+  v_0 = \sqrt{\frac{1}{d} \left(1 + \frac{d}{d+1} \frac{4 \pi n_0 e^2 d_1
+    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
+\]
+and
+\[
+  W = \sqrt{\frac{6 A d^2 (d+1) P_0 d_1 d_2 n_0^3 }
+    {\epsilon' \abs{\mathcal{B}}}
+  }
+\]
+\[
+  \mathcal{B} = -A^2 n_0^4 d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5)
+    (d+1) + P_0^2(d+1)(d^2-1)
+\]
+Here, $\epsilon'$ is still a free dynamical parameter.
+
+\subsection{Bright or Dark?}
+\Textcite{akbari2013universal} showed that for (ungated) graphene, only
+dark (rarefactive) solitons are permitted.
+However, our solution---for gated graphene---appears to permit both types
+of solitons; that is, $n_1$ can be either positive (bright) or negative
+(dark).
+Using $d=2$, we see the condition for a bright soliton is $\mathcal{B} >
+0$, or
+\begin{equation}
+  9 P_0^2 + 6 A P_0 n_0^2 > 2 A^2 n_0^4
+  \label{eq:blowup}
+\end{equation}
+otherwise, it will be dark.
+Given that both $A$ and $P_0$ are tunable parameters, this can be chosen
+to have either sign.
+
+\subsection{Blow-up?}
+The width $W$ of our soliton solution \cref{eq:ideal_solution} appears to blow
+up if $\mathcal{B} = 0$, or
+\[
+  9 P_0^2 + 3 A P_0 n_0^2 = 4 A^2 n_0^4.
+\]
+It is worthwhile to consider for a moment what this means physically.
+Notice that the shape of the soliton is fixed by the parameters of the problem.
+That is, we must always have
+\[
+  W^2 H = \frac{12 \mathcal{C}}{\mathcal{B}}
+\]
+with $H$ the height of the soliton.
+If an initial disturbance does not have this profile, it will rapidly
+break apart into a sum of solitons satisfying this property.
+This can be seen in \cref{fig:solitons}; there, the width/height was
+$1/2$ the required ratio.
+Therefore, it split into a main soliton and a smaller, trailing soliton.
+In shallow water theory, solitons are also present and satisfy this same
+behavior.
+
+Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
+Since $ H W^2 \propto 1/\mathcal{B}$, the soliton must grow to
+compensate.
+
+Now, we see why $9 P_0^2 + 6 A P_0 n_0^2 = 2 A^2 n_0^4$ causes a
+singularity.
+When this is satisfied, $\mathcal{B} \to 0$, the nonlinearity
+disappears and the amplitude would have to grow infinitely
+large to compensate.
+Of course, once $\mathcal{B}$ become too small, the ordering of our
+terms breaks down and the solution is no longer valid.
+
+Thus, it appears that we add an additional constraint to our choice of
+$An_0^2$ and $P_0$.
+Namely, we require
+\[
+  9 P_0^2 + 3 A P_0 n_0^2 - 4 A^2 n_0^4 \sim \order{1}.
+\]
+
+\end{multicols}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{multisoliton}
+  \caption{Two solitons generated from an initial disturbance with
+    width/height half the requisite ratio.}
+  \label{fig:solitons}
+\end{figure}
+\begin{multicols}{2}
+
+\section{Dissipation}
+\label{sec:dissipation}
+Now, we return to the full KdVB equation \cref{eq:dissipation}.
 As a nonlinear PDE, this equation has a number of solutions.
 An exact, travelling wave solution is known.
 According to~\textcite{feng2003exact}, two exact solutions are
