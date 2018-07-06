@@ -252,6 +252,7 @@ Therefore, we are led to believe that our equation is correct
 while that of \citeauthor{akbari2013universal} contains an error.
 
 \subsection{Thermodynamics}
+\label{sec:thermo}
 In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
 four equations, so the system is underdetermined.
 Even when augmented by Maxwell's equations (determining, for instance,
@@ -268,6 +269,27 @@ gives the pressure as $P = \energy d$, with $d$ the dimension of the
 system (here $d=2$)~\autocite{lucas2018hydrodynamics}.
 For the remainder of this paper, we will restrict our attention to Dirac
 fluids.
+
+According to \textcite{lucas2018hydrodynamics}, the pressure can be
+approximated (for weak coupling) as
+\[
+  P = \frac{2}{\pi} \frac{(k_B T)^3}{(\hbar v_F)^2} \left[
+  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B t}) \right]
+\]
+Considering the Dirac regime ($\mu \ll k_B T$) gives
+\[
+  P = \frac{(k_B T)^3}{(\hbar v_F)^2} \left[ \frac{3 \zeta(3)}{\pi} +
+    \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
+    \ldots} \right].
+\]
+with $\zeta(z)$ the Riemann zeta function.
+
+Additionally, $n = (\partial P / \partial \mu)_T$, so
+\[
+  n = \frac{(k_B T)^2}{(\hbar v_F)^2} \left[
+    \frac{4 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right) +
+    \ldots \right].
+\]
 
 \section{Electrodynamics}
 \label{sec:electrodynamics}
@@ -1068,67 +1090,6 @@ desired compatibility equation:%
 \label{eq:dissipation}
 \end{equation}
 Here, we introduced the variable $r_0 = x - v_0 t_0$.
-This is beginning to look like a KdV-Burgers equation.
-Of course, to finish solving this, we will need to make use of the
-thermodynamic relations to relate $\mu$ and $T$ to $n$.
-
-\subsection{Thermodynamic Relations}
-According to \textcite{lucas2018hydrodynamics}, the pressure can be
-approximated (for weak coupling) as
-\[
-  P = \frac{2}{\pi} \frac{(k_B T)^3}{(\hbar v_F)^2} \left[
-  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B t}) \right]
-\]
-Re-imposing our unit system with $\hbar = k_B = \hbar = 1$ and
-considering the Dirac regime ($\mu \ll k_B T$) gives
-\[
-  P = T^3 \left( \frac{3 \zeta(3)}{\pi} + \frac{2 \ln(2)}{\pi}
-    \left(\frac{\mu}{T}\right)^2 + \ldots \right).
-\]
-with $\zeta(z)$ the Riemann zeta function.
-
-Additionally, $n = (\partial P / \partial \mu)_T$, so
-\[
-  n = T \mu \frac{4 \ln(2)}{\pi} \implies n_1 = (T_0 \mu_1 + T_1
-  \mu_0)\frac{4 \ln(2)}{\pi}.
-\]
-This one equation involves two variables; we need one more equation.
-We already know $P(\mu,T)$, and we can relate $P_1$ to $n_1$ using the
-leading order solution $P_1 = P_0 (d+1) n_1/(d n_0)$.
-Thus,
-\[
-  P_1 = 3 T_1 T_0^2 \frac{3 \zeta(3)}{\pi} = \frac{d+1}{d n_0} P_0 n_1
-\]
-where we only kept the leading order term since we assume $\mu/T \sim
-\epsilon$.
-Hence, we find
-\[
-  T_1 = n_1 \frac{\pi P_0 (d+1)}{9 \zeta(3) d n_0 T_0^2}
-\]
-and
-\[
-  \mu_1 = n_1 \frac{\pi}{4 T_0 \ln(2)} - n_1 \frac{P_0 \mu_0 (d+1)}{9
-    \zeta(3) d n_0 T_0^2}.
-\]
-Finally, we can also relate the $\order{1}$ expressions:
-\[
-  P_0 = \frac{3 \zeta(3)}{\pi} T_0^3 \qq{and} n_0 = \frac{4 \ln(2)}{\pi}
-  T_0 \mu_0.
-\]
-
-Substituting these expressions into \cref{eq:dissipation} gives
-\begin{equation}
-\begin{aligned}
-  & \frac{1}{2} A v_0 d (d+1)^3 P_0^3 n_0 d_1 d_2 \pdv[3]{n_1}{r_0} +
-  \frac{v_0^2 P_0^4 (d+1)^4 d}{n_0} \pdv{n_1}{t_1} \\
-  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(-A^2 n_0^4
-    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
-  & \quad +P_0^2 (d+1) (d^2-1)\big) n_1 \pdv{n_1}{r_0}
-    = A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0} \\
-  & \quad +\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
-    \frac{2 \eta}{d} \pdv[2]{n_1}{r_0}
-\end{aligned}
-\end{equation}
 This is an equation of the form
 \[
   \mathcal{A} \partial_{t_1}f + \mathcal{C} \partial^3_r f + \mathcal{B}
