@@ -410,6 +410,18 @@ $n = \sqrt{\epsilon} n' l_{ee}^{-d}$, $u = \epsilon u' v_F$, $\energy =
 \energy' \hbar v_F l_{ee}^{-d-1}$, and $P = P' \hbar v_F l_{ee}^{-d-1}$,
 $\mu = \sqrt{\epsilon} \mu' \hbar v_F l_{ee}^{-d-1}$, and $T = T' \hbar
 v_F l_{ee}^{-d-1} k_B^{-1}$.
+Here, we made use of the fact that we are in the Dirac fluid regime
+($\mu/T \ll 1$) and the thermodynamic equations of \cref{sec:thermo} by
+ensuring
+\[
+  \order{n l_{ee}^d} = \order{\frac{\mu l_{ee}^{d+1}}{\hbar v_F}}
+  \order{\frac{T l_{ee}^{d+1}}{\hbar v_F}}
+\]
+and
+\[
+  \order{\frac{P l_{ee}^{d+1}}{\hbar v_F}} =
+  \order{\left(\frac{k_B T l_{ee}^{d+1}}{\hbar v_F} \right)^3}
+\].
 
 The parameters of the problem will be normalized as $d_i = l_{ee} d'_i
 \epsilon^{-3/2}$ and $\kappa = \epsilon^{-1/2} \kappa'$.
