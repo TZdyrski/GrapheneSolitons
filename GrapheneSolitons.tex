@@ -990,18 +990,22 @@ That is, the soliton slowly decays as it progresses.
   \hrule
 \begin{multicols}{2}
 
-\subsection{Energy Conservation}
-Previously, we derived the third-order energy-conservation equation:
+\subsection{Energy and Entropy}
+Previously, we derived the sub-leading-order energy-conservation
+equation:
 \begin{align*}
   & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
     -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
   & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
     \pdv{n_1}{x}.
 \end{align*}
-It is interesting to note that there are no dissipative terms $\eta$,
-$\zeta$, or $\sigma_Q$ to do work.
-Thus, it seems that---to $\order{\epsilon^2}$---one-dimensional motion
-is conservative even in the presence of dissipative forces.
+It is interesting to note that---to this order---there are no
+dissipative terms $\eta$, $\zeta$, or $\sigma_Q$ to do work.
+Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
+\order{\epsilon^2}$ is conserved to order-$\epsilon$.%
+\footnote{
+  And on time intervals of length $l_{ee}/v_F/\epsilon$.
+}
 
 In order to investigate this further, it is helpful to also analyze the
 entropy current $s^{\mu}$.
