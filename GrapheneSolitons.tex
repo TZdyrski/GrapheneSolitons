@@ -446,10 +446,11 @@ terms is given solely by powers of $\epsilon$.
 
 Using a bit of foresight, we choose to nondimensionalize the dynamical
 variables as
-$n = \sqrt{\epsilon} n' l_{ee}^{-d}$, $u = \epsilon u' v_F$, $\energy =
-\energy' \hbar v_F l_{ee}^{-d-1}$, and $P = P' \hbar v_F l_{ee}^{-d-1}$,
-$\mu = \sqrt{\epsilon} \mu' \hbar v_F l_{ee}^{-d-1}$, and $T = T' \hbar
-v_F l_{ee}^{-d-1} k_B^{-1}$.
+$n = \epsilon n' l_{ee}^{-d}$, $u = \epsilon u' v_F$, $\energy =
+\epsilon^{3/4} \energy' \hbar v_F l_{ee}^{-d-1}$, and $P =
+\epsilon^{3/4} P' \hbar v_F l_{ee}^{-d-1}$,
+$\mu = \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-d-1}$, and $T =
+\epsilon^{1/4} T' \hbar v_F l_{ee}^{-d-1} k_B^{-1}$.
 Here, we made use of the fact that we are in the Dirac fluid regime
 ($\mu/T \ll 1$) and the thermodynamic equations of \cref{sec:thermo} by
 ensuring
@@ -464,17 +465,17 @@ and
 \].
 
 The parameters of the problem will be normalized as $d_i = l_{ee} d'_i
-\epsilon^{-3/2}$ and $\kappa = \epsilon^{-1/2} \kappa'$.
+\epsilon^{-5/2}$ and $\kappa = \kappa'$.
 It is important to recognize that the relative permittivity is a
 function of frequency.
 However, we are making the quasistatic approximation here, and the
 static relative permittivity $\kappa$ is always at least unity.
 Note that this means the coefficient $A \coloneqq 4\pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)$ is then nondimensionalized as $A = A'
-\epsilon^{-1} \hbar l_{ee} v_F$.
+\epsilon^{-5/4} \hbar l_{ee} v_F$.
 
 For the dissipative ``intrinsic'' conductivity, we will write
-$\sigma/e^2 = \sigma' \hbar^{-1}$.
+$\sigma/e^2 = \epsilon^{1/2} \sigma' \hbar^{-1}$.
 This is justified as, in the hydrodynamic regime, we
 have~\autocite{fritz2008quantum}
 \[
@@ -482,11 +483,12 @@ have~\autocite{fritz2008quantum}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
   \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
 \]
-We see that $\sigma \approx 1$ for a huge range of temperatures,
-$T \approx \text{\SIrange{e-1}{e9}{\kelvin}}$.
+We see that for $T \approx \text{\SI{50}{\kelvin}}$, we have $\sigma
+\hbar/e^2 = 0.21$; for $\epsilon~0.1$, we see $\sigma \hbar/e^2 \approx
+\sqrt{\epsilon}$.
 According to \textcite{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
-$\zeta \approx 0$, so we write $\eta = \eta' \hbar l_{ee}^{-d}$ and
-$\zeta = \zeta' \epsilon \hbar l_{ee}^{-d}$.
+$\zeta \approx 0$, so we write $\eta = \epsilon^{1/2} \eta' \hbar
+l_{ee}^{-d}$ and $\zeta = \zeta' \epsilon^{3/2} \hbar l_{ee}^{-d}$.
 
 In performing a derivative expansion, it is assumed that the relevant
 variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
@@ -494,11 +496,11 @@ l_{ee}$.
 We will normalize the derivatives as
 \begin{gather*}
   \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^2 \frac{1}{l_{ee}} \pdv{x'}.
+  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{7/4} \frac{1}{l_{ee}} \pdv{x'}.
 \end{gather*}
 This is precisely why the derivative expansion works: each derivative
-carries a factor of $\epsilon^2$ with it, making higher-derivative terms
-less relevant.
+carries a factor of $\epsilon^{7/4}$ with it, making higher-derivative
+terms less relevant.
 For the remainder of this paper, primes denoting normalized variables
 will be dropped for convenience.
 
@@ -1130,14 +1132,14 @@ Naturally, the smaller $\epsilon$ is, the more accurate the expansion
 will be.
 The limiting factor on $\epsilon$ tends to be the characteristic length
 $\xi$ relative to the mean free path $l_{ee}$.
-Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^2 l_{ee}$, we find
-our nonlinearity parameter $\epsilon \sim \sqrt{l_{ee}/\xi}$.
+Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^{7/4} l_{ee}$, we
+find our nonlinearity parameter $\epsilon \sim (l_{ee}/\xi)^{4/7}$.
 The larger graphene samples have lengths on the order of
 \SI{10}{\micro\meter}.
 In order to record propagation of a soliton in this sample, the
 width of the soliton can't be larger than about $1/10$ the sample size,
 or roughly \SI{1}{\micro\meter}.
-This would imply an $\epsilon \sim \sqrt{1/10} \approx 0.3$.
+This would imply an $\epsilon \sim (1/10)^{4/7} \approx 0.3$.
 
 Now, we will begin verifying that the various free parameters take
 nondimensional values close to unity.
@@ -1146,30 +1148,31 @@ normalizing gives $e' = \sqrt{\alpha c/v_F} = \num{1.48}$.
 The mean number density of electrons $n_0$ relative to the Dirac point
 is usually of the order $n_0 = \pm \SI{10e10}{\per\square\centi\meter}$
 in the Dirac regime~\autocite{lucas2018hydrodynamics}.
-This corresponds to a nondimensional $n'_0 = n_0 l_{ee}^2
-\epsilon^{-1/2} \approx 3$.
+We will choose $n_0 = \SI{3e9}{\per\centi\meter}$, corresponding to a
+nondimensional $n'_0 = n_0 l_{ee}^2 \epsilon^{-1} = 1$.
 
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\autocite{dmitriev2001plasma}.
-We require a larger gate distance of \SI{3}{\micro\meter} to achieve the
-correct normalization  $d'_i = \epsilon^{3/2} d_i / l_{ee} = 0.95$.
-Using $\epsilon = 0.1$, we find $d'_i = 0.95$.
+We require a slightly smaller gate distance of \SI{2}{\micro\meter} to
+achieve the correct normalization $d'_i = \epsilon^{5/2} d_i / l_{ee} =
+0.99$.
 The static dielectric constant $\kappa$ is already dimensionless; as
 discussed previously, its value must be chosen relative to $d_1$ and
 $d_2$.
 In order for the remaining normalizations to be consistent, we require
-$\kappa \approx 50$.
+$\kappa \approx 15$.
 This is experimentally realizable; for instance, ammonia or methanol
 have $\kappa \approx 30$~\autocite{sears1982university}.
-As stated previously, over a broad range of temperatures (including
-$\SI{100}{\kelvin}$), $\sigma'_Q$ is are order-$1$.
+At a temperature of \SI{50}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
+\epsilon^{-1/2}/e^2 = 1.5$.
 
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
 Most experiments with graphene occur in the range of
 \SIrange{10}{200}{\kelvin}; we will choose $T_0 = \SI{50}{\kelvin}$.
-This corresponds to $T'_0 = (k_B T l_{ee})/(\hbar v_F) = 0.65$.
+This corresponds to $T'_0 = \epsilon^{-1/4} (k_B T l_{ee})/(\hbar v_F) =
+0.89$.
 The pressure for Dirac fluids is given by $P_0 = 3 \zeta(3) (k_B
 T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{50}{\kelvin}$ this means%
 \footnote{
@@ -1177,7 +1180,7 @@ T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{50}{\kelvin}$ this means%
   contrasted with the usual force-per-area in 3D spaces.
 }
 $P = \SI{3.4e-8}{\newton\per\meter}$
-This gives $P'_0 = 0.31$.
+This gives $P'_0 = 0.80$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity, as required.
@@ -1185,11 +1188,9 @@ It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
 equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
 $\mathcal{G}$).
-Using the above values, we find $\mathcal{A} = 2.0$, $\mathcal{B} =
--0.83$, $\mathcal{C} = 1.4$, and $\mathcal{G} = 0.27$.
-The negative sign on $\mathcal{B}$ corresponds to a dark soliton.
-This quantities are roughly order unity.
-More importantly, we see that they are all roughly the same order,
+Using the above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
+23.1$, $\mathcal{C} = 12.4$, and $\mathcal{G} = -8.05$.
+Importantly, we see that they are all roughly the same order,
 implying dispersion, dissipation, and nonlinearity are equally important.
 
 \section{Analysis}
