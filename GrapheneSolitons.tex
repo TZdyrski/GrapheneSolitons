@@ -463,6 +463,9 @@ and
   \order{\frac{P l_{ee}^{d+1}}{\hbar v_F}} =
   \order{\left(\frac{k_B T l_{ee}^{d+1}}{\hbar v_F} \right)^3}
 \].
+Note that we took $\mu$ to be small but finite; as we will see later,
+taking $\mu$ to be identically zero causes disturbances to be ``frozen''
+in place.
 
 The parameters of the problem will be normalized as $d_i = l_{ee} d'_i
 \epsilon^{-5/2}$ and $\kappa = \kappa'$.
@@ -757,6 +760,17 @@ We will now restrict to right-moving waves, so that
   n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
   u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
 \end{align*}
+
+Here, we can also see why it was important to take $\mu_0 \ll T_0$ small
+but finite.
+Had $\mu = 0$ identically, then the thermodynamic relations would
+require $n_0 = 0$.
+Then, $\partial_{t_0} n_1 + n_0 \partial_x u_1 = 0$
+would impose $\partial_{t_0} n_1 = 0$.
+That is, the density perturbations are ``frozen-in''.
+Since the other dependent variables are proportional to $n_1$, we see
+$P_1$ and $u_1$ are similarly affected.
+Hence, if we want dynamic disturbance, we require $\mu_0 \neq 0$.
 
 \subsection{Sub-leading Order Equations}
 Now considering the sub-leading order equations, we notice preventing
