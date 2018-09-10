@@ -161,11 +161,11 @@ Following the example of \textcite{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0,\\
-  \partial_{\nu} T^{\mu \nu} = F^{\mu \nu} J_{\mu},
+  \partial_{\nu} T^{\mu \nu} = F^{\text{(ext)} \mu \nu} J_{\mu},
 \end{gather*}
 Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
-is the energy-momentum tensor, and $F^{\mu \nu}$ is the electromagnetic
-tensor.
+is the energy-momentum tensor, and $F^{\text{(ext)} \mu \nu}$ is the
+external electromagnetic tensor.
 Here, $n = (n_{el} - n_{hol})$ is the number density of charge carriers
 and $n_{el}$ ($n_{hol}$) the number density of electrons (holes).
 Note that we use take the convention that $e = \abs{e}$ is positive.
@@ -188,7 +188,7 @@ find~\autocite{lucas2018hydrodynamics}
 \begin{gather*}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
     \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
-    F_{\nu \rho} u^{\rho} \right],\\
+    F^{\text{(ext)}}_{\nu \rho} u^{\rho} \right],\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
     - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
@@ -232,16 +232,16 @@ particularly enlightening.
 In order to facilitate comparison with the existing literature, it is
 useful to re-write the spacelike components of the energy-momentum
 equation by subtracting $u_i$ times the timelike component:
-$\partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} = F^{\mu i}
-J_{\mu} - u^i F^{\mu 0} J_{\mu}$.
+$\partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
+F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}$.
 Thus, our system becomes
 \begin{gather}
   \partial_{\mu} J^{\mu} = 0,
   \label{eq:charge_cons}\\
-  \partial_{\nu} T^{0 \nu} = F^{\mu 0} J_{\mu},
+  \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu 0} J_{\mu},
   \label{eq:energy_cons}\\
-  \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} = F^{\mu i}
-    J_{\mu} - u^i F^{\mu 0} J_{\mu}
+  \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
+    F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}
   \label{eq:mom_cons}.
 \end{gather}
 
@@ -421,6 +421,42 @@ The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric field from a uniform charge gradient.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
+
+\subsection{Inclusion of Electrodynamic Terms}
+Now that we have derived the electrostatic self-interaction, we need to
+include it in the governing equations.
+We start from the conservation of stress-energy:
+\[
+  \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = 0.
+\]
+However, unlike before, this is the \emph{total} stress energy tensor:
+\[
+  T^{\text{(tot)}}_{\mu \nu} = T_{\mu \nu} - F_{\mu \alpha}
+  F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
+  \gamma}
+\]
+with $T^{\mu \nu} = (\energy + P)u^{\mu} u^{\nu} - P g^{\mu \nu} +
+\order{\partial^2}$ the standard stress-energy tensor for matter and
+$F^{\mu \nu}$ the self-induced electromagnetic tensor.
+
+Then, distributing the derivative in the conservation equation gives
+\begin{align*}
+  0 &= \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = \partial^{\nu} T_{\mu
+    \nu} + \partial^{\nu} \qty(-F_{\mu \alpha}
+    F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
+    \gamma}) \\
+    &= \partial^{\nu} T_{\mu \nu} - F_{\mu \alpha} J^{\alpha} +
+    \qty[-F\indices{_\nu ^\alpha} \partial^{\nu} F_{\mu \alpha} + \frac{1}{4}
+    \partial_{\mu} \qty(F^{\delta \gamma} F_{\delta \gamma})] \\
+  &\implies \partial^{\nu} T_{\mu \nu} = F_{\mu \alpha} J^{\alpha}.
+\end{align*}
+where we used the inhomogeneous Maxwell equations to get $J^{\alpha}$ and
+the homogeneous Maxwell equations to remove the terms in square
+brackets.
+
+Therefore, we can simply add the self-induced electromagnetic tensor to
+the external one: $F^{\text{(ext)}} \to F^{\text{(ext)}} + F$.
+Note that this likewise affects the dissipative term in $J^{\mu}$.
 
 \section{Dimensions and Units}
 \label{sec:normalization}
