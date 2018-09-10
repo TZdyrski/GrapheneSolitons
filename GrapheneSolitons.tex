@@ -1013,8 +1013,79 @@ shown in \cref{fig:bore}, this is a bore-like solution that extends
 infinitely far to the left.
 We are instead interested in localized soliton solutions.
 
-If instead we try to solve the KdV-Burgers equation numerically, we find
-the expected behavior~\cref{fig:soliton,fig:soliton3d}.
+It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
+0$ has an analytic, soliton-like solution.
+However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
+then an approximate solution is given by but with time-dependent $c_1$,
+as described in~\textcite{kivshar1989dynamics}.%
+\footnote{
+Since we've already collected terms order-by-order, in
+  $\epsilon$, the smallest $\mathcal{G}$ can be is order
+  $\epsilon^{1/2}$; if it were order $\epsilon$ smaller, it would drop
+  to the next order of equations.
+}
+Then, another short perturbation expansion for $n_1$ can be done in
+$\delta \coloneqq \mathcal{G}/\mathcal{A}$.
+First, we transform to a co-moving coordinate system with new variables
+\[
+  \xi = x- \frac{\mathcal{B}}{3\mathcal{A}} \int^t c_1(t') \dd{t'}
+  \qq{and} \tau = \delta t.
+\]
+Then, to leading order, the equation
+\[
+  \mathcal{L}_0 n_1^{(0)} = - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
+  n_1^{(0)} + \frac{\mathcal{B}}{2} \partial_{\xi} \qty( n_1^{(0)} )^2 +
+  \mathcal{C} \partial_{\xi}^3 n_1^{(0)} = 0
+\]
+gives $n_1^{(0)}$ as just the dissipationless $\sech^2$ soliton we already
+derived.
+Here, we've derived a linear operator $\mathcal{L}_0$ which will be used
+shortly.
+
+At next order in $\delta$, we must allow the constant $c_1$ to become
+time-dependent on a slow time-scale $c_1 = c_1(\delta t)$.
+Then, our equation is
+\begin{align*}
+  \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
+  n_1^{(1)} + \mathcal{B} \partial_{\xi} \qty(n_1^{(0)} n_1^{(1)} ) +
+  \mathcal{C} \partial_{\xi}^3 n_1^{(1)} \\
+  & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{G}
+  \partial_{\xi}^2 \partial_{\tau}n_1^{(0)},
+\end{align*}
+again, defining a new linear operator $\mathcal{L_1}$.
+Then, it can be checked that $\mathcal{L}_1$ and $-\mathcal{L}_0$ are
+adjoints:
+\[
+  \int \dd{\xi} \qty(n_1^{(1)} (-\mathcal{L}_0) n_1^{(0)} - n_1^{(0)}
+  \mathcal{L}_1 n_1^{(1)} ) = 0
+\]
+Then, substituting in the right-hand sides of these equations, we get a
+new compatibility condition:
+\[
+  \int \mathcal{A}n_1^{(0)}
+  \partial_{\tau}n_1^{(0)} - \mathcal{G}n_1^{(0)} \partial_{\xi}^2
+  \partial_{\tau}n_1^{(0)} \dd{\xi} = 0.
+\]
+Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
+$c_1(\tau)$:
+\[
+  \dot{c}_1 = -\frac{c_1^2 \abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}
+  \frac{4}{45}
+\]
+Note: it appears there is an error in my derivation: comparing my
+general solution to a specific solution with $\mathcal{A} = \mathcal{C}
+= 1$ and $\mathcal{B} = -6$ from \autocite{pop2012thermal}, it seems I
+am off by a factor of 2.
+Then, solving this equation (with the correct factor of 2) finally gives
+\[
+  c_1(t) = \frac{\epsilon}{1 + \frac{8}{45} t \epsilon \mathcal{G}
+    \frac{\abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}}
+\]
+where we took $c_1(0) = \epsilon$, the original non-linearity parameter.
+
+Additionally, we can solve the KdV-Burgers equation for arbitrary
+$\mathcal{G}$ numerically; this shows similar behavior to the analytic
+approximation~\cref{fig:soliton,fig:soliton3d}.
 That is, the soliton slowly decays as it progresses.
 
 \end{multicols}
