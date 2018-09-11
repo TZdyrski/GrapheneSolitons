@@ -1355,11 +1355,16 @@ Here, we introduced the variable $r_0 = x - v_0 t_0$.
 This is again the KdV-Burgers equation.
 
 \section{Values of Parameters}
-\subsection{Without Current}
 While non-dimensionalizing, we chose normalization constants such that
 all variables entering the equation were roughly order unity.
 It is useful to check this using some experimentally accessible
 parameters.
+For the sake of generality, we will also specify their values as a
+function of $\epsilon$.
+However, recall that we have already chosen $\sigma_Q' = 0.2 \approx
+\sqrt{\epsilon}$ (which we will justify shortly).
+Therefore, this perturbation expansion is only valid for
+$\epsilon$ near $0.01$.
 
 Again, we will choose units where $k_B = k_e = \hbar = v_F = l_{ee} =
 1$.
@@ -1398,17 +1403,17 @@ nondimensional values close to unity.
 The charge of the electron $e = \sqrt{\alpha \hbar c / k_e}$, so
 normalizing gives $e' = \sqrt{\alpha c/v_F} = \num{1.48}$.
 The mean number density of electrons $n_0$ relative to the Dirac point
-is usually of the order $n_0 = \pm \SI{10e10}{\per\square\centi\meter}$
-in the Dirac regime~\autocite{lucas2018hydrodynamics}.
-We will choose $n_0 = \SI{3e9}{\per\centi\meter}$, corresponding to a
-nondimensional $n'_0 = n_0 l_{ee}^2 \epsilon^{-1} = 1$.
+is $n_0 = \epsilon n_0' \SI{e10}{\per\centi\meter\squared}$,
+corresponding to a $n_0 = \SI{e8}{\per\centi\meter\squared}$ for
+$\epsilon = 0.01$ and $n_0' = 1$.
 
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\autocite{dmitriev2001plasma}.
 We require a slightly smaller gate distance of \SI{2}{\micro\meter} to
-achieve the correct normalization $d'_i = \epsilon^{5/2} d_i / l_{ee} =
-0.99$.
+achieve the correct normalization $d_i = d'_i \epsilon^{-5/2}
+\SI{10}{\micro\meter}$ to corresponding to $d_i = \SI{1}{\centi\meter}$
+with $d'_i = 0.99$.
 The static dielectric constant $\kappa$ is already dimensionless; as
 discussed previously, its value must be chosen relative to $d_1$ and
 $d_2$.
@@ -1422,25 +1427,32 @@ At a temperature of \SI{50}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
 Most experiments with graphene occur in the range of
-\SIrange{10}{200}{\kelvin}; we will choose $T_0 = \SI{50}{\kelvin}$.
-This corresponds to $T'_0 = \epsilon^{-1/4} (k_B T l_{ee})/(\hbar v_F) =
-0.89$.
+\SIrange{10}{200}{\kelvin}.
+With the temperature given by $T_0 = T'_0 \epsilon^{1/4}
+\SI{76}{\kelvin}$, we will choose $T'_0 = 0.89$ to give $T_0 =
+\SI{24}{\kelvin}$.
 The pressure in the Dirac regime is given by $P_0 = 3 \zeta(3) (k_B
-T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{50}{\kelvin}$ this means%
+T)^3/(\hbar v_F)^2/\pi = T'^3_0 \epsilon^{3/4}
+\SI{1.2e-7}{\newton\per\meter}$%
 \footnote{
   Note the units of pressure in a 2D environment are force-per-length,
   contrasted with the usual force-per-area in 3D spaces.
 }
-$P = \SI{3.4e-8}{\newton\per\meter}$
-This gives $P'_0 = 0.80$.
+With $T'_0 = 0.89$, this gives $P_0 = \SI{3.8e-9}{\newton\per\meter}$
+and $P'_0 = 0.80$.
+Finally, the chemical potential is $\mu_0 = \pi n_0/(4 \ln{2} T_0) =
+1/T'_0 \epsilon^{3/4} \SI{1.3e-21}{\joule}$, giving $\mu_0 =
+\SI{4.2e-23}{\joule}$ and $\mu'_0 = 1.28$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity, as required.
+
 It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
 equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
 $\mathcal{G}$).
-Using the above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
+For the case without a background current---$u_0 = 0$---and using the
+above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
 23.1$, $\mathcal{C} = 12.4$, and $\mathcal{G} = -8.05$.
 Importantly, we see that they are all roughly the same order,
 implying dispersion, dissipation, and nonlinearity are equally important.
