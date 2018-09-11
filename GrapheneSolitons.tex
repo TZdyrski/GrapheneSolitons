@@ -540,9 +540,6 @@ We will normalize the derivatives as
 This is precisely why the derivative expansion works: each derivative
 carries a factor of $\epsilon^{7/4}$ with it, making higher-derivative
 terms less relevant.
-The characteristic time $\tau$ is given by $\tau = \xi/v_F$ and
-therefore $\order{\partial_{t'}} = \order{\partial_{x'}}$ with
-$\partial_t =  \epsilon^{7/4} v_F/l_{ee} \partial_{t'}$.
 For the remainder of this paper, primes denoting normalized variables
 will be dropped for convenience.
 
@@ -633,7 +630,6 @@ Hence, we are justified in neglecting electrodynamic effects for our
 first-order corrections.
 
 \section{Perturbation Expansion}
-\label{sec:dissipationless}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
@@ -642,9 +638,134 @@ useful to expand the dependent variables in a perturbation series:
   P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots,\\
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots.
 \end{align*}
-Here, we will assume there is no background current $u_0 = 0$.
 
-\subsection{Multiple Scales Expansion}
+First, let us investigate a scenario with a constant, uniform background
+flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
+the lab frame.
+This will both simplify the mathematics and be experimentally
+interesting.
+To accomplish this, we will normalize the time derivative such that
+$\partial_{t'} = \epsilon \partial_{x'}$.
+This is equivalent to requiring that the solution only varies over long
+timescales (this will be important when we include dissipation).
+
+Expanding the governing equation, we find
+\end{multicols}
+Leading Order:
+\begin{align*}
+    \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0,\\
+    \pdv{x}(\gamma u_0 (\energy_1 + P_1) + \gamma^3 (\energy_0 + P_0)(1 +
+    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0,\\
+    \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + A n_0 n_1
+    ) &= 0,
+\end{align*}
+Sub-leading Order:
+\begin{align*}
+  & \pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) = \\
+  &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
+    u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x}, \\
+  & \pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
+    u_0^2) u_2 + A n_0 u_0 n_2 ) = \\
+  &\qquad -2 (3+ u_0^2)
+    u_0 u_1 \gamma^6 (\energy_0 + P_0) \pdv{u_1}{x} - \gamma^4 (1+u_0^2)
+    (\energy_1 + P_1) \pdv{u_1}{x} - (1+u_0^2) u_1 \gamma^4 \pdv{x}
+    (\energy_1 + P_1) \\
+  &\qquad + \gamma^5 u_0 \qty[\zeta + 2 \eta \qty(1-\frac{1}{d})]
+    \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
+    \pdv[2]{u_1}{x}) \\
+  &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} ,\\
+  & \pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
+    ) = \\
+  &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
+    (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
+    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
+  &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
+\end{align*}
+\begin{multicols}{2}
+with $\gamma = 1/\sqrt{1-u_0^2}$ and RHS representing terms on the
+right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and $P_1$.
+Notice that, aside from the inclusion of $u_0$ terms, this only differs
+from the original equations in that the leading order equations lack all
+$\partial_t$ terms.
+That is, to leading order, the solutions should be stationary, as
+expected.
+
+\subsection{Leading Order Equations}
+Using the thermodynamic relation $\energy = P d$, the leading order
+equations can be manipulated to write
+\begin{align*}
+  0 &= A n_0 d (1) + (2) - (d+1)u_0(3) \\
+    & \qquad = \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d \right)
+    u_1
+\end{align*}
+Since we don't want $u_1 = 0$, we require the terms in parentheses to
+vanish.
+We see that this gives an equation for $u_0$ (recall $\gamma =
+1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
+time-independent:
+\[
+  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
+    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
+\]
+For definiteness, we will choose the positive branch.
+
+Additionally, if we wish to prevent solutions with terms proportional to
+$x$ (\ie restricting to solutions bounded in $x$), we can require each
+term inside $\partial_x$ to be zero, giving
+\begin{gather*}
+  u_1 = - \frac{u_0}{\gamma^2 n_0}n_1\\
+  P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
+    \right) n_1
+\end{gather*}
+
+\subsection{Sub-leading Order Equations}
+Now, we can do the same for the sub-leading order equations.
+Manipulating them as before gives
+\begin{align*}
+  & A n_0 d (1) + (2) - (d+1)u_0(3) \\
+  &\qquad = \left(\gamma P_0 (d+1) ( 1 -
+  u_0^2 d) + A n_0^2 d \right) u_2 \\
+  &\qquad = \text{RHS}
+\end{align*}
+With the right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and
+$P_1$.
+However, inserting our solution for $u_0$ causes the left-hand side to
+vanish, giving us our desired compatibility condition on $n_1$.
+Thus, we have the compatibility equation
+\[
+  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
+    \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
+\]
+with
+\end{multicols}
+\begin{gather*}
+  \mathcal{A} = \frac{u_0 \gamma^2 P_0 (d+1)}{n_0 (1+u_0)^2}
+    \qty(d u_0 \qty[u_0^2-2]+u_0 \qty(1+u_0)^2) \\
+  \begin{aligned}
+  \mathcal{B} &= \frac{u_0 \gamma}{(1+u_0)^3 n_0^2}
+    \Big(A (1+u_0) n_0^2 \qty[d^2 u_0^2+ d\qty{u_0
+    (1-3u_0^2)+(1-2u_0^2)} -(1+u_0)^2] \\
+  &\qquad - \gamma u_0 P_0 (d+1) \qty[d^2 u_0^3 - d u_0
+    \qty{3 (1+u_0)^2 +u_0 (u_0 (1+3 u_0)-2)} + 3 u_0 (1+u_0)^3] \Big)
+  \end{aligned}\\
+  \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \\
+  \mathcal{G} = -\frac{d \gamma (1+u_0)}{n_0} \qty(A^2 n_0^2
+    \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]).
+\end{gather*}
+\begin{multicols}{2}
+This is known as the KdV-Burgers (KdVB) equation.
+
+\section{Multiple Scales Expansion}
+\label{sec:dissipationless}
+Now, we wish to re-derive the previous solitonic solution in more
+generality.
+Here, we will assume there is no background current $u_0 = 0$.
+In order to tackle this problem, we will need to make use of the method
+of multiple scales.
+
 Ordinary perturbation theory attempts to construct progressively better
 approximations of a function by expanding it in a sum of smaller and
 smaller terms.
@@ -693,6 +814,8 @@ interested in the more general scenario where solutions dissipate energy
 (and thus are \emph{not} exactly periodic).
 Therefore, we will instead turn to the method of multiple scales.
 
+First, unlike the previous section, we will nondimensionalize the
+timescale so that $\partial_t = \partial_x$.
 Now, if we introduce a series of timescales $t_0 = t$, $t_1 = \epsilon
 t$, $t_2 = \epsilon^2 t$, \ldots each presumed independent, the chain
 rule gives
@@ -701,7 +824,12 @@ rule gives
   \ldots
 \]
 Further, we now assume that each variable is a function of all time
-scales: $n = n(x,t_0,t_1,t_2,\ldots)$.
+scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
+\footnote{
+  Thus, in the language of multiple scales, we see that our prior
+  derivation assumed the variables were independent of $t_0$ and only
+  depended on $t_1$.
+}
 
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
