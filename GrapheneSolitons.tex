@@ -513,18 +513,22 @@ Note that this means the coefficient $A \coloneqq 4\pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)$ is then nondimensionalized as $A = A'
 \epsilon^{-5/4} \hbar l_{ee} v_F$.
 
-For the dissipative ``intrinsic'' conductivity, we will write
-$\sigma/e^2 = \epsilon^{1/2} \sigma' \hbar^{-1}$.
-This is justified as, in the hydrodynamic regime, we
-have~\autocite{fritz2008quantum}
+The dissipative ``intrinsic'' conductivity $\sigma_Q' = \sigma_Q
+\hbar/e^2$ represents another non-dimensional parameter in our problem.
+In the hydrodynamic regime, we have~\autocite{fritz2008quantum}
 \[
   \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
   \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
 \]
-We see that for $T \approx \text{\SI{50}{\kelvin}}$, we have $\sigma
-\hbar/e^2 = 0.21$; for $\epsilon~0.1$, we see $\sigma \hbar/e^2 \approx
-\sqrt{\epsilon}$.
+We see that for $T \approx \text{\SI{50}{\kelvin}}$, we have $\sigma_Q'
+= 0.21$.
+Therefore, $\sigma_Q'$ is now a second small parameter (after
+$\epsilon$).
+To make progress with our perturbation expansion we need to fix the
+magnitude of $\sigma_Q'$ relative to $\epsilon$.
+Since we will later choose $\epsilon = 0.01$, we see that $\sigma_Q'
+\approx \sqrt{\epsilon}$.
 According to \textcite{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
 $\zeta \approx 0$, so we write $\eta = \epsilon^{1/2} \eta' \hbar
 l_{ee}^{-d}$ and $\zeta = \zeta' \epsilon^{3/2} \hbar l_{ee}^{-d}$.
