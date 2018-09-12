@@ -1485,8 +1485,7 @@ Nevertheless, we will carry through this analysis for completeness.
 In order to determine if this amount of current will cause excessive
 joule heating of the sample, we need the resistance of the material.
 Assuming the conductivity is dominated by the intrinsic conductivity
-$\sigma_Q$, we have (see full write-up) $\sigma_Q \hbar/e^2 \approx
-0.2$.
+$\sigma_Q$, we have $\sigma_Q \hbar/e^2 \approx 0.2$.
 Thus, we find $\sigma_Q \approx
 \SI{0.2}{\elementarycharge\squared\per\planckbar} =
 \SI{0.5e-4}{\coulomb\squared\per\joule\per\second} =
@@ -1495,16 +1494,12 @@ Thus, we find $\sigma_Q \approx
   Notice that, in $d=2$, conductivity $1/\rho$ has the same units as
   conductance $1/R$.
 }
-\textbf{
-Note: This appears to be a factor of 10 too large.
-\Textcite{crossno2016observation} measured $\sigma =
-\SI{0.5e-3}{\per\ohm}$.
-It is unclear why this is the case.
-}
+This matches with the value measured by
+\textcite{crossno2016observation}.
 Using this for $\sigma_Q$, we find the resistivity is $\rho = 1/\sigma
 =
-\SI{2e3}{\ohm}$.
-This gives a joule heating of $P = I^2 R= \SI{5.1e-15}{\watt}$.
+\SI{2e4}{\ohm}$.
+This gives a joule heating of $P = I^2 R= \SI{5.1e-14}{\watt}$.
 
 Finally, to determine the temperature increment, we need the
 heat capacity of graphene.
@@ -1524,12 +1519,12 @@ or $N = \SI{1.7e-15}{\mole}$.
 Thus, the extensive heat capacity is $C = c N =
 \SI{1.4e-15}{\joule\per\kelvin}$.
 Thus, the rate of temperature change is $P/C =
-\SI{3.6}{\kelvin\per\second}$.
+\SI{36}{\kelvin\per\second}$.
 
 \subsubsection{Time Duration}
 If we wish to restrict heating to $\delta T = \SI{10}{\kelvin}$ (so that
 we stay in the same parameter neighborhood), we see that the experiment
-cannot run for more than \SI{2.5}{\second}.
+cannot run for more than \SI{0.25}{\second}.
 To determine whether this is long enough to measure a viscosity-based
 decay, we should determine the decay rate.
 
