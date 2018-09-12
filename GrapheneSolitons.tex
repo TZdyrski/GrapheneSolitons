@@ -1526,24 +1526,18 @@ cannot run for more than \SI{2.5}{\second}.
 To determine whether this is long enough to measure a viscosity-based
 decay, we should determine the decay rate.
 
-As show in \cref{sec:dissipation},
+As shown previously, the decay time goes like
 \[
-  n_1(t) \sim \frac{\epsilon}{1 + \frac{8}{45} t \epsilon \mathcal{G}
-    \frac{\abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}}
+  t_{\text{decay}} \sim \frac{1}{\epsilon \mathcal{G}} t_{\text{char}}
 \]
-with $\mathcal{G} \ll 1$
-Thus, the signal will decay by half after a period of
+Since the characteristic time $t_{\text{char}}$ goes like
+$t_{\text{char}} \sim l_{ee}/v_F \epsilon^2$, we have
 \[
-  T_{1/2} = \frac{45}{8} \frac{\mathcal{A}\mathcal{C}}{\epsilon
-    \mathcal{G} \abs{\mathcal{B}}}
+  t_{\text{decay}} \sim \frac{l_{ee}}{\epsilon^3 v_F \mathcal{G}}
 \]
-Plugging in the values chosen previously and $\epsilon = 0.1$, we find
-$T_{1/2} = 220$.
-Re-dimensionalizing, this is $T_{1/2} = 220 l_{ee}/v_F =
-\SI{22}{\pico\second}$; equivalently, we must sample at a rate of at
-least $f = 1/T_{1/2} = \SI{45}{\giga\hertz}$.
-\textbf{This is very fast; it is unclear if current measurement
-techniques are capable of this.}
+Assuming $\mathcal{G} \sim \sqrt{\epsilon}$ (so it can approximately be
+kept at this order in the expansion), we find $t_{\text{decay}} \approx
+\SI{1}{\micro\second}$.
 
 \subsubsection{Signal Magnitude}
 Now, we need to estimate the magnitude of the signal.
