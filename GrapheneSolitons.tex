@@ -1351,6 +1351,7 @@ Here, we introduced the variable $r_0 = x - v_0 t_0$.
 This is again the KdV-Burgers equation.
 
 \section{Values of Parameters}
+\subsection{Without Current}
 While non-dimensionalizing, we chose normalization constants such that
 all variables entering the equation were roughly order unity.
 It is useful to check this using some experimentally accessible
@@ -1435,6 +1436,103 @@ Using the above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
 23.1$, $\mathcal{C} = 12.4$, and $\mathcal{G} = -8.05$.
 Importantly, we see that they are all roughly the same order,
 implying dispersion, dissipation, and nonlinearity are equally important.
+
+\subsection{With Current}
+Now, considering the case of a uniform background current $u_0 \neq 0$,
+, we will check whether the required parameters are experimentally
+feasible.
+First, we wish for a rather large $u_0$ to counteract the propagation of
+the soliton.
+Taking $u_0 = v_F = c/300 = \SI{e6}{\meter\per\second}$ and $n_0 =
+\SI{e10}{\per\meter\squared}$, we find a surface current density of $J_0 =
+-e n_0 u_0 = \SI{e16}{\elementarycharge\per\meter\per\second}$.
+Assuming a sample width of $w = \SI{1}{\micro\meter}$, this corresponds
+to a current of $I_0 = \SI{e10}{\elementarycharge\per\second} =
+\SI{1.6}{\nano\ampere}$.
+
+This should be feasible: a recent experiment by
+\textcite{tetienne2017quantum} has put currents of the order
+\SI{1}{\milli\ampere} through graphene samples.
+Nevertheless, we will carry through this analysis for completeness.
+
+In order to determine if this amount of current will cause excessive
+joule heating of the sample, we need the resistance of the material.
+Assuming the conductivity is dominated by the intrinsic conductivity
+$\sigma_Q$, we have (see full write-up) $\sigma_Q \hbar/e^2 \approx
+0.2$.
+Thus, we find $\sigma_Q \approx
+\SI{0.2}{\elementarycharge\squared\per\planckbar} =
+\SI{0.5e-4}{\coulomb\squared\per\joule\per\second} =
+\SI{0.5e-4}{\per\ohm}$.%
+\footnote{
+  Notice that, in $d=2$, conductivity $1/\rho$ has the same units as
+  conductance $1/R$.
+}
+\textbf{
+Note: This appears to be a factor of 10 too large.
+\Textcite{crossno2016observation} measured $\sigma =
+\SI{0.5e-3}{\per\ohm}$.
+It is unclear why this is the case.
+}
+Using this for $\sigma_Q$, we find the resistivity is $\rho = 1/\sigma
+=
+\SI{2e3}{\ohm}$.
+This gives a joule heating of $P = I^2 R= \SI{5.1e-15}{\watt}$.
+
+Finally, to determine the temperature increment, we need the
+heat capacity of graphene.
+Assuming the acoustic phonons are excited before the optical ones, we
+have $E = k_B T N_A N$ with $N$ the number of atoms in moles and $N_A =
+\SI{6.022e23}{\per\mole}$ Avogadro's constant.
+Thus, we find find the molar heat capacity to be $c = k_B N_A=
+\SI{8.3}{\joule\per\mole\per\kelvin}$.
+
+\textbf{However, this analysis is only valid away from the Dirac point.}
+Instead, when near the Dirac point (\ie the density of states is small)
+\textcite{pop2012thermal} calculated $c \approx 0.1 k_B N_A =
+\SI{8.3e-1}{\joule\per\mole\per\kelvin}$; we will use this value.
+For a $w = \SI{1}{\micro\meter}$ by $l = \SI{10}{\micro\meter}$ sample,
+with atomic bond lengths of \SI{1}{\angstrom}, we have \num{e9} atoms,
+or $N = \SI{1.7e-15}{\mole}$.
+Thus, the extensive heat capacity is $C = c N =
+\SI{1.4e-15}{\joule\per\kelvin}$.
+Thus, the rate of temperature change is $P/C =
+\SI{3.6}{\kelvin\per\second}$.
+
+\subsubsection{Time Duration}
+If we wish to restrict heating to $\delta T = \SI{10}{\kelvin}$ (so that
+we stay in the same parameter neighborhood), we see that the experiment
+cannot run for more than \SI{2.5}{\second}.
+To determine whether this is long enough to measure a viscosity-based
+decay, we should determine the decay rate.
+
+As show in \cref{sec:dissipation},
+\[
+  n_1(t) \sim \frac{\epsilon}{1 + \frac{8}{45} t \epsilon \mathcal{G}
+    \frac{\abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}}
+\]
+with $\mathcal{G} \ll 1$
+Thus, the signal will decay by half after a period of
+\[
+  T_{1/2} = \frac{45}{8} \frac{\mathcal{A}\mathcal{C}}{\epsilon
+    \mathcal{G} \abs{\mathcal{B}}}
+\]
+Plugging in the values chosen previously and $\epsilon = 0.1$, we find
+$T_{1/2} = 220$.
+Re-dimensionalizing, this is $T_{1/2} = 220 l_{ee}/v_F =
+\SI{22}{\pico\second}$; equivalently, we must sample at a rate of at
+least $f = 1/T_{1/2} = \SI{45}{\giga\hertz}$.
+\textbf{This is very fast; it is unclear if current measurement
+techniques are capable of this.}
+
+\subsubsection{Signal Magnitude}
+Now, we need to estimate the magnitude of the signal.
+The background chemical potential is $\mu_0 = \epsilon^{3/4} \hbar v_F
+l_{ee}^{-1} \mu_0' = \SI{4e-23}{\joule}$.
+Then, the background voltage is $V_0 = \mu_0/e = \SI{0.2}{\milli\volt}$.
+Likewise, the signal voltage would be a factor of $\epsilon \sim 0.3$
+smaller, or $\SI{60}{\micro\volt}$.
+This appears to be a reasonable signal.
 
 \section{Experimental Suggestion}
 The time-evolution of these solitons represents a possible means to
