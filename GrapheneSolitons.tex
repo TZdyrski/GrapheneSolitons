@@ -1436,6 +1436,85 @@ Using the above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
 Importantly, we see that they are all roughly the same order,
 implying dispersion, dissipation, and nonlinearity are equally important.
 
+\section{Experimental Suggestion}
+The time-evolution of these solitons represents a possible means to
+measure the viscosity of electrons in the Dirac-regime of graphene.
+Here, we present one methods to accomplish this.
+
+An initial disturbance needs to be generated in the graphene; for
+instance, this can be accomplished via a short voltage spike produced by
+a thin contact placed laterally atop the sample.
+As is well known, the KdV equation causes a localized profile to split
+into a series of left- and right-moving solitons sorted by height (with
+larger amplitude solitons moving faster).
+After the disturbance is allowed to propagate a sufficient distance, the
+individual solitons should have separated enough to be separately
+distinguished.
+
+Given that the solitons represent a localized change in the charge
+density, it should be possible to detect them with a voltmeter; a
+voltage time-series could then reconstruct the soliton profile.
+
+Given that we have derived a decaying soliton solution to the
+KdV-Burgers equation, the question of \emph{what} to measurement
+remains.
+The dissipative terms cause two measurable effects: a change in the
+propagation speed and a decay of the soliton's height.
+It may be possible to measure velocity accurately enough to determine
+the shear viscosity $\eta$.
+In particular, if the particular values chosen ensure the change is
+velocity is large, this might be viable.
+
+However, this method will be somewhat complicated by the fact that the
+velocity is time dependent: $\delta v \sim 1/\sqrt{\mathcal{G} t}$.
+Additionally, if the experimental parameters are such that $\delta v$ is
+small, the change in propagation velocity may not be noticeable before
+the soliton reaches the edge of the sample.
+
+An alternative method is to measure the height as a function of time;
+determining the decay rate will also fix $\eta$.
+However measuring the soliton height while it's propagating at
+approximately the sound speed $v_F/\sqrt{2}$ could prove challenging.
+
+A way to mitigate this is to impose a counter-current $u_0$ in the
+opposite direction of propagation and equal to the propagation speed;
+that is, choose $u_0 = -v_0$.
+This way, the sum of soliton propagation and background flow will cause
+the soliton to be nearly stationary.
+The use of a counter-current could even make the timing measurement
+easier to perform.
+
+By removing the $t_0$ dependence, we ensured the propagation velocity
+$v_1$ was order $\order{\epsilon} v_F$.
+This means we've slowed the soliton, making measurement easier.
+We can still do better; suppose we have a travelling solution $n(x- v_1
+t, \tau)$ (where we allowed an additional time-dependence $\tau$ to account for
+decaying).
+Then, it must satisfy the KdV-Burgers equation
+\[
+  \mathcal{A} (-v_1 \partial_x + \partial_{\tau}) n + \mathcal{B} n
+  \partial n + \mathcal{C} \partial_x^3 n = \mathcal{G} \partial_x^2 n.
+\]
+However, a non-travelling solution $n'(x,\tau) + v_1$ with a constant
+offset also satisfies the KdV-Burgers equation.
+Therefore, we can \emph{additionally} remove the slower propagation
+velocity.
+Thus, to the accuracy of our expansion ($\order{\epsilon^2}$), the
+soliton is \emph{stationary}.
+This would make measurements much easier.
+
+Physically, this constant offset $v_1$ of $n_1$ corresponds to a
+constant $u_1$ background current (recall $u_1 \propto - n_1$).
+So, just like our large background current $u_0$ that cancelled the
+$\order{1}$ propagation speed, we have a small background current $u_1$
+to cancel the $\order{\epsilon}$ propagation speed.
+
+One small detail is that, as shown above, $v_1$ decays over time if
+dissipation is included ($\mathcal{G} \neq 0$).
+Thus, in order for the soliton to remain strictly stationary, the
+constant offset $v_1$ would have to be varied as $t^{-1/2}$ to
+compensate.
+
 \section{Analysis}
 It was shown by \textcite{stokes1880theory} in the 1880s that the
 dispersion of deep-water ocean waves becomes amplitude-dependent at
