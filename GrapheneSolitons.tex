@@ -614,6 +614,28 @@ above, corrections are suppressed by factors of $T/T_{\Lambda} \sim
 \order{\epsilon^2}$.
 Thus, these corrections won't affect our calculations either.
 
+\subsection{Relativistic Corrections}
+When we are considering a constant, uniform background charge density
+$n_0$ with no background flow $u_0 = 0$, dominant balance of charge
+conservation equation $\partial_t (\gamma n) + n_0 \partial_x (\gamma u)
+= 0$ requires that $\order{n} = \order{u}$---this motivated our
+nondimensionaliztion $\order{n} = \order{u}$.
+However, this imposes a strong constraint on permitted solutions: often,
+relativistic corrections can be safely neglected because they are second
+order effects ($\gamma \sim 1 - \beta^2$).
+However, by retaining the full nonlinear equations,
+\textcite{akbari2013universal} explicitly retains higher-order terms in
+$n$.
+Therefore, we cannot \apriori justify neglecting relativistic effects.
+Indeed, \citeauthor{akbari2013universal} provides numerical results of
+solitons with amplitudes of $\num{0.8} n_0$.
+This is nearly an order-one quantity, so if $\order{u} = \order{n}$,
+relativistic effects could become relevant.
+This is particularly important to address in the Dirac regime; fluid
+velocities in Fermi liquids are generally orders of magnitude smaller
+than the Fermi velocity, but this need not be the case in Dirac
+fluids~\autocite{lucas2018hydrodynamics}.
+
 \subsubsection{Electrodynamic Effects}
 \label{sec:electrodynamic_effects}
 We can certainly neglect electrodynamic effects---$\partial_t \vec{A}$
@@ -1219,28 +1241,6 @@ Sub-leading Order:
 For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
-
-It is worth discussing the importance of the relativistic corrections we
-have included here.
-As mentioned previously, dominant balance requires that $\order{n}^{2/3} =
-\order{u}$.
-This imposes a strong constraint on permitted solutions: often,
-relativistic corrections can be safely neglected because they are second
-order effects ($\gamma \sim 1 - \beta^2$).
-However, by retaining the full nonlinear equations,
-\textcite{akbari2013universal} explicitly retains higher-order terms in
-$n$.
-Therefore, we cannot \apriori justify neglecting relativistic effects.
-Indeed, \citeauthor{akbari2013universal} provides numerical results of
-solitons with amplitudes of $\num{0.8} n_0$.
-This is nearly an order-one quantity, so if $\order{u} = \order{n}^{3/2}$,
-relativistic effects could become relevant.
-This is particularly important to address in the Dirac regime; fluid
-velocities in Fermi liquids are generally orders of magnitude smaller
-than the Fermi velocity, but this need not be the case in Dirac
-fluids~\autocite{lucas2018hydrodynamics}.
-It is for this reason that such care was taken in balancing the size of
-terms in this derivation.
 
 \subsection{Leading Order Equations}
 The leading order charge- and energy-conservation equations can be used
