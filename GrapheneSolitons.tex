@@ -1047,6 +1047,48 @@ Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
 \footnote{
   And on time intervals of length $l_{ee}/v_F/\epsilon$.
 }
+In order to make sense of this, we can integrate the KdV-Burgers
+equation.
+Replacing $n_1$ with $u_1 = n_1 n_0/v_0$ in the KdVB equation
+\cref{eq:dissipation}, we get (with new coefficients denoted by primes)
+\[
+  \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_r u_1 +
+  \mathcal{B}' u_1 \partial_r u_1 = \mathcal{G}' \partial^2_r u_1.
+\]
+Multiplying this equation by $u_1$ gives
+\begin{align*}
+  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
+    \partial_r \qty(u_1 \partial^2_r u_1) - \frac{1}{2} \mathcal{C}'
+    \partial_r \qty(\partial_r u_1)^2 + \frac{1}{3} \mathcal{B}'
+    \partial_r u_1^3 = \\
+  &\qquad \mathcal{G}' \partial_r \qty(u_1 \partial_r u_1) -
+    \mathcal{G}' \qty(\partial_r u_1)^2.
+\end{align*}
+If we integrate once over all of $r$-space and imposing boundary
+conditions $u_1 = \partial_r u_1 = 0$ at $r = \pm \infty$, we find
+\[
+  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{r} u_1^2 = -
+  \mathcal{G}' \int \dd{r} \qty(\partial_r u_1)^2
+\]
+The left-hand side represents the time rate-of-change of the kinetic
+energy, while the right hand side is negative semi-definite.
+Hence, we see that---as expected---the viscosity causes the kinetic
+energy to decrease.
+
+One might ask to where this energy is dissipated.
+We expect this to cause viscous heating, thereby increasing $T$ and the
+internal energy $\energy(\mu, T)$.
+Initially, this seems at odds with our finding that the energy is
+locally conserved; that is, the viscous terms $\eta$, $\zeta$, nor
+$\sigma_Q$ appear in the equation governing $\energy_2$.
+However, this can be reconciled by recognizing that the kinetic energy
+density $\energy_0 u_1^2 \sim \order{\energy_0 \epsilon^2}$, so this
+would only affect the third-order internal energy $\energy_2 \sim
+\order{\energy_0 \epsilon^2}$.
+Furthermore, this kinetic energy only changes on a slow timescale $t_1$,
+so it would only appear in an equation for $\partial_{t_1} \energy_2$.
+Thus, dissipation will affect the internal energy, but only at a higher
+order than what we consider.
 
 In order to investigate this further, it is helpful to also analyze the
 entropy current $s^{\mu}$.
