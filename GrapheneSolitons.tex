@@ -1651,6 +1651,7 @@ determining the decay rate will also fix $\eta$.
 However measuring the soliton height while it's propagating at
 approximately the sound speed $v_F/\sqrt{2}$ could prove challenging.
 
+\subsection{Counter-Current}
 A way to mitigate this is to impose a counter-current $u_0$ in the
 opposite direction of propagation and equal to the propagation speed;
 that is, choose $u_0 = -v_0$.
@@ -1689,6 +1690,42 @@ dissipation is included ($\mathcal{G} \neq 0$).
 Thus, in order for the soliton to remain strictly stationary, the
 constant offset $v_1$ would have to be varied as $t^{-1/2}$ to
 compensate.
+
+One possible barrier to implementation of this method is the boundary
+condition of graphene.
+So far, we have neglected boundary effects by assuming one-dimensional
+propagation; depending on graphene's boundary conditions, this might not
+be justified.
+Graphene most likely satisfies one of two possible boundary
+conditions~\autocite{wagner2015boundary}: either a no-slip boundary
+($\vec{u} = 0$) or free-boundary ($\vec{u} \vdot \hat{n} = 0$,
+\ie no normal velocity).
+If the actual boundary is no-slip, our assumptions here are violated;
+however, a free-boundary (equivalent to a no-stress boundary) permits
+our one-dimensional soliton solution.
+There is some experimental evidence that no-stress boundaries are the
+correct type~\autocite{lucas2018hydrodynamics}.
+
+\subsection{No Background Current}
+If it turns out that graphene has no-slip boundary conditions, a
+different experimental method will be needed.
+For this setup, we will not use a background flow $u_0 = 0$.
+Then, the boundary conditions are mostly irrelevant, since the
+fluid velocity is now of order $\order{u_1} = \epsilon v_F$ and can
+therefore be made small.
+
+Following the method proposed by \textcite{coelho2017kelvin}, we
+recommend periodically producing a voltage pulse and measuring a set
+distance away.
+By averaging over many realizations, it should be possible to obtain a
+wave profile.
+This could be repeated at a few locations, thereby measuring the decay
+rate as a function of downstream position.
+
+This method will likely be experimentally more difficult given that it
+requires taking measurements at multiple locations sequentially.
+However, it has the benefit of being theoretically sound regardless of
+graphene's boundary conditions.
 
 \section{Analysis}
 It was shown by \textcite{stokes1880theory} in the 1880s that the
