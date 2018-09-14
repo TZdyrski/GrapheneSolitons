@@ -415,13 +415,13 @@ approximate this solution.
 \Textcite{svintsov2013hydrodynamic} made the approximation $k d_i \ll
 1$, which yields
 \begin{equation}
-  \phi = \frac{-4 \pi e d_1 d_2}{k\kappa(d_1 + d_2)} \left( 1 + d_1
-    d_2 \pdv[2]{x} \right) n + \order{k d_i}^4.
+  \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
+    d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4.
   \label{eq:electric_potential}
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
 $\phi$.
-Notice that this derivation required that $k d_i \ll 1$.
+Notice that this derivation required that $d_i \partial_x \ll 1$.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric field from a uniform charge gradient.
