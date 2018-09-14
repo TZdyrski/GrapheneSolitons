@@ -110,3 +110,21 @@
   \begin{multicols}{2}[{\printbibheading[title={#2}]}]
   \printbibliography[heading=none]
   \end{multicols}\endgroup}
+
+
+% Remove trailing period if newcommand followed by sentence period
+\catcode`@=11
+\def\checkperiod{\futurelet\next\check@period}
+\def\check@period{%
+  \if\noexpand\next.%
+    \text{\spacefactor\sfcode`.}
+    \expandafter\@gobble
+  \fi}
+\long\def\@gobble#1{}
+\def\@{\spacefactor\@m}
+\catcode`@=12
+
+\newcommand{\cc}{\text{c.c.}\checkperiod} % complex conjugate abbreviation
+
+% Define ddbar as a differential with a slash (like hbar)
+\newcommand\ddbar[2][]{{\def\diffd{\mathchar'26\mkern-12mu\text{d}}\dd[#1]{#2}}}
