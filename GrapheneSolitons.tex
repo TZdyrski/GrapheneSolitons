@@ -1527,7 +1527,137 @@ Both dissipative and nondissipative systems were considered.
 Attempting higher-order expansions could be fruitful as it might reveal
 amplitude dispersion similar to water-waves.
 
+\appendix
+
 \end{multicols}
+\section{Full Equations}
+Leading Order:
+\begin{align*}
+  &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} = 0,\\
+  &\gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} = 0,\\
+  &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
+    \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} = 0,
+  \end{align*}
+Sub-leading Order:
+\begin{align*}
+  &\pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
+    \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} = \\
+  &\qquad -\pdv{n_1}{t_1} - n_0 u_0 \gamma^2 \pdv{u_1}{t_1} - u_0 u_1
+    \gamma^2 \pdv{n_1}{t_0} - \gamma^2 \qty(\gamma^2(1+2u_0^2) n_0 u_1 +
+    u_0 n_1) \pdv{u_1}{t_0} \\
+  &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
+    u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x}, \\
+  &\gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} = \\
+  &\qquad -2(\energy_0 + P_0) u_0 \gamma^4 \pdv{u_1}{t_1} - \gamma^2
+    \pdv{\energy_1}{t_1} + (1-\gamma^2) \pdv{P_1}{t_1} -2 (\energy_0 +
+    P_0) \gamma^6(1+3u_0^2) u_1 \pdv{u_1}{t_0} -2 (\energy_1 +
+    P_1) \gamma^4 u_0 \pdv{u_1}{t_0} \\
+  &\qquad -2u_0 u_1 \gamma^4 \pdv{t_0}(\energy_1 + P_1) -2 (3+ u_0^2)
+    u_0 u_1 \gamma^6 (\energy_0 + P_0) \pdv{u_1}{x} - \gamma^4 (1+u_0^2)
+    (\energy_1 + P_1) \pdv{u_1}{x} - (1+u_0^2) u_1 \gamma^4 \pdv{x}
+    (\energy_1 + P_1) \\
+  &\qquad + \gamma^5 u_0 \qty[\zeta + 2 \eta \qty(1-\frac{1}{d})]
+    \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
+    \pdv[2]{u_1}{x}) \\
+  &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} ,\\
+  &\gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
+    \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
+    \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} = \\
+  &\qquad -(\energy_0 + P_0) \gamma^3 \pdv{u_1}{t_1} - u_0 \gamma
+    \pdv{P_1}{t_1} - \gamma^3 \qty(2 u_0 u_1 \gamma^2 (\energy_0 + P_0)
+    + (\energy_1 + P_1))\pdv{u_1}{t_0} - u_1 \gamma \pdv{P_1}{t_0} \\
+  &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
+    (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
+    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
+  &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
+\end{align*}
+
+Using $\energy = P d$ and combining equations like
+\[
+  A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) -
+    \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
+\]
+gives
+\[
+  \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} + \qty( A d n_0^2
+    u_0 - 2 \gamma (d+1) P_0 u_0 (d-1)) \pdv{u_1}{t_0}{x} +
+    \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
+    \pdv[2]{u_1}{x} = 0.
+\]
+This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
+t_0)$
+with $v_0$ given by
+\[
+  v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
+    (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
+    \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
+    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
+\]
+We will take the $(+)$ sign; the other can be recovered by taking $u_0
+\to -u_0$ and $v_0 \to -v_0$.
+Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
+\pm v_0 t_0, t_1)$ for a definite choice of $\pm$; here, we choose $(+)$
+as well---the other propagation direction can be recovered by taking
+$v_0 \to -v_0$.
+
+For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to find
+\[
+  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
+    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
+\]
+
+In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
+are given by
+\begin{gather*}
+  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) \\
+  u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
+    + v_0 t_0, t_1) + F_1(t_1) \\
+  P_1(x,t_0,t_1) = \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
+    - \frac{A n_0}{\gamma (1+u_0 v_0)} ) n_1(x+ v_0 t_0,t_1) +
+    F_2(t_1)
+\end{gather*}
+Here, we have two arbitrary functions $F_1(t_1)$ and $F_2(t_2)$; by
+imposing boundary conditions $u_1 = P_1 = 0$ at $x = \pm \infty$, we set
+them to zero.
+
+Now, combining the second order equations according to
+\[
+  A d n_0 \gamma (1) + (1 + u_0 v_0 ) (2) - \gamma \qty((u_0 + v_0)d +
+    u_0 (1 + u_0 v_0)) (3)
+\]
+and re-writing in terms of $n_1$, we find
+\[
+  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
+    \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
+\]
+with
+\begin{gather*}
+  \mathcal{A} = \frac{(u_0+v_0) \gamma^2 P_0 (d+1)}{n_0 (1+u_0 v_0)^2}
+    \qty(d \qty(u_0+v_0) \qty[u_0 \qty(u_0-v_0)-2]+u_0 \qty(1+u_0
+    v_0)^2) \\
+  \begin{aligned}
+  \mathcal{B} &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
+    \Big(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
+    (1-3u_0^2)+(1+v_0^2) (1-2u_0^2)} -(1+u_0 v_0)^2] \\
+  &\qquad - \gamma(u_0+v_0) P_0 (d+1) \qty[d^2 (u_0+v_0)^3 - d (u_0+v_0)
+    \qty{3 (1+u_0 v_0)^2 +(u_0+v_0) (u_0 (1+3 u_0
+    v_0)-2 v_0)} + 3 u_0 (1+u_0 v_0)^3] \Big)
+  \end{aligned}\\
+  \mathcal{C} = A d d_1 d_2 \gamma n_0 (u_0+v_0) \\
+  \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
+    \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
+\end{gather*}
 
 \twocolprintbibliography{References}
 
