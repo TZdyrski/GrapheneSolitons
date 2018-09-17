@@ -735,10 +735,11 @@ $P_1$.
 However, inserting our solution for $u_0$ causes the left-hand side to
 vanish, giving us our desired compatibility condition on $n_1$.
 Thus, we have the compatibility equation
-\[
+\begin{equation}
   0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
     \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
-\]
+    \label{eq:KdVB}
+\end{equation}
 with
 \end{multicols}
 \begin{gather*}
@@ -757,6 +758,357 @@ with
 \end{gather*}
 \begin{multicols}{2}
 This is known as the KdV-Burgers (KdVB) equation.
+
+\section{Ideal Fluid}
+\label{sec:strained}
+Before tackling the full KdVB equation, it is beneficial to consider the
+simpler inviscid problem with $\sigma_Q = 0$.
+In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
+reduces to the KdV equation.
+The KdV equation has solutions of the form
+\[
+  f(r) = c_1 \sgn{\mathcal{B}} \sech[2]( \sqrt{\frac{c_1
+    \abs{\mathcal{B}}}{12 \mathcal{C}}} \left(r - \frac{c_1
+    \mathcal{B}}{3 \mathcal{A}} t_1\right)).
+\]
+for arbitrary, order-$1$ constant $c_1$.
+Note that we require $\mathcal{A} \mathcal{C} > 0$ to have bounded
+solutions.
+
+Making this substitution, we find
+\begin{equation}
+  n = n_0 + \epsilon' \sgn{\mathcal{B}} \sech[2](\frac{x-vt}{W}),
+  \label{eq:ideal_solution}
+\end{equation}
+with $\epsilon' \coloneqq c_1 \epsilon$,
+\[
+  v = v_F \left(v_0 + \epsilon' \frac{W^2 A n_0^2 d_1 d_2}{2 v_0 P_0
+    (d+1)}\right),
+\]
+\[
+  v_0 = \sqrt{\frac{1}{d} \left(1 + \frac{d}{d+1} \frac{4 \pi n_0 e^2 d_1
+    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
+\]
+and
+\[
+  W = \sqrt{\frac{6 A d^2 (d+1) P_0 d_1 d_2 n_0^3 }
+    {\epsilon' \abs{\mathcal{B}}}
+  }
+\]
+\[
+  \mathcal{B} = -A^2 n_0^4 d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5)
+    (d+1) + P_0^2(d+1)(d^2-1)
+\]
+Here, $\epsilon'$ is still a free dynamical parameter.
+
+\subsection{Bright or Dark?}
+\Textcite{akbari2013universal} showed that for (ungated) graphene, only
+dark  solitons are permitted.
+However, our solution---for gated graphene---appears to permit both types
+of solitons; that is, $n_1$ can be either positive (bright) or negative
+(dark).
+Using $d=2$, we see the condition for a bright soliton is $\mathcal{B} >
+0$, or
+\begin{equation}
+  9 P_0^2 + 6 A P_0 n_0^2 > 2 A^2 n_0^4
+  \label{eq:blowup}
+\end{equation}
+otherwise, it will be dark.
+Given that both $A$ and $P_0$ are tunable parameters, this can be chosen
+to have either sign.
+
+\subsection{Blow-up?}
+The width $W$ of our soliton solution \cref{eq:ideal_solution} appears to blow
+up if $\mathcal{B} = 0$, or
+\[
+  9 P_0^2 + 3 A P_0 n_0^2 = 4 A^2 n_0^4.
+\]
+It is worthwhile to consider for a moment what this means physically.
+Notice that the shape of the soliton is fixed by the parameters of the problem.
+That is, we must always have
+\[
+  W^2 H = \frac{12 \mathcal{C}}{\mathcal{B}}
+\]
+with $H$ the height of the soliton.
+If an initial disturbance does not have this profile, it will rapidly
+break apart into a sum of solitons satisfying this property.
+This can be seen in \cref{fig:solitons}; there, the width/height was
+$1/2$ the required ratio.
+Therefore, it split into a main soliton and a smaller, trailing soliton.
+In shallow water theory, solitons are also present and satisfy this same
+behavior.
+
+Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
+Since $ H W^2 \propto 1/\mathcal{B}$, the soliton must grow to
+compensate.
+
+Now, we see why $9 P_0^2 + 6 A P_0 n_0^2 = 2 A^2 n_0^4$ causes a
+singularity.
+When this is satisfied, $\mathcal{B} \to 0$, the nonlinearity
+disappears and the amplitude would have to grow infinitely
+large to compensate.
+Of course, once $\mathcal{B}$ become too small, the ordering of our
+terms breaks down and the solution is no longer valid.
+
+Thus, it appears that we add an additional constraint to our choice of
+$An_0^2$ and $P_0$.
+Namely, we require
+\[
+  9 P_0^2 + 3 A P_0 n_0^2 - 4 A^2 n_0^4 \sim \order{1}.
+\]
+
+\end{multicols}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{multisoliton}
+  \caption{Two solitons generated from an initial disturbance with
+    width/height half the requisite ratio.}
+  \label{fig:solitons}
+\end{figure}
+\hrule
+\begin{multicols}{2}
+
+\section{Dissipation}
+\label{sec:dissipation}
+Now, we return to the full KdVB equation \cref{eq:KdVB}.
+As a nonlinear PDE, this equation has a number of solutions.
+An exact, travelling wave solution is known.
+According to~\textcite{feng2003exact}, two exact solutions are
+is
+\[
+  f(r,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
+  \left( \sech^2{\Phi} - 2 \tanh{\Phi} \pm 2 \right)
+\]
+with
+\[
+  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}r \mp \frac{3
+  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}}t_1.
+\]
+In fact, this is the same solution we would have found if we had
+attempted the strained-coordinate method (since it is in fact exactly
+periodic).
+It is a steady solitary wave since the dissipation (from the dissipative
+$\mathcal{G}$) term is balanced by the influx of energy from the left in
+this co-moving $r$-frame.
+However, we are not particularly interested in this solution; as
+shown in \cref{fig:bore}, this is a bore-like solution that extends
+infinitely far to the left.
+We are instead interested in localized soliton solutions.
+
+It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
+0$ has an analytic, soliton-like solution.
+However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
+then an approximate solution is given by but with time-dependent $c_1$,
+as described in~\textcite{kivshar1989dynamics}.%
+\footnote{
+Since we've already collected terms order-by-order, in
+  $\epsilon$, the smallest $\mathcal{G}$ can be is order
+  $\epsilon^{1/2}$; if it were order $\epsilon$ smaller, it would drop
+  to the next order of equations.
+}
+Then, another short perturbation expansion for $n_1$ can be done in
+$\delta \coloneqq \mathcal{G}/\mathcal{A}$.
+First, we transform to a co-moving coordinate system with new variables
+\[
+  \xi = x- \frac{\mathcal{B}}{3\mathcal{A}} \int^t c_1(t') \dd{t'}
+  \qq{and} \tau = \delta t.
+\]
+Then, to leading order, the equation
+\[
+  \mathcal{L}_0 n_1^{(0)} = - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
+  n_1^{(0)} + \frac{\mathcal{B}}{2} \partial_{\xi} \qty( n_1^{(0)} )^2 +
+  \mathcal{C} \partial_{\xi}^3 n_1^{(0)} = 0
+\]
+gives $n_1^{(0)}$ as just the dissipationless $\sech^2$ soliton we already
+derived.
+Here, we've derived a linear operator $\mathcal{L}_0$ which will be used
+shortly.
+
+At next order in $\delta$, we must allow the constant $c_1$ to become
+time-dependent on a slow time-scale $c_1 = c_1(\delta t)$.
+Then, our equation is
+\begin{align*}
+  \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
+  n_1^{(1)} + \mathcal{B} \partial_{\xi} \qty(n_1^{(0)} n_1^{(1)} ) +
+  \mathcal{C} \partial_{\xi}^3 n_1^{(1)} \\
+  & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{G}
+  \partial_{\xi}^2 \partial_{\tau}n_1^{(0)},
+\end{align*}
+again, defining a new linear operator $\mathcal{L_1}$.
+Then, it can be checked that $\mathcal{L}_1$ and $-\mathcal{L}_0$ are
+adjoints:
+\[
+  \int \dd{\xi} \qty(n_1^{(1)} (-\mathcal{L}_0) n_1^{(0)} - n_1^{(0)}
+  \mathcal{L}_1 n_1^{(1)} ) = 0
+\]
+Then, substituting in the right-hand sides of these equations, we get a
+new compatibility condition:
+\[
+  \int \mathcal{A}n_1^{(0)}
+  \partial_{\tau}n_1^{(0)} - \mathcal{G}n_1^{(0)} \partial_{\xi}^2
+  \partial_{\tau}n_1^{(0)} \dd{\xi} = 0.
+\]
+Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
+$c_1(\tau)$:
+\[
+  \dot{c}_1 = -\frac{c_1^2 \abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}
+  \frac{4}{45}
+\]
+Note: it appears there is an error in my derivation: comparing my
+general solution to a specific solution with $\mathcal{A} = \mathcal{C}
+= 1$ and $\mathcal{B} = -6$ from \autocite{pop2012thermal}, it seems I
+am off by a factor of 2.
+Then, solving this equation (with the correct factor of 2) finally gives
+\[
+  c_1(t) = \frac{\epsilon}{1 + \frac{8}{45} t \epsilon \mathcal{G}
+    \frac{\abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}}
+\]
+where we took $c_1(0) = \epsilon$, the original non-linearity parameter.
+
+Additionally, we can solve the KdV-Burgers equation for arbitrary
+$\mathcal{G}$ numerically; this shows similar behavior to the analytic
+approximation~\cref{fig:soliton,fig:soliton3d}.
+That is, the soliton slowly decays as it progresses.
+
+\end{multicols}
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[scale=0.5]
+    \draw [blue,thin,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
+  \end{tikzpicture}
+  \caption{Bore-like exact solution to KdV-Burgers.}
+  \label{fig:bore}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{soliton}
+  \caption{Soliton-like solution to KdV-Burgers. Values used were
+    $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=4$.}
+  \label{fig:soliton}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{dispersion3d}
+  \caption{Soliton-like solution to KdV-Burgers. Values used were
+    $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=4$.}
+  \label{fig:soliton3d}
+\end{figure}
+  \hrule
+\begin{multicols}{2}
+
+\subsection{Energy and Entropy}
+Previously, we derived the sub-leading-order energy-conservation
+equation:
+\begin{align*}
+  & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
+    -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
+  & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
+    \pdv{n_1}{x}.
+\end{align*}
+It is interesting to note that---to this order---there are no
+dissipative terms $\eta$, $\zeta$, or $\sigma_Q$ to do work.
+Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
+\order{\epsilon^2}$ is conserved to order-$\epsilon$.%
+\footnote{
+  And on time intervals of length $l_{ee}/v_F/\epsilon$.
+}
+
+In order to investigate this further, it is helpful to also analyze the
+entropy current $s^{\mu}$.
+According to \textcite{lucas2018hydrodynamics}, the local entropy
+current is given by
+\[
+  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
+    \order{\partial^2}.
+\]
+Making the same assumptions as we did in our original derivation
+($\partial \sim \epsilon$, \etc), we find
+\begin{align*}
+  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \\
+  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \\
+  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
+    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \\
+  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
+    s_0^0 \vec{u}_1.
+\end{align*}
+
+We are most interested in the $s_2$ term as that is where the
+dissipative terms should enter.
+However, there exist a large number of terms; a much better method is to
+directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
+\Textcite{lucas2018hydrodynamics} provides the following formula
+\begin{align*}
+  &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \partial_{\mu} u_{\nu}
+    \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
+    \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
+    \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
+  & \quad - \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] -
+    \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
+    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
+    \rho} u^{\rho} \right].
+\end{align*}
+
+Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
+\sigma_Q$, we see the highest-order terms are
+\begin{align*}
+  &\partial_{\mu} s^{\mu} =
+    -\frac{\eta}{T_0} \partial^{i} u_1^{j}
+    \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
+    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
+    & \quad + \sigma_Q A n_0 \partial^{i} n_1 \left(
+      \partial^{i} \mu_1 - \frac{\mu_0}{T_0} \partial^{i} T_1 \right)
+      + \order{\epsilon^7}
+\end{align*}
+Then, restricting to 1-dimensional motion and using our thermodynamic
+relations and first-order solutions, we find
+\[
+  \partial_{\mu} s^{\mu} =
+  - (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
+    - \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
+    + \order{\epsilon^7}
+\]
+Interestingly, we note that, when $d=2$, the second term vanishes and we
+are left with
+\[
+  \partial_{\mu} s^{\mu} = - (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
+    n_0^2} + \order{\epsilon^7}
+\]
+There is a sign error here somewhere, since $J^{\mu}$ and $T^{\mu \nu}$
+where derived by requiring $\partial_{\mu} s^{\mu} \geq 0$.
+
+We see that entropy is generated at locations where the derivative of
+$n_1$ is largest: for solitons, this occurs at the leading and trailing
+faces (\cref{fig:entropy}).
+Given that energy is conserved, this entropy generation is solely the
+result of the soliton spreading out.
+Further, we see that, while the dissipation/spreading was solely caused
+by the conductivity $\sigma_Q$, the entropy is solely created by the
+shear viscosity $\eta$.
+Finally, as the soliton spreads out, the entropy production slows over
+time (\cref{fig:entropy_prod}).
+
+\end{multicols}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.6\textwidth]{entropy}
+  \caption{The density soliton $n_1$ (red) and the
+    entropy production $\partial_{\mu} s^{\mu}$ (green) at select
+    times.}
+  \label{fig:entropy}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.7\textwidth]{entropy_gen_vs_time}
+  \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
+  as a function of time.}
+  \label{fig:entropy_prod}
+\end{figure}
+
+\begin{multicols}{2}
 
 \section{Multiple Scales Expansion}
 \label{sec:dissipationless}
@@ -1007,358 +1359,7 @@ This is an equation of the form
   \mathcal{A} \partial_{t_1}f + \mathcal{C} \partial^3_r f + \mathcal{B}
   f \partial_r f = \mathcal{G} \partial^2_r f.
 \]
-and is known as the KdV-Burgers (KdVB) equation.
-
-\section{Ideal Fluid}
-\label{sec:strained}
-Before tackling the full KdVB equation, it is beneficial to consider the
-simpler inviscid problem with $\sigma_Q = 0$.
-In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
-reduces to the KdV equation.
-The KdV equation has solutions of the form
-\[
-  f(r) = c_1 \sgn{\mathcal{B}} \sech[2]( \sqrt{\frac{c_1
-    \abs{\mathcal{B}}}{12 \mathcal{C}}} \left(r - \frac{c_1
-    \mathcal{B}}{3 \mathcal{A}} t_1\right)).
-\]
-for arbitrary, order-$1$ constant $c_1$.
-Note that we require $\mathcal{A} \mathcal{C} > 0$ to have bounded
-solutions.
-
-Making this substitution, we find
-\begin{equation}
-  n = n_0 + \epsilon' \sgn{\mathcal{B}} \sech[2](\frac{x-vt}{W}),
-  \label{eq:ideal_solution}
-\end{equation}
-with $\epsilon' \coloneqq c_1 \epsilon$,
-\[
-  v = v_F \left(v_0 + \epsilon' \frac{W^2 A n_0^2 d_1 d_2}{2 v_0 P_0
-    (d+1)}\right),
-\]
-\[
-  v_0 = \sqrt{\frac{1}{d} \left(1 + \frac{d}{d+1} \frac{4 \pi n_0 e^2 d_1
-    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
-\]
-and
-\[
-  W = \sqrt{\frac{6 A d^2 (d+1) P_0 d_1 d_2 n_0^3 }
-    {\epsilon' \abs{\mathcal{B}}}
-  }
-\]
-\[
-  \mathcal{B} = -A^2 n_0^4 d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5)
-    (d+1) + P_0^2(d+1)(d^2-1)
-\]
-Here, $\epsilon'$ is still a free dynamical parameter.
-
-\subsection{Bright or Dark?}
-\Textcite{akbari2013universal} showed that for (ungated) graphene, only
-dark  solitons are permitted.
-However, our solution---for gated graphene---appears to permit both types
-of solitons; that is, $n_1$ can be either positive (bright) or negative
-(dark).
-Using $d=2$, we see the condition for a bright soliton is $\mathcal{B} >
-0$, or
-\begin{equation}
-  9 P_0^2 + 6 A P_0 n_0^2 > 2 A^2 n_0^4
-  \label{eq:blowup}
-\end{equation}
-otherwise, it will be dark.
-Given that both $A$ and $P_0$ are tunable parameters, this can be chosen
-to have either sign.
-
-\subsection{Blow-up?}
-The width $W$ of our soliton solution \cref{eq:ideal_solution} appears to blow
-up if $\mathcal{B} = 0$, or
-\[
-  9 P_0^2 + 3 A P_0 n_0^2 = 4 A^2 n_0^4.
-\]
-It is worthwhile to consider for a moment what this means physically.
-Notice that the shape of the soliton is fixed by the parameters of the problem.
-That is, we must always have
-\[
-  W^2 H = \frac{12 \mathcal{C}}{\mathcal{B}}
-\]
-with $H$ the height of the soliton.
-If an initial disturbance does not have this profile, it will rapidly
-break apart into a sum of solitons satisfying this property.
-This can be seen in \cref{fig:solitons}; there, the width/height was
-$1/2$ the required ratio.
-Therefore, it split into a main soliton and a smaller, trailing soliton.
-In shallow water theory, solitons are also present and satisfy this same
-behavior.
-
-Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
-Since $ H W^2 \propto 1/\mathcal{B}$, the soliton must grow to
-compensate.
-
-Now, we see why $9 P_0^2 + 6 A P_0 n_0^2 = 2 A^2 n_0^4$ causes a
-singularity.
-When this is satisfied, $\mathcal{B} \to 0$, the nonlinearity
-disappears and the amplitude would have to grow infinitely
-large to compensate.
-Of course, once $\mathcal{B}$ become too small, the ordering of our
-terms breaks down and the solution is no longer valid.
-
-Thus, it appears that we add an additional constraint to our choice of
-$An_0^2$ and $P_0$.
-Namely, we require
-\[
-  9 P_0^2 + 3 A P_0 n_0^2 - 4 A^2 n_0^4 \sim \order{1}.
-\]
-
-\end{multicols}
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\linewidth]{multisoliton}
-  \caption{Two solitons generated from an initial disturbance with
-    width/height half the requisite ratio.}
-  \label{fig:solitons}
-\end{figure}
-\hrule
-\begin{multicols}{2}
-
-\section{Dissipation}
-\label{sec:dissipation}
-Now, we return to the full KdVB equation \cref{eq:dissipation}.
-As a nonlinear PDE, this equation has a number of solutions.
-An exact, travelling wave solution is known.
-According to~\textcite{feng2003exact}, two exact solutions are
-is
-\[
-  f(r,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
-  \left( \sech^2{\Phi} - 2 \tanh{\Phi} \pm 2 \right)
-\]
-with
-\[
-  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}r \mp \frac{3
-  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}}t_1.
-\]
-In fact, this is the same solution we would have found if we had
-attempted the strained-coordinate method (since it is in fact exactly
-periodic).
-It is a steady solitary wave since the dissipation (from the dissipative
-$\mathcal{G}$) term is balanced by the influx of energy from the left in
-this co-moving $r$-frame.
-However, we are not particularly interested in this solution; as
-shown in \cref{fig:bore}, this is a bore-like solution that extends
-infinitely far to the left.
-We are instead interested in localized soliton solutions.
-
-It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
-0$ has an analytic, soliton-like solution.
-However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
-then an approximate solution is given by but with time-dependent $c_1$,
-as described in~\textcite{kivshar1989dynamics}.%
-\footnote{
-Since we've already collected terms order-by-order, in
-  $\epsilon$, the smallest $\mathcal{G}$ can be is order
-  $\epsilon^{1/2}$; if it were order $\epsilon$ smaller, it would drop
-  to the next order of equations.
-}
-Then, another short perturbation expansion for $n_1$ can be done in
-$\delta \coloneqq \mathcal{G}/\mathcal{A}$.
-First, we transform to a co-moving coordinate system with new variables
-\[
-  \xi = x- \frac{\mathcal{B}}{3\mathcal{A}} \int^t c_1(t') \dd{t'}
-  \qq{and} \tau = \delta t.
-\]
-Then, to leading order, the equation
-\[
-  \mathcal{L}_0 n_1^{(0)} = - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
-  n_1^{(0)} + \frac{\mathcal{B}}{2} \partial_{\xi} \qty( n_1^{(0)} )^2 +
-  \mathcal{C} \partial_{\xi}^3 n_1^{(0)} = 0
-\]
-gives $n_1^{(0)}$ as just the dissipationless $\sech^2$ soliton we already
-derived.
-Here, we've derived a linear operator $\mathcal{L}_0$ which will be used
-shortly.
-
-At next order in $\delta$, we must allow the constant $c_1$ to become
-time-dependent on a slow time-scale $c_1 = c_1(\delta t)$.
-Then, our equation is
-\begin{align*}
-  \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
-  n_1^{(1)} + \mathcal{B} \partial_{\xi} \qty(n_1^{(0)} n_1^{(1)} ) +
-  \mathcal{C} \partial_{\xi}^3 n_1^{(1)} \\
-  & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{G}
-  \partial_{\xi}^2 \partial_{\tau}n_1^{(0)},
-\end{align*}
-again, defining a new linear operator $\mathcal{L_1}$.
-Then, it can be checked that $\mathcal{L}_1$ and $-\mathcal{L}_0$ are
-adjoints:
-\[
-  \int \dd{\xi} \qty(n_1^{(1)} (-\mathcal{L}_0) n_1^{(0)} - n_1^{(0)}
-  \mathcal{L}_1 n_1^{(1)} ) = 0
-\]
-Then, substituting in the right-hand sides of these equations, we get a
-new compatibility condition:
-\[
-  \int \mathcal{A}n_1^{(0)}
-  \partial_{\tau}n_1^{(0)} - \mathcal{G}n_1^{(0)} \partial_{\xi}^2
-  \partial_{\tau}n_1^{(0)} \dd{\xi} = 0.
-\]
-Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
-$c_1(\tau)$:
-\[
-  \dot{c}_1 = -\frac{c_1^2 \abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}
-  \frac{4}{45}
-\]
-Note: it appears there is an error in my derivation: comparing my
-general solution to a specific solution with $\mathcal{A} = \mathcal{C}
-= 1$ and $\mathcal{B} = -6$ from \autocite{pop2012thermal}, it seems I
-am off by a factor of 2.
-Then, solving this equation (with the correct factor of 2) finally gives
-\[
-  c_1(t) = \frac{\epsilon}{1 + \frac{8}{45} t \epsilon \mathcal{G}
-    \frac{\abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}}
-\]
-where we took $c_1(0) = \epsilon$, the original non-linearity parameter.
-
-Additionally, we can solve the KdV-Burgers equation for arbitrary
-$\mathcal{G}$ numerically; this shows similar behavior to the analytic
-approximation~\cref{fig:soliton,fig:soliton3d}.
-That is, the soliton slowly decays as it progresses.
-
-\end{multicols}
-\begin{figure}
-  \centering
-  \begin{tikzpicture}[scale=0.5]
-    \draw [blue,thin,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
-  \end{tikzpicture}
-  \caption{Bore-like exact solution to KdV-Burgers.}
-  \label{fig:bore}
-\end{figure}
-
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\linewidth]{soliton}
-  \caption{Soliton-like solution to KdV-Burgers. Values used were
-    $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=4$.}
-  \label{fig:soliton}
-\end{figure}
-
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\linewidth]{dispersion3d}
-  \caption{Soliton-like solution to KdV-Burgers. Values used were
-    $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=4$.}
-  \label{fig:soliton3d}
-\end{figure}
-  \hrule
-\begin{multicols}{2}
-
-\subsection{Energy and Entropy}
-Previously, we derived the sub-leading-order energy-conservation
-equation:
-\begin{align*}
-  & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
-    -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
-  & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
-    \pdv{n_1}{x}.
-\end{align*}
-It is interesting to note that---to this order---there are no
-dissipative terms $\eta$, $\zeta$, or $\sigma_Q$ to do work.
-Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
-\order{\epsilon^2}$ is conserved to order-$\epsilon$.%
-\footnote{
-  And on time intervals of length $l_{ee}/v_F/\epsilon$.
-}
-
-In order to investigate this further, it is helpful to also analyze the
-entropy current $s^{\mu}$.
-According to \textcite{lucas2018hydrodynamics}, the local entropy
-current is given by
-\[
-  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
-    \order{\partial^2}.
-\]
-Making the same assumptions as we did in our original derivation
-($\partial \sim \epsilon$, \etc), we find
-\begin{align*}
-  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \\
-  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \\
-  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
-    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \\
-  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
-    s_0^0 \vec{u}_1.
-\end{align*}
-
-We are most interested in the $s_2$ term as that is where the
-dissipative terms should enter.
-However, there exist a large number of terms; a much better method is to
-directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
-\Textcite{lucas2018hydrodynamics} provides the following formula
-\begin{align*}
-  &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \partial_{\mu} u_{\nu}
-    \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
-    \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
-    \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
-  & \quad - \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] -
-    \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
-    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
-    \rho} u^{\rho} \right].
-\end{align*}
-
-Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
-\sigma_Q$, we see the highest-order terms are
-\begin{align*}
-  &\partial_{\mu} s^{\mu} =
-    -\frac{\eta}{T_0} \partial^{i} u_1^{j}
-    \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
-    & \quad + \sigma_Q A n_0 \partial^{i} n_1 \left(
-      \partial^{i} \mu_1 - \frac{\mu_0}{T_0} \partial^{i} T_1 \right)
-      + \order{\epsilon^7}
-\end{align*}
-Then, restricting to 1-dimensional motion and using our thermodynamic
-relations and first-order solutions, we find
-\[
-  \partial_{\mu} s^{\mu} =
-  - (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
-    - \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
-    + \order{\epsilon^7}
-\]
-Interestingly, we note that, when $d=2$, the second term vanishes and we
-are left with
-\[
-  \partial_{\mu} s^{\mu} = - (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
-    n_0^2} + \order{\epsilon^7}
-\]
-There is a sign error here somewhere, since $J^{\mu}$ and $T^{\mu \nu}$
-where derived by requiring $\partial_{\mu} s^{\mu} \geq 0$.
-
-We see that entropy is generated at locations where the derivative of
-$n_1$ is largest: for solitons, this occurs at the leading and trailing
-faces (\cref{fig:entropy}).
-Given that energy is conserved, this entropy generation is solely the
-result of the soliton spreading out.
-Further, we see that, while the dissipation/spreading was solely caused
-by the conductivity $\sigma_Q$, the entropy is solely created by the
-shear viscosity $\eta$.
-Finally, as the soliton spreads out, the entropy production slows over
-time (\cref{fig:entropy_prod}).
-
-\end{multicols}
-
-\begin{figure}
-  \centering
-  \includegraphics[width=0.6\textwidth]{entropy}
-  \caption{The density soliton $n_1$ (red) and the
-    entropy production $\partial_{\mu} s^{\mu}$ (green) at select
-    times.}
-  \label{fig:entropy}
-\end{figure}
-
-\begin{figure}
-  \centering
-  \includegraphics[width=0.7\textwidth]{entropy_gen_vs_time}
-  \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
-  as a function of time.}
-  \label{fig:entropy_prod}
-\end{figure}
-
-\begin{multicols}{2}
+This is again the KdV-Burgers equation.
 
 \section{Values of Parameters}
 While non-dimensionalizing, we chose normalization constants such that
