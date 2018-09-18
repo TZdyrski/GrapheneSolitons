@@ -96,7 +96,7 @@ if(plot_double_soliton):
     # Initialize figure
     fig, ax = texplot.newfig(0.9)
 
-    cax = ax.imshow(sol_double[::-1, :], extent=[-xMax/2,xMax/2,0,tMax])
+    cax = ax.imshow(sol_double[::-1, :], extent=[0,tMax,-xMax/2,xMax/2])
     fig.colorbar(cax)
 
     ax.set_xlabel('$t$')
