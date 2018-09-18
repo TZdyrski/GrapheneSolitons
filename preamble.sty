@@ -129,3 +129,10 @@
 
 % Define ddbar as a differential with a slash (like hbar)
 \newcommand\ddbar[2][]{{\def\diffd{\mathchar'26\mkern-12mu\text{d}}\dd[#1]{#2}}}
+
+% Define command to import pgf figure from subdirectory
+\newcommand\inputpgf[2]{{
+\let\pgfimageWithoutPath\pgfimage
+\renewcommand{\pgfimage}[2][]{\pgfimageWithoutPath[##1]{#1/##2}}
+\input{#1/#2}
+}}
