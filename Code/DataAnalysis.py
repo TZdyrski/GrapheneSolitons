@@ -27,14 +27,14 @@ C=1.4
 G=0.27
 
 ## Code parameters
-xMax = 50.0 # Length of domain
+xMax = 20.0 # Length of domain
 xNum = 64 # Number of space points
-tMax = 800 # Number of time steps
+tMax = 50 # Number of time steps
 tNum = 501 # number of space points
 
 ## Plotting parameters
-snapshot_ts = [0,10,20,40,60] # Times to plot snapshots
-entropy_ts = [0,10,20,40,60] # Times to plot entropy
+snapshot_ts = [0,10,20,30,40] # Times to plot snapshots
+entropy_ts = [0,10,20,30,40] # Times to plot entropy
 
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
@@ -42,11 +42,6 @@ x = np.linspace(0, (1-1.0/xNum)*xMax, xNum)
 t = np.linspace(0, tMax, tNum)
 
 # Define functions
-def kdv_exact(x, c):
-    """Profile of the exact solution to the KdV for a single soliton on the real line."""
-    u = 0.5*c*np.cosh(0.5*np.sqrt(c)*x)**(-2)
-    return u
-
 def kdv(u, t, xMax):
     """Differential equations for the KdV equation, discretized in x."""
     # Compute the x derivatives using the pseudo-spectral method.
@@ -54,17 +49,17 @@ def kdv(u, t, xMax):
     uxx = psdiff(u, period=xMax, order=2)
     uxxx = psdiff(u, period=xMax, order=3)
 
-    # Compute du/dt.    
+    # Compute du/dt
     dudt = -u*ux*B/A -uxxx*C/A + uxx*G/A
 
     return dudt
 
 def kdv_solution(u0, t, xMax):
     """Use odeint to solve the KdV equation on a periodic domain.
-    
+
     `u0` is initial condition, `t` is the array of time values at which
-    the solution is to be computed, and `xMax` is the length of the periodic
-    domain."""
+    the solution is to be computed, and `xMax` is the length of the
+    periodic domain."""
 
     sol = odeint(kdv, u0, t, args=(xMax,), mxstep=5000)
     return sol
@@ -72,7 +67,7 @@ def kdv_solution(u0, t, xMax):
 
 # Set the initial conditions.
 # Not exact for two solitons on a periodic domain, but close enough...
-u0 = kdv_exact(x-0.5*xMax, 0.1)
+u0 = 12*C/B/sp.cosh(x-0.5*xMax)**2
 
 print("Computing the solution.")
 sol = kdv_solution(u0, t, xMax)
@@ -86,7 +81,7 @@ print("Plotting.")
 
 if(plot_double_soliton):
     # Generate soliton with half the required width/height
-    u0 = kdv_exact(x-0.5*xMax, 0.1)*2
+    u0 = 12*C/B/sp.cosh(x-0.5*xMax)**2*2
 
     # Generate mesh
     X,tMax = np.meshgrid(x,t)
