@@ -29,12 +29,16 @@ G=0.27
 ## Code parameters
 xMax = 40.0 # Length of space domain
 xNum = 128 # Number of space points
-tMax = 1 # Length of time domain
+tMax = 50 # Length of time domain
 tNum = 1001 # Number of time points
 
 ## Plotting parameters
 snapshot_ts = [0,10,20,30,40] # Times to plot snapshots
 entropy_ts = [0,10,20,30,40] # Times to plot entropy
+
+# Convert plotting times to indices
+snapshot_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
+entropy_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
@@ -119,7 +123,7 @@ if(plot_snapshots):
     # Initialize figure
     fig, ax = texplot.newfig(0.9)
 
-    ax.plot(x,sol[:,snapshot_ts])
+    ax.plot(x,sol[:,snapshot_ts_indxs])
     ax.set_xlabel('$r$')
     ax.set_ylabel('$n$')
     ax.set_title('Density Profile at Successive Times')
@@ -133,8 +137,8 @@ if(plot_entropy):
     # Initialize figure
     fig, ax = texplot.newfig(0.9, 2,sharex=True,sharey=False)
 
-    ax[0].plot(x,entropy[:,entropy_ts])
-    ax[1].plot(x,sol[:,entropy_ts])
+    ax[0].plot(x,entropy[:,entropy_ts_indxs])
+    ax[1].plot(x,sol[:,entropy_ts_indxs])
 
     ax[1].set_xlabel('$r$')
     ax[0].set_ylabel('Entropy Production $\partial_{\\mu} s^{\\mu}$')
