@@ -2,8 +2,8 @@
 # DataAnalysis.py
 import scipy as sp
 import numpy as np
-from scipy.integrate import odeint
 from scipy.fftpack import diff as psdiff
+from scipy.integrate import trapz, solve_ivp
 import matplotlib.pyplot as plt
 from matplotlib.ticker import StrMethodFormatter
 import texplot
@@ -27,10 +27,10 @@ C=1.4
 G=0.27
 
 ## Code parameters
-xMax = 20.0 # Length of space domain
-xNum = 64 # Number of space points
-tMax = 50 # Length of time domain
-tNum = 501 # Number of time points
+xMax = 40.0 # Length of space domain
+xNum = 128 # Number of space points
+tMax = 1 # Length of time domain
+tNum = 1001 # Number of time points
 
 ## Plotting parameters
 snapshot_ts = [0,10,20,30,40] # Times to plot snapshots
@@ -61,7 +61,8 @@ def kdv_solution(u0, t, xMax):
     the solution is to be computed, and `xMax` is the length of the
     periodic domain."""
 
-    sol = odeint(kdv, u0, t, args=(xMax,), mxstep=5000)
+    sol = sp.integrate.solve_ivp(lambda t,y: kdv(y,t,xMax), (0,tMax),
+            u0, t_eval=t)['y']
     return sol
 
 
@@ -75,7 +76,7 @@ sol = kdv_solution(u0, t, xMax)
 print("Computing the entropy.")
 entropy = sp.gradient(sol,dx,axis=0)**2
 
-int_entropy = sp.integrate.trapz(entropy,dx=dx)
+int_entropy = sp.integrate.trapz(entropy,dx=dx,axis=0)
 
 print("Plotting.")
 
@@ -84,12 +85,12 @@ if(plot_double_soliton):
     u0 = 12*C/B/sp.cosh(x)**2*2
 
     # Generate mesh
-    X,tMax = np.meshgrid(x,t)
+    T,X = np.meshgrid(t,x)
 
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(tMax,X,sol)
+    ax.plot_surface(T,X,sol)
     ax.set_xlabel('$t$')
     ax.set_ylabel('$x$')
     plt.axis('normal')
@@ -101,12 +102,12 @@ if(plot_double_soliton):
 if(plot_decay):
 
     # Generate mesh
-    X,tMax = np.meshgrid(x,t)
+    T,X = np.meshgrid(t,x)
 
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(tMax,X,sol)
+    ax.plot_surface(T,X,sol)
     ax.set_xlabel('$t$')
     ax.set_ylabel('$x$')
     ax.set_title('Decay of KdV-Burgers Soliton')
@@ -118,7 +119,7 @@ if(plot_snapshots):
     # Initialize figure
     fig, ax = texplot.newfig(0.9)
 
-    ax.plot(x,sol[snapshot_ts].transpose())
+    ax.plot(x,sol[:,snapshot_ts])
     ax.set_xlabel('$r$')
     ax.set_ylabel('$n$')
     ax.set_title('Density Profile at Successive Times')
@@ -132,8 +133,8 @@ if(plot_entropy):
     # Initialize figure
     fig, ax = texplot.newfig(0.9, 2,sharex=True,sharey=False)
 
-    ax[0].plot(x,entropy[entropy_ts].transpose())
-    ax[1].plot(x,sol[entropy_ts].transpose())
+    ax[0].plot(x,entropy[:,entropy_ts])
+    ax[1].plot(x,sol[:,entropy_ts])
 
     ax[1].set_xlabel('$r$')
     ax[0].set_ylabel('Entropy Production $\partial_{\\mu} s^{\\mu}$')
