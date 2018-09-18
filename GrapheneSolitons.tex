@@ -1114,7 +1114,8 @@ time (\cref{fig:entropy_prod}).
 \label{sec:dissipationless}
 Now, we wish to re-derive the previous solitonic solution in more
 generality.
-Here, we will assume there is no background current $u_0 = 0$.
+Here, we will allow for an arbitrary uniform, time-independent
+background current $u_0$.
 In order to tackle this problem, we will need to make use of the method
 of multiple scales.
 
@@ -1186,35 +1187,34 @@ scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
 \end{multicols}
-\[
-\begin{array}{l c}
-  \text{Leading Order}:&\\
-  &\begin{aligned}
-    \pdv{n_1}{t_0} + n_0 \pdv{u_1}{x} &= 0,\\
-    \pdv{\energy_1}{t_0} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
-      (\energy_0 + P_0) \pdv{u_1}{t_0} + \pdv{P_1}{x} + \frac{4 \pi
-      e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
-    \end{aligned}\\
-  \text{Sub-leading Order}:&\\
-  &\begin{aligned}
-    \pdv{n_2}{t_0} + n_0\pdv{u_2}{x} &= -\pdv{n_1}{t_1} -u_1
-      \pdv{n_1}{x} - \frac{1}{2} n_0 \pdv{u_1^2}{t_0} -n_1 \pdv{u_1}{x}
-      +\sigma_Q A \pdv[2]{n_1}{x},\\
-    \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} &=
-      -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \pdv{x}
-      \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
-      \pdv{n_1}{x},\\
-    (\energy_0 + P_0)\pdv{u_2}{t_0} +\pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= -(\energy_0 +
-      P_0) \pdv{u_1}{t_1} - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
-      (\energy_1 + P_1) \pdv{u_1}{t_0} \\
-      & \qquad - u_1 \pdv{P_1}{t_0} - A \left(n_1 \pdv{n_1}{x} + d_1 d_2
-      n_0 \pdv[3]{n_1}{x}\right)
-  \end{aligned}
-\end{array}
-\]
+Leading Order:
+\begin{align*}
+  \pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0,\\
+  \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= 0,\\
+  \gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
+    \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0,
+  \end{align*}
+Sub-leading Order:
+\begin{align*}
+  \pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
+  \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS} \\
+  \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= \text{RHS} \\
+  \gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
+    \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
+    \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS}.
+\end{align*}
 \begin{multicols}{2}
 For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)]$.
+See \cref{sec:full_equations} for the terms on the right-hand side.
 
 It is worth discussing the importance of the relativistic corrections we
 have included here.
@@ -1342,23 +1342,12 @@ desired compatibility equation:%
   However, since we know $n_1=0$ is a solution for all times $t_1$, we
   must have $h(t_1)=0$.
 }
-\begin{equation}
-\begin{aligned}
-  & \frac{1}{2} A v_0 d (d+1)^3 P_0^3 n_0 d_1 d_2 \pdv[3]{n_1}{r_0} +
-  \frac{v_0^2 P_0^4 (d+1)^4 d}{n_0} \pdv{n_1}{t_1} \\
-  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(-A^2 n_0^4
-    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
-  & \quad +P_0^2 (d+1) (d^2-1)\big) n_1 \pdv{n_1}{r_0}
-    = A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0}
-\end{aligned}
-\label{eq:dissipation}
-\end{equation}
-Here, we introduced the variable $r_0 = x - v_0 t_0$.
-This is an equation of the form
 \[
-  \mathcal{A} \partial_{t_1}f + \mathcal{C} \partial^3_r f + \mathcal{B}
-  f \partial_r f = \mathcal{G} \partial^2_r f.
+  \mathcal{A}' \pdv{n_1}{t_1}  + \mathcal{B}'
+    n_1 \pdv{n_1}{r} + \mathcal{C}' \pdv[3]{n_1}{r} = \mathcal{G}'
+    \pdv[2]{n_1}{r} n_1.
 \]
+Here, we introduced the variable $r_0 = x - v_0 t_0$.
 This is again the KdV-Burgers equation.
 
 \section{Values of Parameters}
@@ -1531,6 +1520,7 @@ amplitude dispersion similar to water-waves.
 
 \end{multicols}
 \section{Full Equations}
+\label{sec:full_equations}
 Leading Order:
 \begin{align*}
   &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
