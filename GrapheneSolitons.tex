@@ -1300,47 +1300,53 @@ d_2/[\kappa(d_1 + d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
 
 \subsection{Leading Order Equations}
-The leading order charge- and energy-conservation equations can be used
-to relate $n_1$ and $\energy_1$ as
+Using $\energy = P d$ and combining equations like
 \[
-  n_1 = \frac{n_0}{\energy_0 + P_0} \energy_1 + h(x),
+  A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) -
+    \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
 \]
-with $h(x)$ and arbitrary function.
-Given that we wish $\energy_1 \to 0$ if $n_1 \to 0$, we choose $h(x) =
-0$.
+gives
+\[
+  \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} + \qty( A d n_0^2
+    u_0 - 2 \gamma (d+1) P_0 u_0 (d-1)) \pdv{u_1}{t_0}{x} +
+    \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
+    \pdv[2]{u_1}{x} = 0.
+\]
+This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
+t_0)$
+with $v_0$ given by
+\[
+  v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
+    (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
+    \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
+    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
+\]
+We will take the $(+)$ sign; the other can be recovered by taking $u_0
+\to -u_0$ and $v_0 \to -v_0$.
+Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
+\pm v_0 t_0, t_1)$ for a definite choice of $\pm$; here, we choose $(+)$
+as well---the other propagation direction can be recovered by taking
+$v_0 \to -v_0$.
 
-Then, using the thermodynamic relation $\energy_1 = P d$, we find
+For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to find
 \[
-  0 = \pdv[2]{P_1}{x} + d \frac{4 \pi n_0^2 e^2 d_1 d_2}{\kappa (d_1 +
-    d_2) (d+1) P_0} \pdv[2]{P_1}{x} - d \pdv[2]{P_1}{t}.
-\]
-This wave equation has solutions $P_1(x,t) = f(x-vt) + g(x+vt)$ with
-$f$ and $g$ arbitrary functions and
-\[
-  v = \sqrt{\frac{1}{d} \left( 1 + \frac{d}{d+1} \frac{4 \pi n_0^2 e^2 d_1
-    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
-\]
-Likewise, $u_1$ satisfies a wave equation, and it can be shown that
-\[
-  u_1(x,t) = \frac{d v}{(d+1)P_0} \left( f(x-vt) - g(x+vt) \right).
-\]
-and
-\[
-  n_1(x,t) = \frac{d n_0}{(d+1)P_0} \left( f(x-vt) + g(x+vt) \right).
+  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
+    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
 \]
 
-Technically, each variable can have an arbitrary function $g(t_1)$ added
-to it; however, we neglect these since we require each function to go to
-zero as $\abs{x} \to \infty$.
-Notice that the solution $f(x-v_0 t_0,t_1)$ is currently allowed to have
-an arbitrary dependence on $t_1$.
-
-We will now restrict to right-moving waves, so that
-\begin{align*}
-  P_1 &= f(x - v_0 t_0, t_1),\\
-  n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
-  u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
-\end{align*}
+In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
+are given by
+\begin{gather*}
+  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) \\
+  u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
+    + v_0 t_0, t_1) + F_1(t_1) \\
+  P_1(x,t_0,t_1) = \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
+    - \frac{A n_0}{\gamma (1+u_0 v_0)} ) n_1(x+ v_0 t_0,t_1) +
+    F_2(t_1)
+\end{gather*}
+Here, we have two arbitrary functions $F_1(t_1)$ and $F_2(t_2)$; by
+imposing boundary conditions $u_1 = P_1 = 0$ at $x = \pm \infty$, we set
+them to zero.
 
 Here, we can also see why it was important to take $\mu_0 \ll T_0$ small
 but finite.
@@ -1410,6 +1416,8 @@ desired compatibility equation:%
 \]
 Here, we introduced the variable $r_0 = x - v_0 t_0$.
 This is again the KdV-Burgers equation.
+See \cref{sec:kdv_burgers} for the functional form of the coefficients.
+Now, combining the second order equations according to
 
 \section{Values of Parameters}
 While non-dimensionalizing, we chose normalization constants such that
@@ -1866,60 +1874,8 @@ Sub-leading Order:
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
 \end{align*}
 
-Using $\energy = P d$ and combining equations like
-\[
-  A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) -
-    \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
-\]
-gives
-\[
-  \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} + \qty( A d n_0^2
-    u_0 - 2 \gamma (d+1) P_0 u_0 (d-1)) \pdv{u_1}{t_0}{x} +
-    \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
-    \pdv[2]{u_1}{x} = 0.
-\]
-This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
-t_0)$
-with $v_0$ given by
-\[
-  v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
-    (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
-    \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
-    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
-\]
-We will take the $(+)$ sign; the other can be recovered by taking $u_0
-\to -u_0$ and $v_0 \to -v_0$.
-Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
-\pm v_0 t_0, t_1)$ for a definite choice of $\pm$; here, we choose $(+)$
-as well---the other propagation direction can be recovered by taking
-$v_0 \to -v_0$.
-
-For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to find
-\[
-  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
-    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
-\]
-
-In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
-are given by
-\begin{gather*}
-  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) \\
-  u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
-    + v_0 t_0, t_1) + F_1(t_1) \\
-  P_1(x,t_0,t_1) = \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
-    - \frac{A n_0}{\gamma (1+u_0 v_0)} ) n_1(x+ v_0 t_0,t_1) +
-    F_2(t_1)
-\end{gather*}
-Here, we have two arbitrary functions $F_1(t_1)$ and $F_2(t_2)$; by
-imposing boundary conditions $u_1 = P_1 = 0$ at $x = \pm \infty$, we set
-them to zero.
-
-Now, combining the second order equations according to
-\[
-  A d n_0 \gamma (1) + (1 + u_0 v_0 ) (2) - \gamma \qty((u_0 + v_0)d +
-    u_0 (1 + u_0 v_0)) (3)
-\]
-and re-writing in terms of $n_1$, we find
+\section{KdV-Burgers}
+\label{sec:kdv_burgers}
 \[
   0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
     \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
@@ -1941,6 +1897,7 @@ with
   \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
+
 
 \twocolprintbibliography{References}
 
