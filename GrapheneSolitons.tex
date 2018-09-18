@@ -17,6 +17,7 @@
 \title{Solitons in the Dirac Regime of Graphene}
 
 \author[1]{Tom Zdyrski}
+\author[1]{John McGreevy}
 \affil[1]{Department of Physics, University of California San Diego}
 
 \date{\today}
@@ -128,12 +129,12 @@ weak dispersive force that permits the formation of solitons.
 
 While the method of \citeauthor{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to Fermi liquids.
-This study will extend the results to Dirac fluids to highlight some of
+This study will extend the results to the Dirac regime to highlight some of
 the unique features observed by \citeauthor{akbari2013universal}.
 Furthermore, \citeauthor{svintsov2013hydrodynamic} begin from kinetic
 theory and therefore derive an ``effective mass'' for
 the quasiparticles.
-Dirac fluid do not have long-lived quasiparticles; hence, we will
+Dirac fluids do not have long-lived quasiparticles; hence, we will
 instead follow the methodology of \textcite{lucas2018hydrodynamics} and
 derive the necessary equations in a derivative expansion starting from
 conservation laws.
@@ -155,17 +156,17 @@ of dissipationless flows and analyze their consequences.
 Finally, in \cref{sec:dissipation}, we will introduce dissipation and
 determine what effect this has on the solitons.
 
-\section{Derivation of Equations}
+\section{Governing Equations}
 \label{sec:derivation}
 Following the example of \textcite{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0,\\
-  \partial_{\nu} T^{\mu \nu} = F^{\mu \nu} J_{\mu},
+  \partial_{\nu} T^{\mu \nu} = F^{\text{(ext)} \mu \nu} J_{\mu},
 \end{gather*}
 Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
-is the energy-momentum tensor, and $F^{\mu \nu}$ is the electromagnetic
-tensor.
+is the energy-momentum tensor, and $F^{\text{(ext)} \mu \nu}$ is the
+external electromagnetic tensor.
 Here, $n = (n_{el} - n_{hol})$ is the number density of charge carriers
 and $n_{el}$ ($n_{hol}$) the number density of electrons (holes).
 Note that we use take the convention that $e = \abs{e}$ is positive.
@@ -188,7 +189,7 @@ find~\autocite{lucas2018hydrodynamics}
 \begin{gather*}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
     \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
-    F_{\nu \rho} u^{\rho} \right],\\
+    F^{\text{(ext)}}_{\nu \rho} u^{\rho} \right],\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
     - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
@@ -232,16 +233,16 @@ particularly enlightening.
 In order to facilitate comparison with the existing literature, it is
 useful to re-write the spacelike components of the energy-momentum
 equation by subtracting $u_i$ times the timelike component:
-$\partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} = F^{\mu i}
-J_{\mu} - u^i F^{\mu 0} J_{\mu}$.
+$\partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
+F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}$.
 Thus, our system becomes
 \begin{gather}
   \partial_{\mu} J^{\mu} = 0,
   \label{eq:charge_cons}\\
-  \partial_{\nu} T^{0 \nu} = F^{\mu 0} J_{\mu},
+  \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu 0} J_{\mu},
   \label{eq:energy_cons}\\
-  \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} = F^{\mu i}
-    J_{\mu} - u^i F^{\mu 0} J_{\mu}
+  \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
+    F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}
   \label{eq:mom_cons}.
 \end{gather}
 
@@ -307,8 +308,8 @@ In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
 For Dirac fluids, the photon-like dispersion relation for the electrons
 gives the pressure as $P = \energy d$, with $d$ the dimension of the
 system (here $d=2$)~\autocite{lucas2018hydrodynamics}.
-For the remainder of this paper, we will restrict our attention to Dirac
-fluids.
+For the remainder of this paper, we will restrict our attention to the
+Dirac regime.
 
 According to \textcite{lucas2018hydrodynamics}, the pressure can be
 approximated (for weak coupling) as
@@ -331,7 +332,7 @@ Additionally, $n = (\partial P / \partial \mu)_T$, so
     \order{\left(\frac{\mu}{k_B T}\right)^3} \right].
 \]
 
-\section{Electrodynamics}
+\subsection{Electrodynamics}
 \label{sec:electrodynamics}
 Here, we will be considering propagation of a localized disturbance in a
 (infinite) sample of two-dimensional graphene.
@@ -364,15 +365,21 @@ neglect electrodynamic effects like $\partial_t \vec{A}$---we find
 This equation is highly non-local in $n$, and using it in the
 energy-momentum tensor equation would produce a complicated
 integro-differential equation.
+While we can deal with this (via a Fourier transform) for the linear
+approximation, going to higher orders would necessarily involve
+convolutions.
 
 The main problem with this setup is that the electric field can be large
 and is therefore not amenable to perturbation theory.
-We can simplify this by using metal gates.
+We can simplify this by using conducting gates.
 Since the electric field lines must be normal to conductors, placing
 conductors directly above and below the graphene will force $\vec{E}$ to
 be nearly normal to the graphene~\autocite{svintsov2013hydrodynamic,govorov1999solitons}).
 Therefore, the $x$-component $E_x$ will necessarily be small and can be
 handled perturbatively.
+Mathematically, this is equivalent to introducing
+an infrared cutoff and approximating the integral with the method of
+stationary phase.
 
 As described in the appendix of \textcite{svintsov2013hydrodynamic}, the
 electric potential is derived by imposing boundary conditions on the
@@ -409,18 +416,54 @@ approximate this solution.
 \Textcite{svintsov2013hydrodynamic} made the approximation $k d_i \ll
 1$, which yields
 \begin{equation}
-  \phi = \frac{-4 \pi e d_1 d_2}{k\kappa(d_1 + d_2)} \left( 1 + d_1
-    d_2 \pdv[2]{x} \right) n + \order{k d_i}^4.
+  \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
+    d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4.
   \label{eq:electric_potential}
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
 $\phi$.
-Notice that this derivation required that $k d_i \ll 1$.
+Notice that this derivation required that $d_i \partial_x \ll 1$.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric field from a uniform charge gradient.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
+
+\subsubsection{Inclusion of Electrodynamic Terms}
+Now that we have derived the electrostatic self-interaction, we need to
+include it in the governing equations.
+We start from the conservation of stress-energy:
+\[
+  \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = 0.
+\]
+However, unlike before, this is the \emph{total} stress energy tensor:
+\[
+  T^{\text{(tot)}}_{\mu \nu} = T_{\mu \nu} - F_{\mu \alpha}
+  F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
+  \gamma}
+\]
+with $T^{\mu \nu} = (\energy + P)u^{\mu} u^{\nu} - P g^{\mu \nu} +
+\order{\partial^2}$ the standard stress-energy tensor for matter and
+$F^{\mu \nu}$ the self-induced electromagnetic tensor.
+
+Then, distributing the derivative in the conservation equation gives
+\begin{align*}
+  0 &= \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = \partial^{\nu} T_{\mu
+    \nu} + \partial^{\nu} \qty(-F_{\mu \alpha}
+    F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
+    \gamma}) \\
+    &= \partial^{\nu} T_{\mu \nu} - F_{\mu \alpha} J^{\alpha} +
+    \qty[-F\indices{_\nu ^\alpha} \partial^{\nu} F_{\mu \alpha} + \frac{1}{4}
+    \partial_{\mu} \qty(F^{\delta \gamma} F_{\delta \gamma})] \\
+  &\implies \partial^{\nu} T_{\mu \nu} = F_{\mu \alpha} J^{\alpha}.
+\end{align*}
+where we used the inhomogeneous Maxwell equations to get $J^{\alpha}$ and
+the homogeneous Maxwell equations to remove the terms in square
+brackets.
+
+Therefore, we can simply add the self-induced electromagnetic tensor to
+the external one: $F^{\text{(ext)}} \to F^{\text{(ext)}} + F$.
+Note that this likewise affects the dissipative term in $J^{\mu}$.
 
 \section{Dimensions and Units}
 \label{sec:normalization}
@@ -444,14 +487,21 @@ When collecting terms in perturbation theory, it is assumed that all
 variables and constants are order $\order{1}$; the relative magnitude of
 terms is given solely by powers of $\epsilon$.
 
+Unlike the choice of parameters to normalize above, this choice of
+nondimensionalization \emph{is} physically relevant.
+This nondimensionalization sets the relative size of different terms and
+corresponds to a specification of our location in parameter space.
+Indeed, this choice dictates which terms and processes are relevant and
+which are negligible.
+
 Using a bit of foresight, we choose to nondimensionalize the dynamical
 variables as
-$n = \epsilon n' l_{ee}^{-d}$, $u = \epsilon u' v_F$, $\energy =
+$n = \epsilon n' l_{ee}^{-d}$, $u = u' v_F$, $\energy =
 \epsilon^{3/4} \energy' \hbar v_F l_{ee}^{-d-1}$, and $P =
 \epsilon^{3/4} P' \hbar v_F l_{ee}^{-d-1}$,
 $\mu = \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1}$, and $T =
 \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1}$.
-Here, we made use of the fact that we are in the Dirac fluid regime
+Here, we made use of the fact that we are in the Dirac regime
 ($\mu/T \ll 1$) and the thermodynamic equations of \cref{sec:thermo} by
 ensuring
 \[
@@ -463,6 +513,9 @@ and
   \order{\frac{P l_{ee}^{d+1}}{\hbar v_F}} =
   \order{\left(\frac{k_B T l_{ee}^{d+1}}{\hbar v_F} \right)^3}
 \].
+Note that we took $\mu$ to be small but finite; as we will see later,
+taking $\mu$ to be identically zero causes disturbances to be ``frozen''
+in place.
 
 The parameters of the problem will be normalized as $d_i = l_{ee} d'_i
 \epsilon^{-5/2}$ and $\kappa = \kappa'$.
@@ -474,18 +527,22 @@ Note that this means the coefficient $A \coloneqq 4\pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)$ is then nondimensionalized as $A = A'
 \epsilon^{-5/4} \hbar l_{ee} v_F$.
 
-For the dissipative ``intrinsic'' conductivity, we will write
-$\sigma/e^2 = \epsilon^{1/2} \sigma' \hbar^{-1}$.
-This is justified as, in the hydrodynamic regime, we
-have~\autocite{fritz2008quantum}
+The dissipative ``intrinsic'' conductivity $\sigma_Q' = \sigma_Q
+\hbar/e^2$ represents another non-dimensional parameter in our problem.
+In the hydrodynamic regime, we have~\autocite{fritz2008quantum}
 \[
   \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
   \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
 \]
-We see that for $T \approx \text{\SI{50}{\kelvin}}$, we have $\sigma
-\hbar/e^2 = 0.21$; for $\epsilon~0.1$, we see $\sigma \hbar/e^2 \approx
-\sqrt{\epsilon}$.
+We see that for $T \approx \text{\SI{50}{\kelvin}}$, we have $\sigma_Q'
+= 0.21$.
+Therefore, $\sigma_Q'$ is now a second small parameter (after
+$\epsilon$).
+To make progress with our perturbation expansion we need to fix the
+magnitude of $\sigma_Q'$ relative to $\epsilon$.
+Since we will later choose $\epsilon = 0.01$, we see that $\sigma_Q'
+\approx \sqrt{\epsilon}$.
 According to \textcite{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
 $\zeta \approx 0$, so we write $\eta = \epsilon^{1/2} \eta' \hbar
 l_{ee}^{-d}$ and $\zeta = \zeta' \epsilon^{3/2} \hbar l_{ee}^{-d}$.
@@ -545,7 +602,7 @@ Thus, we won't expand these terms.
 \subsection{Thermodynamic Equation of State}
 Additionally, we used the approximation that $\energy = P d$ with $d=2$
 the spatial dimension.
-In fact, this holds for both Fermi and Dirac liquids to leading order.
+In fact, this holds in both the Fermi and Dirac regimes to leading order.
 It is derived from the Gibbs-Duhem relation (\ie the \nth{2} law of
 thermodynamics and extensivity) $\energy + P = \mu n + T s$.
 Then, if we assume there are only two relevant energy scales---$\mu$ and
@@ -571,7 +628,29 @@ above, corrections are suppressed by factors of $T/T_{\Lambda} \sim
 \order{\epsilon^2}$.
 Thus, these corrections won't affect our calculations either.
 
-\subsubsection{Electrodynamic Effects}
+\subsection{Relativistic Corrections}
+When we are considering a constant, uniform background charge density
+$n_0$ with no background flow $u_0 = 0$, dominant balance of charge
+conservation equation $\partial_t (\gamma n) + n_0 \partial_x (\gamma u)
+= 0$ requires that $\order{n} = \order{u}$---this motivated our
+nondimensionaliztion $\order{n} = \order{u}$.
+However, this imposes a strong constraint on permitted solutions: often,
+relativistic corrections can be safely neglected because they are second
+order effects ($\gamma \sim 1 - \beta^2$).
+However, by retaining the full nonlinear equations,
+\textcite{akbari2013universal} explicitly retains higher-order terms in
+$n$.
+Therefore, we cannot \apriori justify neglecting relativistic effects.
+Indeed, \citeauthor{akbari2013universal} provides numerical results of
+solitons with amplitudes of $\num{0.8} n_0$.
+This is nearly an order-one quantity, so if $\order{u} = \order{n}$,
+relativistic effects could become relevant.
+This is particularly important to address in the Dirac regime; fluid
+velocities in Fermi liquids are generally orders of magnitude smaller
+than the Fermi velocity, but this need not be the case in Dirac
+fluids~\autocite{lucas2018hydrodynamics}.
+
+\subsection{Electrodynamic Effects}
 \label{sec:electrodynamic_effects}
 We can certainly neglect electrodynamic effects---$\partial_t \vec{A}$
 and $\vec{B}$ terms---to leading order ($\order{\epsilon^2}$) since they
@@ -591,7 +670,6 @@ Hence, we are justified in neglecting electrodynamic effects for our
 first-order corrections.
 
 \section{Perturbation Expansion}
-\label{sec:dissipationless}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
@@ -601,231 +679,125 @@ useful to expand the dependent variables in a perturbation series:
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots.
 \end{align*}
 
-\subsection{Multiple Scales Expansion}
-Ordinary perturbation theory attempts to construct progressively better
-approximations of a function by expanding it in a sum of smaller and
-smaller terms.
-For instance, a function of a single variable might be expanded in a
-small parameter $\epsilon$ as $y(t) = y_0(t) + \epsilon y_1(t) +
-\epsilon^2 y_2(t) + \ldots$.
-One of the primary rules of perturbation expansions is that it must
-remain properly ordered.
-That is, under no circumstances should a higher order term $\epsilon^m
-y_m(t)$ ever become larger than a lower order term $\epsilon^n y_n(t)$
-for $n < m$.
-If this occurs, it no longer makes sense to truncate the perturbation
-expansion and expect it to approximate the true solution.
+First, let us investigate a scenario with a constant, uniform background
+flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
+the lab frame.
+This will both simplify the mathematics and be experimentally
+interesting.
+To accomplish this, we will normalize the time derivative such that
+$\partial_{t'} = \epsilon \partial_{x'}$.
+This is equivalent to requiring that the solution only varies over long
+timescales (this will be important when we include dissipation).
 
-When linearizing the problem, as we just previously, the solutions give
-rise to nondispersive travelling wave solutions $f(x \pm v t)$ with
-$v^2$ defined previously as a combination of constants.
-
-One potential problem occurs with regards to oscillatory solutions.
-If the nonlinearities of the problem affect the period, then the
-solutions to the linearized problem may have different periods than the
-true solution.
-For instance, if the true solution to a problem is $y(t) =
-\sin(t(1+\epsilon))$, then we see that its perturbation expansion would
-take the form
-\[
-  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t}.
-\]
-Here, we see that the $y_1$ term $t \cos{t}$ grows linearly in time.
-The expansion will become disordered after a period of time of the order $t
-\sim 1/\epsilon$; the solution will then become invalid.
-
-One way to remedy this is to perturbatively correct the frequency as
-well as the amplitude $y$.
-This is known as the strained-coordinate method and is done by writing
-the solution $y(t) = y(\omega t')$ with $\omega = \omega_0 + \epsilon
-\omega_1 + \ldots$.
-Then, the true frequency can be approximated and the solution will
-remain well-ordered for longer time periods.
-However, the strained coordinate method relies on the periodicity of the
-true solution.
-Attempting this method with dissipative terms will only select solutions
-that are exactly periodic (\ie solutions of the form $f(x-vt)$).
-While it turns it there is a special case where this is valid, we are
-interested in the more general scenario where solutions dissipate energy
-(and thus are \emph{not} exactly periodic).
-Therefore, we will instead turn to the method of multiple scales.
-
-Now, if we introduce a series of timescales $t_0 = t$, $t_1 = \epsilon
-t$, $t_2 = \epsilon^2 t$, \ldots each presumed independent, the chain
-rule gives
-\[
-  \pdv{t} = \pdv{t_0} + \epsilon \pdv{t_1} + \epsilon^2 \pdv{t_2} +
-  \ldots
-\]
-Further, we now assume that each variable is a function of all time
-scales: $n = n(x,t_0,t_1,t_2,\ldots)$.
-
-If we again restrict to 1D motion and collect terms by powers of
-$\epsilon$ we get the following equations:
+Expanding the governing equation, we find
 \end{multicols}
-\[
-\begin{array}{l c}
-  \text{Leading Order}:&\\
-  &\begin{aligned}
-    \pdv{n_1}{t_0} + n_0 \pdv{u_1}{x} &= 0,\\
-    \pdv{\energy_1}{t_0} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
-      (\energy_0 + P_0) \pdv{u_1}{t_0} + \pdv{P_1}{x} + \frac{4 \pi
-      e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
-    \end{aligned}\\
-  \text{Sub-leading Order}:&\\
-  &\begin{aligned}
-    \pdv{n_2}{t_0} + n_0\pdv{u_2}{x} &= -\pdv{n_1}{t_1} -u_1
-      \pdv{n_1}{x} - \frac{1}{2} n_0 \pdv{u_1^2}{t_0} -n_1 \pdv{u_1}{x}
-      +\sigma_Q A \pdv[2]{n_1}{x},\\
-    \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} &=
-      -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \pdv{x}
-      \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
-      \pdv{n_1}{x},\\
-    (\energy_0 + P_0)\pdv{u_2}{t_0} +\pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= -(\energy_0 +
-      P_0) \pdv{u_1}{t_1} - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
-      (\energy_1 + P_1) \pdv{u_1}{t_0} \\
-      & \qquad - u_1 \pdv{P_1}{t_0} - A \left(n_1 \pdv{n_1}{x} + d_1 d_2
-      n_0 \pdv[3]{n_1}{x}\right)
-  \end{aligned}
-\end{array}
-\]
+Leading Order:
+\begin{align*}
+    \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0,\\
+    \pdv{x}(\gamma u_0 (\energy_1 + P_1) + \gamma^3 (\energy_0 + P_0)(1 +
+    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0,\\
+    \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + A n_0 n_1
+    ) &= 0,
+\end{align*}
+Sub-leading Order:
+\begin{align*}
+  & \pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) = \\
+  &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
+    u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x}, \\
+  & \pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
+    u_0^2) u_2 + A n_0 u_0 n_2 ) = \\
+  &\qquad -2 (3+ u_0^2)
+    u_0 u_1 \gamma^6 (\energy_0 + P_0) \pdv{u_1}{x} - \gamma^4 (1+u_0^2)
+    (\energy_1 + P_1) \pdv{u_1}{x} - (1+u_0^2) u_1 \gamma^4 \pdv{x}
+    (\energy_1 + P_1) \\
+  &\qquad + \gamma^5 u_0 \qty[\zeta + 2 \eta \qty(1-\frac{1}{d})]
+    \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
+    \pdv[2]{u_1}{x}) \\
+  &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} ,\\
+  & \pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
+    ) = \\
+  &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
+    (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
+    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
+  &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
+\end{align*}
 \begin{multicols}{2}
-For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
-d_2/[\kappa(d_1 + d_2)]$.
-
-It is worth discussing the importance of the relativistic corrections we
-have included here.
-As mentioned previously, dominant balance requires that $\order{n}^{2/3} =
-\order{u}$.
-This imposes a strong constraint on permitted solutions: often,
-relativistic corrections can be safely neglected because they are second
-order effects ($\gamma \sim 1 - \beta^2$).
-However, by retaining the full nonlinear equations,
-\textcite{akbari2013universal} explicitly retains higher-order terms in
-$n$.
-Therefore, we cannot \apriori justify neglecting relativistic effects.
-Indeed, \citeauthor{akbari2013universal} provides numerical results of
-solitons with amplitudes of $\num{0.8} n_0$.
-This is nearly an order-one quantity, so if $\order{u} = \order{n}^{3/2}$,
-relativistic effects could become relevant.
-This is particularly important to address in the Dirac regime; fluid
-velocities in Fermi liquids are generally orders of magnitude smaller
-than the Fermi velocity, but this need not be the case in Dirac
-fluids~\autocite{lucas2018hydrodynamics}.
-It is for this reason that such care was taken in balancing the size of
-terms in this derivation.
+with $\gamma = 1/\sqrt{1-u_0^2}$ and RHS representing terms on the
+right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and $P_1$.
+Notice that, aside from the inclusion of $u_0$ terms, this only differs
+from the original equations in that the leading order equations lack all
+$\partial_t$ terms.
+That is, to leading order, the solutions should be stationary, as
+expected.
 
 \subsection{Leading Order Equations}
-The leading order charge- and energy-conservation equations can be used
-to relate $n_1$ and $\energy_1$ as
-\[
-  n_1 = \frac{n_0}{\energy_0 + P_0} \energy_1 + h(x),
-\]
-with $h(x)$ and arbitrary function.
-Given that we wish $\energy_1 \to 0$ if $n_1 \to 0$, we choose $h(x) =
-0$.
-
-Then, using the thermodynamic relation $\energy_1 = P d$, we find
-\[
-  0 = \pdv[2]{P_1}{x} + d \frac{4 \pi n_0^2 e^2 d_1 d_2}{\kappa (d_1 +
-    d_2) (d+1) P_0} \pdv[2]{P_1}{x} - d \pdv[2]{P_1}{t}.
-\]
-This wave equation has solutions $P_1(x,t) = f(x-vt) + g(x+vt)$ with
-$f$ and $g$ arbitrary functions and
-\[
-  v = \sqrt{\frac{1}{d} \left( 1 + \frac{d}{d+1} \frac{4 \pi n_0^2 e^2 d_1
-    d_2}{\kappa P_0 (d_1 + d_2)}\right)}.
-\]
-Likewise, $u_1$ satisfies a wave equation, and it can be shown that
-\[
-  u_1(x,t) = \frac{d v}{(d+1)P_0} \left( f(x-vt) - g(x+vt) \right).
-\]
-and
-\[
-  n_1(x,t) = \frac{d n_0}{(d+1)P_0} \left( f(x-vt) + g(x+vt) \right).
-\]
-
-Technically, each variable can have an arbitrary function $g(t_1)$ added
-to it; however, we neglect these since we require each function to go to
-zero as $\abs{x} \to \infty$.
-Notice that the solution $f(x-v_0 t_0,t_1)$ is currently allowed to have
-an arbitrary dependence on $t_1$.
-
-We will now restrict to right-moving waves, so that
+Using the thermodynamic relation $\energy = P d$, the leading order
+equations can be manipulated to write
 \begin{align*}
-  P_1 &= f(x - v_0 t_0, t_1),\\
-  n_1 &= \frac{n_0 d}{(d+1) P_0} P_1,\\
-  u_1 &= \frac{v_0 d}{(d+1) P_0} P_1,
+  0 &= A n_0 d (1) + (2) - (d+1)u_0(3) \\
+    & \qquad = \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d \right)
+    u_1
 \end{align*}
+Since we don't want $u_1 = 0$, we require the terms in parentheses to
+vanish.
+We see that this gives an equation for $u_0$ (recall $\gamma =
+1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
+time-independent:
+\[
+  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
+    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
+\]
+For definiteness, we will choose the positive branch.
+
+Additionally, if we wish to prevent solutions with terms proportional to
+$x$ (\ie restricting to solutions bounded in $x$), we can require each
+term inside $\partial_x$ to be zero, giving
+\begin{gather*}
+  u_1 = - \frac{u_0}{\gamma^2 n_0}n_1\\
+  P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
+    \right) n_1
+\end{gather*}
 
 \subsection{Sub-leading Order Equations}
-Now considering the sub-leading order equations, we notice preventing
-secular growth of the higher-terms (\ie $n_2$, $u_2$, \etc) requires
-imposing a compatibility condition on the lower order terms
-(\ie $n_1$, $u_1$, \etc).
-Indeed, labeling the first equation (charge conservation) as equation
-$(1)$, the second (energy conservation) as equation $(2)$, and the third
-(momentum conservation as $(3)$, we can manipulate the system to obtain
+Now, we can do the same for the sub-leading order equations.
+Manipulating them as before gives
 \begin{align*}
-  & A d n_0 \partial_x (1) - d \partial_{t_0} (3) + \partial_x (2) = \\
-  & \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
-    \right) = \text{L.O.T.}
-  \label{eq:combine_eqns}
+  & A n_0 d (1) + (2) - (d+1)u_0(3) \\
+  &\qquad = \left(\gamma P_0 (d+1) ( 1 -
+  u_0^2 d) + A n_0^2 d \right) u_2 \\
+  &\qquad = \text{RHS}
 \end{align*}
-where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
-
-It is instructive here to change variables to $r_0=x-v_0 t_0$ and
-$s_0=x+v_0 t_0$.
-Then, the equation becomes
-\[
-  4 \pdv{u_2}{r}{s} = \text{L.O.T.}.
-\]
-This is where we encounter a problem.
-Upon inserting our solutions for the lower-order terms, we find the
-right-hand side depends on products and derivatives of $f(r)$.
-This implies that the entirety of the L.O.T.\ is also solely a function
-of $r_0$.
-
-However, we know the solution to the homogeneous equation
-$\pdv{u_2}{r}{s}=0$ is $m(r) + n(s)$.
-So, products/derivatives of $f(r)$ appear as inhomogeneous forcing
-terms that give rise to secular terms.
-For instance, terms proportional to $f^{(4)}(r)$ give rise to solutions
-of the form $s f^{(3)}(r)$.
-This grows unbounded in $s$---and hence, in time $t$.
-This is bad and will eventually cause $\abs{u_2} > \abs{u_1}$, causing
-our perturbation expansion to breakdown.
-Thus, unless L.O.T.\ vanishes identically, it will give rise to
-$r_0$-secular terms in $u_2$---that is, solutions growing unbounded in
-$t_0$ or $x$.
-
-Hence, we require the right-hand side to vanish and we are left with the
-desired compatibility equation:%
-\footnote{
-  Technically, the $r$-derivative of this compatibility equation is
-  equal to zero, so the $0$ on the right-hand side should actually be a
-  generic function $h(t_1)$.
-  However, since we know $n_1=0$ is a solution for all times $t_1$, we
-  must have $h(t_1)=0$.
-}
+With the right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and
+$P_1$.
+However, inserting our solution for $u_0$ causes the left-hand side to
+vanish, giving us our desired compatibility condition on $n_1$.
+Thus, we have the compatibility equation
 \begin{equation}
-\begin{aligned}
-  & \frac{1}{2} A v_0 d (d+1)^3 P_0^3 n_0 d_1 d_2 \pdv[3]{n_1}{r_0} +
-  \frac{v_0^2 P_0^4 (d+1)^4 d}{n_0} \pdv{n_1}{t_1} \\
-  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(-A^2 n_0^4
-    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
-  & \quad +P_0^2 (d+1) (d^2-1)\big) n_1 \pdv{n_1}{r_0}
-    = A^2 d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2} \pdv[2]{n_1}{r_0}
-\end{aligned}
-\label{eq:dissipation}
+  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
+    \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
+    \label{eq:KdVB}
 \end{equation}
-Here, we introduced the variable $r_0 = x - v_0 t_0$.
-This is an equation of the form
-\[
-  \mathcal{A} \partial_{t_1}f + \mathcal{C} \partial^3_r f + \mathcal{B}
-  f \partial_r f = \mathcal{G} \partial^2_r f.
-\]
-and is known as the KdV-Burgers (KdVB) equation.
+with
+\end{multicols}
+\begin{gather*}
+  \mathcal{A} = \frac{u_0 \gamma^2 P_0 (d+1)}{n_0 (1+u_0)^2}
+    \qty(d u_0 \qty[u_0^2-2]+u_0 \qty(1+u_0)^2) \\
+  \begin{aligned}
+  \mathcal{B} &= \frac{u_0 \gamma}{(1+u_0)^3 n_0^2}
+    \Big(A (1+u_0) n_0^2 \qty[d^2 u_0^2+ d\qty{u_0
+    (1-3u_0^2)+(1-2u_0^2)} -(1+u_0)^2] \\
+  &\qquad - \gamma u_0 P_0 (d+1) \qty[d^2 u_0^3 - d u_0
+    \qty{3 (1+u_0)^2 +u_0 (u_0 (1+3 u_0)-2)} + 3 u_0 (1+u_0)^3] \Big)
+  \end{aligned}\\
+  \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \\
+  \mathcal{G} = -\frac{d \gamma (1+u_0)}{n_0} \qty(A^2 n_0^2
+    \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]).
+\end{gather*}
+\begin{multicols}{2}
+This is known as the KdV-Burgers (KdVB) equation.
 
 \section{Ideal Fluid}
 \label{sec:strained}
@@ -928,7 +900,7 @@ Namely, we require
 \end{multicols}
 \begin{figure}
   \centering
-  \includegraphics[width=0.8\linewidth]{multisoliton}
+  \input{Figures/Double.pgf}
   \caption{Two solitons generated from an initial disturbance with
     width/height half the requisite ratio.}
   \label{fig:solitons}
@@ -938,7 +910,7 @@ Namely, we require
 
 \section{Dissipation}
 \label{sec:dissipation}
-Now, we return to the full KdVB equation \cref{eq:dissipation}.
+Now, we return to the full KdVB equation \cref{eq:KdVB}.
 As a nonlinear PDE, this equation has a number of solutions.
 An exact, travelling wave solution is known.
 According to~\textcite{feng2003exact}, two exact solutions are
@@ -963,15 +935,86 @@ shown in \cref{fig:bore}, this is a bore-like solution that extends
 infinitely far to the left.
 We are instead interested in localized soliton solutions.
 
-If instead we try to solve the KdV-Burgers equation numerically, we find
-the expected behavior~\cref{fig:soliton,fig:soliton3d}.
+It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
+0$ has an analytic, soliton-like solution.
+However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
+then an approximate solution is given by but with time-dependent $c_1$,
+as described in~\textcite{kivshar1989dynamics}.%
+\footnote{
+Since we've already collected terms order-by-order, in
+  $\epsilon$, the smallest $\mathcal{G}$ can be is order
+  $\epsilon^{1/2}$; if it were order $\epsilon$ smaller, it would drop
+  to the next order of equations.
+}
+Then, another short perturbation expansion for $n_1$ can be done in
+$\delta \coloneqq \mathcal{G}/\mathcal{A}$.
+First, we transform to a co-moving coordinate system with new variables
+\[
+  \xi = x- \frac{\mathcal{B}}{3\mathcal{A}} \int^t c_1(t') \dd{t'}
+  \qq{and} \tau = \delta t.
+\]
+Then, to leading order, the equation
+\[
+  \mathcal{L}_0 n_1^{(0)} = - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
+  n_1^{(0)} + \frac{\mathcal{B}}{2} \partial_{\xi} \qty( n_1^{(0)} )^2 +
+  \mathcal{C} \partial_{\xi}^3 n_1^{(0)} = 0
+\]
+gives $n_1^{(0)}$ as just the dissipationless $\sech^2$ soliton we already
+derived.
+Here, we've derived a linear operator $\mathcal{L}_0$ which will be used
+shortly.
+
+At next order in $\delta$, we must allow the constant $c_1$ to become
+time-dependent on a slow time-scale $c_1 = c_1(\delta t)$.
+Then, our equation is
+\begin{align*}
+  \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
+  n_1^{(1)} + \mathcal{B} \partial_{\xi} \qty(n_1^{(0)} n_1^{(1)} ) +
+  \mathcal{C} \partial_{\xi}^3 n_1^{(1)} \\
+  & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{G}
+  \partial_{\xi}^2 \partial_{\tau}n_1^{(0)},
+\end{align*}
+again, defining a new linear operator $\mathcal{L_1}$.
+Then, it can be checked that $\mathcal{L}_1$ and $-\mathcal{L}_0$ are
+adjoints:
+\[
+  \int \dd{\xi} \qty(n_1^{(1)} (-\mathcal{L}_0) n_1^{(0)} - n_1^{(0)}
+  \mathcal{L}_1 n_1^{(1)} ) = 0
+\]
+Then, substituting in the right-hand sides of these equations, we get a
+new compatibility condition:
+\[
+  \int \mathcal{A}n_1^{(0)}
+  \partial_{\tau}n_1^{(0)} - \mathcal{G}n_1^{(0)} \partial_{\xi}^2
+  \partial_{\tau}n_1^{(0)} \dd{\xi} = 0.
+\]
+Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
+$c_1(\tau)$:
+\[
+  \dot{c}_1 = -\frac{c_1^2 \abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}
+  \frac{4}{45}
+\]
+Note: it appears there is an error in my derivation: comparing my
+general solution to a specific solution with $\mathcal{A} = \mathcal{C}
+= 1$ and $\mathcal{B} = -6$ from \autocite{pop2012thermal}, it seems I
+am off by a factor of 2.
+Then, solving this equation (with the correct factor of 2) finally gives
+\[
+  c_1(t) = \frac{\epsilon}{1 + \frac{8}{45} t \epsilon \mathcal{G}
+    \frac{\abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}}
+\]
+where we took $c_1(0) = \epsilon$, the original non-linearity parameter.
+
+Additionally, we can solve the KdV-Burgers equation for arbitrary
+$\mathcal{G}$ numerically; this shows similar behavior to the analytic
+approximation~\cref{fig:soliton,fig:soliton3d}.
 That is, the soliton slowly decays as it progresses.
 
 \end{multicols}
 \begin{figure}
   \centering
   \begin{tikzpicture}[scale=0.5]
-    \draw [blue,thin,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
+    \draw [blue,thick,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
   \end{tikzpicture}
   \caption{Bore-like exact solution to KdV-Burgers.}
   \label{fig:bore}
@@ -979,15 +1022,16 @@ That is, the soliton slowly decays as it progresses.
 
 \begin{figure}
   \centering
-  \includegraphics[width=0.8\linewidth]{soliton}
+  \input{Figures/Snapshots.pgf}
   \caption{Soliton-like solution to KdV-Burgers. Values used were
-    $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=4$.}
+    $\mathcal{A}=2.0$, $\mathcal{B}=0.83$, $\mathcal{C}=1.4$ and
+    $\mathcal{G}=0.27$.}
   \label{fig:soliton}
 \end{figure}
 
 \begin{figure}
   \centering
-  \includegraphics[width=0.8\linewidth]{dispersion3d}
+  \input{Figures/Decay.pgf}
   \caption{Soliton-like solution to KdV-Burgers. Values used were
     $\mathcal{A}=\mathcal{B}=\mathcal{C}=1$ and $\mathcal{G}=4$.}
   \label{fig:soliton3d}
@@ -1011,6 +1055,48 @@ Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
 \footnote{
   And on time intervals of length $l_{ee}/v_F/\epsilon$.
 }
+In order to make sense of this, we can integrate the KdV-Burgers
+equation.
+Replacing $n_1$ with $u_1 = n_1 n_0/v_0$ in the KdVB equation
+\cref{eq:dissipation}, we get (with new coefficients denoted by primes)
+\[
+  \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_r u_1 +
+  \mathcal{B}' u_1 \partial_r u_1 = \mathcal{G}' \partial^2_r u_1.
+\]
+Multiplying this equation by $u_1$ gives
+\begin{align*}
+  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
+    \partial_r \qty(u_1 \partial^2_r u_1) - \frac{1}{2} \mathcal{C}'
+    \partial_r \qty(\partial_r u_1)^2 + \frac{1}{3} \mathcal{B}'
+    \partial_r u_1^3 = \\
+  &\qquad \mathcal{G}' \partial_r \qty(u_1 \partial_r u_1) -
+    \mathcal{G}' \qty(\partial_r u_1)^2.
+\end{align*}
+If we integrate once over all of $r$-space and imposing boundary
+conditions $u_1 = \partial_r u_1 = 0$ at $r = \pm \infty$, we find
+\[
+  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{r} u_1^2 = -
+  \mathcal{G}' \int \dd{r} \qty(\partial_r u_1)^2
+\]
+The left-hand side represents the time rate-of-change of the kinetic
+energy, while the right hand side is negative semi-definite.
+Hence, we see that---as expected---the viscosity causes the kinetic
+energy to decrease.
+
+One might ask to where this energy is dissipated.
+We expect this to cause viscous heating, thereby increasing $T$ and the
+internal energy $\energy(\mu, T)$.
+Initially, this seems at odds with our finding that the energy is
+locally conserved; that is, the viscous terms $\eta$, $\zeta$, nor
+$\sigma_Q$ appear in the equation governing $\energy_2$.
+However, this can be reconciled by recognizing that the kinetic energy
+density $\energy_0 u_1^2 \sim \order{\energy_0 \epsilon^2}$, so this
+would only affect the third-order internal energy $\energy_2 \sim
+\order{\energy_0 \epsilon^2}$.
+Furthermore, this kinetic energy only changes on a slow timescale $t_1$,
+so it would only appear in an equation for $\partial_{t_1} \energy_2$.
+Thus, dissipation will affect the internal energy, but only at a higher
+order than what we consider.
 
 In order to investigate this further, it is helpful to also analyze the
 entropy current $s^{\mu}$.
@@ -1090,7 +1176,7 @@ time (\cref{fig:entropy_prod}).
 
 \begin{figure}
   \centering
-  \includegraphics[width=0.6\textwidth]{entropy}
+  \input{Figures/Entropy.pgf}
   \caption{The density soliton $n_1$ (red) and the
     entropy production $\partial_{\mu} s^{\mu}$ (green) at select
     times.}
@@ -1099,7 +1185,7 @@ time (\cref{fig:entropy_prod}).
 
 \begin{figure}
   \centering
-  \includegraphics[width=0.7\textwidth]{entropy_gen_vs_time}
+  \input{Figures/Int-Entropy.pgf}
   \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
   as a function of time.}
   \label{fig:entropy_prod}
@@ -1107,11 +1193,243 @@ time (\cref{fig:entropy_prod}).
 
 \begin{multicols}{2}
 
+\section{Multiple Scales Expansion}
+\label{sec:dissipationless}
+Now, we wish to re-derive the previous solitonic solution in more
+generality.
+Here, we will allow for an arbitrary uniform, time-independent
+background current $u_0$.
+In order to tackle this problem, we will need to make use of the method
+of multiple scales.
+
+Ordinary perturbation theory attempts to construct progressively better
+approximations of a function by expanding it in a sum of smaller and
+smaller terms.
+For instance, a function of a single variable might be expanded in a
+small parameter $\epsilon$ as $y(t) = y_0(t) + \epsilon y_1(t) +
+\epsilon^2 y_2(t) + \ldots$.
+One of the primary rules of perturbation expansions is that it must
+remain properly ordered.
+That is, under no circumstances should a higher order term $\epsilon^m
+y_m(t)$ ever become larger than a lower order term $\epsilon^n y_n(t)$
+for $n < m$.
+If this occurs, it no longer makes sense to truncate the perturbation
+expansion and expect it to approximate the true solution.
+
+When linearizing the problem, as we just previously, the solutions give
+rise to nondispersive travelling wave solutions $f(x \pm v t)$ with
+$v^2$ defined previously as a combination of constants.
+
+One potential problem occurs with regards to oscillatory solutions.
+If the nonlinearities of the problem affect the period, then the
+solutions to the linearized problem may have different periods than the
+true solution.
+For instance, if the true solution to a problem is $y(t) =
+\sin(t(1+\epsilon))$, then we see that its perturbation expansion would
+take the form
+\[
+  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t}.
+\]
+Here, we see that the $y_1$ term $t \cos{t}$ grows linearly in time.
+The expansion will become disordered after a period of time of the order $t
+\sim 1/\epsilon$; the solution will then become invalid.
+
+One way to remedy this is to perturbatively correct the frequency as
+well as the amplitude $y$.
+This is known as the strained-coordinate method and is done by writing
+the solution $y(t) = y(\omega t')$ with $\omega = \omega_0 + \epsilon
+\omega_1 + \ldots$.
+Then, the true frequency can be approximated and the solution will
+remain well-ordered for longer time periods.
+However, the strained coordinate method relies on the periodicity of the
+true solution.
+Attempting this method with dissipative terms will only select solutions
+that are exactly periodic (\ie solutions of the form $f(x-vt)$).
+While it turns it there is a special case where this is valid, we are
+interested in the more general scenario where solutions dissipate energy
+(and thus are \emph{not} exactly periodic).
+Therefore, we will instead turn to the method of multiple scales.
+
+First, unlike the previous section, we will nondimensionalize the
+timescale so that $\partial_t = \partial_x$.
+Now, if we introduce a series of timescales $t_0 = t$, $t_1 = \epsilon
+t$, $t_2 = \epsilon^2 t$, \ldots each presumed independent, the chain
+rule gives
+\[
+  \pdv{t} = \pdv{t_0} + \epsilon \pdv{t_1} + \epsilon^2 \pdv{t_2} +
+  \ldots
+\]
+Further, we now assume that each variable is a function of all time
+scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
+\footnote{
+  Thus, in the language of multiple scales, we see that our prior
+  derivation assumed the variables were independent of $t_0$ and only
+  depended on $t_1$.
+}
+
+If we again restrict to 1D motion and collect terms by powers of
+$\epsilon$ we get the following equations:
+\end{multicols}
+Leading Order:
+\begin{align*}
+  \pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0,\\
+  \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= 0,\\
+  \gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
+    \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0,
+  \end{align*}
+Sub-leading Order:
+\begin{align*}
+  \pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
+  \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS} \\
+  \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= \text{RHS} \\
+  \gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
+    \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
+    \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS}.
+\end{align*}
+\begin{multicols}{2}
+For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
+d_2/[\kappa(d_1 + d_2)]$.
+See \cref{sec:full_equations} for the terms on the right-hand side.
+
+\subsection{Leading Order Equations}
+Using $\energy = P d$ and combining equations like
+\[
+  A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) -
+    \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
+\]
+gives
+\[
+  \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} + \qty( A d n_0^2
+    u_0 - 2 \gamma (d+1) P_0 u_0 (d-1)) \pdv{u_1}{t_0}{x} +
+    \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
+    \pdv[2]{u_1}{x} = 0.
+\]
+This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
+t_0)$
+with $v_0$ given by
+\[
+  v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
+    (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
+    \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
+    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
+\]
+We will take the $(+)$ sign; the other can be recovered by taking $u_0
+\to -u_0$ and $v_0 \to -v_0$.
+Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
+\pm v_0 t_0, t_1)$ for a definite choice of $\pm$; here, we choose $(+)$
+as well---the other propagation direction can be recovered by taking
+$v_0 \to -v_0$.
+
+For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to find
+\[
+  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
+    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
+\]
+
+In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
+are given by
+\begin{gather*}
+  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) \\
+  u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
+    + v_0 t_0, t_1) + F_1(t_1) \\
+  P_1(x,t_0,t_1) = \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
+    - \frac{A n_0}{\gamma (1+u_0 v_0)} ) n_1(x+ v_0 t_0,t_1) +
+    F_2(t_1)
+\end{gather*}
+Here, we have two arbitrary functions $F_1(t_1)$ and $F_2(t_2)$; by
+imposing boundary conditions $u_1 = P_1 = 0$ at $x = \pm \infty$, we set
+them to zero.
+
+Here, we can also see why it was important to take $\mu_0 \ll T_0$ small
+but finite.
+Had $\mu = 0$ identically, then the thermodynamic relations would
+require $n_0 = 0$.
+Then, $\partial_{t_0} n_1 + n_0 \partial_x u_1 = 0$
+would impose $\partial_{t_0} n_1 = 0$.
+That is, the density perturbations are ``frozen-in''.
+Since the other dependent variables are proportional to $n_1$, we see
+$P_1$ and $u_1$ are similarly affected.
+Hence, if we want dynamic disturbance, we require $\mu_0 \neq 0$.
+
+\subsection{Sub-leading Order Equations}
+Now considering the sub-leading order equations, we notice preventing
+secular growth of the higher-terms (\ie $n_2$, $u_2$, \etc) requires
+imposing a compatibility condition on the lower order terms
+(\ie $n_1$, $u_1$, \etc).
+Indeed, labeling the first equation (charge conservation) as equation
+$(1)$, the second (energy conservation) as equation $(2)$, and the third
+(momentum conservation as $(3)$, we can manipulate the system to obtain
+\begin{align*}
+  & A d n_0 \partial_x (1) - d \partial_{t_0} (3) + \partial_x (2) = \\
+  & \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
+    \right) = \text{L.O.T.}
+  \label{eq:combine_eqns}
+\end{align*}
+where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
+
+It is instructive here to change variables to $r_0=x-v_0 t_0$ and
+$s_0=x+v_0 t_0$.
+Then, the equation becomes
+\[
+  4 \pdv{u_2}{r}{s} = \text{L.O.T.}.
+\]
+This is where we encounter a problem.
+Upon inserting our solutions for the lower-order terms, we find the
+right-hand side depends on products and derivatives of $f(r)$.
+This implies that the entirety of the L.O.T.\ is also solely a function
+of $r_0$.
+
+However, we know the solution to the homogeneous equation
+$\pdv{u_2}{r}{s}=0$ is $m(r) + n(s)$.
+So, products/derivatives of $f(r)$ appear as inhomogeneous forcing
+terms that give rise to secular terms.
+For instance, terms proportional to $f^{(4)}(r)$ give rise to solutions
+of the form $s f^{(3)}(r)$.
+This grows unbounded in $s$---and hence, in time $t$.
+This is bad and will eventually cause $\abs{u_2} > \abs{u_1}$, causing
+our perturbation expansion to breakdown.
+Thus, unless L.O.T.\ vanishes identically, it will give rise to
+$r_0$-secular terms in $u_2$---that is, solutions growing unbounded in
+$t_0$ or $x$.
+
+Hence, we require the right-hand side to vanish and we are left with the
+desired compatibility equation:%
+\footnote{
+  Technically, the $r$-derivative of this compatibility equation is
+  equal to zero, so the $0$ on the right-hand side should actually be a
+  generic function $h(t_1)$.
+  However, since we know $n_1=0$ is a solution for all times $t_1$, we
+  must have $h(t_1)=0$.
+}
+\[
+  \mathcal{A}' \pdv{n_1}{t_1}  + \mathcal{B}'
+    n_1 \pdv{n_1}{r} + \mathcal{C}' \pdv[3]{n_1}{r} = \mathcal{G}'
+    \pdv[2]{n_1}{r} n_1.
+\]
+Here, we introduced the variable $r_0 = x - v_0 t_0$.
+This is again the KdV-Burgers equation.
+See \cref{sec:kdv_burgers} for the functional form of the coefficients.
+Now, combining the second order equations according to
+
 \section{Values of Parameters}
 While non-dimensionalizing, we chose normalization constants such that
 all variables entering the equation were roughly order unity.
 It is useful to check this using some experimentally accessible
 parameters.
+For the sake of generality, we will also specify their values as a
+function of $\epsilon$.
+However, recall that we have already chosen $\sigma_Q' = 0.2 \approx
+\sqrt{\epsilon}$ (which we will justify shortly).
+Therefore, this perturbation expansion is only valid for
+$\epsilon$ near $0.01$.
 
 Again, we will choose units where $k_B = k_e = \hbar = v_F = l_{ee} =
 1$.
@@ -1134,29 +1452,33 @@ The limiting factor on $\epsilon$ tends to be the characteristic length
 $\xi$ relative to the mean free path $l_{ee}$.
 Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^{7/4} l_{ee}$, we
 find our nonlinearity parameter $\epsilon \sim (l_{ee}/\xi)^{4/7}$.
-The larger graphene samples have lengths on the order of
-\SI{10}{\micro\meter}.
+Single-crystal graphene flakes have recently been grown to rather large
+sizes: from
+\SI{1}{\milli\meter}~\autocite{chen2013millimeter,wu2016growth,mohsin2013synthesis}
+up to \SI{50}{\centi\meter}~\autocite{xu2017ultrafast}.
+We will take a conservative estimate an assume sample sizes of
+\SI{1}{\milli\meter} square samples.
 In order to record propagation of a soliton in this sample, the
 width of the soliton can't be larger than about $1/10$ the sample size,
-or roughly \SI{1}{\micro\meter}.
-This would imply an $\epsilon \sim (1/10)^{4/7} \approx 0.3$.
+or roughly \SI{100}{\micro\meter}.
+This would imply an $\epsilon \sim (1/1000)^{4/7} \approx 0.01$.
 
 Now, we will begin verifying that the various free parameters take
 nondimensional values close to unity.
 The charge of the electron $e = \sqrt{\alpha \hbar c / k_e}$, so
 normalizing gives $e' = \sqrt{\alpha c/v_F} = \num{1.48}$.
 The mean number density of electrons $n_0$ relative to the Dirac point
-is usually of the order $n_0 = \pm \SI{10e10}{\per\square\centi\meter}$
-in the Dirac regime~\autocite{lucas2018hydrodynamics}.
-We will choose $n_0 = \SI{3e9}{\per\centi\meter}$, corresponding to a
-nondimensional $n'_0 = n_0 l_{ee}^2 \epsilon^{-1} = 1$.
+is $n_0 = \epsilon n_0' \SI{e10}{\per\centi\meter\squared}$,
+corresponding to a $n_0 = \SI{e8}{\per\centi\meter\squared}$ for
+$\epsilon = 0.01$ and $n_0' = 1$.
 
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\autocite{dmitriev2001plasma}.
 We require a slightly smaller gate distance of \SI{2}{\micro\meter} to
-achieve the correct normalization $d'_i = \epsilon^{5/2} d_i / l_{ee} =
-0.99$.
+achieve the correct normalization $d_i = d'_i \epsilon^{-5/2}
+\SI{10}{\micro\meter}$ to corresponding to $d_i = \SI{1}{\centi\meter}$
+with $d'_i = 0.99$.
 The static dielectric constant $\kappa$ is already dimensionless; as
 discussed previously, its value must be chosen relative to $d_1$ and
 $d_2$.
@@ -1170,28 +1492,250 @@ At a temperature of \SI{50}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
 Finally, for the thermodynamic variables, we have the temperature and
 pressure.
 Most experiments with graphene occur in the range of
-\SIrange{10}{200}{\kelvin}; we will choose $T_0 = \SI{50}{\kelvin}$.
-This corresponds to $T'_0 = \epsilon^{-1/4} (k_B T l_{ee})/(\hbar v_F) =
-0.89$.
-The pressure for Dirac fluids is given by $P_0 = 3 \zeta(3) (k_B
-T)^3/(\hbar v_F)^2/\pi$; at $T = \SI{50}{\kelvin}$ this means%
+\SIrange{10}{200}{\kelvin}.
+With the temperature given by $T_0 = T'_0 \epsilon^{1/4}
+\SI{76}{\kelvin}$, we will choose $T'_0 = 0.89$ to give $T_0 =
+\SI{24}{\kelvin}$.
+The pressure in the Dirac regime is given by $P_0 = 3 \zeta(3) (k_B
+T)^3/(\hbar v_F)^2/\pi = T'^3_0 \epsilon^{3/4}
+\SI{1.2e-7}{\newton\per\meter}$%
 \footnote{
   Note the units of pressure in a 2D environment are force-per-length,
   contrasted with the usual force-per-area in 3D spaces.
 }
-$P = \SI{3.4e-8}{\newton\per\meter}$
-This gives $P'_0 = 0.80$.
+With $T'_0 = 0.89$, this gives $P_0 = \SI{3.8e-9}{\newton\per\meter}$
+and $P'_0 = 0.80$.
+Finally, the chemical potential is $\mu_0 = \pi n_0/(4 \ln{2} T_0) =
+1/T'_0 \epsilon^{3/4} \SI{1.3e-21}{\joule}$, giving $\mu_0 =
+\SI{4.2e-23}{\joule}$ and $\mu'_0 = 1.28$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity, as required.
+
 It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
 equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
 $\mathcal{G}$).
-Using the above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
+For the case without a background current---$u_0 = 0$---and using the
+above values, we find $\mathcal{A} = 59.5$, $\mathcal{B} =
 23.1$, $\mathcal{C} = 12.4$, and $\mathcal{G} = -8.05$.
 Importantly, we see that they are all roughly the same order,
 implying dispersion, dissipation, and nonlinearity are equally important.
+
+\subsection{With Current}
+Now, considering the case of a uniform background current $u_0 \neq 0$,
+, we will check whether the required parameters are experimentally
+feasible.
+First, we wish for a rather large $u_0$ to counteract the propagation of
+the soliton.
+Taking $u_0 = v_F = c/300 = \SI{e6}{\meter\per\second}$ and $n_0 =
+\SI{e10}{\per\meter\squared}$, we find a surface current density of $J_0 =
+-e n_0 u_0 = \SI{e16}{\elementarycharge\per\meter\per\second}$.
+Assuming a sample width of $w = \SI{1}{\micro\meter}$, this corresponds
+to a current of $I_0 = \SI{e10}{\elementarycharge\per\second} =
+\SI{1.6}{\nano\ampere}$.
+
+This should be feasible: a recent experiment by
+\textcite{tetienne2017quantum} has put currents of the order
+\SI{1}{\milli\ampere} through graphene samples.
+Nevertheless, we will carry through this analysis for completeness.
+
+In order to determine if this amount of current will cause excessive
+joule heating of the sample, we need the resistance of the material.
+Assuming the conductivity is dominated by the intrinsic conductivity
+$\sigma_Q$, we have $\sigma_Q \hbar/e^2 \approx 0.2$.
+Thus, we find $\sigma_Q \approx
+\SI{0.2}{\elementarycharge\squared\per\planckbar} =
+\SI{0.5e-4}{\coulomb\squared\per\joule\per\second} =
+\SI{0.5e-4}{\per\ohm}$.%
+\footnote{
+  Notice that, in $d=2$, conductivity $1/\rho$ has the same units as
+  conductance $1/R$.
+}
+This matches with the value measured by
+\textcite{crossno2016observation}.
+Using this for $\sigma_Q$, we find the resistivity is $\rho = 1/\sigma
+=
+\SI{2e4}{\ohm}$.
+This gives a joule heating of $P = I^2 R= \SI{5.1e-14}{\watt}$.
+
+Finally, to determine the temperature increment, we need the
+heat capacity of graphene.
+\Textcite{pop2012thermal} calculated a molar heat capacity of
+$c \approx 0.1 k_B N_A = \SI{8.3e-1}{\joule\per\mole\per\kelvin}$.
+For a $w = \SI{1}{\micro\meter}$ by $l = \SI{10}{\micro\meter}$ sample,
+with atomic bond lengths of \SI{1}{\angstrom}, we have \num{e9} atoms,
+or $N = \SI{1.7e-15}{\mole}$.
+Thus, the extensive heat capacity is $C = c N =
+\SI{1.4e-15}{\joule\per\kelvin}$.
+Thus, the rate of temperature change is $P/C =
+\SI{36}{\kelvin\per\second}$.
+
+\subsubsection{Time Duration}
+If we wish to restrict heating to $\delta T = \SI{10}{\kelvin}$ (so that
+we stay in the same parameter neighborhood), we see that the experiment
+cannot run for more than \SI{0.25}{\second}.
+To determine whether this is long enough to measure a viscosity-based
+decay, we should determine the decay rate.
+
+As shown previously, the decay time goes like
+\[
+  t_{\text{decay}} \sim \frac{1}{\epsilon \mathcal{G}} t_{\text{char}}
+\]
+Since the characteristic time $t_{\text{char}}$ goes like
+$t_{\text{char}} \sim l_{ee}/v_F \epsilon^2$, we have
+\[
+  t_{\text{decay}} \sim \frac{l_{ee}}{\epsilon^3 v_F \mathcal{G}}
+\]
+Assuming $\mathcal{G} \sim \sqrt{\epsilon}$ (so it can approximately be
+kept at this order in the expansion), we find $t_{\text{decay}} \approx
+\SI{1}{\micro\second}$.
+
+\subsubsection{Signal Magnitude}
+Now, we need to estimate the magnitude of the signal.
+The background chemical potential is $\mu_0 = \epsilon^{3/4} \hbar v_F
+l_{ee}^{-1} \mu_0' = \SI{4e-23}{\joule}$.
+Then, the background voltage is $V_0 = \mu_0/e = \SI{0.2}{\milli\volt}$.
+Likewise, the signal voltage would be a factor of $\epsilon \sim 0.01$
+smaller, or $\SI{2}{\micro\volt}$.
+This is small, but should be measurable.
+
+\subsubsection{Lorentz Factor}
+Since these equations are $v_F$-relativistic, we have a Lorentz factor
+$\gamma = 1/\sqrt{1-(u/v_F)^2}$ with $u$ the fluid velocity.
+If we want to make the identification $u=v$ with $v$ the soliton
+propagation velocity, it is imperative that $v<v_F$ so $\gamma$ is
+finite.
+We have already found an expression for $v$ in the dissipationless case
+(dissipation causes a gradual decrease of $v$):
+\[
+  v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{d}{d+1} \frac{A n_0^2}{P_0}} +
+  \order{\epsilon}
+\]
+Therefore, for $d=2$, we must require that $d A n_0^2/P_0(d+1) < 1$.
+For the particular parameters chosen in the writeup, this is satisfied.
+
+One other caveat: if $v \approx v_F$ (as it is with our derivation),
+then the Lorentz factor $\gamma$ could become larger, affecting our
+ordering of terms in the perturbation expansion.
+Luckily, for our choice of parameters, $\gamma \approx 3$, so this
+isn't the case, but it must be kept in mind.
+
+\section{Experimental Suggestion}
+The time-evolution of these solitons represents a possible means to
+measure the viscosity of electrons in the Dirac-regime of graphene.
+Here, we present one methods to accomplish this.
+
+An initial disturbance needs to be generated in the graphene; for
+instance, this can be accomplished via a short voltage spike produced by
+a thin contact placed laterally atop the sample.
+As is well known, the KdV equation causes a localized profile to split
+into a series of left- and right-moving solitons sorted by height (with
+larger amplitude solitons moving faster).
+After the disturbance is allowed to propagate a sufficient distance, the
+individual solitons should have separated enough to be separately
+distinguished.
+
+Given that the solitons represent a localized change in the charge
+density, it should be possible to detect them with a voltmeter; a
+voltage time-series could then reconstruct the soliton profile.
+
+Given that we have derived a decaying soliton solution to the
+KdV-Burgers equation, the question of \emph{what} to measurement
+remains.
+The dissipative terms cause two measurable effects: a change in the
+propagation speed and a decay of the soliton's height.
+It may be possible to measure velocity accurately enough to determine
+the shear viscosity $\eta$.
+In particular, if the particular values chosen ensure the change is
+velocity is large, this might be viable.
+
+However, this method will be somewhat complicated by the fact that the
+velocity is time dependent: $\delta v \sim 1/\sqrt{\mathcal{G} t}$.
+Additionally, if the experimental parameters are such that $\delta v$ is
+small, the change in propagation velocity may not be noticeable before
+the soliton reaches the edge of the sample.
+
+An alternative method is to measure the height as a function of time;
+determining the decay rate will also fix $\eta$.
+However measuring the soliton height while it's propagating at
+approximately the sound speed $v_F/\sqrt{2}$ could prove challenging.
+
+\subsection{Counter-Current}
+A way to mitigate this is to impose a counter-current $u_0$ in the
+opposite direction of propagation and equal to the propagation speed;
+that is, choose $u_0 = -v_0$.
+This way, the sum of soliton propagation and background flow will cause
+the soliton to be nearly stationary.
+The use of a counter-current could even make the timing measurement
+easier to perform.
+
+By removing the $t_0$ dependence, we ensured the propagation velocity
+$v_1$ was order $\order{\epsilon} v_F$.
+This means we've slowed the soliton, making measurement easier.
+We can still do better; suppose we have a travelling solution $n(x- v_1
+t, \tau)$ (where we allowed an additional time-dependence $\tau$ to account for
+decaying).
+Then, it must satisfy the KdV-Burgers equation
+\[
+  \mathcal{A} (-v_1 \partial_x + \partial_{\tau}) n + \mathcal{B} n
+  \partial n + \mathcal{C} \partial_x^3 n = \mathcal{G} \partial_x^2 n.
+\]
+However, a non-travelling solution $n'(x,\tau) + v_1$ with a constant
+offset also satisfies the KdV-Burgers equation.
+Therefore, we can \emph{additionally} remove the slower propagation
+velocity.
+Thus, to the accuracy of our expansion ($\order{\epsilon^2}$), the
+soliton is \emph{stationary}.
+This would make measurements much easier.
+
+Physically, this constant offset $v_1$ of $n_1$ corresponds to a
+constant $u_1$ background current (recall $u_1 \propto - n_1$).
+So, just like our large background current $u_0$ that cancelled the
+$\order{1}$ propagation speed, we have a small background current $u_1$
+to cancel the $\order{\epsilon}$ propagation speed.
+
+One small detail is that, as shown above, $v_1$ decays over time if
+dissipation is included ($\mathcal{G} \neq 0$).
+Thus, in order for the soliton to remain strictly stationary, the
+constant offset $v_1$ would have to be varied as $t^{-1/2}$ to
+compensate.
+
+One possible barrier to implementation of this method is the boundary
+condition of graphene.
+So far, we have neglected boundary effects by assuming one-dimensional
+propagation; depending on graphene's boundary conditions, this might not
+be justified.
+Graphene most likely satisfies one of two possible boundary
+conditions~\autocite{wagner2015boundary}: either a no-slip boundary
+($\vec{u} = 0$) or free-boundary ($\vec{u} \vdot \hat{n} = 0$,
+\ie no normal velocity).
+If the actual boundary is no-slip, our assumptions here are violated;
+however, a free-boundary (equivalent to a no-stress boundary) permits
+our one-dimensional soliton solution.
+There is some experimental evidence that no-stress boundaries are the
+correct type~\autocite{lucas2018hydrodynamics}.
+
+\subsection{No Background Current}
+If it turns out that graphene has no-slip boundary conditions, a
+different experimental method will be needed.
+For this setup, we will not use a background flow $u_0 = 0$.
+Then, the boundary conditions are mostly irrelevant, since the
+fluid velocity is now of order $\order{u_1} = \epsilon v_F$ and can
+therefore be made small.
+
+Following the method proposed by \textcite{coelho2017kelvin}, we
+recommend periodically producing a voltage pulse and measuring a set
+distance away.
+By averaging over many realizations, it should be possible to obtain a
+wave profile.
+This could be repeated at a few locations, thereby measuring the decay
+rate as a function of downstream position.
+
+This method will likely be experimentally more difficult given that it
+requires taking measurements at multiple locations sequentially.
+However, it has the benefit of being theoretically sound regardless of
+graphene's boundary conditions.
 
 \section{Analysis}
 It was shown by \textcite{stokes1880theory} in the 1880s that the
@@ -1229,6 +1773,37 @@ and entropy gained in the dissipative system.
 Most likely, in the bore-like solution, dissipation is largest at the
 bore-face, as it is in Burgers equation.
 
+\subsection{Breaking of
+  \texorpdfstring{``Lorentz-invariance''}{"Lorentz-invariance"}}
+Dirac fluids exhibit a pseudo-Lorentz invariance with respect to the
+Fermi velocity $v_F \approx c/300$.
+However, this ``Lorentz-invariance'' is broken by the electromagnetic
+field.
+Traveling $\approx 300x$ faster than $v_F$, photons mediate a ``nearly
+instantaneous'' electromagnetic
+interaction~\autocite{lucas2018hydrodynamics}.
+We can see this in our expression for the sound speed $v_0$:
+\[
+  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 4 \pi \alpha c n^2
+    d_1}{\kappa (\energy + P)}}.
+\]
+Note that \textcite{lucas2018hydrodynamics} derives a similar relation for
+ungated graphene (in Fourier space):%
+\footnote{
+  Note: \Textcite{lucas2018hydrodynamics} is missing the factor of $c$,
+  but it is correctly placed in the reference cited
+  therein~\autocite{phan2013ballistic}.
+}
+\[
+  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 2 \pi \alpha c n^2}{(\energy
+    + P) \abs{k}}}.
+\]
+We can see that, depending on the choices of parameters, it is possible
+to have $v_0 > v_F$.
+Nevertheless, this should not be surprising: we explicitly broke Lorentz
+invariance by include Coulomb interactions with propagation speeds $c
+\gg v_F$ faster than the Fermi velocity.
+
 \section{Conclusion}
 Graphene offers a fantastic environment for studying the effects of
 strongly coupled systems.
@@ -1242,7 +1817,87 @@ Both dissipative and nondissipative systems were considered.
 Attempting higher-order expansions could be fruitful as it might reveal
 amplitude dispersion similar to water-waves.
 
+\appendix
+
 \end{multicols}
+\section{Full Equations}
+\label{sec:full_equations}
+Leading Order:
+\begin{align*}
+  &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} = 0,\\
+  &\gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} = 0,\\
+  &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
+    \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} = 0,
+  \end{align*}
+Sub-leading Order:
+\begin{align*}
+  &\pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
+    \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} = \\
+  &\qquad -\pdv{n_1}{t_1} - n_0 u_0 \gamma^2 \pdv{u_1}{t_1} - u_0 u_1
+    \gamma^2 \pdv{n_1}{t_0} - \gamma^2 \qty(\gamma^2(1+2u_0^2) n_0 u_1 +
+    u_0 n_1) \pdv{u_1}{t_0} \\
+  &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
+    u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x}, \\
+  &\gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
+    (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
+    P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} = \\
+  &\qquad -2(\energy_0 + P_0) u_0 \gamma^4 \pdv{u_1}{t_1} - \gamma^2
+    \pdv{\energy_1}{t_1} + (1-\gamma^2) \pdv{P_1}{t_1} -2 (\energy_0 +
+    P_0) \gamma^6(1+3u_0^2) u_1 \pdv{u_1}{t_0} -2 (\energy_1 +
+    P_1) \gamma^4 u_0 \pdv{u_1}{t_0} \\
+  &\qquad -2u_0 u_1 \gamma^4 \pdv{t_0}(\energy_1 + P_1) -2 (3+ u_0^2)
+    u_0 u_1 \gamma^6 (\energy_0 + P_0) \pdv{u_1}{x} - \gamma^4 (1+u_0^2)
+    (\energy_1 + P_1) \pdv{u_1}{x} - (1+u_0^2) u_1 \gamma^4 \pdv{x}
+    (\energy_1 + P_1) \\
+  &\qquad + \gamma^5 u_0 \qty[\zeta + 2 \eta \qty(1-\frac{1}{d})]
+    \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
+    \pdv[2]{u_1}{x}) \\
+  &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} ,\\
+  &\gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
+    \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
+    \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} = \\
+  &\qquad -(\energy_0 + P_0) \gamma^3 \pdv{u_1}{t_1} - u_0 \gamma
+    \pdv{P_1}{t_1} - \gamma^3 \qty(2 u_0 u_1 \gamma^2 (\energy_0 + P_0)
+    + (\energy_1 + P_1))\pdv{u_1}{t_0} - u_1 \gamma \pdv{P_1}{t_0} \\
+  &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
+    (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
+    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
+  &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
+\end{align*}
+
+\section{KdV-Burgers}
+\label{sec:kdv_burgers}
+\[
+  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
+    \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
+\]
+with
+\begin{gather*}
+  \mathcal{A} = \frac{(u_0+v_0) \gamma^2 P_0 (d+1)}{n_0 (1+u_0 v_0)^2}
+    \qty(d \qty(u_0+v_0) \qty[u_0 \qty(u_0-v_0)-2]+u_0 \qty(1+u_0
+    v_0)^2) \\
+  \begin{aligned}
+  \mathcal{B} &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
+    \Big(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
+    (1-3u_0^2)+(1+v_0^2) (1-2u_0^2)} -(1+u_0 v_0)^2] \\
+  &\qquad - \gamma(u_0+v_0) P_0 (d+1) \qty[d^2 (u_0+v_0)^3 - d (u_0+v_0)
+    \qty{3 (1+u_0 v_0)^2 +(u_0+v_0) (u_0 (1+3 u_0
+    v_0)-2 v_0)} + 3 u_0 (1+u_0 v_0)^3] \Big)
+  \end{aligned}\\
+  \mathcal{C} = A d d_1 d_2 \gamma n_0 (u_0+v_0) \\
+  \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
+    \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
+\end{gather*}
+
 
 \twocolprintbibliography{References}
 
