@@ -27,10 +27,10 @@ C=1.4
 G=0.27
 
 ## Code parameters
-xMax = 20.0 # Length of domain
+xMax = 20.0 # Length of space domain
 xNum = 64 # Number of space points
-tMax = 50 # Number of time steps
-tNum = 501 # number of space points
+tMax = 50 # Length of time domain
+tNum = 501 # Number of time points
 
 ## Plotting parameters
 snapshot_ts = [0,10,20,30,40] # Times to plot snapshots
