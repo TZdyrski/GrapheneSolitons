@@ -72,7 +72,7 @@ def kdv_solution(u0, t, xMax):
 
 # Set the initial conditions.
 # Not exact for two solitons on a periodic domain, but close enough...
-u0 = 12*C/B/sp.cosh(x)**2
+u0 = 1/sp.cosh(sp.sqrt(B/C/12)*x)**2
 
 print("Computing the solution.")
 sol = kdv_solution(u0, t, xMax)
@@ -86,7 +86,7 @@ print("Plotting.")
 
 if(plot_double_soliton):
     # Generate soliton with half the required width/height
-    u0_double = 12*C/B/sp.cosh(x)**2*2
+    u0_double = 1/sp.cosh(sp.sqrt(B/C/12)*x)**2*2
 
     sol_double = kdv_solution(u0_double, t, xMax)
 
