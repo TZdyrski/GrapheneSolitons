@@ -86,7 +86,7 @@ print("Plotting.")
 
 if(plot_double_soliton):
     # Generate soliton with half the required width/height
-    u0_double = 1/sp.cosh(sp.sqrt(B/C/12)*x)**2*2
+    u0_double = 1/sp.cosh(sp.sqrt(B/C/12)*(x+0.3*xMax))**2*4
 
     sol_double = kdv_solution(u0_double, t, xMax)
 
