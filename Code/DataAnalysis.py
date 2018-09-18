@@ -38,7 +38,7 @@ entropy_ts = [0,10,20,30,40] # Times to plot entropy
 
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
-x = np.linspace(0, (1-1.0/xNum)*xMax, xNum)
+x = np.linspace(-0.5*xMax, (0.5-1.0/xNum)*xMax, xNum)
 t = np.linspace(0, tMax, tNum)
 
 # Define functions
@@ -67,7 +67,7 @@ def kdv_solution(u0, t, xMax):
 
 # Set the initial conditions.
 # Not exact for two solitons on a periodic domain, but close enough...
-u0 = 12*C/B/sp.cosh(x-0.5*xMax)**2
+u0 = 12*C/B/sp.cosh(x)**2
 
 print("Computing the solution.")
 sol = kdv_solution(u0, t, xMax)
@@ -81,7 +81,7 @@ print("Plotting.")
 
 if(plot_double_soliton):
     # Generate soliton with half the required width/height
-    u0 = 12*C/B/sp.cosh(x-0.5*xMax)**2*2
+    u0 = 12*C/B/sp.cosh(x)**2*2
 
     # Generate mesh
     X,tMax = np.meshgrid(x,t)
