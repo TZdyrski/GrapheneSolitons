@@ -776,8 +776,8 @@ Thus, we have the compatibility equation
     \label{eq:KdVB}
 \end{equation}
 with
-\begin{widetext}
-\begin{gather*}
+\begin{subequations}
+\begin{gather}
   \mathcal{A} = \frac{u_0 \gamma^2 P_0 (d+1)}{n_0}
     \qty(d u_0 \qty[u_0^2-2]+u_0) \\
   \begin{aligned}
@@ -789,8 +789,9 @@ with
   \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \\
   \mathcal{G} = -\frac{d \gamma}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
-\end{gather*}
-\end{widetext}
+\end{gather}
+\label{eq:stationary_coeffs}
+\end{subequations}
 This is known as the KdV-Burgers (KdVB) equation.
 
 \section{\label{sec:strained} Ideal Fluid}
@@ -1890,6 +1891,22 @@ with
   \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
+
+If we impose $v_0 =0$, then the coefficients take the form given in
+\cref{eq:stationary_coeffs}.
+If instead we impose $u_0 = 0$, they take the form
+\begin{gather*}
+  \mathcal{A} = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} \\
+  \mathcal{B} = \frac{v_0}{n_0^2} \qty(A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
+    - v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \\
+  \mathcal{C} = A d d_1 d_2 n_0 v_0 \\
+  \mathcal{G} = -\frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
+    \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
+\end{gather*}
+with
+\[
+  v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}}.
+\]
 
 \end{widetext}
 
