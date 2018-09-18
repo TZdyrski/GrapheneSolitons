@@ -154,8 +154,7 @@ of dissipationless flows and analyze their consequences.
 Finally, in \cref{sec:dissipation}, we will introduce dissipation and
 determine what effect this has on the solitons.
 
-\section{Governing Equations}
-\label{sec:derivation}
+\section{\label{sec:derivation} Governing Equations}
 Following the example of \textcite{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
@@ -290,8 +289,7 @@ same sign.
 Therefore, we are led to believe that our equation is correct
 while that of \citeauthor{akbari2013universal} contains an error.
 
-\subsection{Thermodynamics}
-\label{sec:thermo}
+\subsection{\label{sec:thermo} Thermodynamics}
 In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
 four equations, so the system is underdetermined.
 Even when augmented by Maxwell's equations (determining, for instance,
@@ -330,8 +328,7 @@ Additionally, $n = (\partial P / \partial \mu)_T$, so
     \order{\left(\frac{\mu}{k_B T}\right)^3} \right].
 \]
 
-\subsection{Electrodynamics}
-\label{sec:electrodynamics}
+\subsection{\label{sec:electrodynamics} Electrodynamics}
 Here, we will be considering propagation of a localized disturbance in a
 (infinite) sample of two-dimensional graphene.
 Now, we restrict our attention to one-dimensional propagation in the
@@ -463,8 +460,7 @@ Therefore, we can simply add the self-induced electromagnetic tensor to
 the external one: $F^{\text{(ext)}} \to F^{\text{(ext)}} + F$.
 Note that this likewise affects the dissipative term in $J^{\mu}$.
 
-\section{Dimensions and Units}
-\label{sec:normalization}
+\section{\label{sec:normalization} Dimensions and Units}
 It will be helpful in the following sections to be absolutely clear
 regarding the nondimensionalization scheme chosen.
 First, we choose units where $k_B = \hbar = 1$.
@@ -648,8 +644,7 @@ velocities in Fermi liquids are generally orders of magnitude smaller
 than the Fermi velocity, but this need not be the case in Dirac
 fluids~\autocite{lucas2018hydrodynamics}.
 
-\subsection{Electrodynamic Effects}
-\label{sec:electrodynamic_effects}
+\subsection{\label{sec:electrodynamic_effects} Electrodynamic Effects}
 We can certainly neglect electrodynamic effects---$\partial_t \vec{A}$
 and $\vec{B}$ terms---to leading order ($\order{\epsilon^2}$) since they
 have additional factors of $u/c$.
@@ -797,8 +792,7 @@ with
 \end{widetext}
 This is known as the KdV-Burgers (KdVB) equation.
 
-\section{Ideal Fluid}
-\label{sec:strained}
+\section{\label{sec:strained} Ideal Fluid}
 Before tackling the full KdVB equation, it is beneficial to consider the
 simpler inviscid problem with $\sigma_Q = 0$.
 In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
@@ -903,8 +897,7 @@ Namely, we require
   \label{fig:solitons}
 \end{figure*}
 
-\section{Dissipation}
-\label{sec:dissipation}
+\section{\label{sec:dissipation} Dissipation}
 Now, we return to the full KdVB equation \cref{eq:KdVB}.
 As a nonlinear PDE, this equation has a number of solutions.
 An exact, travelling wave solution is known.
@@ -1181,8 +1174,7 @@ time (\cref{fig:entropy_prod}).
   \label{fig:entropy_prod}
 \end{figure*}
 
-\section{Multiple Scales Expansion}
-\label{sec:dissipationless}
+\section{\label{sec:dissipationless} Multiple Scales Expansion}
 Now, we wish to re-derive the previous solitonic solution in more
 generality.
 Here, we will allow for an arbitrary uniform, time-independent
@@ -1808,8 +1800,7 @@ amplitude dispersion similar to water-waves.
 \appendix
 
 \begin{widetext}
-\section{Full Equations}
-\label{sec:full_equations}
+\section{\label{sec:full_equations} Full Equations}
 Leading Order:
 \begin{align*}
   &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
@@ -1862,8 +1853,7 @@ Sub-leading Order:
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
 \end{align*}
 
-\section{KdV-Burgers}
-\label{sec:kdv_burgers}
+\section{\label{sec:kdv_burgers} KdV-Burgers}
 \[
   0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
     \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
