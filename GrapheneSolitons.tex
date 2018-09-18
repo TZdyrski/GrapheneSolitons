@@ -943,14 +943,16 @@ Then, another short perturbation expansion for $n_1$ can be done in
 $\delta \coloneqq \mathcal{G}/\mathcal{A}$.
 First, we transform to a co-moving coordinate system with new variables
 \[
-  \xi = r- \frac{\mathcal{B}}{3\mathcal{A}} \int^t c_1(t') \dd{t'}
+  \xi = r-
+  \frac{\abs{\mathcal{B}}}{3\abs{\mathcal{A}}}\sgn{(\mathcal{AC})} \int^t c_1(t') \dd{t'}
   \qq{and} \tau = \delta t.
 \]
 Then, to leading order, the equation
 \[
-  \mathcal{L}_0 n_1^{(0)} = - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
-  n_1^{(0)} + \frac{\mathcal{B}}{2} \partial_{\xi} \qty( n_1^{(0)} )^2 +
-  \mathcal{C} \partial_{\xi}^3 n_1^{(0)} = 0
+  \mathcal{L}_0 n_1^{(0)} = - c_1
+    \frac{\abs{\mathcal{B}}\sgn{\mathcal{C}}}{3} \partial_{\xi}
+    n_1^{(0)} + \frac{\mathcal{B}}{2} \partial_{\xi} \qty( n_1^{(0)} )^2
+    + \mathcal{C} \partial_{\xi}^3 n_1^{(0)} = 0
 \]
 gives $n_1^{(0)}$ as just the dissipationless $\sech^2$ soliton we already
 derived.
@@ -979,13 +981,14 @@ new compatibility condition:
 \[
   \int \mathcal{A}n_1^{(0)}
   \partial_{\tau}n_1^{(0)} - \mathcal{G}n_1^{(0)} \partial_{\xi}^2
-  \partial_{\tau}n_1^{(0)} \dd{\xi} = 0.
+  n_1^{(0)} \dd{\xi} = 0.
 \]
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau)$:
 \[
-  \dot{c}_1 = -\frac{c_1^2 \abs{\mathcal{B}}}{\mathcal{A}\mathcal{C}}
-  \frac{4}{45} \mathcal{G}
+  \dot{c}_1 = -\frac{c_1^2
+    \abs{\mathcal{B}}}{\mathcal{A}\abs{\mathcal{C}}} \frac{4}{45}
+    \mathcal{G}
 \]
 Note: it appears there is an error in my derivation: comparing my
 general solution to a specific solution with $\mathcal{A} = \mathcal{C}
