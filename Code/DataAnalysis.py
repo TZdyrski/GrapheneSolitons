@@ -86,7 +86,9 @@ print("Plotting.")
 
 if(plot_double_soliton):
     # Generate soliton with half the required width/height
-    u0 = 12*C/B/sp.cosh(x)**2*2
+    u0_double = 12*C/B/sp.cosh(x)**2*2
+
+    sol_double = kdv_solution(u0_double, t, xMax)
 
     # Generate mesh
     T,X = np.meshgrid(t,x)
@@ -94,7 +96,7 @@ if(plot_double_soliton):
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(T,X,sol)
+    ax.plot_surface(T,X,sol_double)
     ax.set_xlabel('$t$')
     ax.set_ylabel('$x$')
     plt.axis('normal')
