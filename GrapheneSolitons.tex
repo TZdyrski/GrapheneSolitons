@@ -1,4 +1,4 @@
-\documentclass[10pt, letterpaper]{article}
+\documentclass[10pt, letterpaper, twocolumn]{article}
 
 % Import custom style file containing common packages and options
 \usepackage{preamble}
@@ -40,8 +40,6 @@
   Finally, some unique properties of the Dirac solitons are highlighted
   to contrast this case with the Fermi liquid states.
 \end{abstract}
-
-\begin{multicols}{2}
 
 \section{Introduction}
 The hydrodynamics of graphene has attracted a good deal of attention
@@ -690,7 +688,7 @@ This is equivalent to requiring that the solution only varies over long
 timescales (this will be important when we include dissipation).
 
 Expanding the governing equation, we find
-\end{multicols}
+\begin{widetext}
 Leading Order:
 \begin{align*}
     \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0,\\
@@ -724,7 +722,7 @@ Sub-leading Order:
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
 \end{align*}
-\begin{multicols}{2}
+\end{widetext}
 with $\gamma = 1/\sqrt{1-u_0^2}$ and RHS representing terms on the
 right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and $P_1$.
 Notice that, aside from the inclusion of $u_0$ terms, this only differs
@@ -781,7 +779,7 @@ Thus, we have the compatibility equation
     \label{eq:KdVB}
 \end{equation}
 with
-\end{multicols}
+\begin{widetext}
 \begin{gather*}
   \mathcal{A} = \frac{u_0 \gamma^2 P_0 (d+1)}{n_0 (1+u_0)^2}
     \qty(d u_0 \qty[u_0^2-2]+u_0 \qty(1+u_0)^2) \\
@@ -796,7 +794,7 @@ with
   \mathcal{G} = -\frac{d \gamma (1+u_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]).
 \end{gather*}
-\begin{multicols}{2}
+\end{widetext}
 This is known as the KdV-Burgers (KdVB) equation.
 
 \section{Ideal Fluid}
@@ -1259,7 +1257,7 @@ scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
 
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
-\end{multicols}
+\begin{widetext}
 Leading Order:
 \begin{align*}
   \pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
@@ -1284,7 +1282,7 @@ Sub-leading Order:
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
     \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS}.
 \end{align*}
-\begin{multicols}{2}
+\end{widetext}
 For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
@@ -1809,7 +1807,7 @@ amplitude dispersion similar to water-waves.
 
 \appendix
 
-\end{multicols}
+\begin{widetext}
 \section{Full Equations}
 \label{sec:full_equations}
 Leading Order:
@@ -1888,7 +1886,8 @@ with
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
 
+\end{widetext}
 
-\twocolprintbibliography{References}
+\printbibliography[title={References}]
 
 \end{document}
