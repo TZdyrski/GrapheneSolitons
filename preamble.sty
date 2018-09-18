@@ -13,8 +13,7 @@
 %\usepackage{tabularx} % allow for dynamic table sizing
 
 %% Columns
-\usepackage{multicol} % allow multiple columns of text
-\usepackage{widetext} % define environment to display single column equations in twocolumn mode; this .sty file must be provided locally
+%\usepackage{multicol} % allow multiple columns of text
 
 %% Math
 \usepackage{amsmath} % improve math output
@@ -61,23 +60,24 @@
 %\usepackage{color} % add colored text
 
 %% Citations and References
-\usepackage{authblk} % allow author/affiliation-style in author block
+%\usepackage{authblk} % allow author/affiliation-style in author block
 \usepackage{csquotes} % smart quotes, recommended for use with biblatex
-\usepackage[backend=biber,
-            style=phys,
-            articletitle=false,
-            biblabel=brackets,
-            chaptertitle=false,
-            pageranges=false,
-%            sorting=none,
-            bibencoding=utf8]{biblatex} % improved bibliography
+\usepackage{hypernat} % collapse multiple references when using hyperref with natbib
+%\usepackage[backend=biber,
+%            style=phys,
+%            articletitle=false,
+%            biblabel=brackets,
+%            chaptertitle=false,
+%            pageranges=false,
+%%            sorting=none,
+%            bibencoding=utf8]{biblatex} % improved bibliography
 \usepackage{hyperref} % hyperlink references. Make sure to load last
-\hypersetup{colorlinks, % remove borders, but color links
-            linkcolor=red,
-            citecolor=red,
-            urlcolor=blue,
-            pdfencoding=auto, %enable unicode characters in bookmarks
-            }
+%\hypersetup{colorlinks, % remove borders, but color links
+%            linkcolor=red,
+%            citecolor=red,
+%            urlcolor=blue,
+%            pdfencoding=auto, %enable unicode characters in bookmarks
+%            }
 \usepackage{cleveref} % improve references (load laster than hyperref)
 \crefname{subsubsection}{subsection}{subsections} % redefine
 %  subsubsection to print as just subsection, which is less ugly
@@ -105,13 +105,13 @@
 \newcommand*{\subfive}{\texorpdfstring{\textsubscript{5}}{\textfiveinferior}}
 
 %% New commands
-% Force bibliography title to take up full page even though citations
-% are in two columns
-\newcommand\twocolprintbibliography[2][0pt]{%
-  \begingroup\setlength{\multicolsep}{#1}%
-  \begin{multicols}{2}[{\printbibheading[title={#2}]}]
-  \printbibliography[heading=none]
-  \end{multicols}\endgroup}
+%% Force bibliography title to take up full page even though citations
+%% are in two columns
+%\newcommand\twocolprintbibliography[2][0pt]{%
+%  \begingroup\setlength{\multicolsep}{#1}%
+%  \begin{multicols}{2}[{\printbibheading[title={#2}]}]
+%  \printbibliography[heading=none]
+%  \end{multicols}\endgroup}
 
 
 % Remove trailing period if newcommand followed by sentence period

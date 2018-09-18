@@ -1,10 +1,9 @@
-\documentclass[10pt, letterpaper, twocolumn]{article}
+\documentclass[pre,showpacs,showkeys,reprint]{revtex4-1}
 
 % Import custom style file containing common packages and options
 \usepackage{preamble}
 
 % Add references
-\addbibresource{./references.bib}
 \graphicspath{{./Figures/}}
 
 % Define custom commands
@@ -18,13 +17,11 @@
 
 \title{Solitons in the Dirac Regime of Graphene}
 
-\author[1]{Tom Zdyrski}
-\author[1]{John McGreevy}
-\affil[1]{Department of Physics, University of California San Diego}
+\author{Tom Zdyrski}
+\author{John McGreevy}
+\affiliation{Department of Physics, University of California San Diego}
 
 \date{\today}
-
-\maketitle
 
 \begin{abstract}
   Graphene is an incredibly rich environment for studying strongly
@@ -41,10 +38,15 @@
   to contrast this case with the Fermi liquid states.
 \end{abstract}
 
+\pacs{72.80.Vp, 47.35.Fg}
+\keywords{Dirac fluid, solitons, electron hydrodynamics}
+
+\maketitle
+
 \section{Introduction}
 The hydrodynamics of graphene has attracted a good deal of attention
 recently owing to its many desirable
-properties~\autocite{lucas2018hydrodynamics}.
+properties~\citep{lucas2018hydrodynamics}.
 Graphene serves as a good model system for theorists due to its
 relatively simple Fermi surface; likewise, it is utilized by
 experimentalists for the relative ease of manufacturing pure samples.
@@ -52,7 +54,7 @@ Hydrodynamics is a useful tool to study strongly interacting systems not
 amenable to ordinary perturbation methods.
 It is most useful when systems rapidly thermalize and mean-free paths
 ($l_{ee}$) and mean-free time ($\tau_{ee}$) are both short compared to
-relevant length scales of the problem~\autocite{lucas2018hydrodynamics}.
+relevant length scales of the problem~\citep{lucas2018hydrodynamics}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
@@ -60,7 +62,7 @@ Graphene has two different electron regimes.
 When the chemical potential $\mu$ is much larger than the temperature $T
 \ll \mu$, then graphene behaves like an ordinary conductor and is
 described by Fermi liquid theory.
-First discovered by \textcite{landau1959theory} in 1959,
+First discovered by \citet{landau1959theory} in 1959,
 Fermi liquid theory treats the electrons as a non-interacting Fermi
 gas and then adiabatically turns on interactions.
 The excitations, no longer pure electron states, are instead described
@@ -85,7 +87,7 @@ Then, electrons are allowed to interact strongly.
 The bare coupling constant $\alpha_0$ in graphene can be of order unity;
 renormalization reveals the coupling to be marginally irrelevant, but
 for many laboratory conditions, it can still be on the order of
-\numrange{0.1}{0.5}: see \textcite{lucas2018hydrodynamics} for more
+\numrange{0.1}{0.5}: see \citet{lucas2018hydrodynamics} for more
 details.
 This strong coupling makes Dirac fluids ideal candidates for
 hydrodynamic analysis.
@@ -95,7 +97,7 @@ after interacting with other solitons---serve as a useful toy model
 amenable to analytic tools.
 Solitons are made possible when dispersion balances
 focusing-nonlinearities.
-\Textcite{akbari2013universal} analyzed solitons and solitary waves in
+\Citet{akbari2013universal} analyzed solitons and solitary waves in
 both 2D and 3D Fermi and Dirac regimes.
 He discovered that Dirac solitons have a number of interesting
 properties: only dark solitons are permitted, propagation
@@ -103,37 +105,37 @@ velocity is independent of system parameters, and amplitude is
 independent of background electron density.
 Solitons are permitted owing to the inherently nonlinear nature of the
 hydrodynamic equations; to capture this behavior,
-\textcite{akbari2013universal} used a Bernoulli pseudo-potential to
+\citet{akbari2013universal} used a Bernoulli pseudo-potential to
 analyze the fully nonlinear equations.
 However, while this method predicted some parameters, such as propagation
 velocity, it did not generate a propagation profile.
 Additionally, while the Bernoulli pseudopotential method allowed
-\textcite{akbari2013universal} to tackle the fully nonlinear problem,
+\citet{akbari2013universal} to tackle the fully nonlinear problem,
 some terms were still dropped from his equations.
 As we will discuss in \cref{sec:strained}, this may not be justified.
 
 A different approach to studying solitons is presented by
-\textcite{svintsov2013hydrodynamic}.
+\citet{svintsov2013hydrodynamic}.
 There, he study solitons in Fermi liquids using standard perturbation
 theory.
 He produces a Korteweg-de Vries (KdV) equation to describe the
 propagation and therefore generates an analytic approximation to the
 disturbance.
-Unlike the system studied by \textcite{akbari2013universal},
-the linearized system of \textcite{svintsov2013hydrodynamic} lacks a
+Unlike the system studied by \citet{akbari2013universal},
+the linearized system of \citet{svintsov2013hydrodynamic} lacks a
 dispersive term to balance the nonlinearities.
 Instead, he analyzes graphene in a gated substrate; this provides a
 weak dispersive force that permits the formation of solitons.
 
-While the method of \textcite{svintsov2013hydrodynamic} provided a more
+While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to Fermi liquids.
 This study will extend the results to the Dirac regime to highlight some of
-the unique features observed by \textcite{akbari2013universal}.
-Furthermore, \textcite{svintsov2013hydrodynamic} begin from kinetic
+the unique features observed by \citet{akbari2013universal}.
+Furthermore, \citet{svintsov2013hydrodynamic} begin from kinetic
 theory and therefore derive an ``effective mass'' for
 the quasiparticles.
 Dirac fluids do not have long-lived quasiparticles; hence, we will
-instead follow the methodology of \textcite{lucas2018hydrodynamics} and
+instead follow the methodology of \citet{lucas2018hydrodynamics} and
 derive the necessary equations in a derivative expansion starting from
 conservation laws.
 In additional to facilitating the transition to Dirac fluids, this will
@@ -155,7 +157,7 @@ Finally, in \cref{sec:dissipation}, we will introduce dissipation and
 determine what effect this has on the solitons.
 
 \section{\label{sec:derivation} Governing Equations}
-Following the example of \textcite{lucas2018hydrodynamics}, we begin
+Following the example of \citet{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0,\\
@@ -178,11 +180,11 @@ with $l_{ee}$ the electron-electron scattering mean free path and
 $\delta$ a characteristic length scale of the observables; since $\delta
 \sim \partial$ (with the partial derivative acting on slow observables)
 this is usually called the derivative expansion: see
-\textcite{lucas2018hydrodynamics} for more details.
+\citet{lucas2018hydrodynamics} for more details.
 
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
 at higher orders; however, truncating at order $l_{ee} \delta$ we
-find~\autocite{lucas2018hydrodynamics}
+find~\citep{lucas2018hydrodynamics}
 \begin{gather*}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
     \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
@@ -268,26 +270,26 @@ represent charge, energy, and $3$-momentum conservation, respectively.
 
 It is interesting to compare these governing equations with those
 utilized in the existing literature on graphene solitons.
-For instance, \textcite{akbari2013universal} uses similar equations in
+For instance, \citet{akbari2013universal} uses similar equations in
 his analysis of solitons in Fermi liquids and Dirac fluids.
 However, there is one small difference between
 \crefrange{eq:charge_cons}{eq:mom_cons} and those of
-\textcite{akbari2013universal}.
+\citet{akbari2013universal}.
 \Citeauthor{akbari2013universal} approximates $\gamma = 1$ in
 the charge conservation equation.
 The importance of these relativistic corrections will be discussed in
 \cref{sec:strained}.
 Note: there remains one small difference between our
-\cref{eq:mom_cons} and Eq.\ 1 of \textcite{akbari2013universal}: he
+\cref{eq:mom_cons} and Eq.\ 1 of \citet{akbari2013universal}: he
 has an extra minus sign in front of the magnetic term
 $\vec{u}\cross\vec{B}$ while our equation shows $\vec{E}$ and
 $\vec{u}\cross\vec{B}$ have the same sign.
 However, the standard Lorentz force shows these two terms
-to be the same sign, and the reference~\autocite{zhu2010relativistic}
-cited by \textcite{akbari2013universal} also shows them to have the
+to be the same sign, and the reference~\citep{zhu2010relativistic}
+cited by \citet{akbari2013universal} also shows them to have the
 same sign.
 Therefore, we are led to believe that our equation is correct
-while that of \textcite{akbari2013universal} contains an error.
+while that of \citet{akbari2013universal} contains an error.
 
 \subsection{\label{sec:thermo} Thermodynamics}
 In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
@@ -303,11 +305,11 @@ $\energy \approx nmc^2$.
 In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
 For Dirac fluids, the photon-like dispersion relation for the electrons
 gives the pressure as $P = \energy d$, with $d$ the dimension of the
-system (here $d=2$)~\autocite{lucas2018hydrodynamics}.
+system (here $d=2$)~\citep{lucas2018hydrodynamics}.
 For the remainder of this paper, we will restrict our attention to the
 Dirac regime.
 
-According to \textcite{lucas2018hydrodynamics}, the pressure can be
+According to \citet{lucas2018hydrodynamics}, the pressure can be
 approximated (for weak coupling) as
 \[
   P = \frac{2}{\pi} \frac{(k_B T)^3}{(\hbar v_F)^2} \left[
@@ -369,14 +371,14 @@ and is therefore not amenable to perturbation theory.
 We can simplify this by using conducting gates.
 Since the electric field lines must be normal to conductors, placing
 conductors directly above and below the graphene will force $\vec{E}$ to
-be nearly normal to the graphene~\autocite{svintsov2013hydrodynamic,govorov1999solitons}).
+be nearly normal to the graphene~\citep{svintsov2013hydrodynamic,govorov1999solitons}).
 Therefore, the $x$-component $E_x$ will necessarily be small and can be
 handled perturbatively.
 Mathematically, this is equivalent to introducing
 an infrared cutoff and approximating the integral with the method of
 stationary phase.
 
-As described in the appendix of \textcite{svintsov2013hydrodynamic}, the
+As described in the appendix of \citet{svintsov2013hydrodynamic}, the
 electric potential is derived by imposing boundary conditions on the
 grounded conductors at $z=d_1$ and $z=-d_2$, as well as at the surface
 of the charged graphene:
@@ -408,7 +410,7 @@ We are only concerned with $\phi(z=0)$, so we find
 
 In order to perform the inverse Fourier transform, it is necessary to
 approximate this solution.
-\Textcite{svintsov2013hydrodynamic} made the approximation $k d_i \ll
+\Citet{svintsov2013hydrodynamic} made the approximation $k d_i \ll
 1$, which yields
 \begin{equation}
   \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
@@ -523,7 +525,7 @@ d_2/[\kappa(d_1 + d_2)$ is then nondimensionalized as $A = A'
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q' = \sigma_Q
 \hbar/e^2$ represents another non-dimensional parameter in our problem.
-In the hydrodynamic regime, we have~\autocite{fritz2008quantum}
+In the hydrodynamic regime, we have~\citep{fritz2008quantum}
 \[
   \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
@@ -537,7 +539,7 @@ To make progress with our perturbation expansion we need to fix the
 magnitude of $\sigma_Q'$ relative to $\epsilon$.
 Since we will later choose $\epsilon = 0.01$, we see that $\sigma_Q'
 \approx \sqrt{\epsilon}$.
-According to \textcite{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
+According to \citet{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
 $\zeta \approx 0$, so we write $\eta = \epsilon^{1/2} \eta' \hbar
 l_{ee}^{-d}$ and $\zeta = \zeta' \epsilon^{3/2} \hbar l_{ee}^{-d}$.
 
@@ -573,7 +575,7 @@ leading order.
 First, the dispersion relation $\energy(\vec{k}) = \pm v_F \hbar \vec{k}$
 can be taken to higher order.
 This equation is derived from a tight-binding model
-as~\autocite{lucas2018hydrodynamics}
+as~\citep{lucas2018hydrodynamics}
 \[
   \energy(\vec{k}) = \pm t \abs{e^{i a \vec{k} \vdot \vec{e}_1} + e^{i a
   \vec{k} \vdot \vec{e}_2} + e^{i a \vec{k} \vdot \vec{e}_3}}.
@@ -588,7 +590,7 @@ However, these terms are suppressed by factors of $T/T_{\Lambda}$ with
 $T_{\Lambda} = t/k_B \sim \SI{e5}{\kelvin}$; thus, these terms will be
 very small (suppressed by roughly $\order{\epsilon^2}$ to
 $\order{\epsilon^3}$) for most
-scenarios~\autocite{lucas2018hydrodynamics}.
+scenarios~\citep{lucas2018hydrodynamics}.
 Furthermore, the exact form of the dispersion relation doesn't seem to
 enter our calculation for this problem.
 Thus, we won't expand these terms.
@@ -601,7 +603,7 @@ It is derived from the Gibbs-Duhem relation (\ie the \nth{2} law of
 thermodynamics and extensivity) $\energy + P = \mu n + T s$.
 Then, if we assume there are only two relevant energy scales---$\mu$ and
 $T$---then the form of $P$ is constrained by dimensional
-analysis~\autocite{lucas2018hydrodynamics}
+analysis~\citep{lucas2018hydrodynamics}
 \[
   P = \frac{T^{d+1}}{v_F^d} \mathcal{F}\left(\frac{\mu}{T}\right)
 \]
@@ -612,7 +614,7 @@ The only way that corrections could arise to this energy relation would
 be if there were other energy scales.
 One such scale would arise from charge puddles; the root-mean-square
 potential $\mu_{rms}$ would define one such
-scale~\autocite{lucas2018hydrodynamics}.
+scale~\citep{lucas2018hydrodynamics}.
 However, high quality samples could make this very small.
 
 The other would arise from the temperature dependence of the coupling,
@@ -632,17 +634,17 @@ However, this imposes a strong constraint on permitted solutions: often,
 relativistic corrections can be safely neglected because they are second
 order effects ($\gamma \sim 1 - \beta^2$).
 However, by retaining the full nonlinear equations,
-\textcite{akbari2013universal} explicitly retains higher-order terms in
+\citet{akbari2013universal} explicitly retains higher-order terms in
 $n$.
 Therefore, we cannot \apriori justify neglecting relativistic effects.
-Indeed, \textcite{akbari2013universal} provides numerical results of
+Indeed, \citet{akbari2013universal} provides numerical results of
 solitons with amplitudes of $\num{0.8} n_0$.
 This is nearly an order-one quantity, so if $\order{u} = \order{n}$,
 relativistic effects could become relevant.
 This is particularly important to address in the Dirac regime; fluid
 velocities in Fermi liquids are generally orders of magnitude smaller
 than the Fermi velocity, but this need not be the case in Dirac
-fluids~\autocite{lucas2018hydrodynamics}.
+fluids~\citep{lucas2018hydrodynamics}.
 
 \subsection{\label{sec:electrodynamic_effects} Electrodynamic Effects}
 We can certainly neglect electrodynamic effects---$\partial_t \vec{A}$
@@ -834,7 +836,7 @@ and
 Here, $\epsilon'$ is still a free dynamical parameter.
 
 \subsection{Bright or Dark?}
-\Textcite{akbari2013universal} showed that for (ungated) graphene, only
+\Citet{akbari2013universal} showed that for (ungated) graphene, only
 dark  solitons are permitted.
 However, our solution---for gated graphene---appears to permit both types
 of solitons; that is, $n_1$ can be either positive (bright) or negative
@@ -901,7 +903,7 @@ Namely, we require
 Now, we return to the full KdVB equation \cref{eq:KdVB}.
 As a nonlinear PDE, this equation has a number of solutions.
 An exact, travelling wave solution is known.
-According to~\textcite{feng2003exact}, two exact solutions are
+According to~\citet{feng2003exact}, two exact solutions are
 is
 \[
   f(r,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
@@ -927,7 +929,7 @@ It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
 0$ has an analytic, soliton-like solution.
 However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
 then an approximate solution is given by but with time-dependent $c_1$,
-as described in~\textcite{kivshar1989dynamics}.%
+as described in~\citet{kivshar1989dynamics}.%
 \footnote{
 Since we've already collected terms order-by-order, in
   $\epsilon$, the smallest $\mathcal{G}$ can be is order
@@ -984,7 +986,7 @@ $c_1(\tau)$:
 \]
 Note: it appears there is an error in my derivation: comparing my
 general solution to a specific solution with $\mathcal{A} = \mathcal{C}
-= 1$ and $\mathcal{B} = -6$ from \autocite{pop2012thermal}, it seems I
+= 1$ and $\mathcal{B} = -6$ from \citep{pop2012thermal}, it seems I
 am off by a factor of 2.
 Then, solving this equation (with the correct factor of 2) finally gives
 \[
@@ -1085,7 +1087,7 @@ order than what we consider.
 
 In order to investigate this further, it is helpful to also analyze the
 entropy current $s^{\mu}$.
-According to \textcite{lucas2018hydrodynamics}, the local entropy
+According to \citet{lucas2018hydrodynamics}, the local entropy
 current is given by
 \[
   s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
@@ -1106,7 +1108,7 @@ We are most interested in the $s_2$ term as that is where the
 dissipative terms should enter.
 However, there exist a large number of terms; a much better method is to
 directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
-\Textcite{lucas2018hydrodynamics} provides the following formula
+\Citet{lucas2018hydrodynamics} provides the following formula
 \begin{align*}
   &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \partial_{\mu} u_{\nu}
     \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
@@ -1415,12 +1417,12 @@ Again, we will choose units where $k_B = k_e = \hbar = v_F = l_{ee} =
 1$.
 It is useful to note that the speed of light is $c \approx v_F$.
 Here, the electron mean free path is taken to be $l_{ee} =
-\SI{100}{\nano\meter}$~\autocite{lucas2018hydrodynamics}%
+\SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}%
 \footnote{
-  According to \textcite{lucas2018hydrodynamics}, the $l_{ee} \approx
+  According to \citet{lucas2018hydrodynamics}, the $l_{ee} \approx
   \SI{100}{\nano\meter} \SI{100}{\kelvin}/T$.
   We will be considering $T = \SI{50}{\kelvin}$, but
-  \textcite{yiugen2013electronic} found impurities decreased $l_{ee}$ by
+  \citet{yiugen2013electronic} found impurities decreased $l_{ee}$ by
   a factor of roughly $1/3$.
   Coincidentally, our $\epsilon \approx 0.3$, so we see that the
   impurity scattering length satisfies $l_{ee}/l_{e-imp} \approx \epsilon$.
@@ -1434,8 +1436,8 @@ Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^{7/4} l_{ee}$, we
 find our nonlinearity parameter $\epsilon \sim (l_{ee}/\xi)^{4/7}$.
 Single-crystal graphene flakes have recently been grown to rather large
 sizes: from
-\SI{1}{\milli\meter}~\autocite{chen2013millimeter,wu2016growth,mohsin2013synthesis}
-up to \SI{50}{\centi\meter}~\autocite{xu2017ultrafast}.
+\SI{1}{\milli\meter}~\citep{chen2013millimeter,wu2016growth,mohsin2013synthesis}
+up to \SI{50}{\centi\meter}~\citep{xu2017ultrafast}.
 We will take a conservative estimate an assume sample sizes of
 \SI{1}{\milli\meter} square samples.
 In order to record propagation of a soliton in this sample, the
@@ -1454,7 +1456,7 @@ $\epsilon = 0.01$ and $n_0' = 1$.
 
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
-\SI{300}{\nano\meter}~\autocite{dmitriev2001plasma}.
+\SI{300}{\nano\meter}~\citep{dmitriev2001plasma}.
 We require a slightly smaller gate distance of \SI{2}{\micro\meter} to
 achieve the correct normalization $d_i = d'_i \epsilon^{-5/2}
 \SI{10}{\micro\meter}$ to corresponding to $d_i = \SI{1}{\centi\meter}$
@@ -1465,7 +1467,7 @@ $d_2$.
 In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 15$.
 This is experimentally realizable; for instance, ammonia or methanol
-have $\kappa \approx 30$~\autocite{sears1982university}.
+have $\kappa \approx 30$~\citep{sears1982university}.
 At a temperature of \SI{50}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
 \epsilon^{-1/2}/e^2 = 1.5$.
 
@@ -1516,7 +1518,7 @@ to a current of $I_0 = \SI{e10}{\elementarycharge\per\second} =
 \SI{1.6}{\nano\ampere}$.
 
 This should be feasible: a recent experiment by
-\textcite{tetienne2017quantum} has put currents of the order
+\citet{tetienne2017quantum} has put currents of the order
 \SI{1}{\milli\ampere} through graphene samples.
 Nevertheless, we will carry through this analysis for completeness.
 
@@ -1533,7 +1535,7 @@ Thus, we find $\sigma_Q \approx
   conductance $1/R$.
 }
 This matches with the value measured by
-\textcite{crossno2016observation}.
+\citet{crossno2016observation}.
 Using this for $\sigma_Q$, we find the resistivity is $\rho = 1/\sigma
 =
 \SI{2e4}{\ohm}$.
@@ -1541,7 +1543,7 @@ This gives a joule heating of $P = I^2 R= \SI{5.1e-14}{\watt}$.
 
 Finally, to determine the temperature increment, we need the
 heat capacity of graphene.
-\Textcite{pop2012thermal} calculated a molar heat capacity of
+\Citet{pop2012thermal} calculated a molar heat capacity of
 $c \approx 0.1 k_B N_A = \SI{8.3e-1}{\joule\per\mole\per\kelvin}$.
 For a $w = \SI{1}{\micro\meter}$ by $l = \SI{10}{\micro\meter}$ sample,
 with atomic bond lengths of \SI{1}{\angstrom}, we have \num{e9} atoms,
@@ -1687,14 +1689,14 @@ So far, we have neglected boundary effects by assuming one-dimensional
 propagation; depending on graphene's boundary conditions, this might not
 be justified.
 Graphene most likely satisfies one of two possible boundary
-conditions~\autocite{wagner2015boundary}: either a no-slip boundary
+conditions~\citep{wagner2015boundary}: either a no-slip boundary
 ($\vec{u} = 0$) or free-boundary ($\vec{u} \vdot \hat{n} = 0$,
 \ie no normal velocity).
 If the actual boundary is no-slip, our assumptions here are violated;
 however, a free-boundary (equivalent to a no-stress boundary) permits
 our one-dimensional soliton solution.
 There is some experimental evidence that no-stress boundaries are the
-correct type~\autocite{lucas2018hydrodynamics}.
+correct type~\citep{lucas2018hydrodynamics}.
 
 \subsection{No Background Current}
 If it turns out that graphene has no-slip boundary conditions, a
@@ -1704,7 +1706,7 @@ Then, the boundary conditions are mostly irrelevant, since the
 fluid velocity is now of order $\order{u_1} = \epsilon v_F$ and can
 therefore be made small.
 
-Following the method proposed by \textcite{coelho2017kelvin}, we
+Following the method proposed by \citet{coelho2017kelvin}, we
 recommend periodically producing a voltage pulse and measuring a set
 distance away.
 By averaging over many realizations, it should be possible to obtain a
@@ -1718,7 +1720,7 @@ However, it has the benefit of being theoretically sound regardless of
 graphene's boundary conditions.
 
 \section{Analysis}
-It was shown by \textcite{stokes1880theory} in the 1880s that the
+It was shown by \citet{stokes1880theory} in the 1880s that the
 dispersion of deep-water ocean waves becomes amplitude-dependent at
 third order (due to three-wave mixing).
 Though the graphene hydrodynamics is more similar to shallow-water fluid
@@ -1726,16 +1728,16 @@ dynamics (waves are non-dispersive at leading order),
 it is possible that a similar phenomena could occur here as well.
 
 One key difference between this work and that of
-\textcite{akbari2013universal} is that he found that the amplitude of
+\citet{akbari2013universal} is that he found that the amplitude of
 the soliton did not depend on $n_0$, whereas our analysis indicates a
 quadratic dependence.
 These conflicts could arise from the different setups:
-\textcite{akbari2013universal} analyzed ungated graphene, but this
+\citet{akbari2013universal} analyzed ungated graphene, but this
 study focused on gated graphene.
 Further analysis will be necessary to determine if this was the
 contributing factor to this difference.
 
-\Textcite{akbari2013universal} found the Dirac regime for ungated
+\Citet{akbari2013universal} found the Dirac regime for ungated
 graphene has a propagation velocity $v=1/\sqrt{d}$ independent of $n$ and
 $P$.
 We find that the propagation velocity does depend on $n_0$ and $P_0$ for
@@ -1746,7 +1748,7 @@ Therefore, non-gated ($d_i \to \infty$) and extremely gated ($d_i \to
 This implies that there is a minimum propagation velocity for some
 finite $d_i$.
 Can this be found using the Bernoulli pseudo-potential utilized by
-\textcite{akbari2013universal}?
+\citet{akbari2013universal}?
 
 Finally, further analysis is needed to determine where energy is lost
 and entropy gained in the dissipative system.
@@ -1761,18 +1763,18 @@ However, this ``Lorentz-invariance'' is broken by the electromagnetic
 field.
 Traveling $\approx 300x$ faster than $v_F$, photons mediate a ``nearly
 instantaneous'' electromagnetic
-interaction~\autocite{lucas2018hydrodynamics}.
+interaction~\citep{lucas2018hydrodynamics}.
 We can see this in our expression for the sound speed $v_0$:
 \[
   v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 4 \pi \alpha c n^2
     d_1}{\kappa (\energy + P)}}.
 \]
-Note that \textcite{lucas2018hydrodynamics} derives a similar relation for
+Note that \citet{lucas2018hydrodynamics} derives a similar relation for
 ungated graphene (in Fourier space):%
 \footnote{
-  Note: \Textcite{lucas2018hydrodynamics} is missing the factor of $c$,
+  Note: \Citet{lucas2018hydrodynamics} is missing the factor of $c$,
   but it is correctly placed in the reference cited
-  therein~\autocite{phan2013ballistic}.
+  therein~\citep{phan2013ballistic}.
 }
 \[
   v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 2 \pi \alpha c n^2}{(\energy
@@ -1796,6 +1798,10 @@ waveform was derived.
 Both dissipative and nondissipative systems were considered.
 Attempting higher-order expansions could be fruitful as it might reveal
 amplitude dispersion similar to water-waves.
+
+\begin{acknowledgments}
+TODO
+\end{acknowledgments}
 
 \appendix
 
@@ -1878,6 +1884,6 @@ with
 
 \end{widetext}
 
-\printbibliography[title={References}]
+\bibliography{references.bib}
 
 \end{document}
