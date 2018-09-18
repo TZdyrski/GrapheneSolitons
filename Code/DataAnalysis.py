@@ -94,9 +94,11 @@ if(plot_double_soliton):
     T,X = np.meshgrid(t,x)
 
     # Initialize figure
-    fig, ax = texplot.new3Dfig(0.9)
+    fig, ax = texplot.newfig(0.9)
 
-    ax.plot_surface(T,X,sol_double)
+    cax = ax.imshow(sol_double[::-1, :], extent=[-xMax/2,xMax/2,0,tMax])
+    fig.colorbar(cax)
+
     ax.set_xlabel('$t$')
     ax.set_ylabel('$x$')
     plt.axis('normal')
