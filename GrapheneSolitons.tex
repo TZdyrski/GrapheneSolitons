@@ -829,10 +829,11 @@ and
     {\epsilon' \abs{\mathcal{B}}}
   }
 \]
-\[
-  \mathcal{B} = -A^2 n_0^4 d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5)
-    (d+1) + P_0^2(d+1)(d^2-1)
-\]
+\begin{align*}
+  \mathcal{B} &= -A^2 n_0^4 d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5)
+    (d+1) \\
+  &\qquad + P_0^2(d+1)(d^2-1)
+\end{align*}
 Here, $\epsilon'$ is still a free dynamical parameter.
 
 \subsection{Bright or Dark?}
@@ -1054,10 +1055,10 @@ Multiplying this equation by $u_1$ gives
 \begin{align*}
   &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
     \partial_r \qty(u_1 \partial^2_r u_1) - \frac{1}{2} \mathcal{C}'
-    \partial_r \qty(\partial_r u_1)^2 + \frac{1}{3} \mathcal{B}'
-    \partial_r u_1^3 = \\
-  &\qquad \mathcal{G}' \partial_r \qty(u_1 \partial_r u_1) -
-    \mathcal{G}' \qty(\partial_r u_1)^2.
+    \partial_r \qty(\partial_r u_1)^2 \\
+  &\qquad + \frac{1}{3} \mathcal{B}' \partial_r u_1^3 = \mathcal{G}'
+    \partial_r \qty(u_1 \partial_r u_1) - \mathcal{G}' \qty(\partial_r
+    u_1)^2.
 \end{align*}
 If we integrate once over all of $r$-space and imposing boundary
 conditions $u_1 = \partial_r u_1 = 0$ at $r = \pm \infty$, we find
@@ -1288,21 +1289,24 @@ Using $\energy = P d$ and combining equations like
     \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
 \]
 gives
+\begin{widetext}
 \[
   \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} + \qty( A d n_0^2
     u_0 - 2 \gamma (d+1) P_0 u_0 (d-1)) \pdv{u_1}{t_0}{x} +
     \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
     \pdv[2]{u_1}{x} = 0.
 \]
+\end{widetext}
 This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
 t_0)$
 with $v_0$ given by
-\[
-  v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
-    (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
+\begin{align*}
+  v_0 &= -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
+    (d+1) P_0 (d - u_0^2)} \\
+  &\qquad \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
     \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
     n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
-\]
+\end{align*}
 We will take the $(+)$ sign; the other can be recovered by taking $u_0
 \to -u_0$ and $v_0 \to -v_0$.
 Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
@@ -1322,9 +1326,11 @@ are given by
   n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) \\
   u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
     + v_0 t_0, t_1) + F_1(t_1) \\
-  P_1(x,t_0,t_1) = \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
-    - \frac{A n_0}{\gamma (1+u_0 v_0)} ) n_1(x+ v_0 t_0,t_1) +
-    F_2(t_1)
+  \begin{aligned}
+  P_1(x,t_0,t_1) &= \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
+    - \frac{A n_0}{\gamma (1+u_0 v_0)} ) \\
+    &\qquad \times n_1(x+ v_0 t_0,t_1) + F_2(t_1)
+  \end{aligned}
 \end{gather*}
 Here, we have two arbitrary functions $F_1(t_1)$ and $F_2(t_2)$; by
 imposing boundary conditions $u_1 = P_1 = 0$ at $x = \pm \infty$, we set
@@ -1873,9 +1879,10 @@ with
   \mathcal{B} &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
     \Big(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
     (1-3u_0^2)+(1+v_0^2) (1-2u_0^2)} -(1+u_0 v_0)^2] \\
-  &\qquad - \gamma(u_0+v_0) P_0 (d+1) \qty[d^2 (u_0+v_0)^3 - d (u_0+v_0)
+  &\qquad - \gamma(u_0+v_0) P_0 (d+1) \big[d^2 (u_0+v_0)^3 - d (u_0+v_0)
     \qty{3 (1+u_0 v_0)^2 +(u_0+v_0) (u_0 (1+3 u_0
-    v_0)-2 v_0)} + 3 u_0 (1+u_0 v_0)^3] \Big)
+    v_0)-2 v_0)} \\
+  &\qquad + 3 u_0 (1+u_0 v_0)^3\big] \Big)
   \end{aligned}\\
   \mathcal{C} = A d d_1 d_2 \gamma n_0 (u_0+v_0) \\
   \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
