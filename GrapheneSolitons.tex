@@ -1320,19 +1320,18 @@ See \cref{sec:full_equations} for the terms on the right-hand side.
 
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like
-\[
-  A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) -
-    \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
-\]
+\begin{align*}
+  & A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) \\
+  &\qquad - \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
+\end{align*}
 gives
-\begin{widetext}
-\[
-  \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} + \qty( A d n_0^2
-    u_0 - 2 \gamma (d+1) P_0 u_0 (d-1)) \pdv{u_1}{t_0}{x} +
-    \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
-    \pdv[2]{u_1}{x} = 0.
-\]
-\end{widetext}
+\begin{align*}
+  0 &= \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} \\
+  &\quad + \qty( A d n_0^2 u_0 - 2 \gamma (d+1) P_0 u_0 (d-1))
+  \pdv{u_1}{t_0}{x} \\
+  &\quad + \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
+    \pdv[2]{u_1}{x}.
+\end{align*}
 This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
 t_0)$
 with $v_0$ given by
