@@ -1903,17 +1903,17 @@ Sub-leading Order:
 
 \section{\label{sec:kdv_burgers} KdV-Burgers}
 \[
-  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{F} \pdv{n_1}{x} +
-    \mathcal{B} n_1 \pdv{n_1}{x} + \mathcal{C} \pdv[3]{n_1}{x} =
-    \mathcal{G} \pdv[2]{n_1}{x}
+  0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
+    \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
+    \mathcal{G}' \pdv[2]{n_1}{x}
 \]
 with
 \begin{gather*}
-  \mathcal{A} = \frac{(u_0+v_0) \gamma^2 P_0 (d+1)}{n_0 (1+u_0 v_0)^2}
+  \mathcal{A}' = \frac{(u_0+v_0) \gamma^2 P_0 (d+1)}{n_0 (1+u_0 v_0)^2}
     \qty(d \qty(u_0+v_0) \qty[u_0 \qty(u_0-v_0)-2]+u_0 \qty(1+u_0
     v_0)^2) \\
   \begin{aligned}
-  \mathcal{B} &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
+  \mathcal{B}' &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
     \Big(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
     (1-3u_0^2)+(1+v_0^2) (1-2u_0^2)} -(1+u_0 v_0)^2] \\
   &\qquad - \gamma(u_0+v_0) P_0 (d+1) \big[d^2 (u_0+v_0)^3 - d (u_0+v_0)
@@ -1921,15 +1921,15 @@ with
     v_0)-2 v_0)} \\
   &\qquad + 3 u_0 (1+u_0 v_0)^3\big] \Big)
   \end{aligned}\\
-  \mathcal{C} = A d d_1 d_2 \gamma n_0 (u_0+v_0) \\
+  \mathcal{C}' = A d d_1 d_2 \gamma n_0 (u_0+v_0) \\
   \begin{aligned}
-  \mathcal{F} &= U_1 \frac{\gamma^3 (u_0+v_0)}{(u_0 v_0+1)^2 n_0} \Big(-(1+
+  \mathcal{F}' &= U_1 \frac{\gamma^3 (u_0+v_0)}{(u_0 v_0+1)^2 n_0} \Big(-(1+
     u_0 v_0) \qty[(d+1) (u_0+v_0)-3 u_0 (1+u_0 v_0)] d n_0^2 A \\
   &\qquad +P_0(d+1) \gamma \qty[d^2 (v_0+u_0)^3 - d (v_0+u_0) \qty{(6
     u_0^2-2) v_0^2+(3 u_0^3+5 u_0) v_0+u_0^2+3} +3 u_0 (1+ u_0 v_0)^3]
     \Big)
   \end{aligned}\\
-  \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
+  \mathcal{G}' = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
 
@@ -1937,12 +1937,12 @@ If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather*}
-  \mathcal{A} = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} \\
-  \mathcal{B} = \frac{v_0}{n_0^2} \qty(A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
+  \mathcal{A}' = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} \\
+  \mathcal{B}' = \frac{v_0}{n_0^2} \qty(A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
     - v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \\
-  \mathcal{C} = A d d_1 d_2 n_0 v_0 \\
-  \mathcal{F} = 0 \\
-  \mathcal{G} = -\frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
+  \mathcal{C}' = A d d_1 d_2 n_0 v_0 \\
+  \mathcal{F}' = 0 \\
+  \mathcal{G}' = -\frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
     \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
 with
