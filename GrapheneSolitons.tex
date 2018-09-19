@@ -1400,24 +1400,25 @@ $(1)$, the second (energy conservation) as equation $(2)$, and the third
 \end{align*}
 where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
 
-It is instructive here to change variables to $r_0=x-v_0 t_0$ and
-$s_0=x+v_0 t_0$.
+It is instructive here to change variables to $\xi^{(-)}_0=x-v_0 t_0$ and
+$\xi^{(+)}_0=x+v_0 t_0$.
 Then, the equation becomes
 \[
-  4 \pdv{u_2}{r}{s} = \text{L.O.T.}.
+  4 \pdv{u_2}{\xi^{(-)}_0}{\xi^{(+)}_0} = \text{L.O.T.}.
 \]
 This is where we encounter a problem.
 Upon inserting our solutions for the lower-order terms, we find the
-right-hand side depends on products and derivatives of $f(r)$.
+right-hand side depends on products and derivatives of $f(\xi^{(+)}_0)$.
 This implies that the entirety of the L.O.T.\ is also solely a function
-of $r_0$.
+of $\xi^{(+)}_0$.
 
 However, we know the solution to the homogeneous equation
-$\pdv{u_2}{r}{s}=0$ is $m(r) + n(s)$.
-So, products/derivatives of $f(r)$ appear as inhomogeneous forcing
-terms that give rise to secular terms.
-For instance, terms proportional to $f^{(4)}(r)$ give rise to solutions
-of the form $s f^{(3)}(r)$.
+$\pdv{u_2}{\xi^{(-)}_0}{\xi^{(+)}_0}=0$ is $m(\xi^{(-)}_0) +
+n(\xi^{(+)}_0)$.
+So, products/derivatives of $f(\xi^{(+)}_0)$ appear as inhomogeneous
+forcing terms that give rise to secular terms.
+For instance, terms proportional to $f^{(4)}(\xi^{(+)}_0)$ give rise to
+solutions of the form $s f^{(3)}(\xi^{(+)}_0)$.
 This grows unbounded in $s$---and hence, in time $t$.
 This is bad and will eventually cause $\abs{u_2} > \abs{u_1}$, causing
 our perturbation expansion to breakdown.
@@ -1428,18 +1429,17 @@ $t_0$ or $x$.
 Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:%
 \footnote{
-  Technically, the $r$-derivative of this compatibility equation is
-  equal to zero, so the $0$ on the right-hand side should actually be a
-  generic function $h(t_1)$.
+  Technically, the $\xi^{(+)}_0$-derivative of this compatibility
+  equation is equal to zero, so the $0$ on the right-hand side should
+  actually be a generic function $h(t_1)$.
   However, since we know $n_1=0$ is a solution for all times $t_1$, we
   must have $h(t_1)=0$.
 }
 \[
   \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} + \mathcal{B}'
-    n_1 \pdv{n_1}{r} + \mathcal{C}' \pdv[3]{n_1}{r} = \mathcal{G}'
-    \pdv[2]{n_1}{r} n_1.
+    n_1 \pdv{n_1}{\xi^{(+)}_0} + \mathcal{C}' \pdv[3]{n_1}{{\xi^{(+)}_0}} =
+    \mathcal{G}' \pdv[2]{n_1}{{\xi^{(+)}_0}} n_1.
 \]
-Here, we introduced the variable $r_0 = x - v_0 t_0$.
 This is again the KdV-Burgers equation.
 See \cref{sec:kdv_burgers} for the functional form of the coefficients.
 Now, combining the second order equations according to
