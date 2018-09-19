@@ -168,16 +168,16 @@ with the conserved currents of our system:
 Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
 is the energy-momentum tensor, and $F^{\text{(ext)} \mu \nu}$ is the
 external electromagnetic tensor.
-Here, $n = (n_{el} - n_{hol})$ is the number density of charge carriers
-and $n_{el}$ ($n_{hol}$) the number density of electrons (holes).
+Additionally, $n = (n_{el} - n_{hol})$ is the number density of charge
+carriers and $n_{el}$ ($n_{hol}$) the number density of electrons
+(holes).
 Note that we use take the convention that $e = \abs{e}$ is positive.
 
-As usual, the energy-momentum tensor is required to be symmetric.
 It is often preferably to write these equations in terms of more conventional
 quantities such as the velocity $\vec{u}$.
 To do so, $J^{\mu}$ and
 $T^{\mu \nu}$ are expanded in a small parameter.
-Usually, this is taken to be $l_{ee} \delta$
+This will be taken to as $\epsilon \coloneqq l_{ee} \delta$
 with $l_{ee}$ the electron-electron scattering mean free path and
 $\delta$ a characteristic length scale of the observables; since $\delta
 \sim \partial$ (with the partial derivative acting on slow observables)
@@ -202,21 +202,21 @@ find~\citep{lucas2018hydrodynamics}
 \end{gather*}
 with $\energy$ the energy density and $P$ the pressure in the rest
 frame.
-Here we have defined $\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu}
-u^{\nu}$ and used $u^{\mu} u_{\mu} = -1$%
+We have defined the projection operator $\proj^{\mu \nu} \coloneqq
+g^{\mu \nu} + u^{\mu} u^{\nu}$ and used $u^{\mu} u_{\mu} = -1$%
 \footnote{
   We are utilizing a spacelike sign convention.
 }
 to write the four-velocity as $u^{\mu} = \gamma(1,\vec{u})$, with
 $\gamma$ the Lorentz factor.
-Further, we have expressed these equations in the Landau frame, where
+Further, we have chosen the Landau frame, where
 \[
   u_{\mu} J^{\mu} = e n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}.
 \]
 
-It is sometimes instructive to write-out four-vectors in terms of their
-three-vector and time-like components.
-Doing this for $J^{\mu}$ yields
+It is sometimes more instructive to write-out four-vectors in terms of
+their three-vector and time-like components.
+For instance, $J^{\mu}$ is
 \begin{align*}
   J^0 &= \gamma n - \gamma \sigma_Q \left[ \left( \pdv{t} +
     \gamma^2 D \right) \left( \frac{\mu}{T} \right) + e \vec{E} \vdot
@@ -227,15 +227,11 @@ Doing this for $J^{\mu}$ yields
 \end{align*}
 where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
 \vec{u} \vdot \grad$ is a material derivative.
-In theory, the energy-momentum tensor can also be written this way;
-however, it will quickly become unwieldy and does not appear to be
-particularly enlightening.
 
 In order to facilitate comparison with the existing literature, it is
-useful to re-write the spacelike components of the energy-momentum
-equation by subtracting $u_i$ times the timelike component:
-$\partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
-F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}$.
+useful to re-write the spacelike components as $\partial_{\nu} T^{i \nu}
+- u^i \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu i} J_{\mu} - u^i
+F^{\text{(ext)} \mu 0} J_{\mu}$.
 Thus, our system becomes
 \begin{gather}
   \partial_{\mu} J^{\mu} = 0,
@@ -248,9 +244,9 @@ Thus, our system becomes
 \end{gather}
 
 \subsection{Ideal Fluid}
-It can be instructive to temporarily consider the dissipationless case
+It can be illuminating to temporarily consider the dissipationless case
 $\sigma_Q = \eta = \zeta = 0$.
-We can then write out \crefrange{eq:charge_cons}{eq:mom_cons} in
+We are then able to write \crefrange{eq:charge_cons}{eq:mom_cons} in
 $3$-vector notation as
 \begin{gather*}
   \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,\\
