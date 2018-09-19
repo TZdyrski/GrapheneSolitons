@@ -335,40 +335,10 @@ be nearly normal to the graphene~\citep{svintsov2013hydrodynamic,govorov1999soli
 Therefore, the $x$-component $E_x$ will necessarily be small and can be
 handled perturbatively.
 
-As described in the appendix of \citet{svintsov2013hydrodynamic}, the
-electric potential is derived by imposing boundary conditions on the
-grounded conductors at $z=d_1$ and $z=-d_2$, as well as at the surface
-of the charged graphene:
-\begin{gather*}
-    \phi(z=d_1) = \phi(z=-d_2) = 0 \,, \\
-    \phi(z=+0) = \phi(z=-0) \,, \\
-    \kappa \eval{\pdv{\phi}{z}}_{z=+0} - \kappa
-    \eval{\pdv{\phi}{z}}_{z=-0} = 4 \pi e n \,.
-\end{gather*}
-Then, Laplace's equation $\partial^2_x \phi + \partial^2_z \phi = 0$ can
-be solved by taking the Fourier transform in the $x$-direction to give
-\[
-  -k^2 \phi_k + \pdv[2]{\phi_k}{z} = 0 \,.
-\]
-Applying the boundary conditions gives
-\[
-  \phi_k = \frac{4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}
-  \begin{cases}
-    \frac{e^{k z} - e^{-k z + 2 k d_1}}{e^{2k d_1} - 1} & z \ge 0 \,, \\
-    \\
-    \frac{e^{-k z} - e^{k z + 2 k d_2}}{e^{2k d_2} - 1} & z \le 0 \,.
-  \end{cases}
-\]
-with $n_k$ the $x$-Fourier transform of $n(x,t)$.
-We are only concerned with $\phi(z=0)$, so we find
-\[
-  \phi_k = \frac{-4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))} \,.
-\]
-
-In order to perform the inverse Fourier transform, it is necessary to
-approximate this solution.
-\Citet{svintsov2013hydrodynamic} made the approximation $k d_i \ll
-1$, which yields
+We impose gates a distance $d_1$ above and $d_2$ below the sample and
+fill the intervening space with a dielectric of relative permittivity
+$\kappa$.
+This gives a potential of the form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
   \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
     d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4 \,.
@@ -376,7 +346,7 @@ approximate this solution.
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
 $\phi$.
-Notice that this derivation required that $d_i \partial_x \ll 1$.
+Here, we have assumed that $d_i \partial_x \ll 1$.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric field from a uniform charge gradient.
