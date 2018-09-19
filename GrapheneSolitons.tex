@@ -947,8 +947,9 @@ require that $\epsilon \ll \delta \ll 1$.
 First, we transform to a co-moving coordinate system with new variables
 \[
   \xi = r-
-  \frac{\abs{\mathcal{B}}}{3\abs{\mathcal{A}}}\sgn{(\mathcal{AC})} \int^t c_1(t') \dd{t'}
-  \qq{and} \tau = \delta t.
+    \frac{\abs{\mathcal{B}}}{3\abs{\mathcal{A}}}\sgn{(\mathcal{AC})}
+    \int^{t_1} c_1(t') \dd{t'}
+    \qq{and} \tau = \delta t_1.
 \]
 Then, to leading order, the equation
 \[
@@ -967,7 +968,7 @@ Here, we've defined a linear operator $\mathcal{L}_0$ which will be used
 shortly.
 
 At next order in $\delta$, we must allow the constant $c_1$ to become
-time-dependent on a slow time-scale $c_1 = c_1(\delta t)$.
+time-dependent on a slow time-scale $c_1 = c_1(\tau)$.
 Then, our equation is
 \begin{align*}
   \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
@@ -997,9 +998,9 @@ $c_1(\tau)$:
 \]
 Then, solving this equation finally gives
 \[
-  c_1(t) = \frac{\epsilon}{1 + \frac{t}{\tau}}
+  c_1(t_1) = \frac{\epsilon}{1 + \frac{t_1}{\tau_0}}
   \qq{with}
-  \tau = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
+  \tau_0 = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
     \abs{\mathcal{B}}}
 \]
 where we took $c_1(0) = \epsilon$, the original non-linearity parameter.
