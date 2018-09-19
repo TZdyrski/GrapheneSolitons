@@ -148,8 +148,6 @@ For the first half of this paper, only dissipationless flows will be
 considered.
 \Cref{sec:normalization} will be devoted to the subtle aspects of
 normalization.
-In \cref{sec:corrections}, we will detail the various assumptions and
-approximations made.
 Next, \cref{sec:stationary} will detail the perturbation expansion
 for the special case of stationary solitons.
 \Cref{sec:multiple_scales} will deal with the more general case of
@@ -464,90 +462,6 @@ expanding in $(\mu/T)^2$.
 Using these normalizations, we see that both $(\partial_x d_i)^2$
 and $(\mu/T)^2$ are of order $\epsilon$, so all perturbation expansions
 in the problem have the same accuracy.
-
-\section{\label{sec:corrections} Additional Corrections}
-In deriving the perturbation expansions of the governing equations, we
-paid special attention to the small corrections to most quantities.
-Nevertheless, there were a few quantities that were not expanded beyond
-leading order.
-
-\subsection{Dispersion Relation}
-First, the dispersion relation $\energy(\vec{k}) = \pm v_F \hbar \vec{k}$
-can be taken to higher order.
-This equation is derived from a tight-binding model
-as~\citep{lucas2018hydrodynamics}
-\[
-  \energy(\vec{k}) = \pm E_0 \abs{e^{i a \vec{k} \vdot \vec{e}_1} + e^{i
-  a \vec{k} \vdot \vec{e}_2} + e^{i a \vec{k} \vdot \vec{e}_3}} \,.
-\]
-with $a$ the lattice spacing, $E_0$ the binding energy, and $\vec{e}_i$
-the displacement vectors between adjacent atoms in the honeycomb
-lattice.
-The relativistic dispersion relation is given by Taylor expanding;
-higher-order corrections could be calculated by retaining additional
-terms.
-However, these terms are suppressed by factors of $T/T_{\Lambda}$ with
-$T_{\Lambda} = E_0/k_B \sim \SI{e5}{\kelvin}$; thus, these terms will be
-very small (suppressed by roughly $\order{\epsilon^2}$ to
-$\order{\epsilon^3}$) for most
-scenarios~\citep{lucas2018hydrodynamics}.
-Furthermore, the exact form of the dispersion relation doesn't seem to
-enter our calculation for this problem.
-Thus, we won't expand these terms.
-
-\subsection{Thermodynamic Equation of State}
-Additionally, we used the approximation that $\energy = P d$ with $d=2$
-the spatial dimension.
-In fact, this holds in both the Fermi and Dirac regimes to leading order.
-It is derived from the Gibbs-Duhem relation (\ie the \nth{2} law of
-thermodynamics and extensivity) $\energy + P = \mu n + T s$.
-Then, if we assume there are only two relevant energy scales---$\mu$ and
-$T$---then the form of $P$ is constrained by dimensional
-analysis~\citep{lucas2018hydrodynamics}
-\[
-  P = \frac{T^{d+1}}{v_F^d} \mathcal{F}\left(\frac{\mu}{T}\right) \,.
-\]
-Combining these two equations with the assumption of constant volume
-$dV=0$ gives $\energy = P d$.
-
-The only way that corrections could arise to this energy relation would
-be if there were other energy scales.
-One such scale would arise from charge puddles; the root-mean-square
-potential $\mu_{rms}$ would define one such
-scale~\citep{lucas2018hydrodynamics}.
-However, high quality samples could make this very small.
-
-The other would arise from the temperature dependence of the coupling,
-$\alpha(T)$.
-However, this again has an energy scale $T_{\Lambda}$; so, as mentioned
-above, corrections are suppressed by factors of $T/T_{\Lambda} \sim
-\order{\epsilon^2}$.
-Thus, these corrections won't affect our calculations either.
-
-\subsection{Relativistic Corrections}
-When we are considering a constant, uniform background charge density
-$n_0$ with no background flow $u_0 = 0$, dominant balance of the charge
-conservation equation $\partial_t (\gamma n) + n_0 \partial_x (\gamma u)
-= 0$ requires that $\order{n} = \order{u}$---this motivated our
-nondimensionalization $\order{n} = \order{u}$.
-However, this imposes a strong constraint on permitted solutions: often,
-relativistic corrections can be safely neglected because they are second
-order effects ($\gamma \sim 1 - \beta^2$).
-
-\Citet{akbari2013universal} makes the approximation $\gamma = 1$ in
-the charge conservation equation.
-However, by retaining the full nonlinear equations,
-\citet{akbari2013universal} explicitly allows $n$---and hence, $u$---to
-be large.
-Therefore, we cannot \apriori justify neglecting relativistic effects.
-Indeed, \citet{akbari2013universal} provides numerical results of
-solitons with amplitudes of $\num{0.8} n_0$.
-This is nearly an order-one quantity, so if $\order{u} = \order{n}$,
-relativistic effects could become relevant.
-This is particularly important to address in the Dirac regime; fluid
-velocities in Fermi liquids are generally orders of magnitude smaller
-than the Fermi velocity, but this need not be the case in Dirac
-fluids~\citep{lucas2018hydrodynamics}.
 
 \section{\label{sec:stationary} Perturbation Expansion}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
