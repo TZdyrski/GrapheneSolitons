@@ -805,10 +805,10 @@ In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
 reduces to the KdV equation.
 The KdV equation has solutions of the form
 \begin{align*}
-  &f(r,t_1) = \\
+  &f(x,t_1) = \\
   & c_1 \sgn{\mathcal{(BC)}} \sech^2 \Bigg( \sqrt{\frac{c_1
     \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
-  &\qquad \times \bigg[r - \qty(\frac{c_1 \mathcal{B}}{3
+  &\qquad \times \bigg[x - \qty(\frac{c_1 \mathcal{B}}{3
     \mathcal{A}} \sgn{(\mathcal{BC})}  +
     \frac{\mathcal{F}}{\mathcal{A}}) t_1 \bigg] \Bigg).
   \end{align*}
@@ -847,7 +847,7 @@ can similarly set $\partial_{t_1} = 0$ by an appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn{\mathcal{BC}}$, then the soliton is stationary:
 \[
-  n_1 = n_0 + \epsilon' \sgn{(\mathcal{BC})} \sech[2](\frac{r}{W}).
+  n_1 = n_0 + \epsilon' \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}).
 \]
 
 \subsubsection{Bright or Dark?}
@@ -923,12 +923,12 @@ An exact, travelling wave solution is known.
 According to~\citet{feng2003exact}, two exact solutions are
 is
 \[
-  f(r,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
+  f(x,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
   \left( \sech^2{\Phi} - 2 \tanh{\Phi} \pm 2 \right)
 \]
 with
 \[
-  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}r +
+  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}x +
   \qty(\frac{\mathcal{FG}}{10\mathcal{AC}} \mp \frac{3
   \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}})t_1.
 \]
@@ -937,7 +937,7 @@ attempted the strained-coordinate method (since it is in fact exactly
 periodic).
 It is a steady solitary wave since the dissipation (from the dissipative
 $\mathcal{G}$) term is balanced by the influx of energy from the left in
-this co-moving $r$-frame.
+this co-moving $x$-frame.
 However, we are not particularly interested in this solution; as
 shown in \cref{fig:bore}, this is a bore-like solution that extends
 infinitely far to the left.
@@ -961,7 +961,7 @@ require that $\epsilon \ll \delta \ll 1$.
 
 First, we transform to a co-moving coordinate system with new variables
 \[
-  \xi = r-
+  \xi = x-
   \qty(\frac{\mathcal{B}}{3\mathcal{A}}\sgn{(\mathcal{BC})} +
     \frac{\mathcal{F}}{\mathcal{A}}) \int^{t_1} c_1(t') \dd{t'}
 \]
@@ -1078,23 +1078,23 @@ equation.
 Replacing $n_1$ with $u_1 = n_1 n_0/v_0$ in the KdVB equation
 \cref{eq:KdVB}, we get (with new coefficients denoted by primes)
 \[
-  \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_r u_1 +
-  \mathcal{B}' u_1 \partial_r u_1 = \mathcal{G}' \partial^2_r u_1.
+  \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_x u_1 +
+  \mathcal{B}' u_1 \partial_x u_1 = \mathcal{G}' \partial^2_x u_1.
 \]
 Multiplying this equation by $u_1$ gives
 \begin{align*}
   &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
-    \partial_r \qty(u_1 \partial^2_r u_1) - \frac{1}{2} \mathcal{C}'
-    \partial_r \qty(\partial_r u_1)^2 \\
-  &\qquad + \frac{1}{3} \mathcal{B}' \partial_r u_1^3 = \mathcal{G}'
-    \partial_r \qty(u_1 \partial_r u_1) - \mathcal{G}' \qty(\partial_r
+    \partial_x \qty(u_1 \partial^2_x u_1) - \frac{1}{2} \mathcal{C}'
+    \partial_x \qty(\partial_x u_1)^2 \\
+  &\qquad + \frac{1}{3} \mathcal{B}' \partial_x u_1^3 = \mathcal{G}'
+    \partial_x \qty(u_1 \partial_x u_1) - \mathcal{G}' \qty(\partial_x
     u_1)^2.
 \end{align*}
-If we integrate once over all of $r$-space and imposing boundary
-conditions $u_1 = \partial_r u_1 = 0$ at $r = \pm \infty$, we find
+If we integrate once over all of $x$-space and imposing boundary
+conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
 \[
-  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{r} u_1^2 = -
-  \mathcal{G}' \int \dd{r} \qty(\partial_r u_1)^2
+  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{x} u_1^2 = -
+  \mathcal{G}' \int \dd{x} \qty(\partial_x u_1)^2
 \]
 The left-hand side represents the time rate-of-change of the kinetic
 energy, while the right hand side is negative semi-definite.
