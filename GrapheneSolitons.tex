@@ -458,14 +458,11 @@ the external one: $F^{\text{(ext)}} \to F^{\text{(ext)}} + F$.
 Note that this likewise affects the dissipative term in $J^{\mu}$.
 
 \section{\label{sec:normalization} Dimensions and Units}
-It will be helpful in the following sections to be absolutely clear
+It will be helpful in the following sections to be rather precise
 regarding the nondimensionalization scheme chosen.
-First, we choose units where $k_B = \hbar = 1$.
-Additionally, we will impose $v_F=1$ to normalize the Fermi velocity.
-Finally, we will normalize the electron-electron mean free path $l_{ee}
-= 1$.
-Note: the choice of constants to normalize is arbitrary and simply makes
-the equations less cluttered.
+For convince, we choose units where $k_B = \hbar = v_F = 1$.
+Additionally, we will normalize the electron-electron mean free path
+$l_{ee} = 1$.
 
 In later sections, we will be performing a perturbation expansion to
 solve the nonlinear system of equations.
@@ -476,9 +473,9 @@ Choosing the order of the problem's variables is very important.
 When collecting terms in perturbation theory, it is assumed that all
 variables and constants are order $\order{1}$; the relative magnitude of
 terms is given solely by powers of $\epsilon$.
-
-Unlike the choice of parameters to normalize above, this choice of
-nondimensionalization \emph{is} physically relevant.
+Let us emphasize that, unlike the choice of parameters to normalize
+above, this choice of nondimensionalization \emph{is} physically
+relevant.
 This nondimensionalization sets the relative size of different terms and
 corresponds to a specification of our location in parameter space.
 Indeed, this choice dictates which terms and processes are relevant and
@@ -513,12 +510,12 @@ It is important to recognize that the relative permittivity is a
 function of frequency.
 However, we are making the quasistatic approximation here, and the
 static relative permittivity $\kappa$ is always at least unity.
-Note that this means the coefficient $A \coloneqq 4\pi e^2 d_1
-d_2/[\kappa(d_1 + d_2)$ is then nondimensionalized as $A = A'
+For convenience, we define the combination  $A \coloneqq 4\pi e^2 d_1
+d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = A'
 \epsilon^{-5/4} \hbar l_{ee} v_F$.
 
-The dissipative ``intrinsic'' conductivity $\sigma_Q' = \sigma_Q
-\hbar/e^2$ represents another non-dimensional parameter in our problem.
+The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
+represents another non-dimensional parameter in our problem.
 In the hydrodynamic regime, we have~\citep{fritz2008quantum}
 \[
   \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
