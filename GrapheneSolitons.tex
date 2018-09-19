@@ -44,23 +44,24 @@
 \maketitle
 
 \section{Introduction}
-The hydrodynamics of graphene has attracted a good deal of attention
-recently owing to its many desirable
+The hydrodynamics of graphene has recently attracted a good deal of
+attention owing to its many desirable
 properties~\citep{lucas2018hydrodynamics}.
 Graphene serves as a good model system for theorists due to its
 relatively simple Fermi surface; likewise, it is utilized by
 experimentalists for the relative ease of manufacturing pure samples.
+In certain thermodynamic regimes, the electrons in graphene become
+strongly interacting.
 Hydrodynamics is a useful tool to study strongly interacting systems not
 amenable to ordinary perturbation methods.
-It is most useful when systems rapidly thermalize and mean-free paths
-($l_{ee}$) and mean-free time ($\tau_{ee}$) are both short compared to
+It is most useful when systems rapidly thermalize and when both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are short compared to
 relevant length scales of the problem~\citep{lucas2018hydrodynamics}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
 Graphene has two different electron regimes.
 When the chemical potential $\mu$ is much larger than the temperature $T
-\ll \mu$, then graphene behaves like an ordinary conductor and is
+\ll \mu$, the graphene behaves like an ordinary conductor and is
 described by Fermi liquid theory.
 First discovered by \citet{landau1959theory} in 1959,
 Fermi liquid theory treats the electrons as a non-interacting Fermi
@@ -69,22 +70,24 @@ The excitations, no longer pure electron states, are instead described
 by quasiparticles.
 Graphene can actually exhibit hydrodynamic effects in this regime.
 Though weak interactions imply long mean-free paths, electrons in
-graphene only weakly interact with phonons, so it is still possible to
-have $l_{ee} \ll l_{phonon}$.
+graphene only weakly interact with phonons (which typically disrupt the
+hydrodynamic signature), so it is still possible to have $l_{ee} \ll
+l_{phonon}$.
 Likewise, graphene samples can be made very pure; therefore, the
 impurity scattering distances can be made large compared to the
 mean-free path as well ($l_{ee} \ll l_{imp}$).
 
 In the opposite limit---\ie when $\mu \ll T$---graphene enters a
 strongly coupled state known as a Dirac fluid.
-In the Fermi liquid regime, the presences of a Fermi surface imposed
-strong kinematic constraints on the possible scattering pathways.
-This prevents electrons far from the Fermi surface from interacting
+In the Fermi liquid regime, the presence of a Fermi surface imposes
+strong kinematic constraints on the possible scattering pathways;
+this prevents electrons far from the Fermi surface from interacting
 strongly.
 However, near charge neutrality (\ie one electron per atom), the Fermi
-surface disappears.
-Then, electrons are allowed to interact strongly.
-The bare coupling constant $\alpha_0$ in graphene can be of order unity;
+surface disappears allowing electrons to interact strongly.
+The bare coupling constant $\alpha_0$ gives a measure of this
+interaction strength.
+In the Dirac regime of graphene, $\alpha_0$ can be of order unity;
 renormalization reveals the coupling to be marginally irrelevant, but
 for many laboratory conditions, it can still be on the order of
 \numrange{0.1}{0.5}: see \citet{lucas2018hydrodynamics} for more
@@ -93,7 +96,7 @@ This strong coupling makes Dirac fluids ideal candidates for
 hydrodynamic analysis.
 
 Solitons---disturbances that propagate without changing shape, even
-after interacting with other solitons---serve as a useful toy model
+after interacting with other solitons---serve as useful toy models
 amenable to analytic tools.
 Solitons are made possible when dispersion balances
 focusing-nonlinearities.
@@ -107,8 +110,8 @@ Solitons are permitted owing to the inherently nonlinear nature of the
 hydrodynamic equations; to capture this behavior,
 \citet{akbari2013universal} used a Bernoulli pseudo-potential to
 analyze the fully nonlinear equations.
-However, while this method predicted some parameters, such as propagation
-velocity, it did not generate a propagation profile.
+However, while this method predicted some parameters---such as propagation
+velocity---it did not generate a propagation profile.
 Additionally, while the Bernoulli pseudopotential method allowed
 \citet{akbari2013universal} to tackle the fully nonlinear problem,
 some terms were still dropped from his equations.
@@ -118,9 +121,9 @@ A different approach to studying solitons is presented by
 \citet{svintsov2013hydrodynamic}.
 There, he study solitons in Fermi liquids using standard perturbation
 theory.
-He produces a Korteweg-de Vries (KdV) equation to describe the
-propagation and therefore generates an analytic approximation to the
-disturbance.
+He produces a Korteweg-de Vries (KdV) equation to describe their
+propagation and is therefore able to generate analytic approximations
+to the disturbances.
 Unlike the system studied by \citet{akbari2013universal},
 the linearized system of \citet{svintsov2013hydrodynamic} lacks a
 dispersive term to balance the nonlinearities.
