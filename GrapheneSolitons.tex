@@ -257,30 +257,14 @@ $3$-vector notation as
   \end{aligned}\\
   \begin{aligned}
   &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
-    \vec{u}\vdot\grad\vec{u}\right) =\\
-  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
-    n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u} \vec{E}
-    \vdot \vec{u}\right) \,.
+    \vec{u}\vdot\grad\vec{u}\right) - \left(\vec{u} \pdv{P}{t} +
+    \grad{P}\right) =\\
+  &\qquad- n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u}
+    \vec{E} \vdot \vec{u}\right) \,.
   \end{aligned}
 \end{gather*}
 Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and $3$-momentum conservation, respectively.
-
-It is interesting to compare these governing equations with those
-utilized in the existing literature on graphene solitons.
-For instance, \citet{akbari2013universal} uses similar equations in
-his analysis of solitons in Fermi liquids and Dirac fluids.
-Note: there remains one small difference between our
-\cref{eq:mom_cons} and Eq.\ 1 of \citet{akbari2013universal}: he
-has an extra minus sign in front of the magnetic term
-$\vec{u}\cross\vec{B}$ while our equation shows $\vec{E}$ and
-$\vec{u}\cross\vec{B}$ have the same sign.
-However, the standard Lorentz force shows these two terms
-have the same sign, and the reference~\citep{zhu2010relativistic}
-cited by \citet{akbari2013universal} also shows them to have the
-same sign.
-Therefore, we are led to believe that our equation is correct
-while that of \citet{akbari2013universal} contains an error.
 
 \subsection{\label{sec:thermo} Thermodynamics}
 In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
