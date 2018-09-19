@@ -267,23 +267,14 @@ Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and $3$-momentum conservation, respectively.
 
 \subsection{\label{sec:thermo} Thermodynamics}
-In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
-four equations, so the system is underdetermined.
-Even when augmented by Maxwell's equations (determining, for instance,
-$\vec{E}$ and $\vec{B}$), there are five remaining unknowns, so one more
-equation is needed.
-Namely, a thermodynamic equation of state is necessary to relate
-$\energy$ and $P$.
+Currently, our system \crefrange{eq:charge_cons}{eq:mom_cons} is
+underdetermined.
+This can be remedied by including a thermodynamic equation of state to
+relate $\energy$ and $P$.
 
-For Fermi liquids, $P \ll \energy$ and, further, $p \ll mc$ so that
-$\energy \approx nmc^2$.
-In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
-For Dirac fluids, the photon-like dispersion relation for the electrons
+In graphene, the photon-like dispersion relation for the electrons
 gives the pressure as $P = \energy d$, with $d$ the dimension of the
 system (here $d=2$)~\citep{lucas2018hydrodynamics}.
-For the remainder of this paper, we will restrict our attention to the
-Dirac regime.
-
 According to \citet{lucas2018hydrodynamics}, the pressure can be
 approximated (for weak coupling) as
 \[
@@ -294,7 +285,7 @@ Considering the Dirac regime ($\mu \ll k_B T$) gives
 \[
   P = \frac{(k_B T)^3}{(\hbar v_F)^2} \left[ \frac{3 \zeta(3)}{\pi} +
     \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
-    \order{\left(\frac{\mu}{k_B T}\right)^4} \right] \,.
+    \order{\frac{\mu}{k_B T}}^4 \right] \,.
 \]
 with $\zeta(z)$ the Riemann zeta function.
 
