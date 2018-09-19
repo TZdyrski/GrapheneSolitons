@@ -664,7 +664,7 @@ Indeed, this is true given that $u_1 \sim v_F \ll c$.
 Hence, we are justified in neglecting electrodynamic effects for our
 first-order corrections.
 
-\section{Perturbation Expansion}
+\section{\label{sec:stationary} Perturbation Expansion}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
@@ -751,10 +751,14 @@ Additionally, if we wish to prevent solutions with terms proportional to
 $x$ (\ie restricting to solutions bounded in $x$), we can require each
 term inside $\partial_x$ to be zero, giving
 \begin{gather*}
-  u_1 = - \frac{u_0}{\gamma^2 n_0}n_1\\
+  u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \\
   P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
     \right) n_1
 \end{gather*}
+Here, we have include a constant, uniform current $U_1(x,t_0,t_1) =
+U_1$; this will allow us---at the next order---to cancel the
+disturbance's propagation speed (similar to our use of $u_0$ at this
+order).
 
 \subsection{Sub-leading Order Equations}
 Now, we can do the same for the sub-leading order equations.
@@ -771,8 +775,9 @@ However, inserting our solution for $u_0$ causes the left-hand side to
 vanish, giving us our desired compatibility condition on $n_1$.
 Thus, we have the compatibility equation
 \begin{equation}
-  \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
-    \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
+  \mathcal{A} \pdv{n_1}{t_1} + \mathcal{F} \pdv{n_1}{x} + \mathcal{B}
+    n_1 \pdv{n_1}{x} + \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G}
+    \pdv[2]{n_1}{x}
     \label{eq:KdVB}
 \end{equation}
 with
@@ -784,9 +789,15 @@ with
   \mathcal{B} &= \frac{u_0 \gamma}{n_0^2}
     \Big(A n_0^2 \qty[d^2 u_0^2+ d(1-2u_0^2)-1] \\
   &\qquad - \gamma u_0 P_0 (d+1) \qty[d^2 u_0^3 - d u_0
-    \qty(3+u_0^2)  3 u_0] \Big)
+    \qty(3+u_0^2) + 3 u_0] \Big)
   \end{aligned}\\
   \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \\
+  \begin{aligned}
+  \mathcal{F} &= - U_1 \frac{\gamma^3}{n_0} \Big(A d n_0^2 u_0^2 (d-2)
+    \\
+  &\qquad - \gamma u_0 P_0(d+1) \qty[d^2 u_0^3 - d u_0
+    \qty(3+u_0^2) +3 u_0] \Big)
+  \end{aligned} \\
   \mathcal{G} = -\frac{d \gamma}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather}
@@ -802,10 +813,11 @@ reduces to the KdV equation.
 The KdV equation has solutions of the form
 \begin{align*}
   &f(r,t_1) = \\
-  & c_1 \sgn{\mathcal{(BC)}} \sech[2]( \sqrt{\frac{c_1
-    \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \left(r - \frac{c_1
-    \mathcal{\abs{B}}}{3 \abs{\mathcal{A}}} t_1
-    \sgn{(\mathcal{AC})}\right)).
+  & c_1 \sgn{\mathcal{(BC)}} \sech^2 \Bigg( \sqrt{\frac{c_1
+    \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
+  &\qquad \times \bigg[r - \qty(\frac{c_1 \mathcal{B}}{3
+    \mathcal{A}} \sgn{(\mathcal{BC})}  +
+    \frac{\mathcal{F}}{\mathcal{A}}) t_1 \bigg] \Bigg).
   \end{align*}
 for arbitrary, order-$1$ constant $c_1>0$.
 
@@ -835,6 +847,15 @@ and
   &\qquad + P_0^2(d+1)(d^2-1)
 \end{align*}
 Here, $\epsilon'$ is still a free dynamical parameter.
+
+However, we wish for the soliton to be stationary in the lab-frame; we
+have already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
+can similarly set $\partial_{t_1} = 0$ by an appropriate choice of $U_1$.
+If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
+\sgn{\mathcal{BC}}$, then the soliton is stationary:
+\[
+  n_1 = n_0 + \epsilon' \sgn{(\mathcal{BC})} \sech[2](\frac{r}{W}).
+\]
 
 \subsection{Bright or Dark?}
 \Citet{akbari2013universal} showed that for (ungated) graphene, only
@@ -914,8 +935,9 @@ is
 \]
 with
 \[
-  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}r \mp \frac{3
-  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}}t_1.
+  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}r +
+  \qty(\frac{\mathcal{FG}}{10\mathcal{AC}} \mp \frac{3
+  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}})t_1.
 \]
 In fact, this is the same solution we would have found if we had
 attempted the strained-coordinate method (since it is in fact exactly
@@ -947,10 +969,10 @@ require that $\epsilon \ll \delta \ll 1$.
 First, we transform to a co-moving coordinate system with new variables
 \[
   \xi = r-
-    \frac{\abs{\mathcal{B}}}{3\abs{\mathcal{A}}}\sgn{(\mathcal{AC})}
-    \int^{t_1} c_1(t') \dd{t'}
-    \qq{and} \tau = \delta t_1.
+  \qty(\frac{\mathcal{B}}{3\mathcal{A}}\sgn{(\mathcal{BC})} +
+    \frac{\mathcal{F}}{\mathcal{A}}) \int^{t_1} c_1(t') \dd{t'}
 \]
+and $\tau = \delta t_1$.
 Then, to leading order, the equation
 \[
   \mathcal{L}_0 n_1^{(0)} = - c_1
@@ -1337,18 +1359,21 @@ For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to find
 In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
 are given by
 \begin{gather*}
-  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) \\
+  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) \\
   u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
-    + v_0 t_0, t_1) + F_1(t_1) \\
+    + v_0 t_0, t_1) + F_2(t_1) \\
   \begin{aligned}
   P_1(x,t_0,t_1) &= \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
     - \frac{A n_0}{\gamma (1+u_0 v_0)} ) \\
-    &\qquad \times n_1(x+ v_0 t_0,t_1) + F_2(t_1)
+    &\qquad \times n_1(x+ v_0 t_0,t_1) + F_3(t_1)
   \end{aligned}
 \end{gather*}
-Here, we have two arbitrary functions $F_1(t_1)$ and $F_2(t_2)$; by
-imposing boundary conditions $u_1 = P_1 = 0$ at $x = \pm \infty$, we set
-them to zero.
+Here, we have arbitrary functions $F_1(t_1)$, $F_2(t_2)$, and
+$F_3(t_2)$; by imposing boundary conditions $n_1 = P_1 = 0$ at $x = \pm
+\infty$, we set $F_1 = F_3 = 0$.
+We will allow $U_1(t_2) \coloneqq F_2(t_2)$ to remain arbitrary; this
+uniform background current can be superimposed on the soliton solution
+as in \cref{sec:stationary} if desired.
 
 Here, we can also see why it was important to take $\mu_0 \ll T_0$ small
 but finite.
@@ -1412,7 +1437,7 @@ desired compatibility equation:%
   must have $h(t_1)=0$.
 }
 \[
-  \mathcal{A}' \pdv{n_1}{t_1}  + \mathcal{B}'
+  \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} + \mathcal{B}'
     n_1 \pdv{n_1}{r} + \mathcal{C}' \pdv[3]{n_1}{r} = \mathcal{G}'
     \pdv[2]{n_1}{r} n_1.
 \]
@@ -1881,8 +1906,9 @@ Sub-leading Order:
 
 \section{\label{sec:kdv_burgers} KdV-Burgers}
 \[
-  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{B} n_1 \pdv{n_1}{x} +
-    \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G} \pdv[2]{n_1}{x}
+  0 = \mathcal{A} \pdv{n_1}{t_1} + \mathcal{F} \pdv{n_1}{x} +
+    \mathcal{B} n_1 \pdv{n_1}{x} + \mathcal{C} \pdv[3]{n_1}{x} =
+    \mathcal{G} \pdv[2]{n_1}{x}
 \]
 with
 \begin{gather*}
@@ -1899,18 +1925,26 @@ with
   &\qquad + 3 u_0 (1+u_0 v_0)^3\big] \Big)
   \end{aligned}\\
   \mathcal{C} = A d d_1 d_2 \gamma n_0 (u_0+v_0) \\
+  \begin{aligned}
+  \mathcal{F} &= U_1 \frac{\gamma^3 (u_0+v_0)}{(u_0 v_0+1)^2 n_0} \Big(-(1+
+    u_0 v_0) \qty[(d+1) (u_0+v_0)-3 u_0 (1+u_0 v_0)] d n_0^2 A \\
+  &\qquad +P_0(d+1) \gamma \qty[d^2 (v_0+u_0)^3 - d (v_0+u_0) \qty{(6
+    u_0^2-2) v_0^2+(3 u_0^3+5 u_0) v_0+u_0^2+3} +3 u_0 (1+ u_0 v_0)^3]
+    \Big)
+  \end{aligned}\\
   \mathcal{G} = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
-If instead we impose $u_0 = 0$, they take the form
+If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather*}
   \mathcal{A} = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} \\
   \mathcal{B} = \frac{v_0}{n_0^2} \qty(A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
     - v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \\
   \mathcal{C} = A d d_1 d_2 n_0 v_0 \\
+  \mathcal{F} = 0 \\
   \mathcal{G} = -\frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
     \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
 \end{gather*}
