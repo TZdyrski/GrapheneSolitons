@@ -970,7 +970,7 @@ Then, our equation is
   \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3} \partial_{\xi}
   n_1^{(1)} + \mathcal{B} \partial_{\xi} \qty(n_1^{(0)} n_1^{(1)} ) +
   \mathcal{C} \partial_{\xi}^3 n_1^{(1)} \\
-  & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{G}
+  & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{A}
   \partial_{\xi}^2 n_1^{(0)},
 \end{align*}
 again, defining a new linear operator $\mathcal{L_1}$.
@@ -983,22 +983,20 @@ adjoints:
 Then, substituting in the right-hand sides of these equations, we get a
 new compatibility condition:
 \[
-  \int \mathcal{A}n_1^{(0)}
-  \partial_{\tau}n_1^{(0)} - \mathcal{G}n_1^{(0)} \partial_{\xi}^2
+  \int n_1^{(0)} \partial_{\tau}n_1^{(0)} - n_1^{(0)} \partial_{\xi}^2
   n_1^{(0)} \dd{\xi} = 0.
 \]
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau)$:
 \[
   \dot{c}_1 = -\frac{c_1^2
-    \abs{\mathcal{B}}}{\mathcal{A}\abs{\mathcal{C}}} \frac{4}{45}
-    \mathcal{G}
+    \abs{\mathcal{B}}}{\abs{\mathcal{C}}} \frac{4}{45}
 \]
 Then, solving this equation finally gives
 \[
   c_1(t) = \frac{\epsilon}{1 + \frac{t}{\tau}}
   \qq{with}
-  \tau = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{\epsilon 4 \mathcal{G}
+  \tau = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
     \abs{\mathcal{B}}}
 \]
 where we took $c_1(0) = \epsilon$, the original non-linearity parameter.
