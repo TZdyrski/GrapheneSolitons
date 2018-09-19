@@ -680,10 +680,10 @@ flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
 the lab frame.
 This will both simplify the mathematics and be experimentally
 interesting.
-To accomplish this, we will normalize the time derivative such that
-$\partial_{t'} = \epsilon \partial_{x'}$.
-This is equivalent to requiring that the solution only varies over long
-timescales (this will be important when we include dissipation).
+To accomplish this, we will only permit variations on long timescales
+(this will be important when including dissipation).
+Mathematically, we accomplish this by normalizing the time derivative
+such that $\partial_{t'} = \epsilon \partial_{x'}$.
 
 Expanding the governing equation, we find
 \begin{widetext}
@@ -721,13 +721,7 @@ Sub-leading Order:
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
 \end{align*}
 \end{widetext}
-with $\gamma = 1/\sqrt{1-u_0^2}$ and RHS representing terms on the
-right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and $P_1$.
-Notice that, aside from the inclusion of $u_0$ terms, this only differs
-from the original equations in that the leading order equations lack all
-$\partial_t$ terms.
-That is, to leading order, the solutions should be stationary, as
-expected.
+with $\gamma = 1/\sqrt{1-u_0^2}$.
 
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
@@ -737,8 +731,8 @@ equations can be manipulated to write
     & \qquad = \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d \right)
     u_1
 \end{align*}
-Since we don't want $u_1 = 0$, we require the terms in parentheses to
-vanish.
+We want nontrivial perturbations $u_1 \neq 0$, so we require the terms
+in parentheses to vanish.
 We see that this gives an equation for $u_0$ (recall $\gamma =
 1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
 time-independent:
@@ -746,11 +740,9 @@ time-independent:
   u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
     n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
 \]
-For definiteness, we will choose the positive branch.
 
-Additionally, if we wish to prevent solutions with terms proportional to
-$x$ (\ie restricting to solutions bounded in $x$), we can require each
-term inside $\partial_x$ to be zero, giving
+Additionally, if we restrict to solutions bounded in $x$, we can require
+each term inside $\partial_x$ to be zero, giving
 \begin{gather*}
   u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \\
   P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
@@ -770,8 +762,8 @@ Manipulating them as before gives
   u_0^2 d) + A n_0^2 d \right) u_2 \\
   &\qquad = \text{RHS}
 \end{align*}
-With the right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and
-$P_1$.
+With the right-hand side (RHS) depending only on $n_1$, $u_1$,
+$\energy_1$ and $P_1$.
 However, inserting our solution for $u_0$ causes the left-hand side to
 vanish, giving us our desired compatibility condition on $n_1$.
 Thus, we have the compatibility equation
@@ -808,7 +800,7 @@ This is known as the KdV-Burgers (KdVB) equation.
 
 \subsection{\label{sec:strained} Ideal Fluid}
 Before tackling the full KdVB equation, it is beneficial to consider the
-simpler inviscid problem with $\sigma_Q = 0$.
+simpler inviscid problem with $\sigma_Q = \eta = \zeta = 0$.
 In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
 reduces to the KdV equation.
 The KdV equation has solutions of the form
@@ -822,7 +814,7 @@ The KdV equation has solutions of the form
   \end{align*}
 for arbitrary, order-$1$ constant $c_1>0$.
 
-Making this substitution, we find
+Substituting the coefficients, we find
 \begin{equation}
   n = n_0 + \epsilon' \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}),
   \label{eq:ideal_solution}
@@ -847,7 +839,7 @@ and
     (d+1) \\
   &\qquad + P_0^2(d+1)(d^2-1)
 \end{align*}
-Here, $\epsilon'$ is still a free dynamical parameter.
+Here, $\epsilon'$ is still a free parameter.
 
 However, we wish for the soliton to be stationary in the lab-frame; we
 have already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
@@ -861,7 +853,7 @@ If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \subsubsection{Bright or Dark?}
 \Citet{akbari2013universal} showed that for (ungated) graphene, only
 dark  solitons are permitted.
-However, our solution---for gated graphene---appears to permit both types
+However, our solution---for gated graphene---permits both types
 of solitons; that is, $n_1$ can be either positive (bright) or negative
 (dark).
 Using $d=2$, we see the condition for a bright soliton is $\mathcal{B} >
