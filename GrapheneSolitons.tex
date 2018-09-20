@@ -689,22 +689,28 @@ $t = t_1' \epsilon \xi/v_F$ such that $\partial_{t_1} = \epsilon
 
 Expanding the governing equation, we find
 \begin{widetext}
-\begin{gather*}
-\shortintertext{Leading Order:}
-\begin{aligned}
+\begin{minipage}{\textwidth}
+Leading Order:
+\begin{subequations}
+\begin{align}
     \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0,\\
     \pdv{x}(\gamma u_0 (\energy_1 + P_1) + \gamma^3 (\energy_0 + P_0)(1 +
     u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0,\\
     \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + A n_0 n_1
     ) &= 0,
-\end{aligned}\\
-\shortintertext{Sub-leading Order:}
-\begin{aligned}
-  & \pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) = \\
+\end{align}
+\end{subequations}
+Sub-leading Order:
+\begin{subequations}
+\begin{align}
+  &\begin{aligned}
+  &\pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) = \\
   &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
     u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
-    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x}, \\
-  & \pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x},
+  \end{aligned} \\
+  &\begin{aligned}
+  &\pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
     u_0^2) u_2 + A n_0 u_0 n_2 ) = \\
   &\qquad -2 (3+ u_0^2)
     u_0 u_1 \gamma^6 (\energy_0 + P_0) \pdv{u_1}{x} - \gamma^4 (1+u_0^2)
@@ -714,16 +720,20 @@ Expanding the governing equation, we find
     \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
     \pdv[2]{u_1}{x}) \\
   &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
-    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} ,\\
-  & \pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x},
+  \end{aligned}\\
+  &\begin{aligned}
+  &\pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
     ) = \\
   &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
     (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
     (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
-\end{aligned}
-\end{gather*}
+  \end{aligned}
+\end{align}
+\end{subequations}
+\end{minipage}
 \end{widetext}
 with $\gamma = 1/\sqrt{1-u_0^2}$.
 
@@ -1060,10 +1070,10 @@ scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
 \begin{widetext}
-
-\begin{gather*}
-\shortintertext{Leading Order:}
-\begin{aligned}
+\begin{minipage}{\textwidth}
+Leading Order:
+\begin{subequations}
+\begin{align}
   \pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
     \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0,\\
   \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
@@ -1073,9 +1083,11 @@ $\epsilon$ we get the following equations:
   \gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
     \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0,
-\end{aligned}\\
-\shortintertext{Sub-leading Order:}
-\begin{aligned}
+\end{align}
+\end{subequations}
+Sub-leading Order:
+\begin{subequations}
+\begin{align}
   \pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
   \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS} \\
   \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
@@ -1085,8 +1097,9 @@ $\epsilon$ we get the following equations:
   \gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
     \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS}.
-\end{aligned}
-\end{gather*}
+\end{align}
+\end{subequations}
+\end{minipage}
 \end{widetext}
 Again, we have defined $A \coloneqq 4 \pi e^2 d_1 d_2/[\kappa(d_1 +
 d_2)]$.
@@ -1839,9 +1852,9 @@ TODO
 
 \begin{widetext}
 \section{\label{sec:full_equations} Full Equations}
-\begin{gather*}
-\shortintertext{Leading Order:}
-\begin{aligned}
+\begin{minipage}{\textwidth}
+Leading Order:
+\begin{align*}
   &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
     \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} = 0,\\
   &\gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
@@ -1851,9 +1864,9 @@ TODO
   &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
     \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} = 0,
-\end{aligned}\\
-\shortintertext{Sub-leading Order:}
-\begin{aligned}
+\end{align*}
+Sub-leading Order:
+\begin{align*}
   &\pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
     \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} = \\
   &\qquad -\pdv{n_1}{t_1} - n_0 u_0 \gamma^2 \pdv{u_1}{t_1} - u_0 u_1
@@ -1890,8 +1903,8 @@ TODO
     (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
-\end{aligned}
-\end{gather*}
+\end{align*}
+\end{minipage}
 
 \section{\label{sec:kdv_burgers} KdV-Burgers}
 \[
