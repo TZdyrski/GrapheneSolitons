@@ -693,11 +693,11 @@ Expanding the governing equation, we find
 Leading Order:
 \begin{subequations}
 \begin{align}
-    \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0,\\
+  \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0, \label{eq:pert_charge_1} \\
     \pdv{x}(\gamma u_0 (\energy_1 + P_1) + \gamma^3 (\energy_0 + P_0)(1 +
-    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0,\\
+    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0, \label{eq:pert_energy_1} \\
     \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + A n_0 n_1
-    ) &= 0,
+    ) &= 0, \label{eq:pert_mom_1}
 \end{align}
 \end{subequations}
 Sub-leading Order:
@@ -708,7 +708,7 @@ Sub-leading Order:
   &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
     u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
     \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x},
-  \end{aligned} \\
+  \end{aligned} \label{eq:pert_charge_2} \\
   &\begin{aligned}
   &\pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
     u_0^2) u_2 + A n_0 u_0 n_2 ) = \\
@@ -721,7 +721,7 @@ Sub-leading Order:
     \pdv[2]{u_1}{x}) \\
   &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
     \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x},
-  \end{aligned}\\
+  \end{aligned} \label{eq:pert_energy_2} \\
   &\begin{aligned}
   &\pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
     ) = \\
@@ -730,7 +730,7 @@ Sub-leading Order:
     (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
-  \end{aligned}
+  \end{aligned} \label{eq:pert_mom_2}
 \end{align}
 \end{subequations}
 \end{minipage}
@@ -741,7 +741,8 @@ with $\gamma = 1/\sqrt{1-u_0^2}$.
 Using the thermodynamic relation $\energy = P d$, the leading order
 equations can be manipulated to write
 \begin{align*}
-  0 &= A n_0 d (1) + (2) - (d+1)u_0(3) \\
+  0 &= A n_0 d (\ref{eq:pert_charge_1}) + (\ref{eq:pert_energy_1}) -
+    (d+1)u_0(\ref{eq:pert_mom_1}) \\
     & \qquad = \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d \right)
     u_1
 \end{align*}
@@ -771,10 +772,9 @@ order).
 Now, we can do the same for the sub-leading order equations.
 Manipulating them as before gives
 \begin{align*}
-  & A n_0 d (1) + (2) - (d+1)u_0(3) \\
-  &\qquad = \left(\gamma P_0 (d+1) ( 1 -
-  u_0^2 d) + A n_0^2 d \right) u_2 \\
-  &\qquad = \text{RHS}
+  & A n_0 d (\ref{eq:pert_charge_2}) + (\ref{eq:pert_charge_2}) -
+    (d+1)u_0(\ref{eq:pert_mom_2}) \\ &\qquad = \left(\gamma P_0 (d+1)
+    (1 - u_0^2 d) + A n_0^2 d \right) u_2 \\ &\qquad = \text{RHS}
 \end{align*}
 With the right-hand side (RHS) depending only on $n_1$, $u_1$,
 $\energy_1$ and $P_1$.
@@ -1075,28 +1075,32 @@ Leading Order:
 \begin{subequations}
 \begin{align}
   \pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
-    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0,\\
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0,
+    \label{eq:MMS_charge_1} \\
   \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
-    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= 0,\\
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= 0, \label{eq:MMS_energy_1} \\
   \gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
-    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0,
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0, \label{eq:MMS_mom_1}
 \end{align}
 \end{subequations}
 Sub-leading Order:
 \begin{subequations}
 \begin{align}
   \pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
-  \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS} \\
+    \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS}
+    \label{eq:MMS_charge_2} \\
   \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
-    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= \text{RHS} \\
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= \text{RHS}
+    \label{eq:MMS_energy_2} \\
   \gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
     \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS}.
+    \label{eq:MMS_mom_2}
 \end{align}
 \end{subequations}
 \end{minipage}
@@ -1108,8 +1112,10 @@ See \cref{sec:full_equations} for the terms on the right-hand side.
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like
 \begin{align*}
-  & A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) \\
-  &\qquad - \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
+  & A d n_0 \gamma \pdv{x} (\ref{eq:MMS_charge_1}) + \qty[u_0 \pdv{t_0}
+    + \pdv{x} ] (\ref{eq:MMS_energy_1}) \\
+  &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
+    (\ref{eq:MMS_mom_1})
 \end{align*}
 gives
 \begin{align*}
@@ -1182,17 +1188,18 @@ Now considering the sub-leading order equations, we notice preventing
 secular growth of the higher-terms (\ie $n_2$, $u_2$, \etc) requires
 imposing a compatibility condition on the lower order terms
 (\ie $n_1$, $u_1$, \etc).
-Indeed, labeling the first equation (charge conservation) as equation
-$(1)$, the second (energy conservation) as equation $(2)$, and the third
-(momentum conservation as $(3)$, we can manipulate the system to obtain
+We can manipulate the system to obtain
 \begin{align*}
-  & A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) \\
-  &\qquad - \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
-  = \\
-  & \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
-    \right) = \text{L.O.T.}
-  \label{eq:combine_eqns}
+  & A d n_0 \gamma \pdv{x} (\ref{eq:MMS_charge_2}) + \qty[u_0 \pdv{t_0}
+    + \pdv{x} ] (\ref{eq:MMS_energy_2}) \\
+  &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
+    (\ref{eq:MMS_mom_2})
 \end{align*}
+to obtain
+\[
+  \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
+    \right) = \text{L.O.T.}
+\]
 where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
 
 It is instructive here to change variables to $\chi^{(-)}_0=x-v_0 t_0$ and
