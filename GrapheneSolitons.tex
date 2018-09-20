@@ -928,6 +928,14 @@ However, we are not particularly interested in this solution; as
 shown in \cref{fig:bore}, this is a bore-like solution that extends
 infinitely far to the left.
 We are instead interested in localized soliton solutions.
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[scale=0.5]
+    \draw [blue,thick,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
+  \end{tikzpicture}
+  \caption{Bore-like exact solution to KdV-Burgers.}
+  \label{fig:bore}
+\end{figure}
 
 It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
 0$ has an analytic, soliton-like solution.
@@ -1015,15 +1023,6 @@ Additionally, we can solve the KdV-Burgers equation for arbitrary
 $\mathcal{G}$ numerically; this shows similar behavior to the analytic
 approximation~\cref{fig:soliton,fig:soliton3d}.
 That is, the soliton slowly decays as it progresses.
-
-\begin{figure}
-  \centering
-  \begin{tikzpicture}[scale=0.5]
-    \draw [blue,thick,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
-  \end{tikzpicture}
-  \caption{Bore-like exact solution to KdV-Burgers.}
-  \label{fig:bore}
-\end{figure}
 
 \begin{figure*}
   \centering
