@@ -818,12 +818,11 @@ for arbitrary, order-$1$ constant $c_1>0$.
 
 Substituting the coefficients, we find
 \begin{equation}
-  n = n_0 + \epsilon' \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}),
+  n = n_0 + \epsilon \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}),
   \label{eq:ideal_solution}
 \end{equation}
-with $\epsilon' \coloneqq c_1 \epsilon$,
 \[
-  v = v_F v_0 \left(1 - \epsilon' \frac{2 A n_0 \abs{n_0} d_1 d_2}{W^2
+  v = v_F v_0 \left(1 - \epsilon \frac{2 A n_0 \abs{n_0} d_1 d_2}{W^2
       v_0 \abs{v_0} P_0 (d+1)}\right),
 \]
 \[
@@ -833,7 +832,7 @@ with $\epsilon' \coloneqq c_1 \epsilon$,
 and
 \[
   W = \sqrt{\frac{6 A d^2 (d+1) P_0 d_1 d_2 n_0^3 }
-    {\epsilon' \abs{\mathcal{B}}}
+    {\epsilon \abs{\mathcal{B}}}
   }
 \]
 \begin{align*}
@@ -841,7 +840,8 @@ and
     (d+1) \\
   &\qquad + P_0^2(d+1)(d^2-1)
 \end{align*}
-Here, $\epsilon'$ is still a free parameter.
+Here, we set $c_1 = 1$ since $\epsilon$ already denotes the magnitude of
+the disturbance.
 
 However, we wish for the soliton to be stationary in the lab frame; we
 have already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
@@ -849,7 +849,7 @@ can similarly set $\partial_{t_1} = 0$ by an appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn{\mathcal{BC}}$, then the soliton is stationary:
 \[
-  n_1 = n_0 + \epsilon' \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}).
+  n = n_0 + \epsilon \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}).
 \]
 
 \subsubsection{Bright or Dark?}
