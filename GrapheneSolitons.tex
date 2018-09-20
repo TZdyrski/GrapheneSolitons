@@ -1186,7 +1186,9 @@ Indeed, labeling the first equation (charge conservation) as equation
 $(1)$, the second (energy conservation) as equation $(2)$, and the third
 (momentum conservation as $(3)$, we can manipulate the system to obtain
 \begin{align*}
-  & A d n_0 \partial_x (1) - d \partial_{t_0} (3) + \partial_x (2) = \\
+  & A d n_0 \gamma \pdv{x} (1) + u_0 \pdv{t_0} (2) + \pdv{x} (2) \\
+  &\qquad - \gamma \qty((d+u_0^2) \pdv{t_0} (3) + u_0 (d+1) \pdv{x} (3))
+  = \\
   & \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
     \right) = \text{L.O.T.}
   \label{eq:combine_eqns}
