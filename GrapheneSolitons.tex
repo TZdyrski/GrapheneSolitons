@@ -636,11 +636,12 @@ Substituting the coefficients, we find
   \label{eq:ideal_solution}
 \end{equation}
 with
-\[
+\begin{equation}
   v = -\epsilon \qty(\frac{c_1 \abs{\mathcal{B}}}{3
     \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
     \frac{\mathcal{F}}{\mathcal{A}}) \,,
-\]
+  \label{eq:ideal_v}
+\end{equation}
 and
 \[
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
@@ -774,53 +775,14 @@ background current $u_0$.
 In order to tackle this problem, we will need to make use of the method
 of multiple scales.
 
-Ordinary perturbation theory attempts to construct progressively better
-approximations of a function by expanding it in a sum of smaller and
-smaller terms.
-For instance, a function of a single variable might be expanded in a
-small parameter $\epsilon$ as $y(t) = y_0(t) + \epsilon y_1(t) +
-\epsilon^2 y_2(t) + \ldots$.
-One of the primary rules of perturbation expansions is that it must
-remain properly ordered.
-That is, under no circumstances should a higher-order term $\epsilon^m
-y_m(t)$ ever become larger than a lower order term $\epsilon^n y_n(t)$
-for $n < m$.
-If this occurs, it no longer makes sense to truncate the perturbation
-expansion and expect it to approximate the true solution.
-
-When linearizing the problem, as we have previously, the solutions give
-rise to nondispersive traveling wave solutions $f(x \pm v t)$ with
-$v$ defined previously as a combination of constants.
-
-One potential problem occurs with regards to oscillatory solutions.
-If the nonlinearities of the problem affect the period, then the
-solutions to the linearized problem may have different periods than the
-true solution.
-For instance, if the true solution to a problem is $y(t) =
-\sin(t(1+\epsilon))$, then we see that its perturbation expansion would
-take the form
-\[
-  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t} \,.
-\]
-Here, we see that the $y_1$ term $t \cos{t}$ grows linearly in time.
-The expansion will become disordered after a period of time of the order $t
-\sim 1/\epsilon$; the solution will then become invalid.
-
-One way to remedy this is to perturbatively correct the frequency as
-well as the amplitude $y$.
-This is known as the strained-coordinate method and is done by writing
-the solution $y(t) = y(\omega t')$ with $\omega = \omega_0 + \epsilon
-\omega_1 + \ldots$.
-Then, the true frequency can be approximated and the solution will
-remain well-ordered for longer time periods.
-However, the strained coordinate method relies on the periodicity of the
-true solution.
-Attempting this method with dissipative terms will only select solutions
-that are exactly periodic (\ie solutions of the form $f(x-vt)$).
-While it turns it there is a special case where this is valid, we are
-interested in the more general scenario where solutions dissipate energy
-(and thus are \emph{not} exactly periodic).
-Therefore, we will instead turn to the method of multiple scales.
+As we have seen previously, the nonlinearities affect the propagation
+velocity $v$ (\cf \cref{eq:ideal_v}).
+This is an example of a singular perturbation and requires the use of
+singular perturbation theory.
+Singular methods such as Poincar\'{e}-Lindstedt are only applicable to
+steady or periodic solutions.
+Since we are interested in decaying solutions, we need to make use of
+the method of multiple scales.
 
 First, unlike the previous section, we will nondimensionalize the
 timescale so that $\partial_t = \partial_x$.
@@ -832,12 +794,7 @@ rule gives
   \ldots \,.
 \]
 Further, we now assume that each variable is a function of all time
-scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
-\footnote{
-  Thus, in the language of multiple scales, we see that our prior
-  derivation assumed the variables were independent of $t_0$ and only
-  depended on $t_1$.
-}
+scales: $n = n(x,t_0,t_1,t_2,\ldots)$.
 
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
