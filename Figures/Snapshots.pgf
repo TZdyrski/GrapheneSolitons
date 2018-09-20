@@ -256,7 +256,7 @@
 \pgftext[x=5.456716in,y=0.523617in,,top]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont \(\displaystyle 20\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgftext[x=3.126468in,y=0.369937in,,top]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont \(\displaystyle \xi^{(+)}_0\)}%
+\pgftext[x=3.126468in,y=0.369937in,,top]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont \(\displaystyle \chi^{(+)}_0\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%

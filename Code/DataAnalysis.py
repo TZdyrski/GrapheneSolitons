@@ -134,7 +134,7 @@ if(plot_snapshots):
     fig, ax = texplot.newfig(0.9)
 
     ax.plot(x,sol[:,snapshot_ts_indxs])
-    ax.set_xlabel('$\\xi^{(+)}_0$')
+    ax.set_xlabel('$\\chi^{(+)}_0$')
     ax.set_ylabel('$n$')
     ax.set_title('Density Profile at Successive Times')
 
@@ -150,7 +150,7 @@ if(plot_entropy):
     ax[0].plot(x,entropy[:,entropy_ts_indxs])
     ax[1].plot(x,sol[:,entropy_ts_indxs])
 
-    ax[1].set_xlabel('$\\xi^{(+)}_0$')
+    ax[1].set_xlabel('$\\chi^{(+)}_0$')
     ax[0].set_ylabel('Entropy Production $\partial_{\\mu} s^{\\mu}$')
     ax[1].set_ylabel('Charge Density $n$')
     ax[0].set_title('Entropy Production and Charge Density')
