@@ -956,46 +956,49 @@ First, we transform to a co-moving coordinate system with new variables
 \]
 and $\tau = \delta t_1$.
 Then, to leading order, the equation
-\begin{align*}
-  \mathcal{L}_0 n_1^{(0)} &= - c_1
-    \frac{\abs{\mathcal{B}}\sgn{\mathcal{C}}}{3}
+\[
+  - c_1 \frac{\abs{\mathcal{B}}\sgn{\mathcal{C}}}{3}
     \partial_{\chi_1} n_1^{(0)} + \frac{\mathcal{B}}{2}
     \partial_{\chi_1} \qty( n_1^{(0)} )^2 + \mathcal{C}
-    \partial_{\chi_1}^3 n_1^{(0)} \\
-  & = 0
-\end{align*}
-gives $n_1^{(0)}$ as just the dissipationless soliton we have already
-derived:
+    \partial_{\chi_1}^3 n_1^{(0)} = 0
+\]
+gives the same dissipationless soliton we have already derived:
 \[
   n_1^{(0)} = c_1 \sgn{\mathcal{(BC)}} \sech[2]( \sqrt{\frac{c_1
     \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \chi_1).
 \]
-Here, we've defined a linear operator $\mathcal{L}_0$ which will be used
-shortly.
 
 At next order in $\delta$, we must allow the constant $c_1$ to become
 time-dependent on a slow time-scale $c_1 = c_1(\tau)$.
 Then, our equation is
-\begin{align*}
+\begin{align}
   \mathcal{L}_1 n_1^{(1)} &= - c_1 \frac{\mathcal{B}}{3}
     \partial_{\chi_1} n_1^{(1)} + \mathcal{B}
     \partial_{\chi_1} \qty(n_1^{(0)} n_1^{(1)} ) +
     \mathcal{C} \partial_{\chi_1}^3 n_1^{(1)} \\
   & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{A}
     \partial_{\chi_1}^2 n_1^{(0)},
-\end{align*}
-again, defining a new linear operator $\mathcal{L_1}$.
-Then, it can be checked that $\mathcal{L}_1$ and $-\mathcal{L}_0$ are
-adjoints:
+  \label{eq:decay_second_order}
+\end{align}
+where we have defined the linear operator $\mathcal{L_1}$ acting on
+$n_1^{(1)}$.
+
+For certain inhomogenous terms in \cref{eq:decay_second_order}, it is
+possible to generate secular (\ie unbounded) growth in $\xi$;
+since this is clearly no longer a localized solution, we wish to avoid
+this.
+Such terms arise when from inhomogenous terms that are in the null space
+of the homogenous operator $\mathcal{L}_1$~\citep{cross2005lecture}.
+Put another way, the inhomogenous terms should be orthogonal to the
+solutions $f$ of the secular equation $\mathcal{L}_1 f = 0$.
+
+It is easy to check that our first-order solution $n_1^{(0)}$ satisfies
+$\mathcal{L}_1 n_1^{(0)} = 0$.
+Therefore, the inner of product of $n_1^{(0)}$ and the inhomogenous
+terms must vanish:
 \[
-  \int \dd{\chi_1} \qty(n_1^{(1)} (-\mathcal{L}_0) n_1^{(0)} -
-    n_1^{(0)} \mathcal{L}_1 n_1^{(1)} ) = 0
-\]
-Then, substituting in the right-hand sides of these equations, we get a
-new compatibility condition:
-\[
-  \int n_1^{(0)} \partial_{\tau}n_1^{(0)} - n_1^{(0)}
-    \partial_{\chi_1}^2 n_1^{(0)} \dd{\chi_1} = 0.
+  \int n_1^{(0)} \qty(\partial_{\tau}n_1^{(0)} - \partial_{\chi_1}^2
+    n_1^{(0)}) \dd{\chi_1} = 0.
 \]
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau)$:
