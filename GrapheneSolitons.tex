@@ -818,11 +818,11 @@ for arbitrary, order-$1$ constant $c_1>0$.
 
 Substituting the coefficients, we find
 \begin{equation}
-  n = n_0 + \epsilon \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}),
+  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}),
   \label{eq:ideal_solution}
 \end{equation}
 \[
-  v = v_F v_0 \left(1 - \epsilon \frac{2 A n_0 \abs{n_0} d_1 d_2}{W^2
+  v = v_F v_0 \left(1 - \epsilon \frac{2 c_1 A n_0 \abs{n_0} d_1 d_2}{W^2
       v_0 \abs{v_0} P_0 (d+1)}\right),
 \]
 \[
@@ -832,7 +832,7 @@ Substituting the coefficients, we find
 and
 \[
   W = \sqrt{\frac{6 A d^2 (d+1) P_0 d_1 d_2 n_0^3 }
-    {\abs{\mathcal{B}}}
+    {c_1 \abs{\mathcal{B}}}
   }
 \]
 \begin{align*}
@@ -849,8 +849,10 @@ can similarly set $\partial_{t_1} = 0$ by an appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn{\mathcal{BC}}$, then the soliton is stationary:
 \[
-  n = n_0 + \epsilon \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}).
+  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}).
 \]
+Note: since both $\epsilon$ and $c_1$ are free parameters setting the
+amplitude of the soliton, we are free to set $c_1=1$.
 
 \subsubsection{Bright or Dark?}
 \Citet{akbari2013universal} showed that for (ungated) graphene, only
@@ -877,21 +879,14 @@ up if $\mathcal{B} = 0$, or
 It is worthwhile to consider for a moment what this means physically.
 
 Notice that the shape of the soliton is fixed by the parameters of the problem.
-This can be seen by redimensionalizing; then, we have
+Defining $H \coloneqq c_1$ as the (nondimensional) height of the
+soliton, we see that the combination
 \[
-  n_1 = \epsilon^2 l_{ee}^{-2} \sgn{(\mathcal{BC})}
-    \sech[2](\frac{\epsilon x}{W}).
+  W^2 H = \frac{12 \mathcal{C}}{\mathcal{B}}
 \]
-Here, $\epsilon$ is a measure of the perturbation amplitude and can be
-freely chosen.
-Denote the perturbation amplitude by $\mathcal{H} \coloneqq \epsilon^2
-l_{ee}^{-2}$ and width by $\mathcal{W} \coloneqq W l_{ee}/\epsilon$.
-Then, we see that the combination
-\[
-  \mathcal{W}^2 \mathcal{H} = \frac{12 \mathcal{C}}{\mathcal{B}}
-\]
-is independent of $\epsilon$ and is therefore set by the system
-parameters.
+is independent of $c_1$.
+Therefore, while $c_1$ is a free parameter set by initial conditions,
+$W^2 H$ is solely determined by the system parameters.
 
 If an initial disturbance does not have this profile, it will rapidly
 break apart into a sum of solitons satisfying this property.
@@ -902,7 +897,7 @@ In shallow water theory, solitons are also present and satisfy this same
 behavior.
 
 Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
-Since $\mathcal{H} \mathcal{W}^2 \propto 1/\mathcal{B}$, the soliton
+Since $H W^2 \propto 1/\mathcal{B}$, the soliton
 must grow to compensate.
 
 Now, we see why $9 P_0^2 + 6 A P_0 n_0^2 = 2 A^2 n_0^4$ causes a
