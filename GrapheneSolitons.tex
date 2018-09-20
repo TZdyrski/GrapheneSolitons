@@ -845,66 +845,6 @@ If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 Note: since both $\epsilon$ and $c_1$ are free parameters setting the
 amplitude of the soliton, we are free to set $c_1=1$.
 
-\subsubsection{Bright or Dark?}
-\Citet{akbari2013universal} showed that for (ungated) graphene, only
-dark  solitons are permitted.
-However, our solution---for gated graphene---permits both types
-of solitons; that is, $n_1$ can be either positive (bright) or negative
-(dark).
-We see the condition for a bright soliton is $\mathcal{BC} >
-0$; otherwise, it will be dark.
-By appropriate choices of the various parameters ($A$, $P_0$, $n_0$),
-the soliton can be chosen to be either bright or dark.
-
-\subsubsection{Blow-up?}
-The width $W$ of our soliton solution \cref{eq:ideal_solution} appears
-to blow up if $\mathcal{B} = 0$.
-It is worthwhile to consider for a moment what this means physically.
-
-Notice that the shape of the soliton is fixed by the parameters of the problem.
-Defining $H \coloneqq c_1$ as the (nondimensional) height of the
-soliton, we see that the combination
-\[
-  W^2 H = \frac{12 \mathcal{C}}{\mathcal{B}}
-\]
-is independent of $c_1$.
-Therefore, while $c_1$ is a free parameter set by initial conditions,
-$W^2 H$ is solely determined by the system parameters.
-
-\begin{figure*}
-  \centering
-  \inputpgf{Figures}{Double.pgf}
-  \caption{Two KdV solitons generated from an initial disturbance with
-    three times the requisite height/width ratio.}
-  \label{fig:solitons}
-\end{figure*}
-
-If an initial disturbance does not have this profile, it will rapidly
-break apart into a sum of solitons satisfying this property.
-This can be seen in \cref{fig:solitons}; there, the width/height was
-$1/3$ the required ratio.
-Thus, the initial disturbance split into a main soliton and a smaller,
-trailing soliton; notice, the propagation velocity $v_1$ is proportional
-to $c_1 = H$, so larger solitons travel faster.
-In shallow water theory, solitons are also present and satisfy this same
-behavior.
-
-Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
-Since $H W^2 \propto 1/\mathcal{B}$, the soliton
-must grow to compensate.
-
-Now, we see why $\mathcal{B} = 0$ causes a singularity.
-When this is satisfied, the nonlinearity disappears and the amplitude
-would have to grow infinitely large to compensate.
-Once the nonlinearity $\mathcal{B}$ becomes very small, we
-would have to include higher-order nonlinearities to balance dispersion.
-
-Of course, once $\mathcal{B}$ become too small, the ordering of our
-terms breaks down and the solution is no longer valid.
-Thus, it appears that we add an additional constraint to our choice of
-$An_0^2$ and $P_0$.
-Namely, we require $\mathcal{B} \neq 0$.
-
 \subsection{\label{sec:dissipation} Dissipation}
 Now, we return to the full KdVB equation \cref{eq:KdVB}.
 As a nonlinear PDE, this equation has a number of solutions.
@@ -1040,156 +980,6 @@ That is, the soliton slowly decays as it progresses.
     $\mathcal{G}=0.27$ with $c_1$ chosen to normalize the maximum to
     unity.}
   \label{fig:soliton3d}
-\end{figure*}
-
-\subsubsection{Energy and Entropy}
-Previously, we derived the sub-leading-order energy-conservation
-equation:
-\begin{align*}
-  & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
-    -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
-  & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
-    \pdv{n_1}{x}.
-\end{align*}
-It is interesting to note that---to this order---there are no
-dissipative terms $\eta$, $\zeta$, or $\sigma_Q$ to do work.
-Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
-\order{\epsilon^2}$ is conserved to order-$\epsilon$.%
-\footnote{
-  And on time intervals of length $l_{ee}/v_F/\epsilon$.
-}
-In order to make sense of this, we can integrate the KdV-Burgers
-equation.
-Replacing $n_1$ with $u_1 = n_1 n_0/v_0$ in the KdVB equation
-\cref{eq:KdVB}, we get (with new coefficients denoted by primes)
-\[
-  \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_x u_1 +
-  \mathcal{B}' u_1 \partial_x u_1 = \mathcal{G}' \partial^2_x u_1.
-\]
-Multiplying this equation by $u_1$ gives
-\begin{align*}
-  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
-    \partial_x \qty(u_1 \partial^2_x u_1) - \frac{1}{2} \mathcal{C}'
-    \partial_x \qty(\partial_x u_1)^2 \\
-  &\qquad + \frac{1}{3} \mathcal{B}' \partial_x u_1^3 = \mathcal{G}'
-    \partial_x \qty(u_1 \partial_x u_1) - \mathcal{G}' \qty(\partial_x
-    u_1)^2.
-\end{align*}
-If we integrate once over all of $x$-space and imposing boundary
-conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
-\[
-  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{x} u_1^2 = -
-  \mathcal{G}' \int \dd{x} \qty(\partial_x u_1)^2
-\]
-The left-hand side represents the time rate-of-change of the kinetic
-energy, while the right hand side is negative semi-definite.
-Hence, we see that---as expected---the viscosity causes the kinetic
-energy to decrease.
-
-One might ask to where this energy is dissipated.
-We expect this to cause viscous heating, thereby increasing $T$ and the
-internal energy $\energy(\mu, T)$.
-Initially, this seems at odds with our finding that the energy is
-locally conserved; that is, the viscous terms $\eta$, $\zeta$, nor
-$\sigma_Q$ appear in the equation governing $\energy_2$.
-However, this can be reconciled by recognizing that the kinetic energy
-density $\energy_0 u_1^2 \sim \order{\energy_0 \epsilon^2}$, so this
-would only affect the third-order internal energy $\energy_2 \sim
-\order{\energy_0 \epsilon^2}$.
-Furthermore, this kinetic energy only changes on a slow timescale $t_1$,
-so it would only appear in an equation for $\partial_{t_1} \energy_2$.
-Thus, dissipation will affect the internal energy, but only at a higher
-order than what we consider.
-
-In order to investigate this further, it is helpful to also analyze the
-entropy current $s^{\mu}$.
-According to \citet{lucas2018hydrodynamics}, the local entropy
-current is given by
-\[
-  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
-    \order{\partial^2}.
-\]
-Making the same assumptions as we did in our original derivation
-($\partial \sim \epsilon$, \etc), we find
-\begin{align*}
-  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \\
-  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \\
-  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
-    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \\
-  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
-    s_0^0 \vec{u}_1.
-\end{align*}
-
-We are most interested in the $s_2$ term as that is where the
-dissipative terms should enter.
-However, there exist a large number of terms; a much better method is to
-directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
-\Citet{lucas2018hydrodynamics} provides the following formula
-\begin{align*}
-  &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \partial_{\mu} u_{\nu}
-    \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
-    \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
-    \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
-  & \quad - \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] -
-    \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
-    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
-    \rho} u^{\rho} \right].
-\end{align*}
-
-Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
-\sigma_Q$, we see the highest-order terms are
-\begin{align*}
-  &\partial_{\mu} s^{\mu} =
-    -\frac{\eta}{T_0} \partial^{i} u_1^{j}
-    \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
-    & \quad + \sigma_Q A n_0 \partial^{i} n_1 \left(
-      \partial^{i} \mu_1 - \frac{\mu_0}{T_0} \partial^{i} T_1 \right)
-      + \order{\epsilon^7}
-\end{align*}
-Then, restricting to 1-dimensional motion and using our thermodynamic
-relations and first-order solutions, we find
-\[
-  \partial_{\mu} s^{\mu} =
-  - (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
-    - \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
-    + \order{\epsilon^7}
-\]
-Interestingly, we note that, when $d=2$, the second term vanishes and we
-are left with
-\[
-  \partial_{\mu} s^{\mu} = - (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
-    n_0^2} + \order{\epsilon^7}
-\]
-There is a sign error here somewhere, since $J^{\mu}$ and $T^{\mu \nu}$
-where derived by requiring $\partial_{\mu} s^{\mu} \geq 0$.
-
-We see that entropy is generated at locations where the derivative of
-$n_1$ is largest: for solitons, this occurs at the leading and trailing
-faces (\cref{fig:entropy}).
-Given that energy is conserved, this entropy generation is solely the
-result of the soliton spreading out.
-Further, we see that, while the dissipation/spreading was solely caused
-by the conductivity $\sigma_Q$, the entropy is solely created by the
-shear viscosity $\eta$.
-Finally, as the soliton spreads out, the entropy production slows over
-time (\cref{fig:entropy_prod}).
-
-\begin{figure*}
-  \centering
-  \inputpgf{Figures}{Entropy.pgf}
-  \caption{The density soliton $n_1$ (red) and the
-    entropy production $\partial_{\mu} s^{\mu}$ (green) at select
-    times.}
-  \label{fig:entropy}
-\end{figure*}
-
-\begin{figure*}
-  \centering
-  \inputpgf{Figures}{Int-Entropy.pgf}
-  \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
-  as a function of time.}
-  \label{fig:entropy_prod}
 \end{figure*}
 
 \section{\label{sec:multiple_scales} Multiple Scales Expansion}
@@ -1427,6 +1217,217 @@ desired compatibility equation:%
 \]
 This is again the KdV-Burgers equation.
 See \cref{sec:kdv_burgers} for the functional form of the coefficients.
+
+\section{Analysis}
+\subsection{Bright or Dark?}
+\Citet{akbari2013universal} showed that for (ungated) graphene, only
+dark  solitons are permitted.
+However, our solution---for gated graphene---permits both types
+of solitons; that is, $n_1$ can be either positive (bright) or negative
+(dark).
+We see the condition for a bright soliton is $\mathcal{BC} >
+0$; otherwise, it will be dark.
+By appropriate choices of the various parameters ($A$, $P_0$, $n_0$),
+the soliton can be chosen to be either bright or dark.
+
+\subsection{Blow-up?}
+The width $W$ of our soliton solution \cref{eq:ideal_solution} appears
+to blow up if $\mathcal{B} = 0$.
+It is worthwhile to consider for a moment what this means physically.
+
+Notice that the shape of the soliton is fixed by the parameters of the problem.
+Defining $H \coloneqq c_1$ as the (nondimensional) height of the
+soliton, we see that the combination
+\[
+  W^2 H = \frac{12 \mathcal{C}}{\mathcal{B}}
+\]
+is independent of $c_1$.
+Therefore, while $c_1$ is a free parameter set by initial conditions,
+$W^2 H$ is solely determined by the system parameters.
+
+\begin{figure*}
+  \centering
+  \inputpgf{Figures}{Double.pgf}
+  \caption{Two KdV solitons generated from an initial disturbance with
+    three times the requisite height/width ratio.}
+  \label{fig:solitons}
+\end{figure*}
+
+If an initial disturbance does not have this profile, it will rapidly
+break apart into a sum of solitons satisfying this property.
+This can be seen in \cref{fig:solitons}; there, the width/height was
+$1/3$ the required ratio.
+Thus, the initial disturbance split into a main soliton and a smaller,
+trailing soliton; notice, the propagation velocity $v_1$ is proportional
+to $c_1 = H$, so larger solitons travel faster.
+In shallow water theory, solitons are also present and satisfy this same
+behavior.
+
+Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
+Since $H W^2 \propto 1/\mathcal{B}$, the soliton
+must grow to compensate.
+
+Now, we see why $\mathcal{B} = 0$ causes a singularity.
+When this is satisfied, the nonlinearity disappears and the amplitude
+would have to grow infinitely large to compensate.
+Once the nonlinearity $\mathcal{B}$ becomes very small, we
+would have to include higher-order nonlinearities to balance dispersion.
+
+Of course, once $\mathcal{B}$ become too small, the ordering of our
+terms breaks down and the solution is no longer valid.
+Thus, it appears that we add an additional constraint to our choice of
+$An_0^2$ and $P_0$.
+Namely, we require $\mathcal{B} \neq 0$.
+
+\subsection{Energy and Entropy}
+Previously, we derived the sub-leading-order energy-conservation
+equation:
+\begin{align*}
+  & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
+    -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
+  & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
+    \pdv{n_1}{x}.
+\end{align*}
+It is interesting to note that---to this order---there are no
+dissipative terms $\eta$, $\zeta$, or $\sigma_Q$ to do work.
+Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
+\order{\epsilon^2}$ is conserved to order-$\epsilon$.%
+\footnote{
+  And on time intervals of length $l_{ee}/v_F/\epsilon$.
+}
+In order to make sense of this, we can integrate the KdV-Burgers
+equation.
+Replacing $n_1$ with $u_1 = n_1 n_0/v_0$ in the KdVB equation
+\cref{eq:KdVB}, we get (with new coefficients denoted by primes)
+\[
+  \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_x u_1 +
+  \mathcal{B}' u_1 \partial_x u_1 = \mathcal{G}' \partial^2_x u_1.
+\]
+Multiplying this equation by $u_1$ gives
+\begin{align*}
+  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
+    \partial_x \qty(u_1 \partial^2_x u_1) - \frac{1}{2} \mathcal{C}'
+    \partial_x \qty(\partial_x u_1)^2 \\
+  &\qquad + \frac{1}{3} \mathcal{B}' \partial_x u_1^3 = \mathcal{G}'
+    \partial_x \qty(u_1 \partial_x u_1) - \mathcal{G}' \qty(\partial_x
+    u_1)^2.
+\end{align*}
+If we integrate once over all of $x$-space and imposing boundary
+conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
+\[
+  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{x} u_1^2 = -
+  \mathcal{G}' \int \dd{x} \qty(\partial_x u_1)^2
+\]
+The left-hand side represents the time rate-of-change of the kinetic
+energy, while the right hand side is negative semi-definite.
+Hence, we see that---as expected---the viscosity causes the kinetic
+energy to decrease.
+
+One might ask to where this energy is dissipated.
+We expect this to cause viscous heating, thereby increasing $T$ and the
+internal energy $\energy(\mu, T)$.
+Initially, this seems at odds with our finding that the energy is
+locally conserved; that is, the viscous terms $\eta$, $\zeta$, nor
+$\sigma_Q$ appear in the equation governing $\energy_2$.
+However, this can be reconciled by recognizing that the kinetic energy
+density $\energy_0 u_1^2 \sim \order{\energy_0 \epsilon^2}$, so this
+would only affect the third-order internal energy $\energy_2 \sim
+\order{\energy_0 \epsilon^2}$.
+Furthermore, this kinetic energy only changes on a slow timescale $t_1$,
+so it would only appear in an equation for $\partial_{t_1} \energy_2$.
+Thus, dissipation will affect the internal energy, but only at a higher
+order than what we consider.
+
+In order to investigate this further, it is helpful to also analyze the
+entropy current $s^{\mu}$.
+According to \citet{lucas2018hydrodynamics}, the local entropy
+current is given by
+\[
+  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
+    \order{\partial^2}.
+\]
+Making the same assumptions as we did in our original derivation
+($\partial \sim \epsilon$, \etc), we find
+\begin{align*}
+  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \\
+  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \\
+  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
+    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \\
+  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
+    s_0^0 \vec{u}_1.
+\end{align*}
+
+We are most interested in the $s_2$ term as that is where the
+dissipative terms should enter.
+However, there exist a large number of terms; a much better method is to
+directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
+\Citet{lucas2018hydrodynamics} provides the following formula
+\begin{align*}
+  &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \partial_{\mu} u_{\nu}
+    \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
+    \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
+    \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
+  & \quad - \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] -
+    \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
+    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
+    \rho} u^{\rho} \right].
+\end{align*}
+
+Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
+\sigma_Q$, we see the highest-order terms are
+\begin{align*}
+  &\partial_{\mu} s^{\mu} =
+    -\frac{\eta}{T_0} \partial^{i} u_1^{j}
+    \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
+    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
+    & \quad + \sigma_Q A n_0 \partial^{i} n_1 \left(
+      \partial^{i} \mu_1 - \frac{\mu_0}{T_0} \partial^{i} T_1 \right)
+      + \order{\epsilon^7}
+\end{align*}
+Then, restricting to 1-dimensional motion and using our thermodynamic
+relations and first-order solutions, we find
+\[
+  \partial_{\mu} s^{\mu} =
+  - (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
+    - \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
+    + \order{\epsilon^7}
+\]
+Interestingly, we note that, when $d=2$, the second term vanishes and we
+are left with
+\[
+  \partial_{\mu} s^{\mu} = - (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
+    n_0^2} + \order{\epsilon^7}
+\]
+There is a sign error here somewhere, since $J^{\mu}$ and $T^{\mu \nu}$
+where derived by requiring $\partial_{\mu} s^{\mu} \geq 0$.
+
+We see that entropy is generated at locations where the derivative of
+$n_1$ is largest: for solitons, this occurs at the leading and trailing
+faces (\cref{fig:entropy}).
+Given that energy is conserved, this entropy generation is solely the
+result of the soliton spreading out.
+Further, we see that, while the dissipation/spreading was solely caused
+by the conductivity $\sigma_Q$, the entropy is solely created by the
+shear viscosity $\eta$.
+Finally, as the soliton spreads out, the entropy production slows over
+time (\cref{fig:entropy_prod}).
+
+\begin{figure*}
+  \centering
+  \inputpgf{Figures}{Entropy.pgf}
+  \caption{The density soliton $n_1$ (red) and the
+    entropy production $\partial_{\mu} s^{\mu}$ (green) at select
+    times.}
+  \label{fig:entropy}
+\end{figure*}
+
+\begin{figure*}
+  \centering
+  \inputpgf{Figures}{Int-Entropy.pgf}
+  \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
+  as a function of time.}
+  \label{fig:entropy_prod}
+\end{figure*}
 
 \section{Values of Parameters}
 While non-dimensionalizing, we chose normalization constants such that
