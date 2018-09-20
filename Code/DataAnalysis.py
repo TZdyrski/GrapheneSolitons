@@ -157,6 +157,9 @@ if(plot_entropy):
 
     ax[0].legend(entropy_ts)
 
+    ax[0].annotate('a)', xy=(0.02,0.8), xycoords="axes fraction")
+    ax[1].annotate('b)', xy=(0.02,0.8), xycoords="axes fraction")
+
     fig.tight_layout()
 
     texplot.savefig(fig,'../Figures/Entropy')

@@ -772,6 +772,9 @@
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
+\pgftext[x=0.782054in,y=2.957223in,left,base]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont a)}%
+\end{pgfscope}%
+\begin{pgfscope}%
 \pgftext[x=3.166354in,y=3.254773in,,base]{\rmfamily\fontsize{13.200000}{15.840000}\selectfont Entropy Production and Charge Density}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -1586,6 +1589,9 @@
 \pgfpathmoveto{\pgfqpoint{0.682708in}{1.621295in}}%
 \pgfpathlineto{\pgfqpoint{5.650000in}{1.621295in}}%
 \pgfusepath{stroke}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\pgftext[x=0.782054in,y=1.407078in,left,base]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont b)}%
 \end{pgfscope}%
 \end{pgfpicture}%
 \makeatother%
