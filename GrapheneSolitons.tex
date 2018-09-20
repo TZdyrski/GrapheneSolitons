@@ -823,24 +823,14 @@ Substituting the coefficients, we find
 \end{equation}
 with
 \[
-  v = v_F v_0 \left(1 - \epsilon \frac{2 c_1 A n_0 \abs{n_0} d_1 d_2}{W^2
-      v_0 \abs{v_0} P_0 (d+1)}\right),
-\]
-\[
-  v_0 = \pm \sqrt{\frac{1}{d} \left(1 + \frac{d}{d+1} \frac{4 \pi n_0
-        e^2 d_1 d_2}{\kappa P_0 (d_1 + d_2)}\right)},
-\]
-\[
-  W = \sqrt{\frac{6 A d^2 (d+1) P_0 d_1 d_2 n_0^3 }
-    {c_1 \abs{\mathcal{B}}}
-  },
+  v = -\epsilon \qty(\frac{c_1 \abs{\mathcal{B}}}{3
+    \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
+    \frac{\mathcal{F}}{\mathcal{A}}),
 \]
 and
-\begin{align*}
-  \mathcal{B} &= -A^2 n_0^4 d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5)
-    (d+1) \\
-  &\qquad + P_0^2(d+1)(d^2-1).
-\end{align*}
+\[
+  W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}}.
+\]
 Since we have two parameters describing the perturbation amplitude,
 $c_1$ and $\epsilon$, we can freely choose $c_1 = 1$.
 
@@ -861,22 +851,14 @@ dark  solitons are permitted.
 However, our solution---for gated graphene---permits both types
 of solitons; that is, $n_1$ can be either positive (bright) or negative
 (dark).
-Using $d=2$, we see the condition for a bright soliton is $\mathcal{B} >
-0$, or
-\begin{equation}
-  9 P_0^2 + 6 A P_0 n_0^2 > 2 A^2 n_0^4
-  \label{eq:blowup}
-\end{equation}
-otherwise, it will be dark.
-Given that both $A$ and $P_0$ are tunable parameters, this can be chosen
-to have either sign.
+We see the condition for a bright soliton is $\mathcal{BC} >
+0$; otherwise, it will be dark.
+By appropriate choices of the various parameters ($A$, $P_0$, $n_0$),
+the soliton can be chosen to be either bright or dark.
 
 \subsubsection{Blow-up?}
-The width $W$ of our soliton solution \cref{eq:ideal_solution} appears to blow
-up if $\mathcal{B} = 0$, or
-\[
-  9 P_0^2 + 3 A P_0 n_0^2 = 4 A^2 n_0^4.
-\]
+The width $W$ of our soliton solution \cref{eq:ideal_solution} appears
+to blow up if $\mathcal{B} = 0$.
 It is worthwhile to consider for a moment what this means physically.
 
 Notice that the shape of the soliton is fixed by the parameters of the problem.
@@ -903,11 +885,9 @@ Thus, if $\mathcal{B} \to 0$, the nonlinearity is weakened.
 Since $H W^2 \propto 1/\mathcal{B}$, the soliton
 must grow to compensate.
 
-Now, we see why $9 P_0^2 + 6 A P_0 n_0^2 = 2 A^2 n_0^4$ causes a
-singularity.
-When this is satisfied, $\mathcal{B} \to 0$, the nonlinearity
-disappears and the amplitude would have to grow infinitely
-large to compensate.
+Now, we see why $\mathcal{B} = 0$ causes a singularity.
+When this is satisfied, the nonlinearity disappears and the amplitude
+would have to grow infinitely large to compensate.
 Once the nonlinearity $\mathcal{B}$ becomes very small, we
 would have to include higher-order nonlinearities to balance dispersion.
 
@@ -915,10 +895,7 @@ Of course, once $\mathcal{B}$ become too small, the ordering of our
 terms breaks down and the solution is no longer valid.
 Thus, it appears that we add an additional constraint to our choice of
 $An_0^2$ and $P_0$.
-Namely, we require
-\[
-  9 P_0^2 + 3 A P_0 n_0^2 - 4 A^2 n_0^4 \sim \order{1}.
-\]
+Namely, we require $\mathcal{B} \neq 0$.
 
 \begin{figure*}
   \centering
