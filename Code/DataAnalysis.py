@@ -34,14 +34,14 @@ C=1.4
 G=0.27
 
 ## Code parameters
-xMax = 40.0 # Length of space domain
+xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
 xNum = 128 # Number of space points
-tMax = 50 # Length of time domain
+tMax = 14*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B)) # Length of time domain
 tNum = 1001 # Number of time points
 
 ## Plotting parameters
-snapshot_ts = [0,10,20,30,40] # Times to plot snapshots
-entropy_ts = [0,10,20,30,40] # Times to plot entropy
+snapshot_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot snapshots
+entropy_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot entropy
 
 # Convert plotting times to indices
 snapshot_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
