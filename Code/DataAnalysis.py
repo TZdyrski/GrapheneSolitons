@@ -21,6 +21,13 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}']
 
 ### Set global parameters
 ## Physical parameters
+
+# G/sqrt(B*C) = decay/width
+# sqrt(C/B) = width
+# A/B*sqrt(C/B) time/width
+
+# A/G*C/B = decay time
+
 A=2.0
 B=0.83
 C=1.4
