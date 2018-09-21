@@ -519,8 +519,8 @@ In the hydrodynamic regime, we have~\citep{fritz2008quantum}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
   \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
 \]
-We see that for $T \approx \text{\SI{50}{\kelvin}}$, we have $\sigma_Q'
-= 0.21$.
+We see that for $T \approx \text{\SI{25}{\kelvin}}$, we have $\sigma_Q'
+= 0.27$.
 Therefore, $\sigma_Q'$ is now a second small parameter (after
 $\epsilon$).
 To make progress with our perturbation expansion we need to fix the
@@ -536,8 +536,8 @@ point
   \eta \approx 0.028 \frac{(k_B T)^2}{\hbar v_F^2 }
     \ln(\frac{\SI{e4}{\kelvin}}{T})^2
 \]
-For $T \approx \text{\SI{50}{\kelvin}}$, we have $\eta'
-= 0.79$.
+For $T \approx \text{\SI{25}{\kelvin}}$, we have $\eta'
+= 1.0$.
 Therefore, we will choose $\eta = \eta' \hbar l_{ee}^{-d}$.
 Though $\zeta$ is usually taken to be much smaller than $\eta$, our
 setup is only sensitive to $\zeta + 2\eta(1-1/d)$; therefore, we will
@@ -1476,7 +1476,7 @@ Here, the electron mean free path is taken to be $l_{ee} =
 \footnote{
   According to \citet{lucas2018hydrodynamics}, the $l_{ee} \approx
   \SI{100}{\nano\meter} \SI{100}{\kelvin}/T$.
-  We will be considering $T = \SI{50}{\kelvin}$, but
+  We will be considering $T = \SI{25}{\kelvin}$, but
   \citet{yiugen2013electronic} found impurities decreased $l_{ee}$ by
   a factor of roughly $1/3$.
   Coincidentally, our $\epsilon \approx 0.3$, so we see that the
@@ -1522,7 +1522,7 @@ In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 15$.
 This is experimentally realizable; for instance, ammonia or methanol
 have $\kappa \approx 30$~\citep{sears1982university}.
-At a temperature of \SI{50}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
+At a temperature of \SI{25}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
 \epsilon^{-1/2}/e^2 = 1.5$.
 
 Finally, for the thermodynamic variables, we have the temperature and
@@ -1530,15 +1530,16 @@ pressure.
 Most experiments with graphene occur in the range of
 \SIrange{10}{200}{\kelvin}.
 With the temperature given by $T_0 = T'_0 \epsilon^{1/4}
-\SI{76}{\kelvin}$, we will choose $T'_0 = 0.89$ to give $T_0 =
-\SI{24}{\kelvin}$.
+\SI{76}{\kelvin}$, we will choose $T'_0 = 0.99$ to give $T_0 =
+\SI{25}{\kelvin}$.
 The pressure in the Dirac regime is given by $P_0 = 3 \zeta(3) (k_B
 T)^3/(\hbar v_F)^2/\pi = T'^3_0 \epsilon^{3/4}
-With $T'_0 = 0.89$, this gives $P_0 = \SI{3.8e-9}{\newton\per\meter}$
-and $P'_0 = 0.80$.
+\SI{1.2e-7}{\newton\per\meter}$
+With $T'_0 = 0.99$, this gives $P_0 = \SI{3.8e-9}{\newton\per\meter}$
+and $P'_0 = 1.1$.
 Finally, the chemical potential is $\mu_0 = \pi n_0/(4 \ln{2} T_0) =
 1/T'_0 \epsilon^{3/4} \SI{1.3e-21}{\joule}$, giving $\mu_0 =
-\SI{4.2e-23}{\joule}$ and $\mu'_0 = 1.28$.
+\SI{4.2e-23}{\joule}$ and $\mu'_0 = 1.1$.
 
 Thus, we see that all of the parameters are approximately equal to
 unity, as required.
