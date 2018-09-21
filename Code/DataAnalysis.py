@@ -28,10 +28,10 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}']
 
 # A/G*C/B = decay time
 
-A=2.0
-B=0.83
-C=1.4
-G=0.27
+A=17
+B=-6.5
+C=-1.2
+G=3.9
 
 ## Code parameters
 xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
