@@ -1458,6 +1458,36 @@ time (\cref{fig:entropy_prod}).
 \end{figure*}
 
 \section{Values of Parameters}
+\begin{table}
+  \centering
+  \begin{tabular}{c||c|c|c}
+    & $\epsilon$-dependence & \shortstack[c]{Sample \\ Nondim. \\ Value} &
+      \shortstack[c]{Sample \\ Dim.\ Value} \\
+    \hline
+    $n_0$ & $\epsilon n_0'$ \SI{e10}{\per\centi\meter\squared} & 1.0 &
+      \SI{e8}{\per\centi\meter\squared}\\
+    $d_i$ & $\epsilon^{-5/4} d_i'$ \SI{e2}{\nano\meter} & 0.95 &
+      \SI{30}{\micro\meter} \\
+    $\kappa$ & & 15 & \\
+    $A$ & $\epsilon^{-5/4} A'$
+      \SI{1.1e-35}{\joule\meter\squared} & 0.87 &
+      \SI{2.9e-33}{\joule\meter\squared} \\
+    $T_0$ & $\epsilon^{1/4} T_0'$ \SI{76}{\kelvin} & 1.2 &
+      \SI{30}{\kelvin} \\
+    $P_0$ & $\epsilon^{3/4} T_0'^3$ \SI{1.2e-7}{\newton\per\meter} &
+      $1.2 T_0'^3$ & \SI{7.3e-9}{\newton\per\meter} \\
+    $\mu_0$ & $\epsilon^{3/4} \frac{n_0'}{T_0'}$ \SI{1.2e-21}{\joule} &
+      $1.1 \frac{n_0'}{T_0'}$ & \SI{3.0e-23}{\joule} \\
+    $\sigma_Q$ & $\epsilon^{1/2} \sigma_Q'$ \SI{240}{\per\mega\ohm} &
+      2.6 & \SI{64}{\per\mega\ohm} \\
+  \end{tabular}
+  \caption{A table giving the values of the various parameters in terms
+    of the small parameter $\epsilon$.
+    Sample values are given for $\epsilon = 0.01$.
+  }
+  \label{table:values}
+\end{table}
+
 While non-dimensionalizing, we chose normalization constants such that
 all variables entering the equation were roughly order unity.
 It is useful to check this using some experimentally accessible
@@ -1501,49 +1531,34 @@ width of the soliton can't be larger than about $1/10$ the sample size,
 or roughly \SI{100}{\micro\meter}.
 This would imply an $\epsilon \sim (1/1000)^{4/7} \approx 0.01$.
 
-Now, we will begin verifying that the various free parameters take
-nondimensional values close to unity.
-The charge of the electron $e = \sqrt{\alpha \hbar c / k_e}$, so
-normalizing gives $e' = \sqrt{\alpha c/v_F} = \num{1.48}$.
-The mean number density of electrons $n_0$ relative to the Dirac point
-is $n_0 = \epsilon n_0' \SI{e10}{\per\centi\meter\squared}$,
-corresponding to a $n_0 = \SI{e8}{\per\centi\meter\squared}$ for
-$\epsilon = 0.01$ and $n_0' = 1$.
+The dimensional and nondimensional values of the various parameters in
+the problem are listed in \cref{table:values}.
+We see that all of the parameters are approximately equal to
+unity, as required.
+However, there are a few points to note.
 
 In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\citep{dmitriev2001plasma}.
-We require a slightly larger gate distance to achieve the correct
+We require a slightly larger gate distance of $d_i =
+\SI{30}{\micro\meter}$.
 normalization $d_i = d'_i \epsilon^{-5/4} \SI{100}{\nano\meter}$ to
 corresponding to $d_i = \SI{30}{\micro\meter}$ with $d'_i = 0.95$.
-The static dielectric constant $\kappa$ is already dimensionless; as
-discussed previously, its value must be chosen relative to $d_1$ and
-$d_2$.
+The static dielectric constant $\kappa$ must be chosen relative to $d_1$
+and $d_2$.
 In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 15$.
-This is experimentally realizable; for instance, ammonia or methanol
-have $\kappa \approx 30$~\citep{sears1982university}.
-At a temperature of \SI{30}{\kelvin}, $\sigma_Q' = \sigma_Q \hbar
-\epsilon^{-1/2}/e^2 = 2.6$.
 
-Finally, for the thermodynamic variables, we have the temperature and
-pressure.
-Most experiments with graphene occur in the range of
-\SIrange{10}{200}{\kelvin}.
-With the temperature given by $T_0 = T'_0 \epsilon^{1/4}
-\SI{76}{\kelvin}$, we will choose $T'_0 = 1.2$ to give $T_0 =
-\SI{30}{\kelvin}$.
-The pressure in the Dirac regime is given by $P_0 = 3 \zeta(3) (k_B
-T)^3/(\hbar v_F)^2/\pi = T'^3_0 \epsilon^{3/4}
-\SI{1.2e-7}{\newton\per\meter}$
-With $T'_0 = 1.2$, this gives $P_0 = \SI{7.3e-9}{\newton\per\meter}$
-and $P'_0 = 2.2$.
-Finally, the chemical potential is $\mu_0 = \pi n_0/(4 \ln{2} T_0) =
-1/T'_0 \epsilon^{3/4} \SI{1.2e-21}{\joule}$, giving $\mu_0 =
-\SI{3.0e-23}{\joule}$ and $\mu'_0 = 0.91$.
-
-Thus, we see that all of the parameters are approximately equal to
-unity, as required.
+It is important to reiterate the way we nondimensionalized the
+intrinsic conductivity.
+At a temperature of \SI{30}{\kelvin}, $\sigma_Q/e^2$ has a fixed value
+of $0.26 \hbar^{-1}$.
+By defining the nondimensional value $\sigma_Q'$ as $\epsilon^{-1/2}
+\sigma_Q \hbar/e^2$, we are fixing the value of $\sigma_Q'$ using
+$\epsilon$.
+If we decrease $\epsilon$, the numerical value of $\sigma_Q'$ grows.
+Therefore, our perturbation expansion is only valid for $\epsilon \sim
+0.01$ or larger.
 
 It is useful to also determine the value of the combinations of these
 parameters appearing as coefficients in the KdV and KdV-Burgers
