@@ -1253,27 +1253,11 @@ throughout the derivation.
 However, we now convert back to dimensionful quantities to better
 understand their physical magnitude.
 
-Naturally, the smaller $\epsilon$ is, the more accurate the expansion
-will be.
-The limiting factor on $\epsilon$ tends to be the characteristic length
-$\xi$ relative to the mean free path $l_{ee}$.
-Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^{7/4} l_{ee}$, we
-find our nonlinearity parameter $\epsilon \sim (l_{ee}/\xi)^{4/7}$.
-Single-crystal graphene flakes have recently been grown to rather large
-sizes: from
-\SI{1}{\milli\meter}~\citep{chen2013millimeter,wu2016growth,mohsin2013synthesis}
-up to \SI{50}{\centi\meter}~\citep{xu2017ultrafast}.
-We will take a conservative estimate and assume square sample sizes of
-\SI{1}{\milli\meter}.
-In order to record propagation of a soliton in this sample, the
-width of the soliton can't be larger than about $1/10$ the sample size,
-or roughly \SI{100}{\micro\meter}.
-This would imply an $\epsilon \sim (1/1000)^{4/7} \approx 0.01$.
-
 The dimensional and nondimensional values of the various parameters in
 the problem are listed in \cref{table:values}.
 Note that we are using the values $v_F = c/300$ and $l_{ee} =
 \SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}.
+For computing the sample values, we have chosen $\epsilon = 0.01$.
 We see that all of the parameters are approximately equal to
 unity, as required.
 However, there are a few points to note.
