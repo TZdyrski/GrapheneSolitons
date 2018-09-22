@@ -1613,18 +1613,14 @@ cannot run for more than \SI{0.25}{\second}.
 To determine whether this is long enough to measure a viscosity-based
 decay, we should determine the decay rate.
 
-As shown previously, the decay time goes like
+As shown previously, the system has a (dimensional) characteristic decay
+time of
 \[
-  t_{\text{decay}} \sim \frac{1}{\epsilon \mathcal{G}} t_{\text{char}}
+  \tau_0 = \frac{45 l_{ee} \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
+    \abs{\epsilon^{11/4} v_F \mathcal{B}}}
 \]
-Since the characteristic time $t_{\text{char}}$ goes like
-$t_{\text{char}} \sim l_{ee}/v_F \epsilon^2$, we have
-\[
-  t_{\text{decay}} \sim \frac{l_{ee}}{\epsilon^3 v_F \mathcal{G}}
-\]
-Assuming $\mathcal{G} \sim \sqrt{\epsilon}$ (so it can approximately be
-kept at this order in the expansion), we find $t_{\text{decay}} \approx
-\SI{1}{\micro\second}$.
+Inserting the previously chosen values for these coefficients, we find
+$\tau_0 \approx \SI{0.5}{\micro\second}$.
 
 \subsubsection{Signal Magnitude}
 Now, we need to estimate the magnitude of the signal.
