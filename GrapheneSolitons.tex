@@ -1753,37 +1753,6 @@ In fact, the speed measurements are still feasible in this setup since
 the dissipation causes $v_1$, and hence the control current $U1$, to
 decay over time.
 
-By removing the $t_0$ dependence, we ensured the propagation velocity
-$v_1$ was order $\order{\epsilon} v_F$.
-This means we've slowed the soliton, making measurement easier.
-We can still do better; suppose we have a travelling solution $n(x- v_1
-t, \tau)$ (where we allowed an additional time-dependence $\tau$ to account for
-decaying).
-Then, it must satisfy the KdV-Burgers equation
-\[
-  \mathcal{A} (-v_1 \partial_x + \partial_{\tau}) n + \mathcal{B} n
-  \partial n + \mathcal{C} \partial_x^3 n = \mathcal{G} \partial_x^2 n.
-\]
-However, a non-travelling solution $n'(x,\tau) + v_1$ with a constant
-offset also satisfies the KdV-Burgers equation.
-Therefore, we can \emph{additionally} remove the slower propagation
-velocity.
-Thus, to the accuracy of our expansion ($\order{\epsilon^2}$), the
-soliton is \emph{stationary}.
-This would make measurements much easier.
-
-Physically, this constant offset $v_1$ of $n_1$ corresponds to a
-constant $u_1$ background current (recall $u_1 \propto - n_1$).
-So, just like our large background current $u_0$ that cancelled the
-$\order{1}$ propagation speed, we have a small background current $u_1$
-to cancel the $\order{\epsilon}$ propagation speed.
-
-One small detail is that, as shown above, $v_1$ decays over time if
-dissipation is included ($\mathcal{G} \neq 0$).
-Thus, in order for the soliton to remain strictly stationary, the
-constant offset $v_1$ would have to be varied as $t^{-1/2}$ to
-compensate.
-
 One possible barrier to implementation of this method is the boundary
 condition of graphene.
 So far, we have neglected boundary effects by assuming one-dimensional
