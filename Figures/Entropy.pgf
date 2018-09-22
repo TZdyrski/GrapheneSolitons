@@ -1426,6 +1426,32 @@
 \begin{pgfscope}%
 \pgftext[x=0.761725in,y=1.407078in,left,base]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont b)}%
 \end{pgfscope}%
+\begin{pgfscope}%
+\pgftext[x=1.160768in,y=1.192861in,left,base]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont \(\displaystyle u_0\)}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\pgfsetroundcap%
+\pgfsetroundjoin%
+\pgfsetlinewidth{1.003750pt}%
+\definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{currentstroke}%
+\pgfsetdash{}{0pt}%
+\pgfpathmoveto{\pgfqpoint{0.789482in}{1.085752in}}%
+\pgfpathquadraticcurveto{\pgfqpoint{1.210626in}{1.085752in}}{\pgfqpoint{1.616242in}{1.085752in}}%
+\pgfusepath{stroke}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\pgfsetroundcap%
+\pgfsetroundjoin%
+\pgfsetlinewidth{1.003750pt}%
+\definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{currentstroke}%
+\pgfsetdash{}{0pt}%
+\pgfpathmoveto{\pgfqpoint{1.555131in}{1.116308in}}%
+\pgfpathlineto{\pgfqpoint{1.616242in}{1.085752in}}%
+\pgfpathlineto{\pgfqpoint{1.555131in}{1.055197in}}%
+\pgfusepath{stroke}%
+\end{pgfscope}%
 \end{pgfpicture}%
 \makeatother%
 \endgroup%

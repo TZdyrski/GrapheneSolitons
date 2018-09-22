@@ -141,6 +141,10 @@ if(plot_snapshots):
     fig, ax = texplot.newfig(0.9)
 
     ax.plot(x,sol[:,snapshot_ts_indxs])
+    ax.annotate('$u_0$', xy=(0.1,0.8), xycoords="axes fraction")
+    ax.annotate('', xy=(0.2,0.7), xytext=(0.02,0.7),
+            xycoords="axes fraction", arrowprops={'arrowstyle': '->'})
+
     ax.set_xlabel('$x$')
     ax.set_ylabel('$n$')
     ax.set_title('Density Profile at Successive Times')
@@ -165,7 +169,11 @@ if(plot_entropy):
     ax[0].legend(entropy_ts)
 
     ax[0].annotate('a)', xy=(0.02,0.8), xycoords="axes fraction")
+
     ax[1].annotate('b)', xy=(0.02,0.8), xycoords="axes fraction")
+    ax[1].annotate('$u_0$', xy=(0.1,0.6), xycoords="axes fraction")
+    ax[1].annotate('', xy=(0.2,0.5), xytext=(0.02,0.5),
+            xycoords="axes fraction", arrowprops={'arrowstyle': '->'})
 
     fig.tight_layout()
 

@@ -933,6 +933,32 @@
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
+\pgftext[x=1.107642in,y=2.711945in,left,base]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont \(\displaystyle u_0\)}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\pgfsetroundcap%
+\pgfsetroundjoin%
+\pgfsetlinewidth{1.003750pt}%
+\definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{currentstroke}%
+\pgfsetdash{}{0pt}%
+\pgfpathmoveto{\pgfqpoint{0.731629in}{2.441728in}}%
+\pgfpathquadraticcurveto{\pgfqpoint{1.158107in}{2.441728in}}{\pgfqpoint{1.569056in}{2.441728in}}%
+\pgfusepath{stroke}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\pgfsetroundcap%
+\pgfsetroundjoin%
+\pgfsetlinewidth{1.003750pt}%
+\definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{currentstroke}%
+\pgfsetdash{}{0pt}%
+\pgfpathmoveto{\pgfqpoint{1.507945in}{2.472284in}}%
+\pgfpathlineto{\pgfqpoint{1.569056in}{2.441728in}}%
+\pgfpathlineto{\pgfqpoint{1.507945in}{2.411172in}}%
+\pgfusepath{stroke}%
+\end{pgfscope}%
+\begin{pgfscope}%
 \pgftext[x=3.126468in,y=3.335712in,,base]{\rmfamily\fontsize{13.200000}{15.840000}\selectfont Density Profile at Successive Times}%
 \end{pgfscope}%
 \begin{pgfscope}%
