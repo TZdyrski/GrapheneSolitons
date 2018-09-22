@@ -1299,7 +1299,7 @@ Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
 dissipation are equally important.
 
-\subsubsection{Background Current}
+\subsection{Source and Signal}
 If we consider the stationary soliton case $v_0 = 0$, we need to source
 a background current $u_0 \neq 0$ to counteract its propagation.
 In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
@@ -1307,51 +1307,6 @@ In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
 with a charge density of $n_0 = \SI{e8}{\per\centi\meter\squared}$, we
 need a current density of $K_0 = -e n_0 u_0 =
 \SI{160}{\milli\ampere\per\meter}$.
-Assuming a sample width of $w = \SI{1}{\micro\meter}$, this corresponds
-to a current of $I_0 = \SI{e10}{\elementarycharge\per\second} =
-\SI{1.6}{\nano\ampere}$.
-
-This should be feasible: a recent experiment by
-\citet{tetienne2017quantum} has put currents of the order
-\SI{1}{\milli\ampere} through graphene samples.
-Nevertheless, we will carry through this analysis for completeness.
-
-In order to determine if this amount of current will cause excessive
-joule heating of the sample, we need the resistance of the material.
-Assuming the conductivity is dominated by the intrinsic conductivity
-$\sigma_Q$, we have $\sigma_Q \hbar/e^2 \approx 0.2$.
-Thus, we find $\sigma_Q \approx
-\SI{0.2}{\elementarycharge\squared\per\planckbar} =
-\SI{0.5e-4}{\coulomb\squared\per\joule\per\second} =
-\SI{0.5e-4}{\per\ohm}$.%
-\footnote{
-  Notice that, in $d=2$, conductivity $1/\rho$ has the same units as
-  conductance $1/R$.
-}
-This matches the value measured by \citet{crossno2016observation}.
-Using this for $\sigma_Q$, we find the resistivity is $\rho = 1/\sigma
-=
-\SI{2e4}{\ohm}$.
-This gives a joule heating of $P = I^2 R= \SI{5.1e-14}{\watt}$.
-
-Finally, to determine the temperature increment, we need the
-heat capacity of graphene.
-\Citet{pop2012thermal} calculated a molar heat capacity of
-$c \approx 0.1 k_B N_A = \SI{8.3e-1}{\joule\per\mole\per\kelvin}$.
-For a $w = \SI{1}{\micro\meter}$ by $l = \SI{10}{\micro\meter}$ sample,
-with atomic bond lengths of \SI{1}{\angstrom}, we have \num{e9} atoms,
-or $N = \SI{1.7e-15}{\mole}$.
-Thus, the extensive heat capacity is $C = c N =
-\SI{1.4e-15}{\joule\per\kelvin}$.
-Thus, the rate of temperature change is $P/C =
-\SI{36}{\kelvin\per\second}$.
-
-\subsubsection{Time Duration}
-If we wish to restrict heating to $\Delta T = \SI{10}{\kelvin}$ (so that
-we stay in the same parameter neighborhood), we see that the experiment
-cannot run for more than \SI{0.25}{\second}.
-To determine whether this is long enough to measure a viscosity-based
-decay, we should determine the decay rate.
 
 As shown previously, the system has a (dimensional) characteristic decay
 time of
@@ -1362,9 +1317,8 @@ time of
 Inserting the previously chosen values for these coefficients, we find
 $\tau_0 \approx \SI{0.5}{\micro\second}$.
 
-\subsubsection{Signal Magnitude}
-In order to estimate the magnitude of the signal, we first calculate
-the background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
+In order to estimate the magnitude of the signal, we first calculate the
+background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
 l_{ee}^{-1} \mu_0' = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
