@@ -1458,6 +1458,8 @@ time (\cref{fig:entropy_prod}).
 \end{figure*}
 
 \section{Experimental Proposal}
+Here, we will briefly detail the applicablility of this theory to
+experiment.
 
 \subsection{Values of Parameters}
 \begin{table}
@@ -1490,31 +1492,10 @@ time (\cref{fig:entropy_prod}).
   \label{table:values}
 \end{table}
 
-While non-dimensionalizing, we chose normalization constants such that
-all variables entering the equation were roughly order unity.
-It is useful to check this using some experimentally accessible
-parameters.
-For the sake of generality, we will also specify their values as a
-function of $\epsilon$.
-However, recall that we have already chosen $\sigma_Q' = 0.2 \approx
-\sqrt{\epsilon}$ (which we will justify shortly).
-Therefore, this perturbation expansion is only valid for
-$\epsilon$ near $0.01$.
-
-Again, we will choose units where $k_B = k_e = \hbar = v_F = l_{ee} =
-1$.
-It is useful to note that the speed of light is $c \approx v_F$.
-Here, the electron mean free path is taken to be $l_{ee} =
-\SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}%
-\footnote{
-  According to \citet{lucas2018hydrodynamics}, the $l_{ee} \approx
-  \SI{100}{\nano\meter} \SI{100}{\kelvin}/T$.
-  We will be considering $T = \SI{30}{\kelvin}$, but
-  \citet{yiugen2013electronic} found impurities decreased $l_{ee}$ by
-  a factor of roughly $1/3$.
-  Coincidentally, our $\epsilon \approx 0.3$, so we see that the
-  impurity scattering length satisfies $l_{ee}/l_{e-imp} \approx \epsilon$.
-}
+It has been more convienent to deal with nondimensional variable
+throughout the derivation.
+However, we now convert back to dimensionalful quantities to better
+understand their physical magnitude.
 
 Naturally, the smaller $\epsilon$ is, the more accurate the expansion
 will be.
@@ -1535,6 +1516,8 @@ This would imply an $\epsilon \sim (1/1000)^{4/7} \approx 0.01$.
 
 The dimensional and nondimensional values of the various parameters in
 the problem are listed in \cref{table:values}.
+Note that we are using the values $v_F = c/300$ and $l_{ee} =
+\SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}.
 We see that all of the parameters are approximately equal to
 unity, as required.
 However, there are a few points to note.
@@ -1574,15 +1557,15 @@ Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
 dissipation are equally important.
 
-\subsubsection{With Current}
-Now, considering the case of a uniform background current $u_0 \neq 0$,
-, we will check whether the required parameters are experimentally
-feasible.
-First, we wish for a rather large $u_0$ to counteract the propagation of
-the soliton.
-Taking $u_0 = v_F = c/300 = \SI{e6}{\meter\per\second}$ and $n_0 =
-\SI{e10}{\per\meter\squared}$, we find a surface current density of $J_0 =
--e n_0 u_0 = \SI{e16}{\elementarycharge\per\meter\per\second}$.
+\subsubsection{Background Current}
+If we consider the stationary soliton case $v_0 = 0$, we need to source
+a background current $u_0 \neq 0$ to counteract its propgation (\cf
+\cref{sec:stationary}).
+There, we found that $u_0 \approx v_F = c/300 =
+\SI{e6}{\meter\per\second}$;
+with a charge density of $n_0 = \SI{e8}{\per\centi\meter\squared}$, we
+need a current density of $K_0 = -e n_0 u_0 =
+\SI{160}{\milli\ampere\per\meter}$.
 Assuming a sample width of $w = \SI{1}{\micro\meter}$, this corresponds
 to a current of $I_0 = \SI{e10}{\elementarycharge\per\second} =
 \SI{1.6}{\nano\ampere}$.
