@@ -751,11 +751,12 @@ in parentheses to vanish.
 We see that this gives an equation for $u_0$ (recall $\gamma =
 1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
 time-independent:
-\[
-  u_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1-\frac{A^2 d n_0^4}{2 P_0^2
-    (d+1)^2} + \frac{A n_0^2}{2 P_0^2 (d+1)^2}\sqrt{4 P_0^2 (d+1)^2 d
-    (d-1)+A^2 n_0^4 d^2}}.
-\]
+\begin{gather*}
+  u_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1-\frac{\lambda^2 d}{2} +
+    \lambda d  \sqrt{1-\frac{1}{d} + \frac{\lambda^2}{4}}} \\
+  \shortintertext{with}
+  \lambda \coloneqq \frac{A n_0^2}{P_0 (d+1)}.
+\end{gather*}
 
 Additionally, if we restrict to solutions bounded in $x$, we can require
 each term inside $\partial_x$ to be zero, giving
