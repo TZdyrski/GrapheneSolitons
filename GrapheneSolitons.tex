@@ -1262,7 +1262,7 @@ We see the condition for a bright soliton is $\mathcal{BC} >
 By appropriate choices of the various parameters ($A$, $P_0$, $n_0$),
 the soliton can be chosen to be either bright or dark.
 
-\subsection{Blow-up?}
+\subsection{\label{sec:blowup} Blow-up?}
 The width $W$ of our soliton solution \cref{eq:ideal_solution} appears
 to blow up if $\mathcal{B} = 0$.
 It is worthwhile to consider for a moment what this means physically.
@@ -1695,18 +1695,35 @@ Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
     The pulse generate generates the soliton and the detector detects
     it.
   }
+  \label{fig:setup}
 \end{figure}
 
-The time-evolution of these solitons represents a possible means to
-measure the viscosity of electrons in the Dirac-regime of graphene.
-Here, we present one methods to accomplish this.
+The solitonic solutions we have derived offer a means to experimentally
+measure the viscosity $\eta$ of graphene.
+In particular, the viscous coefficients $\sigma_Q$, $\eta$, and $\zeta$
+all enter into the coefficient we have denoted $\mathcal{G}$.
+Therefore, if the value of $\mathcal{G}$ can be measured, then the
+viscosity can be determined.
+
+Referring to the expression for $\mathcal{G}$, we see that $\eta$ only
+appears in the combination $\zeta +2 \eta(1-1/d)$; hence, it is this
+quantity that can be determined from experiment.
+In practice, it is thought $\zeta \ll \eta$, and thus this procedure
+offers an estimate for $\eta$~\citep{lucas2018hydrodynamics}.
+Furthermore, determining $\eta$ from $\mathcal{G}$ requires knowing the
+values of all the other parameters $P_0$, $n_0$, \etc.
+Most of these are experimentally determined and hence known; the only
+other necessary quantity is the intrinsic conductivity $\sigma_Q$.
+Previous measurements of this quantity exist~\citep{novoselov2005two};
+therefore, it can be treated as a known quantity.
 
 An initial disturbance needs to be generated in the graphene; for
 instance, this can be accomplished via a short voltage spike produced by
-a thin contact placed laterally atop the sample.
-As is well known, the KdV equation causes a localized profile to split
-into a series of left- and right-moving solitons sorted by height (with
-larger amplitude solitons moving faster).
+a thin contact placed laterally atop the sample (\cf \cref{fig:setup}).
+It is well known that the KdV equation causes a localized
+profile to split into a series of left- and right-moving
+solitons~\citep{ablowitz1974inverse} sorted by height (\cf
+\cref{sec:blowup}).
 After the disturbance is allowed to propagate a sufficient distance, the
 individual solitons should have separated enough to be separately
 distinguished.
@@ -1714,27 +1731,13 @@ distinguished.
 Given that the solitons represent a localized change in the charge
 density, it should be possible to detect them with a voltmeter; a
 voltage time-series could then reconstruct the soliton profile.
-
-Given that we have derived a decaying soliton solution to the
-KdV-Burgers equation, the question of \emph{what} to measurement
-remains.
 The dissipative terms cause two measurable effects: a change in the
 propagation speed and a decay of the soliton's height.
-It may be possible to measure velocity accurately enough to determine
-the shear viscosity $\eta$.
-In particular, if the particular values chosen ensure the change is
-velocity is large, this might be viable.
-
-However, this method will be somewhat complicated by the fact that the
-velocity is time dependent: $\delta v \sim 1/\sqrt{\mathcal{G} t}$.
-Additionally, if the experimental parameters are such that $\delta v$ is
-small, the change in propagation velocity may not be noticeable before
-the soliton reaches the edge of the sample.
-
-An alternative method is to measure the height as a function of time;
-determining the decay rate will also fix $\eta$.
-However measuring the soliton height while it's propagating at
-approximately the sound speed $v_F/\sqrt{2}$ could prove challenging.
+This requires measuring either the solitons speed or amplitude as a
+function of time.
+Depending on the particular experimental setup, one effect might be more
+accessible than the other.
+Next, we describe to possible experimental setups.
 
 \subsubsection{Counter-Current}
 A way to mitigate this is to impose a counter-current $u_0$ in the
