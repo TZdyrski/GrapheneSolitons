@@ -1637,6 +1637,66 @@ Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
 \sim 0.01$ smaller, or $\SI{1.8}{\micro\volt}$.
 
 \subsection{\label{sec:experimental} Experimental Setup}
+
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[x=\linewidth,y=\linewidth]
+    \coordinate (graphene);
+    \coordinate[below=0.05 of graphene] (bDiel);
+    \coordinate[above=0.05 of graphene] (tDiel);
+    \coordinate[below=0.1 of bDiel] (bGate);
+    \coordinate[above=0.1 of tDiel] (tGate);
+
+    \coordinate[left=0.5 of graphene] (lEdge);
+    \coordinate[right=0.5 of graphene] (rEdge);
+
+    \coordinate[left=0.4 of graphene] (lContact);
+    \coordinate[right=0.4 of graphene] (rContact);
+
+    \draw[fill=black!30!white] ($(tDiel)!0.5!(graphene)+(lEdge)$)
+      rectangle ($(graphene)!0.5!(bDiel)+(rEdge)$)
+      node[pos=0.5]{Graphene};
+    \draw[fill=yellow!50!white] ($(graphene)!0.5!(bDiel)+(lEdge)$)
+      rectangle ($(bDiel)!0.5!(bGate)+(rEdge)$)
+      node[pos=0.5]{Dielectric};
+    \draw[fill=blue!30!white] ($(bDiel)!0.5!(bGate)+(lEdge)$) rectangle
+      ($1.5*(bGate)-0.5*(bDiel)+(rEdge)$) node[pos=0.5]{Gate};
+
+    \draw[fill=yellow!50!white] ($(graphene)!0.5!(tDiel)+(lContact)$)
+      rectangle ($(tDiel)!0.5!(tGate)+(rContact)$)
+      node[pos=0.5]{Dielectric};
+    \draw[fill=blue!30!white] ($(tDiel)!0.5!(tGate)+(lContact)$)
+      rectangle ($1.5*(tGate)-0.5*(tDiel)+(rContact)$)
+      node[pos=0.5]{Gate};
+
+    \draw[fill=green!30!white] ($(graphene)!0.5!(tDiel)+(lContact)$)
+      rectangle ($1.5*(tGate)-0.5*(tDiel)+(lEdge)$) node[pos=0.5,
+      rotate=90] {Source};
+    \draw[fill=green!30!white] ($(graphene)!0.5!(tDiel)+(rContact)$)
+      rectangle ($1.5*(tGate)-0.5*(tDiel)+(rEdge)$) node[pos=0.5,
+      rotate=90] {Sink};
+
+    \draw[fill=purple!30!white]
+      ($(tDiel)!0.5!(tGate)+(lContact)!0.2!(graphene)$) rectangle
+      ($1.5*(tGate)-0.5*(tDiel)+(lContact)!0.3!(graphene)$)
+      ++($0.5*(tGate)-0.5*(tDiel)$) node[below] {Pulse Generator};
+
+    \draw[fill=purple!30!white]
+      ($(tDiel)!0.5!(tGate)+(rContact)!0.2!(graphene)$) rectangle
+      ($1.5*(tGate)-0.5*(tDiel)+(rContact)!0.3!(graphene)$)
+      ++($0.5*(tGate)-0.5*(tDiel)$) node[below] {Detector};
+
+  \end{tikzpicture}
+  \caption{Side view of the proposed experimental setup; the graphene is
+    sandwiched between two layers of dielectric, further sandwiched
+    between two conducting gates.
+    A source and sink on either edge of the graphene generate the
+    background current $u_0$.
+    The pulse generate generates the soliton and the detector detects
+    it.
+  }
+\end{figure}
+
 The time-evolution of these solitons represents a possible means to
 measure the viscosity of electrons in the Dirac-regime of graphene.
 Here, we present one methods to accomplish this.
