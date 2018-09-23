@@ -972,17 +972,20 @@
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetstrokeopacity{0.800000}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{5.157654in}{2.388825in}}%
-\pgfpathlineto{\pgfqpoint{5.572222in}{2.388825in}}%
-\pgfpathquadraticcurveto{\pgfqpoint{5.594445in}{2.388825in}}{\pgfqpoint{5.594445in}{2.411047in}}%
+\pgfpathmoveto{\pgfqpoint{5.078017in}{2.198962in}}%
+\pgfpathlineto{\pgfqpoint{5.572222in}{2.198962in}}%
+\pgfpathquadraticcurveto{\pgfqpoint{5.594445in}{2.198962in}}{\pgfqpoint{5.594445in}{2.221184in}}%
 \pgfpathlineto{\pgfqpoint{5.594445in}{3.174601in}}%
 \pgfpathquadraticcurveto{\pgfqpoint{5.594445in}{3.196823in}}{\pgfqpoint{5.572222in}{3.196823in}}%
-\pgfpathlineto{\pgfqpoint{5.157654in}{3.196823in}}%
-\pgfpathquadraticcurveto{\pgfqpoint{5.135431in}{3.196823in}}{\pgfqpoint{5.135431in}{3.174601in}}%
-\pgfpathlineto{\pgfqpoint{5.135431in}{2.411047in}}%
-\pgfpathquadraticcurveto{\pgfqpoint{5.135431in}{2.388825in}}{\pgfqpoint{5.157654in}{2.388825in}}%
+\pgfpathlineto{\pgfqpoint{5.078017in}{3.196823in}}%
+\pgfpathquadraticcurveto{\pgfqpoint{5.055795in}{3.196823in}}{\pgfqpoint{5.055795in}{3.174601in}}%
+\pgfpathlineto{\pgfqpoint{5.055795in}{2.221184in}}%
+\pgfpathquadraticcurveto{\pgfqpoint{5.055795in}{2.198962in}}{\pgfqpoint{5.078017in}{2.198962in}}%
 \pgfpathclose%
 \pgfusepath{stroke,fill}%
+\end{pgfscope}%
+\begin{pgfscope}%
+\pgftext[x=5.100239in,y=3.047636in,left,base]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont Time \(\displaystyle t\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -991,12 +994,12 @@
 \definecolor{currentstroke}{rgb}{0.121569,0.466667,0.705882}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{5.179876in}{3.113490in}}%
-\pgfpathlineto{\pgfqpoint{5.402098in}{3.113490in}}%
+\pgfpathmoveto{\pgfqpoint{5.140057in}{2.923627in}}%
+\pgfpathlineto{\pgfqpoint{5.362280in}{2.923627in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgftext[x=5.490987in,y=3.074601in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 0}%
+\pgftext[x=5.451169in,y=2.884738in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 0}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -1005,12 +1008,12 @@
 \definecolor{currentstroke}{rgb}{1.000000,0.498039,0.054902}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{5.179876in}{2.958557in}}%
-\pgfpathlineto{\pgfqpoint{5.402098in}{2.958557in}}%
+\pgfpathmoveto{\pgfqpoint{5.140057in}{2.768694in}}%
+\pgfpathlineto{\pgfqpoint{5.362280in}{2.768694in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgftext[x=5.490987in,y=2.919668in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 1}%
+\pgftext[x=5.451169in,y=2.729805in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 1}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -1019,12 +1022,12 @@
 \definecolor{currentstroke}{rgb}{0.172549,0.627451,0.172549}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{5.179876in}{2.803624in}}%
-\pgfpathlineto{\pgfqpoint{5.402098in}{2.803624in}}%
+\pgfpathmoveto{\pgfqpoint{5.140057in}{2.613761in}}%
+\pgfpathlineto{\pgfqpoint{5.362280in}{2.613761in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgftext[x=5.490987in,y=2.764735in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 3}%
+\pgftext[x=5.451169in,y=2.574872in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 3}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -1033,12 +1036,12 @@
 \definecolor{currentstroke}{rgb}{0.839216,0.152941,0.156863}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{5.179876in}{2.648691in}}%
-\pgfpathlineto{\pgfqpoint{5.402098in}{2.648691in}}%
+\pgfpathmoveto{\pgfqpoint{5.140057in}{2.458828in}}%
+\pgfpathlineto{\pgfqpoint{5.362280in}{2.458828in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgftext[x=5.490987in,y=2.609802in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 4}%
+\pgftext[x=5.451169in,y=2.419939in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 4}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetrectcap%
@@ -1047,12 +1050,12 @@
 \definecolor{currentstroke}{rgb}{0.580392,0.403922,0.741176}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{5.179876in}{2.493758in}}%
-\pgfpathlineto{\pgfqpoint{5.402098in}{2.493758in}}%
+\pgfpathmoveto{\pgfqpoint{5.140057in}{2.303895in}}%
+\pgfpathlineto{\pgfqpoint{5.362280in}{2.303895in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgftext[x=5.490987in,y=2.454869in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 6}%
+\pgftext[x=5.451169in,y=2.265006in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont 6}%
 \end{pgfscope}%
 \end{pgfpicture}%
 \makeatother%

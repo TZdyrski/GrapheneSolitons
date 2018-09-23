@@ -108,7 +108,8 @@ if(plot_double_soliton):
     fig, ax = texplot.newfig(0.9)
 
     cax = ax.imshow(sol_double[::-1, :], extent=[0,tMax,-xMax/2,xMax/2])
-    fig.colorbar(cax)
+    clb = fig.colorbar(cax)
+    clb.set_label('Charge Density $n$')
 
     ax.set_xlabel('$t$')
     ax.set_ylabel('$x$')
@@ -149,7 +150,7 @@ if(plot_snapshots):
     ax.set_ylabel('$n$')
     ax.set_title('Density Profile at Successive Times')
 
-    ax.legend(snapshot_ts)
+    ax.legend(snapshot_ts, title='Time $t$')
 
     texplot.savefig(fig,'../Figures/Snapshots')
 
@@ -166,7 +167,7 @@ if(plot_entropy):
     ax[1].set_ylabel('Charge Density $n$')
     ax[0].set_title('Entropy Production and Charge Density')
 
-    ax[0].legend(entropy_ts)
+    ax[0].legend(entropy_ts, title='Time $t$')
 
     ax[0].annotate('a)', xy=(0.02,0.8), xycoords="axes fraction")
 

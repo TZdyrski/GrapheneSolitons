@@ -671,6 +671,9 @@
 \pgftext[x=5.155021in,y=3.078812in,left,base]{\rmfamily\fontsize{8.000000}{9.600000}\selectfont \(\displaystyle 4.0\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
+\pgftext[x=5.361428in,y=1.901294in,,top,rotate=90.000000]{\rmfamily\fontsize{11.000000}{13.200000}\selectfont Charge Density \(\displaystyle n\)}%
+\end{pgfscope}%
+\begin{pgfscope}%
 \pgfsetbuttcap%
 \pgfsetmiterjoin%
 \pgfsetlinewidth{0.803000pt}%
