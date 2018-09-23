@@ -1433,11 +1433,11 @@ However, there exist a large number of terms; a much better method is to
 directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
 \Citet{lucas2018hydrodynamics} provides the following formula
 \begin{align*}
-  &  \partial_{\mu} s^{\mu} = -\frac{1}{T} \partial_{\mu} u_{\nu}
+  &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
     \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
     \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
     \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
-  & \quad - \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] -
+  & \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] +
     \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
     \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
     \rho} u^{\rho} \right].
@@ -1447,7 +1447,7 @@ Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
 \sigma_Q$, we see the highest-order terms are
 \begin{align*}
   &\partial_{\mu} s^{\mu} =
-    -\frac{\eta}{T_0} \partial^{i} u_1^{j}
+    \frac{\eta}{T_0} \partial^{i} u_1^{j}
     \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
     \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
     & \quad + \sigma_Q A n_0 \partial_{i} n_1 \left(
@@ -1458,18 +1458,16 @@ Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
 \[
   \partial_{\mu} s^{\mu} =
-  - (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
-    - \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
+    (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
+    + \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
     + \order{\epsilon^7}
 \]
 Interestingly, we note that, when $d=2$, the second term vanishes and we
 are left with
 \[
-  \partial_{\mu} s^{\mu} = - (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
+  \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
     n_0^2} + \order{\epsilon^7}
 \]
-There is a sign error here somewhere, since $J^{\mu}$ and $T^{\mu \nu}$
-where derived by requiring $\partial_{\mu} s^{\mu} \geq 0$.
 
 We see that entropy is generated at locations where the derivative of
 $n_1$ is largest: for solitons, this occurs at the leading and trailing
