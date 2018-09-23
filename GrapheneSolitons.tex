@@ -1378,25 +1378,12 @@ invariance by include Coulomb interactions with propagation speeds $c
 \gg v_F$ faster than the Fermi velocity.
 
 \subsection{Energy and Entropy}
-Previously, we derived the sub-leading-order energy-conservation
-equation:
-\begin{align*}
-  & \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} =
-    -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \\
-  & \quad \pdv{x} \left((\energy_1 + P_1) u_1 \right) - A u_1 n_0
-    \pdv{n_1}{x}.
-\end{align*}
-It is interesting to note that---to this order---there are no
-dissipative terms $\eta$, $\zeta$, or $\sigma_Q$ to do work.
-Thus, energy $\energy = \energy_0 + \epsilon \energy_1 +
-\order{\epsilon^2}$ is conserved to order-$\epsilon$.%
-\footnote{
-  And on time intervals of length $l_{ee}/v_F/\epsilon$.
-}
-In order to make sense of this, we can integrate the KdV-Burgers
-equation.
-Replacing $n_1$ with $u_1 = n_1 n_0/v_0$ in the KdVB equation
-\cref{eq:KdVB}, we get (with new coefficients denoted by primes)
+It is interesting to determine the rate of energy lost by the soliton to
+dissipation.
+We can accomplish this by integrating the KdV-Burgers equation
+\cref{eq:KdVB}.
+Replacing $n_1$ with $u_1 = - u_0 n_1 / \gamma^2 n_0$ in the KdVB
+equation, we get (with new coefficients denoted by primes)
 \[
   \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_x u_1 +
   \mathcal{B}' u_1 \partial_x u_1 = \mathcal{G}' \partial^2_x u_1.
@@ -1420,21 +1407,6 @@ The left-hand side represents the time rate-of-change of the kinetic
 energy, while the right hand side is negative semi-definite.
 Hence, we see that---as expected---the viscosity causes the kinetic
 energy to decrease.
-
-One might ask to where this energy is dissipated.
-We expect this to cause viscous heating, thereby increasing $T$ and the
-internal energy $\energy(\mu, T)$.
-Initially, this seems at odds with our finding that the energy is
-locally conserved; that is, the viscous terms $\eta$, $\zeta$, nor
-$\sigma_Q$ appear in the equation governing $\energy_2$.
-However, this can be reconciled by recognizing that the kinetic energy
-density $\energy_0 u_1^2 \sim \order{\energy_0 \epsilon^2}$, so this
-would only affect the third-order internal energy $\energy_2 \sim
-\order{\energy_0 \epsilon^2}$.
-Furthermore, this kinetic energy only changes on a slow timescale $t_1$,
-so it would only appear in an equation for $\partial_{t_1} \energy_2$.
-Thus, dissipation will affect the internal energy, but only at a higher
-order than what we consider.
 
 In order to investigate this further, it is helpful to also analyze the
 entropy current $s^{\mu}$.
