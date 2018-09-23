@@ -1076,30 +1076,10 @@ Notice, the right hand side is negative semi-definite.
 Hence, we see that---as expected---the viscosity causes the kinetic
 energy to decrease.
 
-In order to investigate this further, it is helpful to also analyze the
-entropy current $s^{\mu}$.
-According to \citet{lucas2018hydrodynamics}, the local entropy
-current is given by
-\[
-  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
-    \order{\partial^2} \,.
-\]
-Choosing the same $\epsilon$-dependence as as we did in our original
-derivation ($\partial \sim \epsilon$, \etc), we find
-\begin{align*}
-  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \,, \\
-  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \,, \\
-  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
-    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \,, \\
-  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
-    s_0^0 \vec{u}_1 \,.
-\end{align*}
-
-We are most interested in the $s_2$ term as that is where the
-dissipative terms should enter.
-However, there exist a large number of terms; a much better method is to
-directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
-\Citet{lucas2018hydrodynamics} provides the following formula
+In order to investigate this further, it is helpful to analyze
+entropy generation.
+\Citet{lucas2018hydrodynamics} provides the following formula for the
+divergence of the entropy current $s^{\mu}$
 \begin{align*}
   &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
     \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
