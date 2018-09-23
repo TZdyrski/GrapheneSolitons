@@ -1450,30 +1450,20 @@ directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
     \rho} u^{\rho} \right] \,.
 \end{align*}
 
+For simplicity, consider the case with no background flow, $u_0=U1=0$.
 Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
 \sigma_Q$, we see the highest-order terms are
-\begin{align*}
-  &\partial_{\mu} s^{\mu} =
+\[
+  \partial_{\mu} s^{\mu} =
     \frac{\eta}{T_0} \partial^{i} u_1^{j}
     \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
-    & \quad + \sigma_Q A n_0 \partial_{i} n_1 \left(
-      \partial^{i} \mu_1 - \frac{\mu_0}{T_0} \partial^{i} T_1 \right)
-      + \order{\epsilon^7} \,.
-\end{align*}
+    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) .
+\]
 Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
 \[
-  \partial_{\mu} s^{\mu} =
-    (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
-    + \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
-    + \order{\epsilon^7} \,.
-\]
-Interestingly, we note that, when $d=2$, the second term vanishes and we
-are left with
-\[
-  \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
-    n_0^2} + \order{\epsilon^7} \,.
+  \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \qty[\zeta + 2\eta
+    \qty(1+\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \order{\epsilon} \,.
 \]
 
 We see that entropy is generated at locations where the derivative of
@@ -1481,9 +1471,8 @@ $n_1$ is largest: for solitons, this occurs at the leading and trailing
 faces (\cref{fig:entropy}).
 Given that energy is conserved, this entropy generation is solely the
 result of the soliton spreading out.
-Further, we see that, while the dissipation/spreading was solely caused
-by the conductivity $\sigma_Q$, the entropy is solely created by the
-shear viscosity $\eta$.
+Further, we see that, the conductivity $\sigma_Q$ does not generate
+entropy at this order.
 Finally, as the soliton spreads out, the entropy production slows over
 time (\cref{fig:entropy_prod}).
 
