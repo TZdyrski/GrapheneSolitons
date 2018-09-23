@@ -1040,68 +1040,6 @@ Thus, it appears that we add an additional constraint to our choice of
 $An_0^2$ and $P_0$.
 Namely, we require $\mathcal{B} \neq 0$.
 
-\subsection{Comparison with Other Works}
-It was shown by \citet{stokes1880theory} in the 1880s that the
-dispersion of deep-water ocean waves becomes amplitude-dependent at
-third order (due to three-wave mixing).
-Though the graphene hydrodynamics is more similar to shallow-water fluid
-dynamics (waves are non-dispersive at leading order),
-it is possible that a similar phenomena could occur here as well.
-
-One key difference between this work and that of
-\citet{akbari2013universal} is that he found that the amplitude of
-the soliton did not depend on $n_0$, whereas our analysis indicates a
-quadratic dependence.
-These conflicts could arise from the different setups:
-\citet{akbari2013universal} analyzed ungated graphene, but this
-study focused on gated graphene.
-Further analysis will be necessary to determine if this was the
-contributing factor to this difference.
-
-\Citet{akbari2013universal} found the Dirac regime for ungated
-graphene has a propagation velocity $v=1/\sqrt{d}$ independent of $n$ and
-$P$.
-We find that the propagation velocity does depend on $n_0$ and $P_0$ for
-gated graphene, though it reduces to $v=1/\sqrt{d}$ when the gate
-distance $d_i$ goes to $0$.
-Therefore, non-gated ($d_i \to \infty$) and extremely gated ($d_i \to
-0$) both produce the same, $n$-independent velocity.
-This implies that there is a minimum propagation velocity for some
-finite $d_i$.
-It would be interesting to determine if this velocity can be found using
-the Bernoulli pseudo-potential utilized by \citet{akbari2013universal}.
-
-\subsection{Breaking of
-  \texorpdfstring{``Lorentz-invariance''}{"Lorentz-invariance"}}
-Dirac fluids exhibit a pseudo-Lorentz invariance with respect to the
-Fermi velocity $v_F \approx c/300$.
-However, this ``Lorentz-invariance'' is broken by the electromagnetic
-field.
-Traveling $\approx 300$ times faster than $v_F$, photons mediate a
-``nearly instantaneous'' electromagnetic
-interaction~\citep{lucas2018hydrodynamics}.
-We can see this in our expression for the sound speed $v_0$:
-\[
-  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 4 \pi \alpha c n^2
-    d_1}{\kappa (\energy + P)}} \,.
-\]
-Note that \citet{lucas2018hydrodynamics} derive a similar relation for
-ungated graphene (in Fourier space):%
-\footnote{
-  Note: \Citet{lucas2018hydrodynamics} is missing the factor of $c$,
-  but it is correctly placed in the reference cited
-  therein~\citep{phan2013ballistic}.
-}
-\[
-  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 2 \pi \alpha c n^2}{(\energy
-    + P) \abs{k}}} \,.
-\]
-We see that, depending on the choices of parameters, it is possible
-to have $v_0 > v_F$.
-Nevertheless, this should not be surprising: we explicitly broke Lorentz
-invariance by include Coulomb interactions with propagation speeds $c
-\gg v_F$ faster than the Fermi velocity.
-
 \subsection{Energy and Entropy}
 It is interesting to determine the rate of energy lost by the soliton to
 dissipation.
