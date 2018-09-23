@@ -161,8 +161,8 @@ experimental setups using these solitons to measure the viscosity.
 Following the example of \citet{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
-  \partial_{\mu} J^\mu = 0,\\
-  \partial_{\nu} T^{\mu \nu} = F^{\text{(ext)} \mu \nu} J_{\mu}.
+  \partial_{\mu} J^\mu = 0 \,,\\
+  \partial_{\nu} T^{\mu \nu} = F^{\text{(ext)} \mu \nu} J_{\mu} \,.
 \end{gather*}
 Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
 is the energy-momentum tensor, and $F^{\text{(ext)} \mu \nu}$ is the
@@ -189,14 +189,14 @@ find~\citep{lucas2018hydrodynamics}
 \begin{gather*}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
     \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
-    F^{\text{(ext)}}_{\nu \rho} u^{\rho} \right],\\
+    F^{\text{(ext)}}_{\nu \rho} u^{\rho} \right] \,,\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
     - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
     u_{\alpha} \\
   & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
     g_{\rho \alpha} \partial_{\beta} u^{\beta}\big] - \zeta \proj^{\mu
-    \nu} \partial_{\alpha} u^{\alpha} ,
+    \nu} \partial_{\alpha} u^{\alpha} \,,
   \end{aligned}
 \end{gather*}
 with $\energy$ the energy density and $P$ the pressure in the rest
@@ -210,7 +210,8 @@ to write the four-velocity as $u^{\mu} = \gamma(1,\vec{u})$, with
 $\gamma$ the Lorentz factor.
 Further, we have chosen the Landau frame, where
 \[
-  u_{\mu} J^{\mu} = e n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}.
+  u_{\mu} J^{\mu} = e n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}
+    \,.
 \]
 
 It is sometimes more instructive to write-out four-vectors in terms of
@@ -219,10 +220,10 @@ For instance, $J^{\mu}$ is
 \begin{align*}
   J^0 &= \gamma n - \gamma \sigma_Q \left[ \left( \pdv{t} +
     \gamma^2 D \right) \left( \frac{\mu}{T} \right) + e \vec{E} \vdot
-    \vec{u} \right] , \\
+    \vec{u} \right] \,, \\
   J^i &= \gamma n \vec{u} - \sigma_Q \left[ \left(\grad +
     \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - e \vec{E} -
-    e \vec{u} \cross \vec{B} \right].
+    e \vec{u} \cross \vec{B} \right] \,.
 \end{align*}
 where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
 \vec{u} \vdot \grad$ is a material derivative.
@@ -233,13 +234,13 @@ useful to re-write the spacelike components as $\partial_{\nu} T^{i \nu}
 F^{\text{(ext)} \mu 0} J_{\mu}$.
 Thus, our system becomes
 \begin{gather}
-  \partial_{\mu} J^{\mu} = 0,
+  \partial_{\mu} J^{\mu} = 0 \,,
   \label{eq:charge_cons}\\
-  \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu 0} J_{\mu},
+  \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu 0} J_{\mu} \,,
   \label{eq:energy_cons}\\
   \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
     F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}
-  \label{eq:mom_cons}.
+  \label{eq:mom_cons} \,.
 \end{gather}
 
 \subsection{Ideal Fluid}
@@ -248,18 +249,18 @@ $\sigma_Q = \eta = \zeta = 0$.
 We are then able to write \crefrange{eq:charge_cons}{eq:mom_cons} in
 $3$-vector notation as
 \begin{gather*}
-  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,\\
+  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0 \,,\\
   \begin{aligned}
   &\pdv{t}(\gamma^2 (\energy+P)) + \div(\gamma^2
     (\energy + P) \vec{u}) - \pdv{P}{t}=\\
-  & \qquad -\gamma n e \vec{E} \vdot \vec{u},
+  & \qquad -\gamma n e \vec{E} \vdot \vec{u} \,,
   \end{aligned}\\
   \begin{aligned}
   &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
     \vec{u}\vdot\grad\vec{u}\right) =\\
   &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
     n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u} \vec{E}
-    \vdot \vec{u}\right).
+    \vdot \vec{u}\right) \,.
   \end{aligned}
 \end{gather*}
 Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
@@ -310,13 +311,13 @@ According to \citet{lucas2018hydrodynamics}, the pressure can be
 approximated (for weak coupling) as
 \[
   P = \frac{2}{\pi} \frac{(k_B T)^3}{(\hbar v_F)^2} \left[
-  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B t}) \right].
+  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B t}) \right] \,.
 \]
 Considering the Dirac regime ($\mu \ll k_B T$) gives
 \[
   P = \frac{(k_B T)^3}{(\hbar v_F)^2} \left[ \frac{3 \zeta(3)}{\pi} +
     \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
-    \order{\left(\frac{\mu}{k_B T}\right)^4} \right].
+    \order{\left(\frac{\mu}{k_B T}\right)^4} \right] \,.
 \]
 with $\zeta(z)$ the Riemann zeta function.
 
@@ -324,7 +325,7 @@ Additionally, $n = (\partial P / \partial \mu)_T$, so
 \[
   n = \frac{(k_B T)^2}{(\hbar v_F)^2} \left[
     \frac{4 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right) +
-    \order{\left(\frac{\mu}{k_B T}\right)^3} \right].
+    \order{\left(\frac{\mu}{k_B T}\right)^3} \right] \,.
 \]
 
 \subsection{\label{sec:electrodynamics} Electrodynamics}
@@ -342,19 +343,19 @@ We were particularly concerned with the electric field generated by the
 charge distribution $n(x,t)$.
 Ignoring external electric fields, we find
 \[
-  \laplacian{\phi} = -4 \pi (-e n(x,t)),
+  \laplacian{\phi} = -4 \pi (-e n(x,t)) \,,
 \]
 with $e = \abs{e}$ the electron's charge.
 Solving this equation gives
 \[
   \phi(\vec{x},t) = -e 4 \pi \int \frac{n(y,t)}{\abs{x-y}}
-    \dd[3]{y}.
+    \dd[3]{y} \,.
 \]
 Making the quasistatic approximation that $v_F/c \ll 1$---so we can
 neglect electrodynamic effects like $\partial_t \vec{A}$---we find
 \[
   \vec{E} = e 4 \pi \int \frac{(\vec{x} - \vec{y}) n(y,t)}{\abs{x-y}^{3}}
-    \dd[3]{y}.
+    \dd[3]{y} \,.
 \]
 This equation is highly non-local in $n$, and using it in the
 energy-momentum tensor equation would produce a complicated
@@ -377,29 +378,29 @@ electric potential is derived by imposing boundary conditions on the
 grounded conductors at $z=d_1$ and $z=-d_2$, as well as at the surface
 of the charged graphene:
 \begin{gather*}
-    \phi(z=d_1) = \phi(z=-d_2) = 0,\\
-    \phi(z=+0) = \phi(z=-0),\\
+    \phi(z=d_1) = \phi(z=-d_2) = 0 \,, \\
+    \phi(z=+0) = \phi(z=-0) \,, \\
     \kappa \eval{\pdv{\phi}{z}}_{z=+0} - \kappa
-    \eval{\pdv{\phi}{z}}_{z=-0} = 4 \pi e n.
+    \eval{\pdv{\phi}{z}}_{z=-0} = 4 \pi e n \,.
 \end{gather*}
 Then, Laplace's equation $\partial^2_x \phi + \partial^2_z \phi = 0$ can
 be solved by taking the Fourier transform in the $x$-direction to give
 \[
-  -k^2 \phi_k + \pdv[2]{\phi_k}{z} = 0.
+  -k^2 \phi_k + \pdv[2]{\phi_k}{z} = 0 \,.
 \]
 Applying the boundary conditions gives
 \[
   \phi_k = \frac{4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}
   \begin{cases}
-    \frac{e^{k z} - e^{-k z + 2 k d_1}}{e^{2k d_1} - 1} & z \ge 0 , \\
+    \frac{e^{k z} - e^{-k z + 2 k d_1}}{e^{2k d_1} - 1} & z \ge 0 \,, \\
     \\
-    \frac{e^{-k z} - e^{k z + 2 k d_2}}{e^{2k d_2} - 1} & z \le 0 .
+    \frac{e^{-k z} - e^{k z + 2 k d_2}}{e^{2k d_2} - 1} & z \le 0 \,.
   \end{cases}
 \]
 with $n_k$ the $x$-Fourier transform of $n(x,t)$.
 We are only concerned with $\phi(z=0)$, so we find
 \[
-  \phi_k = \frac{-4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}.
+  \phi_k = \frac{-4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))} \,.
 \]
 
 In order to perform the inverse Fourier transform, it is necessary to
@@ -408,7 +409,7 @@ approximate this solution.
 1$, which yields
 \begin{equation}
   \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
-    d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4.
+    d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4 \,.
   \label{eq:electric_potential}
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
@@ -425,13 +426,13 @@ Now that we have derived the electrostatic self-interaction, we need to
 include it in the governing equations.
 We start from the conservation of stress-energy:
 \[
-  \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = 0.
+  \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = 0 \,.
 \]
 However, unlike before, this is the \emph{total} stress energy tensor:
 \[
   T^{\text{(tot)}}_{\mu \nu} = T_{\mu \nu} - F_{\mu \alpha}
   F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma}
-  F_{\delta \gamma},
+  F_{\delta \gamma} \,,
 \]
 with $T^{\mu \nu} = (\energy + P)u^{\mu} u^{\nu} - P g^{\mu \nu} +
 \order{\partial^2}$ the standard stress-energy tensor for matter and
@@ -446,7 +447,7 @@ Then, distributing the derivative in the conservation equation gives
     &= \partial^{\nu} T_{\mu \nu} - F_{\mu \alpha} J^{\alpha} +
     \qty[-F\indices{_\nu ^\alpha} \partial^{\nu} F_{\mu \alpha} + \frac{1}{4}
     \partial_{\mu} \qty(F^{\delta \gamma} F_{\delta \gamma})] \\
-  &\implies \partial^{\nu} T_{\mu \nu} = F_{\mu \alpha} J^{\alpha}.
+  &\implies \partial^{\nu} T_{\mu \nu} = F_{\mu \alpha} J^{\alpha} \,.
 \end{align*}
 where we used the inhomogeneous Maxwell equations to get $J^{\alpha}$ and
 the homogeneous Maxwell equations to remove the terms in square
@@ -516,7 +517,8 @@ In the hydrodynamic regime, we have~\citep{fritz2008quantum}
 \[
   \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
-  \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
+    \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2
+    \,.
 \]
 We see that for $T \approx \text{\SI{30}{\kelvin}}$, we have $\sigma_Q
 = 0.26 e^2/\hbar$.
@@ -533,7 +535,7 @@ According to \citet{lucas2018hydrodynamics}, near the charge neutrality
 point
 \[
   \eta \approx 0.028 \frac{(k_B T)^2}{\hbar v_F^2 }
-    \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
+    \ln(\frac{\SI{e4}{\kelvin}}{T})^2 \,.
 \]
 For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta'
 = 1.0$.
@@ -550,7 +552,8 @@ If we normalize the length scales by $\xi$ as $x = x' \xi$, then the
 derivatives are normalized by
 \begin{gather*}
   \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{7/4} \frac{1}{l_{ee}} \pdv{x'}.
+  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{7/4} \frac{1}{l_{ee}} \pdv{x'}
+  \,.
 \end{gather*}
 This is precisely why the derivative expansion works: each derivative
 carries a factor of $\epsilon^{7/4}$ with it, making higher-derivative
@@ -579,7 +582,7 @@ This equation is derived from a tight-binding model
 as~\citep{lucas2018hydrodynamics}
 \[
   \energy(\vec{k}) = \pm t \abs{e^{i a \vec{k} \vdot \vec{e}_1} + e^{i a
-  \vec{k} \vdot \vec{e}_2} + e^{i a \vec{k} \vdot \vec{e}_3}}.
+  \vec{k} \vdot \vec{e}_2} + e^{i a \vec{k} \vdot \vec{e}_3}} \,.
 \]
 with $a$ the lattice spacing, $t$ the binding energy, and $\vec{e}_i$
 the displacement vectors between adjacent atoms in the honeycomb
@@ -606,7 +609,7 @@ Then, if we assume there are only two relevant energy scales---$\mu$ and
 $T$---then the form of $P$ is constrained by dimensional
 analysis~\citep{lucas2018hydrodynamics}
 \[
-  P = \frac{T^{d+1}}{v_F^d} \mathcal{F}\left(\frac{\mu}{T}\right).
+  P = \frac{T^{d+1}}{v_F^d} \mathcal{F}\left(\frac{\mu}{T}\right) \,.
 \]
 Combining these two equations with the assumption of constant volume
 $dV=0$ gives $\energy = P d$.
@@ -658,7 +661,7 @@ We are expanding our equations in $\epsilon = n_1/n_0$; we want to
 ensure electrodynamic effects don't enter at order $\order{\epsilon^2}$.
 Thus, if
 \[
-  \frac{u}{c}\epsilon = \epsilon^2 \frac{u_1}{c} \ll \epsilon^2,
+  \frac{u}{c}\epsilon = \epsilon^2 \frac{u_1}{c} \ll \epsilon^2 \,,
 \]
 we are justified in neglecting electrodynamic effects.
 Indeed, this is true given that $u_1 \sim v_F \ll c$.
@@ -670,9 +673,9 @@ In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align*}
   \vec{u} &= \vec{u}_0 + \alpha \vec{u}_1 + \alpha^2 \vec{u}_2 +
-    \ldots,\\
-  P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots,\\
-  n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots.
+    \ldots \,, \\
+  P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots \,, \\
+  n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots \,.
 \end{align*}
 
 First, let us investigate a scenario with a constant, uniform background
@@ -692,11 +695,11 @@ Expanding the governing equation, we find
 Leading Order:
 \begin{subequations}
 \begin{align}
-  \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0, \label{eq:pert_charge_1} \\
+  \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0 \,, \label{eq:pert_charge_1}\\
     \pdv{x}(\gamma u_0 (\energy_1 + P_1) + \gamma^3 (\energy_0 + P_0)(1 +
-    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0, \label{eq:pert_energy_1} \\
+    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0 \,, \label{eq:pert_energy_1} \\
     \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + A n_0 n_1
-    ) &= 0, \label{eq:pert_mom_1}
+    ) &= 0 \,, \label{eq:pert_mom_1}
 \end{align}
 \end{subequations}
 Sub-leading Order:
@@ -706,7 +709,7 @@ Sub-leading Order:
   &\pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) = \\
   &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
     u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
-    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x},
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x} \,,
   \end{aligned} \label{eq:pert_charge_2} \\
   &\begin{aligned}
   &\pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
@@ -719,7 +722,7 @@ Sub-leading Order:
     \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
     \pdv[2]{u_1}{x}) \\
   &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
-    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x},
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} \,,
   \end{aligned} \label{eq:pert_energy_2} \\
   &\begin{aligned}
   &\pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
@@ -728,7 +731,7 @@ Sub-leading Order:
     (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
     (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
-    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}),
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,,
   \end{aligned} \label{eq:pert_mom_2}
 \end{align}
 \end{subequations}
@@ -743,7 +746,7 @@ equations can be manipulated to write
   0 &= A n_0 d (\ref{eq:pert_charge_1}) + (\ref{eq:pert_energy_1}) -
     (d+1)u_0(\ref{eq:pert_mom_1}) \\
     & \qquad = \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d \right)
-    u_1.
+    u_1 \,.
 \end{align*}
 We want nontrivial perturbations $u_1 \neq 0$, so we require the terms
 in parentheses to vanish.
@@ -752,9 +755,9 @@ We see that this gives an equation for $u_0$ (recall $\gamma =
 time-independent:
 \begin{gather*}
   u_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1-\frac{\lambda^2 d}{2} +
-    \lambda d  \sqrt{1-\frac{1}{d} + \frac{\lambda^2}{4}}}, \\
+    \lambda d  \sqrt{1-\frac{1}{d} + \frac{\lambda^2}{4}}} \,, \\
   \shortintertext{with}
-  \lambda \coloneqq \frac{A n_0^2}{P_0 (d+1)}.
+  \lambda \coloneqq \frac{A n_0^2}{P_0 (d+1)} \,.
 \end{gather*}
 Notice that $u_0^2 < 1$ for $d \neq 1$; this is required, otherwise $\gamma
 = 1/\sqrt{1-u_0^2}$ would be imaginary.
@@ -762,9 +765,9 @@ Notice that $u_0^2 < 1$ for $d \neq 1$; this is required, otherwise $\gamma
 Additionally, if we restrict to solutions bounded in $x$, we can require
 each term inside $\partial_x$ to be zero, giving
 \begin{gather*}
-  u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 , \\
+  u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \,, \\
   P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
-    \right) n_1.
+    \right) n_1 \,.
 \end{gather*}
 Here, we have include a constant, uniform current $U_1(x,t_0,t_1) =
 U_1$; this will allow us---at the next order---to cancel the
@@ -777,7 +780,7 @@ Manipulating them as before gives
 \begin{align*}
   & A n_0 d (\ref{eq:pert_charge_2}) + (\ref{eq:pert_charge_2}) -
     (d+1)u_0(\ref{eq:pert_mom_2}) \\ &\qquad = \left(\gamma P_0 (d+1)
-    (1 - u_0^2 d) + A n_0^2 d \right) u_2 \\ &\qquad = \text{RHS} .
+    (1 - u_0^2 d) + A n_0^2 d \right) u_2 \\ &\qquad = \text{RHS} \,.
 \end{align*}
 With the right-hand side (RHS) depending only on $n_1$, $u_1$,
 $\energy_1$ and $P_1$.
@@ -787,29 +790,29 @@ Thus, we have the compatibility equation
 \begin{equation}
   \mathcal{A} \pdv{n_1}{t_1} + \mathcal{F} \pdv{n_1}{x} + \mathcal{B}
     n_1 \pdv{n_1}{x} + \mathcal{C} \pdv[3]{n_1}{x} = \mathcal{G}
-    \pdv[2]{n_1}{x},
+    \pdv[2]{n_1}{x} \,,
     \label{eq:KdVB}
 \end{equation}
 with
 \begin{subequations}
 \begin{gather}
   \mathcal{A} = \frac{u_0 \gamma^2 P_0 (d+1)}{n_0}
-    \qty(d u_0 \qty[u_0^2-2]+u_0) , \\
+    \qty(d u_0 \qty[u_0^2-2]+u_0) \,, \\
   \begin{aligned}
   \mathcal{B} &= \frac{u_0 \gamma}{n_0^2}
     \Big(A n_0^2 \qty[d^2 u_0^2+ d(1-2u_0^2)-1] \\
   &\qquad - \gamma u_0 P_0 (d+1) \qty[d^2 u_0^3 - d u_0
-    \qty(3+u_0^2) + 3 u_0] \Big) ,
+    \qty(3+u_0^2) + 3 u_0] \Big) \,,
   \end{aligned}\\
-  \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 , \\
+  \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \,, \\
   \begin{aligned}
   \mathcal{F} &= - U_1 \frac{\gamma^3}{n_0} \Big(A d n_0^2 u_0^2 (d-2)
     \\
   &\qquad - \gamma u_0 P_0(d+1) \qty[d^2 u_0^3 - d u_0
-    \qty(3+u_0^2) +3 u_0] \Big) ,
+    \qty(3+u_0^2) +3 u_0] \Big) \,,
   \end{aligned} \\
   \mathcal{G} = -\frac{d \gamma}{n_0} \qty(A^2 n_0^2
-    \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) .
+    \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,.
 \end{gather}
 \label{eq:stationary_coeffs}
 \end{subequations}
@@ -827,24 +830,24 @@ The KdV equation has solutions of the form
     \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
   &\qquad \times \bigg[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
     \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
-    \frac{\mathcal{F}}{\mathcal{A}}) t_1 \bigg] \Bigg).
+    \frac{\mathcal{F}}{\mathcal{A}}) t_1 \bigg] \Bigg) \,.
   \end{align*}
 for arbitrary, order-$1$ constant $c_1>0$.
 
 Substituting the coefficients, we find
 \begin{equation}
-  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}),
+  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}) \,,
   \label{eq:ideal_solution}
 \end{equation}
 with
 \[
   v = -\epsilon \qty(\frac{c_1 \abs{\mathcal{B}}}{3
     \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
-    \frac{\mathcal{F}}{\mathcal{A}}),
+    \frac{\mathcal{F}}{\mathcal{A}}) \,,
 \]
 and
 \[
-  W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}}.
+  W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
 \]
 Since we have two parameters describing the perturbation amplitude,
 $c_1$ and $\epsilon$, we can freely choose $c_1 = 1$.
@@ -855,7 +858,7 @@ can similarly set $\partial_{t_1} = 0$ by an appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn{\mathcal{BC}}$, then the soliton is stationary:
 \[
-  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}).
+  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}) \,.
 \]
 Note: since both $\epsilon$ and $c_1$ are free parameters setting the
 amplitude of the soliton, we are free to set $c_1=1$.
@@ -868,13 +871,13 @@ According to~\citet{feng2003exact}, two exact solutions are
 is
 \[
   f(x,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
-  \left( \sech^2{\Phi} - 2 \tanh{\Phi} \pm 2 \right) ,
+  \left( \sech^2{\Phi} - 2 \tanh{\Phi} \pm 2 \right) \,,
 \]
 with
 \[
   \Phi = \frac{\mathcal{G}}{10\mathcal{C}}x +
   \qty(\frac{\mathcal{FG}}{10\mathcal{AC}} \mp \frac{3
-  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}})t_1.
+  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}})t_1 \,.
 \]
 It is a steady solitary wave since the dissipation (from the dissipative
 $\mathcal{G}$) term is balanced by the influx of energy from the left in
@@ -920,7 +923,7 @@ Then, to leading order, the equation
 gives the same dissipationless soliton we have already derived:
 \[
   n_1^{(0)} = c_1 \sgn{\mathcal{(BC)}} \sech[2]( \sqrt{\frac{c_1
-    \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \chi_1).
+    \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \chi_1) \,.
 \]
 
 At next order in $\delta$, we must allow the constant $c_1$ to become
@@ -932,7 +935,7 @@ Then, our equation is
     \partial_{\chi_1} \qty(n_1^{(0)} n_1^{(1)} ) +
     \mathcal{C} \partial_{\chi_1}^3 n_1^{(1)} \\
   & = -\mathcal{A} \partial_{\tau}n_1^{(0)} + \mathcal{A}
-    \partial_{\chi_1}^2 n_1^{(0)},
+    \partial_{\chi_1}^2 n_1^{(0)} \,,
   \label{eq:decay_second_order}
 \end{align}
 where we have defined the linear operator $\mathcal{L_1}$ acting on
@@ -953,20 +956,20 @@ Therefore, the inner of product of $n_1^{(0)}$ and the inhomogenous
 terms must vanish:
 \[
   \int n_1^{(0)} \qty(\partial_{\tau}n_1^{(0)} - \partial_{\chi_1}^2
-    n_1^{(0)}) \dd{\chi_1} = 0.
+    n_1^{(0)}) \dd{\chi_1} = 0 \,.
 \]
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau)$:
 \[
   \dot{c}_1 = -\frac{c_1^2
-    \abs{\mathcal{B}}}{\abs{\mathcal{C}}} \frac{4}{45}.
+    \abs{\mathcal{B}}}{\abs{\mathcal{C}}} \frac{4}{45} \,.
 \]
 Then, solving this equation finally gives
 \[
   c_1(t_1) = \frac{1}{1 + \frac{t_1}{\tau_0}}
   \qq{with}
   \tau_0 = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
-    \abs{\mathcal{B}}} ,
+    \abs{\mathcal{B}}} \,,
 \]
 where we took $c_1(0) = 1$, the original non-linearity parameter.
 Recall that this is derived under the assumption that
@@ -1031,7 +1034,7 @@ For instance, if the true solution to a problem is $y(t) =
 \sin(t(1+\epsilon))$, then we see that its perturbation expansion would
 take the form
 \[
-  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t}.
+  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t} \,.
 \]
 Here, we see that the $y_1$ term $t \cos{t}$ grows linearly in time.
 The expansion will become disordered after a period of time of the order $t
@@ -1060,7 +1063,7 @@ t$, $t_2 = \epsilon^2 t$, \ldots each presumed independent, the chain
 rule gives
 \[
   \pdv{t} = \pdv{t_0} + \epsilon \pdv{t_1} + \epsilon^2 \pdv{t_2} +
-  \ldots .
+  \ldots \,.
 \]
 Further, we now assume that each variable is a function of all time
 scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
@@ -1078,31 +1081,32 @@ Leading Order:
 \begin{subequations}
 \begin{align}
   \pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
-    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0,
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} &= 0 \,,
     \label{eq:MMS_charge_1} \\
   \gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
-    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= 0, \label{eq:MMS_energy_1} \\
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} &= 0 \,,
+    \label{eq:MMS_energy_1} \\
   \gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
-    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0, \label{eq:MMS_mom_1}
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0 \,, \label{eq:MMS_mom_1}
 \end{align}
 \end{subequations}
 Sub-leading Order:
 \begin{subequations}
 \begin{align}
   \pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
-    \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS} ,
+    \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} &= \text{RHS} \,,
     \label{eq:MMS_charge_2} \\
   \gamma^2 \pdv{\energy_2}{t_0} + (\gamma^2-1) \pdv{P_2}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_2}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_2}{x} + u_0 \gamma^2 \pdv{x}(\energy_2 +
-    P_2) + A n_0 u_0 \gamma \pdv{n_2}{x} &= \text{RHS} ,
+    P_2) + A n_0 u_0 \gamma \pdv{n_2}{x} &= \text{RHS} \,,
     \label{eq:MMS_energy_2} \\
   \gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
-    \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS}.
+    \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} &= \text{RHS} \,.
     \label{eq:MMS_mom_2}
 \end{align}
 \end{subequations}
@@ -1126,7 +1130,7 @@ gives
   &\quad + \qty( A d n_0^2 u_0 - 2 \gamma (d+1) P_0 u_0 (d-1))
   \pdv{u_1}{t_0}{x} \\
   &\quad + \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
-    \pdv[2]{u_1}{x}.
+    \pdv[2]{u_1}{x} \,.
 \end{align*}
 This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
 t_0)$
@@ -1136,7 +1140,7 @@ with $v_0$ given by
     (d+1) P_0 (d - u_0^2)} \\
   &\qquad \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
     \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
-    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
+    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}} \,.
 \end{align*}
 We will take the $(+)$ sign; the other can be recovered by taking $u_0
 \to -u_0$ and $v_0 \to -v_0$.
@@ -1149,20 +1153,20 @@ For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to
 recover the result from \cref{sec:stationary}:
 \[
   u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
-    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}}.
+    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}} \,.
 \]
 
 In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
 are given by
 \begin{subequations}
 \begin{gather}
-  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) , \\
+  n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) \,, \\
   u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
-    + v_0 t_0, t_1) + F_2(t_1) \label{eq:u_from_n} , \\
+    + v_0 t_0, t_1) + F_2(t_1) \label{eq:u_from_n} \,, \\
   \begin{aligned}
   P_1(x,t_0,t_1) &= \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
     - \frac{A n_0}{\gamma (1+u_0 v_0)} ) \\
-    &\qquad \times n_1(x+ v_0 t_0,t_1) + F_3(t_1) .
+    &\qquad \times n_1(x+ v_0 t_0,t_1) + F_3(t_1) \,.
   \end{aligned}
 \end{gather}
 \end{subequations}
@@ -1204,7 +1208,7 @@ We can manipulate the system to obtain
 to obtain
 \[
   \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
-    \right) = \text{L.O.T.} .
+    \right) = \text{L.O.T.} \,.
 \]
 where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
 
@@ -1212,7 +1216,7 @@ It is instructive here to change variables to $\chi^{(-)}_0=x-v_0 t_0$ and
 $\chi^{(+)}_0=x+v_0 t_0$.
 Then, the equation becomes
 \[
-  4 \pdv{u_2}{\chi^{(-)}_0}{\chi^{(+)}_0} = \text{L.O.T.}.
+  4 \pdv{u_2}{\chi^{(-)}_0}{\chi^{(+)}_0} = \text{L.O.T.} \,.
 \]
 This is where we encounter a problem.
 Upon inserting our solutions for the lower-order terms, we find the
@@ -1245,8 +1249,9 @@ desired compatibility equation:%
 }
 \[
   \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} + \mathcal{B}'
-    n_1 \pdv{n_1}{\chi^{(+)}_0} + \mathcal{C}' \pdv[3]{n_1}{{\chi^{(+)}_0}} =
-    \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1.
+    n_1 \pdv{n_1}{\chi^{(+)}_0} + \mathcal{C}'
+    \pdv[3]{n_1}{{\chi^{(+)}_0}} =
+    \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1 \,.
 \]
 This is again the KdV-Burgers equation.
 See \cref{sec:kdv_burgers} for the functional form of the coefficients.
@@ -1360,7 +1365,7 @@ interaction~\citep{lucas2018hydrodynamics}.
 We can see this in our expression for the sound speed $v_0$:
 \[
   v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 4 \pi \alpha c n^2
-    d_1}{\kappa (\energy + P)}}.
+    d_1}{\kappa (\energy + P)}} \,.
 \]
 Note that \citet{lucas2018hydrodynamics} derives a similar relation for
 ungated graphene (in Fourier space):%
@@ -1371,7 +1376,7 @@ ungated graphene (in Fourier space):%
 }
 \[
   v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 2 \pi \alpha c n^2}{(\energy
-    + P) \abs{k}}}.
+    + P) \abs{k}}} \,.
 \]
 We can see that, depending on the choices of parameters, it is possible
 to have $v_0 > v_F$.
@@ -1389,7 +1394,7 @@ coefficients denoted by primes)
 \[
   \mathcal{A}' \partial_{t_1}u_1 + \mathcal{F}' \partial_{x} u_1 +
     \mathcal{C}' \partial^3_x u_1 + \mathcal{B}' u_1 \partial_x u_1 =
-    \mathcal{G}' \partial^2_x u_1.
+    \mathcal{G}' \partial^2_x u_1 \,.
 \]
 Multiplying this equation by $u_1$ gives
 \begin{align*}
@@ -1398,13 +1403,13 @@ Multiplying this equation by $u_1$ gives
     \partial_x \qty(\partial_x u_1)^2 \\
   &\qquad + \frac{1}{3} \mathcal{B}' \partial_x u_1^3 = \mathcal{G}'
     \partial_x \qty(u_1 \partial_x u_1) - \mathcal{G}' \qty(\partial_x
-    u_1)^2.
+    u_1)^2 \,.
 \end{align*}
 If we integrate once over all of $x$-space and imposing boundary
 conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
 \[
   \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{x} u_1^2 = -
-  \mathcal{G}' \int \dd{x} \qty(\partial_x u_1)^2 .
+  \mathcal{G}' \int \dd{x} \qty(\partial_x u_1)^2 \,.
 \]
 The left-hand side represents the time rate-of-change of the kinetic
 energy, while the right hand side is negative semi-definite.
@@ -1417,17 +1422,17 @@ According to \citet{lucas2018hydrodynamics}, the local entropy
 current is given by
 \[
   s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
-    \order{\partial^2}.
+    \order{\partial^2} \,.
 \]
 Making the same assumptions as we did in our original derivation
 ($\partial \sim \epsilon$, \etc), we find
 \begin{align*}
-  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} , \\
-  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 , \\
+  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \,, \\
+  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \,, \\
   s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
-    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} , \\
+    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \,, \\
   \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
-    s_0^0 \vec{u}_1.
+    s_0^0 \vec{u}_1 \,.
 \end{align*}
 
 We are most interested in the $s_2$ term as that is where the
@@ -1443,7 +1448,7 @@ directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
   & \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] +
     \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
     \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
-    \rho} u^{\rho} \right].
+    \rho} u^{\rho} \right] \,.
 \end{align*}
 
 Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
@@ -1455,7 +1460,7 @@ Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
     \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
     & \quad + \sigma_Q A n_0 \partial_{i} n_1 \left(
       \partial^{i} \mu_1 - \frac{\mu_0}{T_0} \partial^{i} T_1 \right)
-      + \order{\epsilon^7} .
+      + \order{\epsilon^7} \,.
 \end{align*}
 Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
@@ -1463,13 +1468,13 @@ relations and first-order solutions, we find
   \partial_{\mu} s^{\mu} =
     (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
     + \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
-    + \order{\epsilon^7} .
+    + \order{\epsilon^7} \,.
 \]
 Interestingly, we note that, when $d=2$, the second term vanishes and we
 are left with
 \[
   \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \frac{\eta v_0^2}{T_0
-    n_0^2} + \order{\epsilon^7} .
+    n_0^2} + \order{\epsilon^7} \,.
 \]
 
 We see that entropy is generated at locations where the derivative of
@@ -1661,7 +1666,7 @@ As shown previously, the system has a (dimensional) characteristic decay
 time of
 \[
   \tau_0 = \frac{45 l_{ee} \mathcal{A} \abs{\mathcal{C}}}{4
-    \epsilon^{11/4} v_F \mathcal{G} \abs{\mathcal{B}}} .
+    \epsilon^{11/4} v_F \mathcal{G} \abs{\mathcal{B}}} \,.
 \]
 Inserting the previously chosen values for these coefficients, we find
 $\tau_0 \approx \SI{0.5}{\micro\second}$.
@@ -1868,14 +1873,14 @@ TODO
 Leading Order:
 \begin{align*}
   &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
-    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} = 0,\\
+    \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} = 0 \,,\\
   &\gamma^2 \pdv{\energy_1}{t_0} + (\gamma^2-1) \pdv{P_1}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
-    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} = 0,\\
+    P_1) + A n_0 u_0 \gamma \pdv{n_1}{x} = 0 \,,\\
   &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
-    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} = 0,
+    \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} = 0 \,,
 \end{align*}
 Sub-leading Order:
 \begin{align*}
@@ -1886,7 +1891,7 @@ Sub-leading Order:
     u_0 n_1) \pdv{u_1}{t_0} \\
   &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
     u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
-    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x}, \\
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x} \,, \\
   &\gamma^2 \pdv{\energy_2}{t_0} + (\gamma^2-1) \pdv{P_2}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_2}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_2}{x} + u_0 \gamma^2 \pdv{x}(\energy_2 +
@@ -1903,7 +1908,7 @@ Sub-leading Order:
     \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
     \pdv[2]{u_1}{x}) \\
   &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
-    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} ,\\
+    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} \,, \\
   &\gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
     \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} = \\
@@ -1914,7 +1919,7 @@ Sub-leading Order:
     (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
     (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
-    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}).
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,.
 \end{align*}
 \end{minipage}
 
@@ -1928,7 +1933,7 @@ with
 \begin{gather*}
   \mathcal{A}' = \frac{(u_0+v_0) \gamma^2 P_0 (d+1)}{n_0 (1+u_0 v_0)^2}
     \qty(d \qty(u_0+v_0) \qty[u_0 \qty(u_0-v_0)-2]+u_0 \qty(1+u_0
-    v_0)^2) , \\
+    v_0)^2) \,, \\
   \begin{aligned}
   \mathcal{B}' &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
     \Big(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
@@ -1936,44 +1941,44 @@ with
   &\qquad - \gamma(u_0+v_0) P_0 (d+1) \big[d^2 (u_0+v_0)^3 - d (u_0+v_0)
     \qty{3 (1+u_0 v_0)^2 +(u_0+v_0) (u_0 (1+3 u_0
     v_0)-2 v_0)} \\
-  &\qquad + 3 u_0 (1+u_0 v_0)^3\big] \Big) ,
+  &\qquad + 3 u_0 (1+u_0 v_0)^3\big] \Big) \,,
   \end{aligned}\\
-  \mathcal{C}' = A d d_1 d_2 \gamma n_0 (u_0+v_0) , \\
+  \mathcal{C}' = A d d_1 d_2 \gamma n_0 (u_0+v_0) \,, \\
   \begin{aligned}
   \mathcal{F}' &= U_1 \frac{\gamma^3 (u_0+v_0)}{(u_0 v_0+1)^2 n_0}
     \Big(-(1+ u_0 v_0) \qty[(d+1) (u_0+v_0)-3 u_0 (1+u_0 v_0)] d n_0^2
       A \\
   &\qquad +P_0(d+1) \gamma \qty[d^2 (v_0+u_0)^3 - d (v_0+u_0) \qty{(6
     u_0^2-2) v_0^2+(3 u_0^3+5 u_0) v_0+u_0^2+3} +3 u_0 (1+ u_0 v_0)^3]
-    \Big) ,
+    \Big) \,,
   \end{aligned}\\
   \mathcal{G}' = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
-    \qty(1-\frac{1}{d})]) ,
+    \qty(1-\frac{1}{d})]) \,,
 \end{gather*}
 with
 \[
   v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
     (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
     \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
-    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}}.
+    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}} \,.
 \]
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather*}
-  \mathcal{A}' = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} , \\
+  \mathcal{A}' = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
   \mathcal{B}' = \frac{v_0}{n_0^2} \qty(A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
-    - v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) , \\
-  \mathcal{C}' = A d d_1 d_2 n_0 v_0 , \\
-  \mathcal{F}' = 0 , \\
+    - v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \,, \\
+  \mathcal{C}' = A d d_1 d_2 n_0 v_0 \,, \\
+  \mathcal{F}' = 0 \,, \\
   \mathcal{G}' = -\frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
-    \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) ,
+    \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
 \end{gather*}
 with
 \[
-  v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}}.
+  v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
 \]
 
 \end{widetext}
