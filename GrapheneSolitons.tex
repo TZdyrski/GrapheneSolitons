@@ -59,13 +59,13 @@ relevant length scales of the problem~\citep{lucas2018hydrodynamics}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
-Graphene has two different electron regimes.
+Graphene has two different hydrodynamic regimes.
 When the chemical potential $\mu$ is much larger than the temperature $T
 \ll \mu$, the graphene behaves like an ordinary conductor and is
 described by Fermi liquid theory.
 First discovered by \citet{landau1959theory} in 1959,
 Fermi liquid theory treats the electrons as a non-interacting Fermi
-gas and then adiabatically turns on interactions.
+gas and then turns on interactions adiabatically.
 The excitations, no longer pure electron states, are instead described
 by quasiparticles.
 Graphene can actually exhibit hydrodynamic effects in this regime.
@@ -83,8 +83,8 @@ In the Fermi liquid regime, the presence of a Fermi surface imposes
 strong kinematic constraints on the possible scattering pathways;
 this prevents electrons far from the Fermi surface from interacting
 strongly.
-However, near charge neutrality (\ie one electron per atom), the Fermi
-surface disappears allowing electrons to interact strongly.
+However, near charge neutrality, the Fermi surface disappears allowing
+electrons to interact strongly.
 The bare coupling constant $\alpha_0$ gives a measure of this
 interaction strength.
 In the Dirac regime of graphene, $\alpha_0$ can be of order unity;
@@ -95,55 +95,51 @@ details.
 This strong coupling makes Dirac fluids ideal candidates for
 hydrodynamic analysis.
 
+A hydrodynamic analysis of electron motion in graphene produces a number
+of phenomenological parameters.
+At sub-leading order in the derivative expansion, three such parameters
+are generate: the shear viscosity $\eta$, the bulk viscosity $\zeta$,
+and the ``intrinsic'' conductivity $\sigma_Q$.
+These cannot be predicted from the hydrodynamic theory and must be
+measured.
+While some measurements of $\sigma_Q$ have been
+made~\citep{novoselov2005two,crossno2016observation}, similar data is
+lacking for $\eta$; it is predicted that $\zeta \ll \eta$ which is
+likewise unmeasured.
+Nevertheless, the hydrodynamic theory can offer predictions useful for
+measuring these parameters.
+
 Solitons---disturbances that propagate without changing shape, even
 after interacting with other solitons---serve as useful toy models
 amenable to analytic tools.
 Solitons are made possible when dispersion balances
-focusing-nonlinearities.
+focusing nonlinearities.
 \Citet{akbari2013universal} analyzed solitons and solitary waves in
 both 2D and 3D Fermi and Dirac regimes.
-He discovered that Dirac solitons have a number of interesting
-properties: only dark solitons are permitted, propagation
-velocity is independent of system parameters, and amplitude is
-independent of background electron density.
-Solitons are permitted owing to the inherently nonlinear nature of the
+Solitons are permitted due to the inherently nonlinear nature of the
 hydrodynamic equations; to capture this behavior,
-\citet{akbari2013universal} used a Bernoulli pseudo-potential to
-analyze the fully nonlinear equations.
+a Bernoulli pseudo-potential was used to analyze the fully nonlinear
+equations.
 However, while this method predicted some parameters---such as propagation
 velocity---it did not generate a propagation profile.
-Additionally, while the Bernoulli pseudopotential method allowed
-\citet{akbari2013universal} to tackle the fully nonlinear problem,
-some terms were still dropped from his equations.
-As we will discuss in \cref{sec:strained}, this may not be justified.
 
 A different approach to studying solitons is presented by
-\citet{svintsov2013hydrodynamic}.
-There, he studies solitons in Fermi liquids using standard perturbation
-theory.
-He produces a Korteweg-de Vries (KdV) equation to describe their
-propagation and is therefore able to generate analytic approximations
-to the disturbances.
+\citet{svintsov2013hydrodynamic} using standard perturbation theory.
+This produces a Korteweg-de Vries (KdV) equation to describe the
+solitons' propagation and generates analytic approximations to the
+disturbances.
 Unlike the system studied by \citet{akbari2013universal},
-the linearized system of \citet{svintsov2013hydrodynamic} lacks a
-dispersive term to balance the nonlinearities.
-Instead, he analyzes graphene on a gated substrate; this provides a
+this linearized approach lacks a dispersive term to balance the
+nonlinearities.
+Instead, the graphene is placed on a gated substrate; this provides a
 weak dispersive force that permits the formation of solitons.
 
 While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to Fermi liquids.
-This study will extend the results to the Dirac regime to highlight some of
-the unique features observed by \citet{akbari2013universal}.
-Furthermore, \citet{svintsov2013hydrodynamic} begins from kinetic
-theory and derives an ``effective mass'' for the quasiparticles.
-Dirac fluids do not have long-lived quasiparticles; hence, we will
-instead follow the methodology of \citet{lucas2018hydrodynamics} and
-derive the necessary equations in a derivative expansion starting from
-conservation laws.
-In additional to facilitating the transition to Dirac fluids, this will
-also serve to highlight the magnitude of various terms in our perturbation
-series.
-Finally, this analysis will be augmented to include the effects of
+This study will extend the results to the Dirac regime.
+Whereas \citet{svintsov2013hydrodynamic} used kinetic
+theory, we will instead treat the system with a hydrodynamic expansion.
+Additionally, this analysis will be augmented to include the effects of
 dissipation.
 
 In the \cref{sec:derivation} we will derive the governing equations.
@@ -154,9 +150,11 @@ business of normalization.
 In \cref{sec:corrections}, we will detail the various assumptions and
 approximations made.
 Next, \cref{sec:multiple_scales} will detail the perturbation expansion
-of dissipationless flows and analyze their consequences.
+for the special case of stationary solitons.
+\Cref{sec:multiple_scales} will deal with the more general case of
+solitons on an arbitrary background flow.
 Finally, in \cref{sec:experimental}, we will detail potential
-experimental setups to measure the viscosity.
+experimental setups using these solitons to measure the viscosity.
 
 \section{\label{sec:derivation} Governing Equations}
 Following the example of \citet{lucas2018hydrodynamics}, we begin
@@ -1714,7 +1712,8 @@ Furthermore, determining $\eta$ from $\mathcal{G}$ requires knowing the
 values of all the other parameters $P_0$, $n_0$, \etc.
 Most of these are experimentally determined and hence known; the only
 other necessary quantity is the intrinsic conductivity $\sigma_Q$.
-Previous measurements of this quantity exist~\citep{novoselov2005two};
+Previous measurements of this quantity
+exist~\citep{novoselov2005two,crossno2016observation};
 therefore, it can be treated as a known quantity.
 
 An initial disturbance needs to be generated in the graphene; for
