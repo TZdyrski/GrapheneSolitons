@@ -1154,16 +1154,18 @@ recover the result from \cref{sec:stationary}:
 
 In general, $n_1$, $u_1$, and $P_1$ have travelling wave solutions and
 are given by
-\begin{gather*}
+\begin{subequations}
+\begin{gather}
   n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) \\
   u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
-    + v_0 t_0, t_1) + F_2(t_1) \\
+    + v_0 t_0, t_1) + F_2(t_1) \label{eq:u_from_n} \\
   \begin{aligned}
   P_1(x,t_0,t_1) &= \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
     - \frac{A n_0}{\gamma (1+u_0 v_0)} ) \\
     &\qquad \times n_1(x+ v_0 t_0,t_1) + F_3(t_1)
   \end{aligned}
-\end{gather*}
+\end{gather}
+\end{subequations}
 Here, we have arbitrary functions $F_1(t_1)$, $F_2(t_2)$, and
 $F_3(t_2)$; by imposing boundary conditions $n_1 = P_1 = 0$ at $x = \pm
 \infty$, we set $F_1 = F_3 = 0$.
@@ -1382,8 +1384,8 @@ It is interesting to determine the rate of energy lost by the soliton to
 dissipation.
 We can accomplish this by integrating the KdV-Burgers equation
 \cref{eq:KdVB}.
-Replacing $n_1$ with $u_1 = - u_0 n_1 / \gamma^2 n_0$ in the KdVB
-equation, we get (with new coefficients denoted by primes)
+Using \cref{eq:u_from_n} to replace $n_1$ with $u_1$, we get (with new
+coefficients denoted by primes)
 \[
   \mathcal{A}' \partial_{t_1}u_1 + \mathcal{C}' \partial^3_x u_1 +
   \mathcal{B}' u_1 \partial_x u_1 = \mathcal{G}' \partial^2_x u_1.
