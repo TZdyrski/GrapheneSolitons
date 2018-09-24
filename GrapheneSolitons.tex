@@ -148,8 +148,6 @@ For the first half of this paper, only dissipationless flows will be
 considered.
 \Cref{sec:normalization} will be devoted to the subtle aspects of
 normalization.
-In \cref{sec:corrections}, we will detail the various assumptions and
-approximations made.
 Next, \cref{sec:stationary} will detail the perturbation expansion
 for the special case of stationary solitons.
 \Cref{sec:multiple_scales} will deal with the more general case of
@@ -163,11 +161,11 @@ Following the example of \citet{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
-  \partial_{\nu} T^{\mu \nu} = F^{\text{(ext)} \mu \nu} J_{\mu} \,.
+  \partial_{\nu} T^{\mu \nu} = F^{\mu \nu} J_{\mu} \,.
 \end{gather*}
 Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
-is the energy-momentum tensor, and $F^{\text{(ext)} \mu \nu}$ is the
-external electromagnetic tensor.
+is the energy-momentum tensor, and $F^{\mu \nu}$ is the
+electromagnetic tensor (including self-interactions).
 Additionally, $n = (n_{el} - n_{hol})$ is the number density of charge
 carriers and $n_{el}$ ($n_{hol}$) the number density of electrons
 (holes).
@@ -189,7 +187,7 @@ find~\citep{lucas2018hydrodynamics}
 \begin{gather*}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
     \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
-    F^{\text{(ext)}}_{\nu \rho} u^{\rho} \right] \,,\\
+    F_{\nu \rho} u^{\rho} \right] \,,\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
     - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
@@ -230,16 +228,16 @@ where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
 
 In order to facilitate comparison with the existing literature, it is
 useful to re-write the spacelike components as $\partial_{\nu} T^{i \nu}
-- u^i \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu i} J_{\mu} - u^i
-F^{\text{(ext)} \mu 0} J_{\mu}$.
+- u^i \partial_{\nu} T^{0 \nu} = F^{\mu i} J_{\mu} - u^i
+F^{\mu 0} J_{\mu}$.
 Thus, our system becomes
 \begin{gather}
   \partial_{\mu} J^{\mu} = 0 \,,
   \label{eq:charge_cons}\\
-  \partial_{\nu} T^{0 \nu} = F^{\text{(ext)} \mu 0} J_{\mu} \,,
+  \partial_{\nu} T^{0 \nu} = F^{\mu 0} J_{\mu} \,,
   \label{eq:energy_cons}\\
   \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
-    F^{\text{(ext)} \mu i} J_{\mu} - u^i F^{\text{(ext)} \mu 0} J_{\mu}
+    F^{\mu i} J_{\mu} - u^i F^{\mu 0} J_{\mu}
   \label{eq:mom_cons} \,.
 \end{gather}
 
@@ -257,56 +255,24 @@ $3$-vector notation as
   \end{aligned}\\
   \begin{aligned}
   &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
-    \vec{u}\vdot\grad\vec{u}\right) =\\
-  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
-    n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u} \vec{E}
-    \vdot \vec{u}\right) \,.
+    \vec{u}\vdot\grad\vec{u}\right) - \left(\vec{u} \pdv{P}{t} +
+    \grad{P}\right) =\\
+  &\qquad- n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u}
+    \vec{E} \vdot \vec{u}\right) \,.
   \end{aligned}
 \end{gather*}
 Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and $3$-momentum conservation, respectively.
 
-It is interesting to compare these governing equations with those
-utilized in the existing literature on graphene solitons.
-For instance, \citet{akbari2013universal} uses similar equations in
-his analysis of solitons in Fermi liquids and Dirac fluids.
-However, there is one small difference between
-\crefrange{eq:charge_cons}{eq:mom_cons} and those of
-\citet{akbari2013universal}.
-\Citeauthor{akbari2013universal} approximates $\gamma = 1$ in
-the charge conservation equation.
-The importance of these relativistic corrections will be discussed in
-\cref{sec:strained}.
-Note: there remains one small difference between our
-\cref{eq:mom_cons} and Eq.\ 1 of \citet{akbari2013universal}: he
-has an extra minus sign in front of the magnetic term
-$\vec{u}\cross\vec{B}$ while our equation shows $\vec{E}$ and
-$\vec{u}\cross\vec{B}$ have the same sign.
-However, the standard Lorentz force shows these two terms
-have the same sign, and the reference~\citep{zhu2010relativistic}
-cited by \citet{akbari2013universal} also shows them to have the
-same sign.
-Therefore, we are led to believe that our equation is correct
-while that of \citet{akbari2013universal} contains an error.
-
 \subsection{\label{sec:thermo} Thermodynamics}
-In two-dimensions, \crefrange{eq:charge_cons}{eq:mom_cons} only consists of
-four equations, so the system is underdetermined.
-Even when augmented by Maxwell's equations (determining, for instance,
-$\vec{E}$ and $\vec{B}$), there are five remaining unknowns, so one more
-equation is needed.
-Namely, a thermodynamic equation of state is necessary to relate
-$\energy$ and $P$.
+Currently, our system \crefrange{eq:charge_cons}{eq:mom_cons} is
+underdetermined.
+This can be remedied by including a thermodynamic equation of state to
+relate $\energy$ and $P$.
 
-For Fermi liquids, $P \ll \energy$ and, further, $p \ll mc$ so that
-$\energy \approx nmc^2$.
-In this limit, $P \ll \energy$ and $u \ll v_F \ll c$.
-For Dirac fluids, the photon-like dispersion relation for the electrons
+In graphene, the photon-like dispersion relation for the electrons
 gives the pressure as $P = \energy d$, with $d$ the dimension of the
 system (here $d=2$)~\citep{lucas2018hydrodynamics}.
-For the remainder of this paper, we will restrict our attention to the
-Dirac regime.
-
 According to \citet{lucas2018hydrodynamics}, the pressure can be
 approximated (for weak coupling) as
 \[
@@ -317,7 +283,7 @@ Considering the Dirac regime ($\mu \ll k_B T$) gives
 \[
   P = \frac{(k_B T)^3}{(\hbar v_F)^2} \left[ \frac{3 \zeta(3)}{\pi} +
     \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
-    \order{\left(\frac{\mu}{k_B T}\right)^4} \right] \,.
+    \order{\frac{\mu}{k_B T}}^4 \right] \,.
 \]
 with $\zeta(z)$ the Riemann zeta function.
 
@@ -325,23 +291,17 @@ Additionally, $n = (\partial P / \partial \mu)_T$, so
 \[
   n = \frac{(k_B T)^2}{(\hbar v_F)^2} \left[
     \frac{4 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right) +
-    \order{\left(\frac{\mu}{k_B T}\right)^3} \right] \,.
+    \order{\frac{\mu}{k_B T}}^3 \right] \,.
 \]
 
 \subsection{\label{sec:electrodynamics} Electrodynamics}
-Here, we will be considering propagation of a localized disturbance in a
-(infinite) sample of two-dimensional graphene.
-Now, we restrict our attention to one-dimensional propagation in the
-$x$-direction.
-
-We posited that the energy-momentum tensor satisfies $\partial_{\mu}
-T^{\mu \nu} = -e F^{\mu \nu} J_{\mu}$.
-As we will show in \cref{sec:electrodynamic_effects}, magnetic terms in
-$F^{\mu \nu}$ are smaller than electric terms by a factor of $v_F/c \sim
-1/300$; therefore, we can neglect them in our analysis.
-We are particularly concerned with the electric field generated by the
-charge distribution $n(x,t)$.
-Ignoring external electric fields, we find
+We will be restricting our attention to one-dimensional propagation of
+localized disturbances in an infinite sample of two-dimensional
+graphene.
+Since magnetic terms are smaller than electric terms by a factor of $v_F/c
+\sim 1/300$, we will neglect them from our analysis.
+The electric self-interaction generated by the charge distribution
+$n(x,t)$ can be found using Coulomb's law:
 \[
   \laplacian{\phi} = -4 \pi (-e n(x,t)) \,,
 \]
@@ -373,40 +333,10 @@ be nearly normal to the graphene~\citep{svintsov2013hydrodynamic,govorov1999soli
 Therefore, the $x$-component $E_x$ will necessarily be small and can be
 handled perturbatively.
 
-As described in the appendix of \citet{svintsov2013hydrodynamic}, the
-electric potential is derived by imposing boundary conditions on the
-grounded conductors at $z=d_1$ and $z=-d_2$, as well as at the surface
-of the charged graphene:
-\begin{gather*}
-    \phi(z=d_1) = \phi(z=-d_2) = 0 \,, \\
-    \phi(z=+0) = \phi(z=-0) \,, \\
-    \kappa \eval{\pdv{\phi}{z}}_{z=+0} - \kappa
-    \eval{\pdv{\phi}{z}}_{z=-0} = 4 \pi e n \,.
-\end{gather*}
-Then, Laplace's equation $\partial^2_x \phi + \partial^2_z \phi = 0$ can
-be solved by taking the Fourier transform in the $x$-direction to give
-\[
-  -k^2 \phi_k + \pdv[2]{\phi_k}{z} = 0 \,.
-\]
-Applying the boundary conditions gives
-\[
-  \phi_k = \frac{4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}
-  \begin{cases}
-    \frac{e^{k z} - e^{-k z + 2 k d_1}}{e^{2k d_1} - 1} & z \ge 0 \,, \\
-    \\
-    \frac{e^{-k z} - e^{k z + 2 k d_2}}{e^{2k d_2} - 1} & z \le 0 \,.
-  \end{cases}
-\]
-with $n_k$ the $x$-Fourier transform of $n(x,t)$.
-We are only concerned with $\phi(z=0)$, so we find
-\[
-  \phi_k = \frac{-4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))} \,.
-\]
-
-In order to perform the inverse Fourier transform, it is necessary to
-approximate this solution.
-\Citet{svintsov2013hydrodynamic} made the approximation $k d_i \ll
-1$, which yields
+We impose gates a distance $d_1$ above and $d_2$ below the sample and
+fill the intervening space with a dielectric of relative permittivity
+$\kappa$.
+This gives a potential of the form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
   \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
     d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4 \,.
@@ -414,48 +344,12 @@ approximate this solution.
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
 $\phi$.
-Notice that this derivation required that $d_i \partial_x \ll 1$.
+Here, we have assumed that $d_i \partial_x \ll 1$.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric field from a uniform charge gradient.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
-
-\subsubsection{Inclusion of Electrodynamic Terms}
-Now that we have derived the electrostatic self-interaction, we need to
-include it in the governing equations.
-We start from the conservation of stress-energy:
-\[
-  \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = 0 \,.
-\]
-However, unlike before, this is the \emph{total} stress energy tensor:
-\[
-  T^{\text{(tot)}}_{\mu \nu} = T_{\mu \nu} - F_{\mu \alpha}
-  F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma}
-  F_{\delta \gamma} \,,
-\]
-with $T^{\mu \nu} = (\energy + P)u^{\mu} u^{\nu} - P g^{\mu \nu} +
-\order{\partial^2}$ the standard stress-energy tensor for matter and
-$F^{\mu \nu}$ the self-induced electromagnetic tensor.
-
-Then, distributing the derivative in the conservation equation gives
-\begin{align*}
-  0 &= \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = \partial^{\nu} T_{\mu
-    \nu} + \partial^{\nu} \qty(-F_{\mu \alpha}
-    F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
-    \gamma}) \\
-    &= \partial^{\nu} T_{\mu \nu} - F_{\mu \alpha} J^{\alpha} +
-    \qty[-F\indices{_\nu ^\alpha} \partial^{\nu} F_{\mu \alpha} + \frac{1}{4}
-    \partial_{\mu} \qty(F^{\delta \gamma} F_{\delta \gamma})] \\
-  &\implies \partial^{\nu} T_{\mu \nu} = F_{\mu \alpha} J^{\alpha} \,.
-\end{align*}
-where we used the inhomogeneous Maxwell equations to get $J^{\alpha}$ and
-the homogeneous Maxwell equations to remove the terms in square
-brackets.
-
-Therefore, we can simply add the self-induced electromagnetic tensor to
-the external one: $F^{\text{(ext)}} \to F^{\text{(ext)}} + F$.
-Note that this likewise affects the dissipative term in $J^{\mu}$.
 
 \section{\label{sec:normalization} Dimensions and Units}
 It will be helpful in the following sections to be rather precise
@@ -568,105 +462,6 @@ expanding in $(\mu/T)^2$.
 Using these normalizations, we see that both $(\partial_x d_i)^2$
 and $(\mu/T)^2$ are of order $\epsilon$, so all perturbation expansions
 in the problem have the same accuracy.
-
-\section{\label{sec:corrections} Additional Corrections}
-In deriving the perturbation expansions of the governing equations, we
-paid special attention to the small corrections to most quantities.
-Nevertheless, there were a few quantities that were not expanded beyond
-leading order.
-
-\subsection{Dispersion Relation}
-First, the dispersion relation $\energy(\vec{k}) = \pm v_F \hbar \vec{k}$
-can be taken to higher order.
-This equation is derived from a tight-binding model
-as~\citep{lucas2018hydrodynamics}
-\[
-  \energy(\vec{k}) = \pm E_0 \abs{e^{i a \vec{k} \vdot \vec{e}_1} + e^{i
-  a \vec{k} \vdot \vec{e}_2} + e^{i a \vec{k} \vdot \vec{e}_3}} \,.
-\]
-with $a$ the lattice spacing, $E_0$ the binding energy, and $\vec{e}_i$
-the displacement vectors between adjacent atoms in the honeycomb
-lattice.
-The relativistic dispersion relation is given by Taylor expanding;
-higher-order corrections could be calculated by retaining additional
-terms.
-However, these terms are suppressed by factors of $T/T_{\Lambda}$ with
-$T_{\Lambda} = E_0/k_B \sim \SI{e5}{\kelvin}$; thus, these terms will be
-very small (suppressed by roughly $\order{\epsilon^2}$ to
-$\order{\epsilon^3}$) for most
-scenarios~\citep{lucas2018hydrodynamics}.
-Furthermore, the exact form of the dispersion relation doesn't seem to
-enter our calculation for this problem.
-Thus, we won't expand these terms.
-
-\subsection{Thermodynamic Equation of State}
-Additionally, we used the approximation that $\energy = P d$ with $d=2$
-the spatial dimension.
-In fact, this holds in both the Fermi and Dirac regimes to leading order.
-It is derived from the Gibbs-Duhem relation (\ie the \nth{2} law of
-thermodynamics and extensivity) $\energy + P = \mu n + T s$.
-Then, if we assume there are only two relevant energy scales---$\mu$ and
-$T$---then the form of $P$ is constrained by dimensional
-analysis~\citep{lucas2018hydrodynamics}
-\[
-  P = \frac{T^{d+1}}{v_F^d} \mathcal{F}\left(\frac{\mu}{T}\right) \,.
-\]
-Combining these two equations with the assumption of constant volume
-$dV=0$ gives $\energy = P d$.
-
-The only way that corrections could arise to this energy relation would
-be if there were other energy scales.
-One such scale would arise from charge puddles; the root-mean-square
-potential $\mu_{rms}$ would define one such
-scale~\citep{lucas2018hydrodynamics}.
-However, high quality samples could make this very small.
-
-The other would arise from the temperature dependence of the coupling,
-$\alpha(T)$.
-However, this again has an energy scale $T_{\Lambda}$; so, as mentioned
-above, corrections are suppressed by factors of $T/T_{\Lambda} \sim
-\order{\epsilon^2}$.
-Thus, these corrections won't affect our calculations either.
-
-\subsection{Relativistic Corrections}
-When we are considering a constant, uniform background charge density
-$n_0$ with no background flow $u_0 = 0$, dominant balance of the charge
-conservation equation $\partial_t (\gamma n) + n_0 \partial_x (\gamma u)
-= 0$ requires that $\order{n} = \order{u}$---this motivated our
-nondimensionalization $\order{n} = \order{u}$.
-However, this imposes a strong constraint on permitted solutions: often,
-relativistic corrections can be safely neglected because they are second
-order effects ($\gamma \sim 1 - \beta^2$).
-However, by retaining the full nonlinear equations,
-\citet{akbari2013universal} explicitly retains higher-order terms in
-$n$.
-Therefore, we cannot \apriori justify neglecting relativistic effects.
-Indeed, \citet{akbari2013universal} provides numerical results of
-solitons with amplitudes of $\num{0.8} n_0$.
-This is nearly an order-one quantity, so if $\order{u} = \order{n}$,
-relativistic effects could become relevant.
-This is particularly important to address in the Dirac regime; fluid
-velocities in Fermi liquids are generally orders of magnitude smaller
-than the Fermi velocity, but this need not be the case in Dirac
-fluids~\citep{lucas2018hydrodynamics}.
-
-\subsection{\label{sec:electrodynamic_effects} Electrodynamic Effects}
-We can certainly neglect electrodynamic effects---$\partial_t \vec{A}$
-and $\vec{B}$ terms---to leading order ($\order{\epsilon^2}$) since they
-have additional factors of $u/c$.
-However, it is worthwhile to verify that none of these terms enter
-our first-order corrections ($\order{\epsilon^3}$).
-
-We are expanding our equations in $\epsilon = n_1/n_0$; we want to
-ensure electrodynamic effects don't enter at order $\order{\epsilon^2}$.
-Thus, if
-\[
-  \frac{u}{c}\epsilon = \epsilon^2 \frac{u_1}{c} \ll \epsilon^2 \,,
-\]
-we are justified in neglecting electrodynamic effects.
-Indeed, this is true given that $u_1 \sim v_F \ll c$.
-Hence, we are able to neglect electrodynamic effects for our first-order
-corrections.
 
 \section{\label{sec:stationary} Perturbation Expansion}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
@@ -841,11 +636,12 @@ Substituting the coefficients, we find
   \label{eq:ideal_solution}
 \end{equation}
 with
-\[
+\begin{equation}
   v = -\epsilon \qty(\frac{c_1 \abs{\mathcal{B}}}{3
     \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
     \frac{\mathcal{F}}{\mathcal{A}}) \,,
-\]
+  \label{eq:ideal_v}
+\end{equation}
 and
 \[
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
@@ -866,35 +662,6 @@ amplitude of the soliton, we are free to set $c_1=1$.
 
 \subsection{\label{sec:dissipation} Dissipation}
 Now, we return to the full KdVB equation \cref{eq:KdVB}.
-As a nonlinear PDE, this equation has a number of solutions.
-An exact, traveling wave solution is known.
-According to~\citet{feng2003exact}, two exact solutions are
-\[
-  f(x,t_1) = \frac{3 \mathcal{G}^2}{25 \mathcal{B} \mathcal{C}}
-  \left( \sech^2{\Phi} - 2 \tanh{\Phi} \pm 2 \right) \,,
-\]
-with
-\[
-  \Phi = \frac{\mathcal{G}}{10\mathcal{C}}x +
-  \qty(\frac{\mathcal{FG}}{10\mathcal{AC}} \mp \frac{3
-  \mathcal{G}^3}{125\mathcal{C}^2 \mathcal{A}})t_1 \,.
-\]
-This is a steady solitary wave since the dissipation (from the
-dissipative $\mathcal{G}$) term is balanced by the influx of energy from
-the left in this co-moving $x$-frame.
-However, we are not particularly interested in this solution; as
-shown in \cref{fig:bore}, this is a bore-like solution that extends
-infinitely far to the left.
-We are instead interested in localized soliton solutions.
-\begin{figure}
-  \centering
-  \begin{tikzpicture}[scale=0.5]
-    \draw [blue,thick,domain=-5:5,samples=100] plot (\x, {cosh(\x)^(-2)-2*tanh(\x) + 2});
-  \end{tikzpicture}
-  \caption{Bore-like exact solution to KdV-Burgers.}
-  \label{fig:bore}
-\end{figure}
-
 It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
 0$ has an analytic, soliton-like solution.
 However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
@@ -1008,53 +775,14 @@ background current $u_0$.
 In order to tackle this problem, we will need to make use of the method
 of multiple scales.
 
-Ordinary perturbation theory attempts to construct progressively better
-approximations of a function by expanding it in a sum of smaller and
-smaller terms.
-For instance, a function of a single variable might be expanded in a
-small parameter $\epsilon$ as $y(t) = y_0(t) + \epsilon y_1(t) +
-\epsilon^2 y_2(t) + \ldots$.
-One of the primary rules of perturbation expansions is that it must
-remain properly ordered.
-That is, under no circumstances should a higher-order term $\epsilon^m
-y_m(t)$ ever become larger than a lower order term $\epsilon^n y_n(t)$
-for $n < m$.
-If this occurs, it no longer makes sense to truncate the perturbation
-expansion and expect it to approximate the true solution.
-
-When linearizing the problem, as we have previously, the solutions give
-rise to nondispersive traveling wave solutions $f(x \pm v t)$ with
-$v$ defined previously as a combination of constants.
-
-One potential problem occurs with regards to oscillatory solutions.
-If the nonlinearities of the problem affect the period, then the
-solutions to the linearized problem may have different periods than the
-true solution.
-For instance, if the true solution to a problem is $y(t) =
-\sin(t(1+\epsilon))$, then we see that its perturbation expansion would
-take the form
-\[
-  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t} \,.
-\]
-Here, we see that the $y_1$ term $t \cos{t}$ grows linearly in time.
-The expansion will become disordered after a period of time of the order $t
-\sim 1/\epsilon$; the solution will then become invalid.
-
-One way to remedy this is to perturbatively correct the frequency as
-well as the amplitude $y$.
-This is known as the strained-coordinate method and is done by writing
-the solution $y(t) = y(\omega t')$ with $\omega = \omega_0 + \epsilon
-\omega_1 + \ldots$.
-Then, the true frequency can be approximated and the solution will
-remain well-ordered for longer time periods.
-However, the strained coordinate method relies on the periodicity of the
-true solution.
-Attempting this method with dissipative terms will only select solutions
-that are exactly periodic (\ie solutions of the form $f(x-vt)$).
-While it turns it there is a special case where this is valid, we are
-interested in the more general scenario where solutions dissipate energy
-(and thus are \emph{not} exactly periodic).
-Therefore, we will instead turn to the method of multiple scales.
+As we have seen previously, the nonlinearities affect the propagation
+velocity $v$ (\cf \cref{eq:ideal_v}).
+This is an example of a singular perturbation and requires the use of
+singular perturbation theory.
+Singular methods such as Poincar\'{e}-Lindstedt are only applicable to
+steady or periodic solutions.
+Since we are interested in decaying solutions, we need to make use of
+the method of multiple scales.
 
 First, unlike the previous section, we will nondimensionalize the
 timescale so that $\partial_t = \partial_x$.
@@ -1066,12 +794,7 @@ rule gives
   \ldots \,.
 \]
 Further, we now assume that each variable is a function of all time
-scales: $n = n(x,t_0,t_1,t_2,\ldots)$.%
-\footnote{
-  Thus, in the language of multiple scales, we see that our prior
-  derivation assumed the variables were independent of $t_0$ and only
-  depended on $t_1$.
-}
+scales: $n = n(x,t_0,t_1,t_2,\ldots)$.
 
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
@@ -1317,68 +1040,6 @@ Thus, it appears that we add an additional constraint to our choice of
 $An_0^2$ and $P_0$.
 Namely, we require $\mathcal{B} \neq 0$.
 
-\subsection{Comparison with Other Works}
-It was shown by \citet{stokes1880theory} in the 1880s that the
-dispersion of deep-water ocean waves becomes amplitude-dependent at
-third order (due to three-wave mixing).
-Though the graphene hydrodynamics is more similar to shallow-water fluid
-dynamics (waves are non-dispersive at leading order),
-it is possible that a similar phenomena could occur here as well.
-
-One key difference between this work and that of
-\citet{akbari2013universal} is that he found that the amplitude of
-the soliton did not depend on $n_0$, whereas our analysis indicates a
-quadratic dependence.
-These conflicts could arise from the different setups:
-\citet{akbari2013universal} analyzed ungated graphene, but this
-study focused on gated graphene.
-Further analysis will be necessary to determine if this was the
-contributing factor to this difference.
-
-\Citet{akbari2013universal} found the Dirac regime for ungated
-graphene has a propagation velocity $v=1/\sqrt{d}$ independent of $n$ and
-$P$.
-We find that the propagation velocity does depend on $n_0$ and $P_0$ for
-gated graphene, though it reduces to $v=1/\sqrt{d}$ when the gate
-distance $d_i$ goes to $0$.
-Therefore, non-gated ($d_i \to \infty$) and extremely gated ($d_i \to
-0$) both produce the same, $n$-independent velocity.
-This implies that there is a minimum propagation velocity for some
-finite $d_i$.
-It would be interesting to determine if this velocity can be found using
-the Bernoulli pseudo-potential utilized by \citet{akbari2013universal}.
-
-\subsection{Breaking of
-  \texorpdfstring{``Lorentz-invariance''}{"Lorentz-invariance"}}
-Dirac fluids exhibit a pseudo-Lorentz invariance with respect to the
-Fermi velocity $v_F \approx c/300$.
-However, this ``Lorentz-invariance'' is broken by the electromagnetic
-field.
-Traveling $\approx 300$ times faster than $v_F$, photons mediate a
-``nearly instantaneous'' electromagnetic
-interaction~\citep{lucas2018hydrodynamics}.
-We can see this in our expression for the sound speed $v_0$:
-\[
-  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 4 \pi \alpha c n^2
-    d_1}{\kappa (\energy + P)}} \,.
-\]
-Note that \citet{lucas2018hydrodynamics} derive a similar relation for
-ungated graphene (in Fourier space):%
-\footnote{
-  Note: \Citet{lucas2018hydrodynamics} is missing the factor of $c$,
-  but it is correctly placed in the reference cited
-  therein~\citep{phan2013ballistic}.
-}
-\[
-  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 2 \pi \alpha c n^2}{(\energy
-    + P) \abs{k}}} \,.
-\]
-We see that, depending on the choices of parameters, it is possible
-to have $v_0 > v_F$.
-Nevertheless, this should not be surprising: we explicitly broke Lorentz
-invariance by include Coulomb interactions with propagation speeds $c
-\gg v_F$ faster than the Fermi velocity.
-
 \subsection{Energy and Entropy}
 It is interesting to determine the rate of energy lost by the soliton to
 dissipation.
@@ -1415,30 +1076,10 @@ Notice, the right hand side is negative semi-definite.
 Hence, we see that---as expected---the viscosity causes the kinetic
 energy to decrease.
 
-In order to investigate this further, it is helpful to also analyze the
-entropy current $s^{\mu}$.
-According to \citet{lucas2018hydrodynamics}, the local entropy
-current is given by
-\[
-  s^{\nu} = \frac{(\energy + P) u^{\nu} - \mu J^{\nu}}{T} +
-    \order{\partial^2} \,.
-\]
-Choosing the same $\epsilon$-dependence as as we did in our original
-derivation ($\partial \sim \epsilon$, \etc), we find
-\begin{align*}
-  s_0^0 &= \frac{\epsilon_0 + P_0 - \mu_0 n_0}{T_0} \,, \\
-  \vec{s_0} &= \frac{s_0^i}{\gamma} = s_0^0 \vec{u}_0 = 0 \,, \\
-  s_1^0 &= \frac{\energy_1 + P_1 - \mu_0 n_1 - \mu_1 n_0}{T_0} -
-    \frac{(\energy_0 + P_0 - \mu_0 n_0) T_1}{T_0^2} \,, \\
-  \vec{s_1} &= \frac{(\energy_0 + P_0 - \mu_0 n_0)\vec{u}_1}{T_0} =
-    s_0^0 \vec{u}_1 \,.
-\end{align*}
-
-We are most interested in the $s_2$ term as that is where the
-dissipative terms should enter.
-However, there exist a large number of terms; a much better method is to
-directly compute the divergence $\partial_{\mu}s_2^{\mu}$.
-\Citet{lucas2018hydrodynamics} provides the following formula
+In order to investigate this further, it is helpful to analyze
+entropy generation.
+\Citet{lucas2018hydrodynamics} provides the following formula for the
+divergence of the entropy current $s^{\mu}$
 \begin{align*}
   &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
     \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
@@ -1530,27 +1171,11 @@ throughout the derivation.
 However, we now convert back to dimensionful quantities to better
 understand their physical magnitude.
 
-Naturally, the smaller $\epsilon$ is, the more accurate the expansion
-will be.
-The limiting factor on $\epsilon$ tends to be the characteristic length
-$\xi$ relative to the mean free path $l_{ee}$.
-Since we assumed $\partial_x \sim 1/\xi \sim \epsilon^{7/4} l_{ee}$, we
-find our nonlinearity parameter $\epsilon \sim (l_{ee}/\xi)^{4/7}$.
-Single-crystal graphene flakes have recently been grown to rather large
-sizes: from
-\SI{1}{\milli\meter}~\citep{chen2013millimeter,wu2016growth,mohsin2013synthesis}
-up to \SI{50}{\centi\meter}~\citep{xu2017ultrafast}.
-We will take a conservative estimate and assume square sample sizes of
-\SI{1}{\milli\meter}.
-In order to record propagation of a soliton in this sample, the
-width of the soliton can't be larger than about $1/10$ the sample size,
-or roughly \SI{100}{\micro\meter}.
-This would imply an $\epsilon \sim (1/1000)^{4/7} \approx 0.01$.
-
 The dimensional and nondimensional values of the various parameters in
 the problem are listed in \cref{table:values}.
 Note that we are using the values $v_F = c/300$ and $l_{ee} =
 \SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}.
+For computing the sample values, we have chosen $\epsilon = 0.01$.
 We see that all of the parameters are approximately equal to
 unity, as required.
 However, there are a few points to note.
@@ -1592,7 +1217,7 @@ Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
 dissipation are equally important.
 
-\subsubsection{Background Current}
+\subsection{Source and Signal}
 If we consider the stationary soliton case $v_0 = 0$, we need to source
 a background current $u_0 \neq 0$ to counteract its propagation.
 In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
@@ -1600,51 +1225,6 @@ In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
 with a charge density of $n_0 = \SI{e8}{\per\centi\meter\squared}$, we
 need a current density of $K_0 = -e n_0 u_0 =
 \SI{160}{\milli\ampere\per\meter}$.
-Assuming a sample width of $w = \SI{1}{\micro\meter}$, this corresponds
-to a current of $I_0 = \SI{e10}{\elementarycharge\per\second} =
-\SI{1.6}{\nano\ampere}$.
-
-This should be feasible: a recent experiment by
-\citet{tetienne2017quantum} has put currents of the order
-\SI{1}{\milli\ampere} through graphene samples.
-Nevertheless, we will carry through this analysis for completeness.
-
-In order to determine if this amount of current will cause excessive
-joule heating of the sample, we need the resistance of the material.
-Assuming the conductivity is dominated by the intrinsic conductivity
-$\sigma_Q$, we have $\sigma_Q \hbar/e^2 \approx 0.2$.
-Thus, we find $\sigma_Q \approx
-\SI{0.2}{\elementarycharge\squared\per\planckbar} =
-\SI{0.5e-4}{\coulomb\squared\per\joule\per\second} =
-\SI{0.5e-4}{\per\ohm}$.%
-\footnote{
-  Notice that, in $d=2$, conductivity $1/\rho$ has the same units as
-  conductance $1/R$.
-}
-This matches the value measured by \citet{crossno2016observation}.
-Using this for $\sigma_Q$, we find the resistivity is $\rho = 1/\sigma
-=
-\SI{2e4}{\ohm}$.
-This gives a joule heating of $P = I^2 R= \SI{5.1e-14}{\watt}$.
-
-Finally, to determine the temperature increment, we need the
-heat capacity of graphene.
-\Citet{pop2012thermal} calculated a molar heat capacity of
-$c \approx 0.1 k_B N_A = \SI{8.3e-1}{\joule\per\mole\per\kelvin}$.
-For a $w = \SI{1}{\micro\meter}$ by $l = \SI{10}{\micro\meter}$ sample,
-with atomic bond lengths of \SI{1}{\angstrom}, we have \num{e9} atoms,
-or $N = \SI{1.7e-15}{\mole}$.
-Thus, the extensive heat capacity is $C = c N =
-\SI{1.4e-15}{\joule\per\kelvin}$.
-Thus, the rate of temperature change is $P/C =
-\SI{36}{\kelvin\per\second}$.
-
-\subsubsection{Time Duration}
-If we wish to restrict heating to $\Delta T = \SI{10}{\kelvin}$ (so that
-we stay in the same parameter neighborhood), we see that the experiment
-cannot run for more than \SI{0.25}{\second}.
-To determine whether this is long enough to measure a viscosity-based
-decay, we should determine the decay rate.
 
 As shown previously, the system has a (dimensional) characteristic decay
 time of
@@ -1655,9 +1235,8 @@ time of
 Inserting the previously chosen values for these coefficients, we find
 $\tau_0 \approx \SI{0.5}{\micro\second}$.
 
-\subsubsection{Signal Magnitude}
-In order to estimate the magnitude of the signal, we first calculate
-the background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
+In order to estimate the magnitude of the signal, we first calculate the
+background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
 l_{ee}^{-1} \mu_0' = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
