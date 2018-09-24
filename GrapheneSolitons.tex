@@ -1392,21 +1392,25 @@ coefficients denoted by primes)
 \]
 Multiplying this equation by $u_1$ gives
 \begin{align*}
-  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \mathcal{C}'
-    \partial_x \qty(u_1 \partial^2_x u_1) - \frac{1}{2} \mathcal{C}'
-    \partial_x \qty(\partial_x u_1)^2 \\
-  &\qquad + \frac{1}{3} \mathcal{B}' \partial_x u_1^3 = \mathcal{G}'
-    \partial_x \qty(u_1 \partial_x u_1) - \mathcal{G}' \qty(\partial_x
-    u_1)^2 \,.
+  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \frac{1}{2}
+    \mathcal{F}' \partial_x u_1^2 \\
+  &\qquad + \mathcal{C}' \partial_x \qty(u_1 \partial^2_x u_1) -
+    \frac{1}{2} \mathcal{C}' \partial_x \qty(\partial_x u_1)^2 +
+    \frac{1}{3} \mathcal{B}' \partial_x u_1^3 \\
+  &\qquad = \mathcal{G}' \partial_x \qty(u_1 \partial_x u_1) -
+    \mathcal{G}' \qty(\partial_x u_1)^2 \,.
 \end{align*}
 If we integrate once over all of $x$-space and imposing boundary
 conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
 \[
-  \frac{1}{2} \mathcal{A}' \partial_{t_1} \int \dd{x} u_1^2 = -
-  \mathcal{G}' \int \dd{x} \qty(\partial_x u_1)^2 \,.
+  \frac{1}{2} \qty( \mathcal{A}' \partial_{t_1} + \mathcal{F}'
+    \partial_x) \int \dd{x} u_1^2 = - \mathcal{G}' \int \dd{x}
+    \qty(\partial_x u_1)^2 \,.
 \]
 The left-hand side represents the time rate-of-change of the kinetic
-energy, while the right hand side is negative semi-definite.
+energy in a moving reference frame; this is more easily seen if the
+background current $U1$ is removed so $\mathcal{F}'=0$.
+Notice, the right hand side is negative semi-definite.
 Hence, we see that---as expected---the viscosity causes the kinetic
 energy to decrease.
 
