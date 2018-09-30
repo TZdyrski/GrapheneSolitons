@@ -1199,15 +1199,23 @@ It is important to reiterate the way we nondimensionalized the
 intrinsic conductivity.
 At a temperature of \SI{30}{\kelvin}, $\sigma_Q/e^2$ has a fixed value
 of $0.26 \hbar^{-1}$.
-By defining the nondimensional value $\sigma_Q'$ as $\epsilon^{-1/2}
-\sigma_Q \hbar/e^2$, we are fixing the value of $\sigma_Q'$ using
-$\epsilon$.
-If we decrease $\epsilon$, the numerical value of $\sigma_Q'$ grows.
-Therefore, our perturbation expansion is only valid for $\epsilon \sim
-0.01$ or larger.
-Taking smaller $\epsilon$ would require a different
-nondimensionalization of $\sigma_Q$, causing it to appear in lower-order
-equations.
+We needed to relate the relative sizes of nondimensional parameters
+$\epsilon$ and $\sigma_Q \hbar/e^2$ to solve the problem.
+Our derivation assumed $\epsilon \sim 0.01$, so that $\epsilon^{1/2} \sim
+\sigma_Q \hbar/e^2$.
+This fixes the value of $\sigma_Q'$ as $\sigma_Q' = 0.26
+\epsilon^{-1/2}$.
+
+Notice that if $\epsilon$ is increased, then the numerical value of
+$\sigma_Q'$ decreases; hence, the intrinsic conductivity becomes a
+higher-order correction and drops out of our first-order solutions.
+Conversely, if $\epsilon$ is decreased, $\sigma_Q'$ could grow large and
+require a different nondimensionalization for $\sigma_Q$.
+For $\epsilon$ small enough, it would be more appropriate to take
+$\sigma_Q = \epsilon^{0} \sigma_Q' e^2/\hbar$.
+This alternative would require different nondimensionalizations for all
+variables; nevertheless, similar solutions would result (though the
+viscosity would no longer appear in the first-order corrections).
 
 It is also useful to determine the values of the parameters appearing as
 coefficients in the KdV and KdV-Burgers equations (\ie $\mathcal{A}$,
