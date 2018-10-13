@@ -24,13 +24,9 @@
 \date{\today}
 
 \begin{abstract}
-  Graphene is an incredibly rich environment for studying strongly
-  interacting systems.
-  Its simple band structures and relative ease of manufacturing permit
-  detailed studies of the strongly coupled regime.
-  In this study, hydrodynamic techniques are used to analyze the
-  one-dimensional propagation of solitons in graphene.
-  This paper specifically focuses on the Dirac fluid regime ($\mu \ll
+  We use hydrodynamic techniques to analyze the one-dimensional
+  propagation of solitons in gated graphene.
+  Specifically, we focus on the Dirac fluid regime ($\mu \ll
   T$), as previous studies have addressed the Fermi liquid case.
   Perturbative hydrodynamics is used to study propagation on an
   arbitrary background current.
@@ -49,7 +45,7 @@ The hydrodynamics of graphene has recently attracted a good deal of
 attention owing to its many desirable
 properties~\citep{lucas2018hydrodynamics}.
 Graphene serves as a good model system for theorists due to its
-relatively simple Fermi surface; likewise, it is utilized by
+relatively simple electronic structure; likewise, it is utilized by
 experimentalists for the relative ease of manufacturing pure samples.
 In certain thermodynamic regimes, the electrons in graphene become
 strongly interacting.
@@ -62,7 +58,7 @@ quantities: these are precisely the objects tracked by hydrodynamics.
 
 Graphene has two different hydrodynamic regimes.
 When the chemical potential $\mu$ is much larger than the temperature $T
-\ll \mu$, the graphene behaves like an ordinary conductor and is
+\ll \mu$, graphene behaves like an ordinary conductor and is
 described by Fermi liquid theory.
 First discovered by \citet{landau1959theory} in 1959,
 Fermi liquid theory treats the electrons as a non-interacting Fermi
@@ -96,22 +92,30 @@ details.
 This strong coupling makes Dirac fluids ideal candidates for
 hydrodynamic analysis.
 
-A hydrodynamic analysis of electron motion in graphene produces a number
-of phenomenological parameters.
+A hydrodynamic analysis of electron motion in graphene is governed by a
+number of phenomenological parameters.
 The first-order corrections in the derivative expansion generate three
 such parameters: the shear viscosity $\eta$, the bulk viscosity $\zeta$,
 and the ``intrinsic'' conductivity $\sigma_Q$.
 These cannot be predicted from the hydrodynamic theory and must be
-measured.
-While some measurements of $\sigma_Q$ have been
-made~\citep{novoselov2005two,crossno2016observation}, similar data is
-lacking for $\eta$; it is predicted that $\zeta \ll \eta$ which is
-likewise unmeasured.
-Nevertheless, the hydrodynamic theory can offer predictions useful for
-measuring these parameters.
+measured or calculated microscopically.
+
+A number of experiments have measured the value of intrinsic
+conductivity~\citep{novoselov2005two,crossno2016observation}.
+Similarly, there have been a few theoretical
+proposals~\citep{torre2015nonlocal,tomadin2014corbino,levitov2016electron,dyakonov1993shallow}
+and measurements~\citep{bandurin2016negative} of $\eta$ in the Fermi
+liquid regime.
+However, previous theories~\citep{muller2009graphene} predict that
+the viscosity $\eta$ depends on $\mu/T$; thus, these measurements are
+not immediately applicable to the Dirac fluid regime.
+Many of these proposals---like negative nonlocal resistance~\citep{levitov2016electron}---do not
+apply in the Dirac regime~\citep{lucas2018hydrodynamics}.
+Therefore, different hydrodynamic predictions are necessary in order to
+measure $\eta$ for Dirac fluids.
 
 Solitons---disturbances that propagate without changing shape, even
-after interacting with each other---serve as useful toy models
+after interacting with each other---serve as prototypical phenomena
 amenable to analytic tools.
 Solitons are made possible when dispersion balances
 focusing nonlinearities.
@@ -150,8 +154,8 @@ considered.
 normalization.
 Next, \cref{sec:stationary} will detail the perturbation expansion
 for the special case of stationary solitons.
-\Cref{sec:multiple_scales} will deal with the more general case of
-solitons on an arbitrary background flow.
+\Cref{sec:multiple_scales} extends the analysis to the more general case
+of solitons on an arbitrary background flow.
 We will provide a short analysis of the results in \cref{sec:analysis}.
 Finally, in \cref{sec:experimental}, we will detail potential
 experimental setups using these solitons to measure the viscosity.
@@ -277,13 +281,13 @@ According to \citet{lucas2018hydrodynamics}, the pressure can be
 approximated (for weak coupling) as
 \[
   P = \frac{2}{\pi} \frac{(k_B T)^3}{(\hbar v_F)^2} \left[
-  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B t}) \right] \,.
+  \Li_3(-e^{\mu/k_B T}) + \Li_3(-e^{-\mu/k_B T}) \right] \,.
 \]
 Considering the Dirac regime ($\mu \ll k_B T$) gives
 \[
   P = \frac{(k_B T)^3}{(\hbar v_F)^2} \left[ \frac{3 \zeta(3)}{\pi} +
     \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
-    \order{\frac{\mu}{k_B T}}^4 \right] \,.
+    \order{\frac{\mu}{k_B T}}^4 \right] \,,
 \]
 with $\zeta(z)$ the Riemann zeta function.
 
@@ -299,7 +303,7 @@ We will be restricting our attention to one-dimensional propagation of
 localized disturbances in an infinite sample of two-dimensional
 graphene.
 Since magnetic terms are smaller than electric terms by a factor of $v_F/c
-\sim 1/300$, we will neglect them from our analysis.
+\sim 1/300$, we will neglect them in our analysis.
 The electric self-interaction generated by the charge distribution
 $n(x,t)$ can be found using Coulomb's law:
 \[
@@ -324,12 +328,12 @@ While we can deal with this (via a Fourier transform) for the linear
 approximation, going to higher orders would necessarily involve
 convolutions.
 
-The main problem with this setup is that the electric field can be large
-and is therefore not amenable to perturbation theory.
-We can simplify this by using conducting gates.
+The main problem with this setup is that the electric field is a
+long-range force; we can simplify this by using conducting gates.
 Since the electric field lines must be normal to conductors, placing
 conductors directly above and below the graphene will force $\vec{E}$ to
-be nearly normal to the graphene~\citep{svintsov2013hydrodynamic,govorov1999solitons}).
+be nearly normal to the
+graphene~\citep{svintsov2013hydrodynamic,govorov1999solitons}.
 Therefore, the $x$-component $E_x$ will necessarily be small and can be
 handled perturbatively.
 
@@ -351,7 +355,8 @@ represents the electric field from a uniform charge gradient.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
 
-\section{\label{sec:normalization} Dimensions and Units}
+\section{\label{sec:normalization} Dimensions, Units, and Regime of
+Interest}
 It will be helpful in the following sections to be rather precise
 regarding the nondimensionalization scheme chosen.
 For convenience, we will choose units where $k_B = \hbar = v_F = 1$.
@@ -376,12 +381,14 @@ Indeed, this choice dictates which terms and processes are relevant and
 which are negligible.
 
 Using a bit of foresight, we will choose to nondimensionalize the
-dynamical variables as
-$n = \epsilon n' l_{ee}^{-d}$, $u = u' v_F$, $\energy =
-\epsilon^{3/4} \energy' \hbar v_F l_{ee}^{-d-1}$, and $P =
-\epsilon^{3/4} P' \hbar v_F l_{ee}^{-d-1}$,
-$\mu = \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1}$, and $T =
-\epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1}$.
+dynamical variables as follows:
+\begin{align*}
+  n &= \epsilon n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
+  \energy &= \epsilon^{3/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
+    & P &= \epsilon^{3/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
+  \mu &= \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1} \,, \qq{and}
+    & T &= \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
+\end{align*}
 Here, we made use of the fact that we are in the Dirac regime
 ($\mu/T \ll 1$) and the thermodynamic equations of \cref{sec:thermo} by
 ensuring
@@ -420,8 +427,8 @@ Therefore, $\sigma_Q \hbar/e^2$ is now a second small parameter (after
 $\epsilon$).
 To make progress with our perturbation expansion we need to fix the
 magnitude of $\sigma_Q \hbar/e^2$ relative to $\epsilon$.
-Since we will later choose $\epsilon = 0.01$, we see that $\sigma_Q'
-\approx \sqrt{\epsilon}$.
+Since we will later choose $\epsilon \sim 0.01$, we see that
+$\sigma_Q' = 0.26 \approx \sqrt{0.01}$.
 Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \sigma_Q'
 \epsilon^{1/2} e^2/\hbar$.
 
@@ -649,10 +656,10 @@ and
 Since we have two parameters describing the perturbation amplitude,
 $c_1$ and $\epsilon$, we can freely choose $c_1 = 1$.
 
-However, we wish for the soliton to be stationary in the lab frame; we
-have already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
-can similarly set $\partial_{t_1} = 0$ by an appropriate choice of
-$U_1$.
+However, in this section, we seek a soliton which is stationary in the
+lab frame; we have already accomplished $\partial_{t_0} n_1 = 0$ by a
+choice of $u_0$; we can similarly set $\partial_{t_1} = 0$ by an
+appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn{\mathcal{BC}}$, then the soliton is stationary:
 \[
@@ -769,7 +776,7 @@ That is, the soliton slowly decays as it progresses.
 \end{figure*}
 
 \section{\label{sec:multiple_scales} Multiple Scales Expansion}
-Now, we wish to re-derive the previous solitonic solution in more
+Now, we wish to rederive the previous solitonic solution in more
 generality.
 Here, we will allow for an arbitrary uniform, time-independent
 background current $u_0$.
@@ -784,6 +791,9 @@ Singular methods such as Poincar\'{e}-Lindstedt are only applicable to
 steady or periodic solutions.
 Since we are interested in decaying solutions, we need to make use of
 the method of multiple scales.
+Note that this approach is similar to that employed by
+\citet{akbari2012higher} in the study of partially degenerate
+electron-ion plasmas.
 
 First, unlike the previous section, we will nondimensionalize the
 timescale so that $\partial_t = \partial_x$.
@@ -857,8 +867,7 @@ gives
     \pdv[2]{u_1}{x} \,.
 \end{align*}
 This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
-t_0)$
-with $v_0$ given by
+t_0)$ with $v_0$ given by
 \begin{align*}
   v_0 &= -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
     (d+1) P_0 (d - u_0^2)} \\
@@ -915,7 +924,9 @@ would impose $\partial_{t_0} n_1 = 0$.
 That is, the density perturbations are ``frozen-in''.
 Since the other dependent variables are proportional to $n_1$, we see
 $P_1$ and $u_1$ are similarly affected.
-Hence, if we want a dynamic disturbance, we require $\mu_0 \neq 0$.
+Hence, if we want a dynamic disturbance, we require $\mu_0 \neq 0$;
+intuitively, this is understandable as there are no net charge carriers
+at the Dirac point.
 
 \subsection{First-Order Corrections}
 Now considering the first-order corrections, preventing
@@ -942,7 +953,7 @@ Then, the equation becomes
 \[
   4 \pdv{u_2}{\chi^{(-)}_0}{\chi^{(+)}_0} = \text{L.O.T.} \,.
 \]
-This is where we encounter a problem.
+This is where we encounter an apparent problem.
 Upon inserting our solutions for the lower-order terms, we find the
 right-hand side depends on products and derivatives of
 $f\qty(\chi^{(+)}_0)$.
@@ -982,8 +993,8 @@ See \cref{sec:kdv_burgers} for the functional form of the coefficients.
 
 \section{\label{sec:analysis} Analysis}
 \subsection{Bright or Dark?}
-\Citet{akbari2013universal} showed that for (ungated) graphene, only
-dark  solitons are permitted.
+\Citet{akbari2013universal} found that only dark solitons are permitted
+in ungated graphene.
 However, our solution---for gated graphene---permits both types
 of solitons; that is, $n_1$ can be either positive (bright) or negative
 (dark).
@@ -1063,7 +1074,7 @@ Multiplying this equation by $u_1$ gives
   &\qquad = \mathcal{G}' \partial_x \qty(u_1 \partial_x u_1) -
     \mathcal{G}' \qty(\partial_x u_1)^2 \,.
 \end{align*}
-If we integrate once over all of $x$-space and imposing boundary
+If we integrate once over all of $x$-space and impose boundary
 conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
 \[
   \frac{1}{2} \qty( \mathcal{A}' \partial_{t_1} + \mathcal{F}'
@@ -1079,7 +1090,7 @@ energy to decrease.
 
 In order to investigate this further, it is helpful to analyze
 entropy generation.
-\Citet{lucas2018hydrodynamics} provides the following formula for the
+\Citet{lucas2018hydrodynamics} provide the following formula for the
 divergence of the entropy current $s^{\mu}$
 \begin{align*}
   &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
@@ -1095,17 +1106,18 @@ divergence of the entropy current $s^{\mu}$
 For simplicity, consider the case with no background flow, $u_0=U_1=0$.
 Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
 \sigma_Q$, we see the highest-order terms are
-\[
-  \partial_{\mu} s^{\mu} =
+\begin{align*}
+  \partial_{\mu} s^{\mu} &=
     \frac{\eta}{T_0} \partial^{i} u_1^{j}
     \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) .
-\]
+    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
+    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2.
+\end{align*}
 Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
 \[
   \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \qty[\zeta + 2\eta
-    \qty(1+\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \order{\epsilon} \,.
+    \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \order{\epsilon} \,.
 \]
 
 We see that entropy is generated at locations where the derivative of
@@ -1185,31 +1197,40 @@ In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\citep{dmitriev2001plasma}.
 We require a slightly larger gate distance of $d_i =
-\SI{30}{\micro\meter}$.
-Normalization $d_i = d'_i \epsilon^{-5/4} \SI{100}{\nano\meter}$ to
-corresponding to $d_i = \SI{30}{\micro\meter}$ with $d'_i = 0.95$.
+\SI{30}{\micro\meter}$ corresponding to $d'_i = 0.95$.
 The static dielectric constant $\kappa$ must be chosen relative to $d_1$
 and $d_2$.
 In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 15$.
 This is similar to the dielectric constant of many common gating
-dielectric such as \ch{Al2O3} ($\sim 12$)~\citep{westphal1972dielectric}.
+dielectrics such as \ch{Al2O3}
+($\approx 12$)~\citep{westphal1972dielectric}.
 
 It is important to reiterate the way we nondimensionalized the
 intrinsic conductivity.
 At a temperature of \SI{30}{\kelvin}, $\sigma_Q/e^2$ has a fixed value
 of $0.26 \hbar^{-1}$.
-By defining the nondimensional value $\sigma_Q'$ as $\epsilon^{-1/2}
-\sigma_Q \hbar/e^2$, we are fixing the value of $\sigma_Q'$ using
-$\epsilon$.
-If we decrease $\epsilon$, the numerical value of $\sigma_Q'$ grows.
-Therefore, our perturbation expansion is only valid for $\epsilon \sim
-0.01$ or larger.
+We needed to relate the relative sizes of nondimensional parameters
+$\epsilon$ and $\sigma_Q \hbar/e^2$ to solve the problem.
+Our derivation assumed $\epsilon \sim 0.01$, so that $\epsilon^{1/2} \sim
+\sigma_Q \hbar/e^2$.
+This fixes the value of $\sigma_Q'$ as $\sigma_Q' = 0.26
+\epsilon^{-1/2}$.
 
-It is useful to also determine the value of the combinations of these
-parameters appearing as coefficients in the KdV and KdV-Burgers
-equations (\ie $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
-$\mathcal{G}$).
+Notice that if $\epsilon$ is increased, then the numerical value of
+$\sigma_Q'$ decreases; hence, the intrinsic conductivity becomes a
+higher-order correction and drops out of our first-order solutions.
+Conversely, if $\epsilon$ is decreased, $\sigma_Q'$ could grow large and
+require a different nondimensionalization for $\sigma_Q$.
+For $\epsilon$ small enough, it would be more appropriate to take
+$\sigma_Q = \epsilon^{0} \sigma_Q' e^2/\hbar$.
+This alternative would require different nondimensionalizations for all
+variables; nevertheless, similar solutions would result (though the
+viscosity would no longer appear in the first-order corrections).
+
+It is also useful to determine the values of the parameters appearing as
+coefficients in the KdV and KdV-Burgers equations (\ie $\mathcal{A}$,
+$\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$).
 For instance, considering the case with $v_0 = 0$, $u_0>0$, and $U_1=0$,
 and using the above values, we find $\mathcal{A}=-7.1$,
 $\mathcal{B}=6.1$, $\mathcal{C}=1.2$, $\mathcal{F}=0$, and
@@ -1222,10 +1243,9 @@ dissipation are equally important.
 If we consider the stationary soliton case $v_0 = 0$, we need to source
 a background current $u_0 \neq 0$ to counteract its propagation.
 In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
-\SI{e6}{\meter\per\second}$;
-with a charge density of $n_0 = \SI{e8}{\per\centi\meter\squared}$, we
-need a current density of $K_0 = -e n_0 u_0 =
-\SI{160}{\milli\ampere\per\meter}$.
+\SI{e6}{\meter\per\second}$; with a charge density of $n_0 =
+\SI{e8}{\per\centi\meter\squared}$, we need a current density of $K_0 =
+-e n_0 u_0 = \SI{160}{\milli\ampere\per\meter}$.
 
 As shown previously, the system has a (dimensional) characteristic decay
 time of
@@ -1316,7 +1336,7 @@ viscosity can be determined.
 Referring to the expression for $\mathcal{G}$, we see that $\eta$ only
 appears in the combination $\zeta +2 \eta(1-1/d)$; hence, it is this
 quantity that can be determined from experiment.
-In practice, it is thought $\zeta \ll \eta$, and thus this procedure
+In practice, we expect $\zeta \ll \eta$, and thus this procedure
 offers an estimate for $\eta$~\citep{lucas2018hydrodynamics}.
 Furthermore, determining $\eta$ from $\mathcal{G}$ requires knowing the
 values of all the other parameters $P_0$, $n_0$, \etc.
@@ -1372,10 +1392,13 @@ conditions~\citep{wagner2015boundary}: either a no-slip boundary
 ($\vec{u} = 0$) or free-boundary ($\vec{u} \vdot \hat{n} = 0$,
 \ie no normal velocity).
 If the actual boundary is no-slip, our assumptions here are violated;
-however, a free-boundary (equivalent to a no-stress boundary) permits
-our one-dimensional soliton solution.
-There is some experimental evidence that no-stress boundaries are the
-correct type~\citep{lucas2018hydrodynamics}.
+in this case, the sample must be sufficiently wide to ignore edge
+effects, or a different experimental setup (\cf the next section) is
+needed.
+Conversely, a free-boundary (equivalent to a no-stress boundary) permits
+our one-dimensional soliton solution; there is some experimental
+evidence that no-stress boundaries are the correct
+type~\citep{lucas2018hydrodynamics}.
 
 \subsubsection{No Background Current}
 If graphene instead possesses a no-slip boundary conditions, a
@@ -1385,9 +1408,9 @@ Then, the boundary conditions are mostly irrelevant, since the
 fluid velocity is now of order $\order{u_1} = \epsilon v_F$ and can
 therefore be made small.
 For this setup, height measurements are more suitable; after one decay
-period $\tau_0$, the height decrease by a factor of $\frac{1}{2}$ while the
-propagation velocity changes by a factor of $\delta v/v_0 = \frac{1}{2}
-\epsilon \ll 1$.
+period $\tau_0$, the height decreases by a factor of $\frac{1}{2}$ while
+the propagation velocity changes by a factor of $\delta v/v_0 =
+\frac{1}{2} \epsilon \ll 1$.
 
 Following the method proposed by \citet{coelho2017kelvin}, we
 recommend periodically producing a voltage pulse and measuring a set
@@ -1403,10 +1426,10 @@ However, it has the benefit of being theoretically sound regardless of
 graphene's boundary conditions.
 
 \section{Conclusion}
-Graphene offers a fantastic environment for studying the effects of
-strongly coupled systems.
+Graphene offers a fantastic environment for studying strong-coupling
+phenomena.
 Hydrodynamic analysis presents a useful set of tools for analyzing the
-conserved quantities in such a system.
+long-wavelength physics in such a system.
 In particular, the Dirac fluid regime hosts a number of intriguing
 phenomena; this paper focused on the propagation of solitons.
 An ordinary perturbation expansion was used to derive the special case
@@ -1426,7 +1449,9 @@ This decay rate offers a means to experimentally measure the viscosity
 of the Dirac fluid in graphene.
 
 \begin{acknowledgments}
-TODO
+  This work was supported in part by funds provided by the U.S.\
+  Department of Energy (D.O.E.)\ under cooperative research agreement
+  DE-SC0009919.
 \end{acknowledgments}
 
 \appendix
@@ -1491,7 +1516,7 @@ First-Order Corrections:
 \[
   0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
     \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
-    \mathcal{G}' \pdv[2]{n_1}{x}
+    \mathcal{G}' \pdv[2]{n_1}{x} \,,
 \]
 with
 \begin{gather*}
@@ -1520,7 +1545,7 @@ with
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
     \qty(1-\frac{1}{d})]) \,,
 \end{gather*}
-with
+and
 \[
   v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
     (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
