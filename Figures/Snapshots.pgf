@@ -942,8 +942,8 @@
 \definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{0.731629in}{2.441728in}}%
-\pgfpathquadraticcurveto{\pgfqpoint{1.158107in}{2.441728in}}{\pgfqpoint{1.569056in}{2.441728in}}%
+\pgfpathmoveto{\pgfqpoint{0.747158in}{2.441728in}}%
+\pgfpathquadraticcurveto{\pgfqpoint{1.158107in}{2.441728in}}{\pgfqpoint{1.584584in}{2.441728in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -953,9 +953,9 @@
 \definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{1.507945in}{2.472284in}}%
-\pgfpathlineto{\pgfqpoint{1.569056in}{2.441728in}}%
-\pgfpathlineto{\pgfqpoint{1.507945in}{2.411172in}}%
+\pgfpathmoveto{\pgfqpoint{0.808269in}{2.411172in}}%
+\pgfpathlineto{\pgfqpoint{0.747158in}{2.441728in}}%
+\pgfpathlineto{\pgfqpoint{0.808269in}{2.472284in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%

@@ -144,7 +144,7 @@ if(plot_snapshots):
     ax.plot(x,sol[:,snapshot_ts_indxs])
     ax.annotate('$u_0$', xy=(0.1,0.8), xycoords="axes fraction")
     ax.annotate('', xy=(0.2,0.7), xytext=(0.02,0.7),
-            xycoords="axes fraction", arrowprops={'arrowstyle': '->'})
+            xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
     ax.set_xlabel('$x$')
     ax.set_ylabel('$n$')
