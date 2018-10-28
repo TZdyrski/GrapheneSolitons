@@ -10,6 +10,7 @@
 \newcommand{\energy}{\varepsilon}
 \newcommand{\rhs}{\text{rhs}}
 \newcommand{\proj}{\mathcal{P}}
+\newcommand{\absm}{\abs{m}}
 \DeclareMathOperator{\Li}{Li}
 \DeclareMathOperator{\sgn}{sgn}
 
@@ -307,15 +308,18 @@ system ($d=2$ for graphene)~\citep{lucas2018hydrodynamics}.
 Following the method of \citet{lucas2018hydrodynamics}, we can derive
 the pressure (for weak coupling) starting from the grand canonical
 ensemble for a free Fermi gas in $d$ dimensions%
-\begin{align*}
+\begin{align}
   P(\mu, T) &= -\frac{\Phi_G}{V} = \frac{k_B T}{V} \sum_{A,\vec{p}}
-    \ln(\mathcal{Z}_{A,\vec{p}}) \\
+    \ln(\mathcal{Z}_{A,\vec{p}}) \nonumber \\
   &= k_B T \sum_A \int \frac{\dd[d]{\vec{p}}}{(2 \pi \hbar)^d}
-    \ln(1+e^{[q_A \mu - \energy_A(\vec{p})]/k_B T}) \\
+    \ln(1+e^{[q_A \mu - \energy_A(\vec{p})]/k_B T}) \nonumber \\
+  &\begin{aligned}
   &= -\frac{4(k_B T)^{d+1} \Omega_{d-1} (d-1)!}{(2 \pi \hbar v_F)^d}
     \bigl[\Li_{d+1}(-e^{\mu/k_B T}) \\
   &\qquad + \Li_{d+1}(-e^{-\mu/k_B T}) \bigr] \,.
-\end{align*}
+  \end{aligned}
+  \label{eq:eqn_state}
+\end{align}
 Here, we have $\Phi_G$ the grand potential, $\mathcal{Z} =
 \exp(-\Phi_G/k_B T)$ the grand partition function, and $V$ the volume.
 We made use of the fact that, for a free Fermi gas, the grand partition
@@ -982,6 +986,7 @@ Leading Order:
     \gamma \pdv{P_1}{x} + A n_0 \pdv{n_1}{x} &= 0 \,, \label{eq:MMS_mom_1}
 \end{align}
 \end{subequations}
+\label{eq:MMS_1}
 First-Order Correction:
 \begin{subequations}
 \begin{align}
@@ -1218,7 +1223,7 @@ Thus, it appears that we add an additional constraint to our choice of
 $An_0^2$ and $P_0$.
 Namely, we require $\mathcal{B} \neq 0$.
 
-\subsection{Energy and Entropy}
+\subsection{\label{sec:entropy} Energy and Entropy}
 It is interesting to determine the rate of energy lost by the soliton to
 dissipation.
 We can accomplish this by integrating the KdV-Burgers equation
@@ -1289,7 +1294,8 @@ helpful to analyze entropy generation.
   account for the electromagnetic interactions.
 }
 for the divergence of the entropy current $s^{\mu}$
-\begin{align*}
+\begin{equation}
+\begin{aligned}
   \partial_{\mu} s^{\mu} &= \frac{1}{T} \partial_{\mu} u_{\nu}
     \bigl[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \bigl(
     \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
@@ -1299,7 +1305,9 @@ for the divergence of the entropy current $s^{\mu}$
 		\rho} u^{\rho} ] \\
 	& \qquad \times \proj^{\mu \nu} \left[ T
 	  \partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right] \,.
-\end{align*}
+\end{aligned}
+\label{eq:entropy_div}
+\end{equation}
 
 For simplicity, consider the case with no background flow, $u_0=U_1=0$.
 Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
@@ -1667,7 +1675,262 @@ of the Dirac fluid in graphene.
 
 \appendix
 
+\section{\label{sec:nondim} General Nondimensionalization}
+A critical aspect of these derivations was the correct choice of
+nondimensionalization scheme.
+Depending on the physical regime of interest (Fermi \vs Dirac) as well
+as the relative size of terms (\eg how large $\epsilon$ is compared to
+$\sigma_Q \hbar/e^2$), different nondimensionalization choices may be
+appropriate.
+In order to elucidate the relationship between these various schemes a
+single, general nondimensionalization can been performed.
+In this section, we will use a unit system where $\hbar = v_F = k_B =
+l_{ee} = e = 1$.
+
+
+For convenience, the main results are collected here:
+\begin{gather*}
+  \order{\mu} = \epsilon^{\frac{1}{2} q - \frac{1}{2} p + \frac{1}{2} m
+    + \frac{1}{2} \abs{m}}
+    \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}} \,, \\
+  \order{T} = \epsilon^{\frac{1}{2} q - \frac{1}{2} p + \frac{1}{2}
+    \abs{m}} \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}} \,, \\
+  \order{P} = \epsilon^{\frac{d+1}{2} q - \frac{d+1}{2} p +
+    \frac{d+1}{4} m + \frac{d+1}{4} \abs{m}}
+    \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}}^{d+1} \,, \\
+  \order{n} = \epsilon^{\frac{d}{2} q - \frac{d}{2} p + \frac{d+1}{4} m
+    + \frac{d+1}{4} \abs{m}}
+    \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}}^d \,, \\
+  \order{\partial_x} = \epsilon^{1 + \frac{d+1}{2} q - \frac{d-1}{2} p +
+    \frac{d+1}{4} m + \frac{d+1}{4} \abs{m}}
+    \sqrt{\frac{\order{\eta}^{d-1}}{\order{\sigma_Q}^{d+1}}} \,, \\
+  \order{d_i} = \epsilon^{-\frac{1}{2} - \frac{d+1}{2} q + \frac{d-1}{2}
+    p - \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
+    \sqrt{\frac{\order{\sigma_Q}^{d+1}}{\order{\eta}^{d-1}}} \,, \\
+  \order{u} = 1 \,, \\
+  \order{A} = \epsilon^{ \frac{-d+1}{2} q + \frac{d-1}{2} p -
+    \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
+    \sqrt{\frac{\order{\sigma_Q}}{\order{\eta}}}^{d-1} \,.
+\end{gather*}
+Here, we have defined four parameters: $d$ the spatial dimension, $m \in
+\mathbb{Z} \setminus \{0\}$, $p \in \mathbb{N} \ge 0$, and $q \in
+\mathbb{N} \ge 0$.
+The parameter $m$ is defined as%
+\[
+  \order{\frac{\mu}{k_B T}}^2 = \epsilon^m \,,
+\]
+and represents the ``Dirac'' or ``Fermi'' quality of the system: $m>0$
+corresponds to increasingly strong ``Dirac''-character while $m<0$ is
+more ``Fermi''-like.
+The parameter $p$ measures the importance of the shear terms $\eta$: if
+$p=0$, the shear terms enter our first-order correction equations, while
+$p>0$ enters at the $(p+1)$-order correction equations and thus are not
+considered in our analysis.
+Likewise, the parameter $q$ measures the importance of the conductive
+terms $\sigma_Q$: if
+$q=0$, the shear terms enter our first-order correction equations, while
+$q>0$ are higher order.
+
+Note that we have specified $\order{u}=1$ to allow for large background
+flows $\order{u_0} = 1$.
+Nevertheless, these results still apply if $u_0 = 0$ (no background
+flow), in which case $u \sim \epsilon u_1$ and $\order{u} = \epsilon$.
+Finally, these nondimensionalizations assume that $u<1$ is small enough
+that $\gamma = 1/\sqrt{1-u^2}$ is order $\order{\gamma} = 1$.
+
+The derivation in the main paper used $m=1$ and $p=q=0$ with
+$\order{\eta'} = 1$ and $\order{\sigma'_Q} = \epsilon^{1/2}$.
+The alternate derivation for small $\epsilon$ mentioned in
+\cref{sec:experimental} would correspond to $m=p=1$ and $q=0$ with
+$\order{\eta'} = \order{\sigma'_Q} = 1$.
+
+\subsection{Entropy Divergence}
+In \cref{sec:entropy}, we found that the entropy divergence only
+depended on the $\eta$ and $\zeta$ terms to this order.
+Using our expressions for the generalized nondimensionalization, we can
+investigate what occurs for different parameter regimes.
+
+Recall that \cref{eq:entropy_div} showed that
+\begin{align*}
+  & \order{\partial_{\nu} s^{\nu}} = \frac{1}{\order{T}}
+    \order{\partial_x u}^2 \qty[\order{\eta} +
+    \order{\zeta}] \\
+  & \qquad + \frac{\order{\sigma_Q}}{\order{T}} \qty[ \order{\partial_x
+    \mu} + \order{F^{x \rho} u_{\rho}} ]^2 \,.
+\end{align*}
+Restricting our attention, as usual, to $u < 1$ such that $\gamma =
+1/\sqrt{1-u^2} \approx 1$, we see that $\order{F_{i \rho} u^{\rho}} =
+\order{E_x} = \order{\partial_x \phi} = \order{\partial_x A n}$.
+Thus, using the results from \cref{sec:nondim}, we have
+\begin{align*}
+  \order{\partial_{\nu} s^{\nu}} &= \frac{\order{\eta}
+    \order{\partial_x}^2 \epsilon^{2-p}}{\order{T}} \Bigl[\epsilon^p +
+    \frac{\order{\zeta}}{\order{\eta}} \epsilon^p \\
+  & \qquad + \epsilon^{q} + \epsilon^{q + \frac{1}{2} m + \frac{1}{2}
+    \abs{m}} + \epsilon^{q + m + \abs{m}}\Bigr] \,.
+\end{align*}
+Here, the terms in the square brackets represent the $\eta$, $\zeta$,
+$\sigma_Q E_x^2 $, $\sigma_Q E_x \partial_x \mu$, and
+$\sigma_Q (\partial_x \mu)^2$ terms respectively.
+Hence, we recognize that increasing $p$ causes the $\eta$ and $\zeta$
+terms to be less relevant, while increasing $q$ does the same to the
+$\sigma_Q$ terms.
+Furthermore, the leading factor of $\mu/T$ for the $\sigma_Q$ terms in
+\cref{eq:entropy_div} causes these terms to be higher order when $m>0$
+(\ie when $\mu/T$ is small), as expected.
+
+\subsection{Order of Dissipative Coefficients}
+Notice that we have left $\order{\sigma'_Q}$ and $\order{\eta'}$
+undetermined.
+There is some subtlety in choosing these parameters.
+This most obvious manner to proceed involves using existing theoretical
+predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
+\footnote{
+  Note: the expression for $\sigma_Q$ in the Fermi regime lacks
+  numerical factors; see \citet{muller2008quantum} for the exact
+  expression for the (screened) Fermi case.
+}
+\[
+  \eta' \approx
+  \begin{cases}
+    \frac{0.45 T^2}{\alpha^2} & \text{Dirac} \,. \\
+    \frac{3 \mu^2 \abs{n}}{64 \pi \alpha^2 \ln(\alpha^{-1})
+      T^2} & \text{Fermi} \,,
+  \end{cases}
+\]
+and
+\[
+  \sigma'_Q =
+  \begin{cases}
+    \frac{0.12}{\alpha^2} & \text{Dirac} \,, \\
+    \hfil 1 & \text{Fermi} \,,
+  \end{cases}
+\]
+with $\alpha \approx 4/\ln(\SI{e4}{\kelvin}/T)$.
+Ignoring logarithmic corrections, these will then generate compatibility conditions on the parameters $m$, $p$, and $q$.
+Nevertheless, such a choice is only valid in the infinitesimal
+$\epsilon$ limit: we must assume $\epsilon$ is small enough that all the
+numerical prefactors---like $3/64\pi \approx 0.015$ for $\eta$ in the
+Dirac regime---are considered order-1 (\ie $\order{\epsilon^0}$).
+If $\epsilon$ is large enough that, for instance, $3/64 \pi \approx
+\epsilon$, then this assumption breaks down.
+
+Alternatively, one could instead calculate the numerical values for
+$\sigma'_Q$ and $\eta'$ from the existing theories.
+For instance, in \cref{sec:normalization}, we calculated $\sigma'_Q =
+0.26$ for our choices of parameters.
+This value can then be compared to the expected value of $\epsilon$ to
+determine the correct scaling.
+Continuing our example, assuming $\epsilon \approx 0.01$, we found
+$\sigma'_Q \approx \epsilon^{1/2}$.
+While this method is somewhat more \adhoc than the previously described
+one, it has the benefit that it is now valid in a neighborhood of the
+desired $\epsilon$ rather than for solely infinitesimal $\epsilon$.
+This is the method used in the main text since we are considering
+$\epsilon$ small but finite.
+
+\subsection{Derivation}
+Now, we will derive the results given at the beginning of
+\cref{sec:nondim}.
+
+First, we define a small nondimensional parameter $\epsilon \ll 1$ as
+our expansion parameter: that is, all terms will be expanded in integer
+powers of $\epsilon$ as $y = y_0 + \epsilon y_1 + \ldots$.
+Further, we will assume that all leading order quantities are uniform in
+space and constant in time (\ie $y(x,t) = y_0 + \epsilon y_1(x,t) +
+\ldots$).
+This implies that derivatives will always generate one extra factor of
+$\epsilon$: $\order{\partial_{\mu} y(x,t)} = \order{\partial_{\mu}
+\epsilon y_1(x,t)} = \epsilon \order{\partial_{\mu}} \order{y}$.
+
+Next, we introduce the parameter $m \in \mathbb{Z} \setminus \{0\}$ as
+\[
+  \order{\frac{\mu}{T}}^2 = \epsilon^{m} \,.
+\]
+We require that $m$ be an integer since it enters in an asymptotic
+expansion of the equation of state $P(\mu,T)$; since our main equations
+are expanded in integer powers of $\epsilon$, we must also have this
+asymptotic expansion in integer powers of $\epsilon$.
+Also, notice we used the square of $\mu/T$; it is easily seen that the
+asymptotic expansion of $P(\mu, T)$ only involves even powers of $\mu/T$
+since it is an even function of $\mu/T$.%
+\footnote{
+  Equivalently, \citet{lucas2016transport} proves $P(\mu,T)$ only
+  involves even powers by recognizing the equation of state is charge
+  conjugation invariant.
+}
+Thus, we see that the Dirac regime follows when $m > 0$ and the Fermi
+case corresponds to $m<0$; the $m=0$ case is excluded because then the
+thermodynamic equation of state (\cf \cref{eq:eqn_state}) cannot be
+expanded in a series/asymptotic expansion.
+
+With this definition, we are able to collapse the two different
+nondimensionalizations of the pressure.
+From the thermodynamic equation of state \cref{eq:eqn_state}, we see
+that $\order{P} = \order{T}^{d+1}$ for Dirac and $\order{P} =
+\order{\mu}^{d+1}$ for Fermi.
+Therefore, we have $\order{P} = \epsilon^{(d+1)m/4+(-d-1)\absm/4}
+\order{T}^{d+1}$ in general.
+Likewise, the charge density can be nondimensionalized as $\order{n} =
+\epsilon^{\absm/2}\order{P}/\order{T} =
+\epsilon^{(d+1)m/4+(-d+1)\absm/4}\order{T}^d$.
+
+Now, we begin imposing restrictions based on our desire that certain
+terms appear at certain orders.
+Here, we must use some foresight about what terms the equations will
+contain; thus, we will motivated to ensure that the terms appearing in
+the leading order equations match those in \cref{eq:MMS_1} to ensure we
+have wavelike solutions.
+Since we want the dispersive electromagnetic terms $d_1 d_2
+\partial^3_x n$ to appear at as first-order corrections, this means the
+nondispersive electromagnetic term $\partial_x n$ must appear at leading
+order.
+Thus, the two electromagnetic terms must differ by one factor of
+$\epsilon$: this imposes $\order{d_i} =
+\epsilon^{1/2}/\order{\partial_x}$.
+Requiring the nondispersive electromagnetic term to enter at leading
+order enforces $\order{\partial_x P} = \order{A n \partial_x n}$
+yielding $\order{A} =
+\epsilon^{(-d-1)m/4+(d-3)\absm/4}\order{T}^{-d+1}$.
+
+Next, we wish the leading order equations to be satisfied even if $u_0 =
+0$.
+Setting $u_0 = 0$ and performing a dominant balance on the leading charge
+conservation equation \cref{eq:MMS_charge_1} gives $\order{\partial_t} =
+\order{u} \order{\partial_x}$.
+A second dominant balance on the leading momentum conservation equation
+\cref{eq:MMS_mom_1} yields $\order{u} = 1$.
+
+Moving onto the shear- and bulk-viscosity terms, we introduce a second
+parameter $p \in \mathbb{N} \ge 0$.
+This parameter is defined such that $p=0$ ensures the shear/bulk
+viscosities appear in our first-order correction equations, $p=1$ would
+push these terms to second-order corrections, and so on.
+Since we are only concerned with first-order corrections, this means
+shear/bulk viscosity is relevant for $p=0$ and irrelevant for $p>0$.
+This is implemented by imposing $\order{\epsilon \partial_x P} =
+\epsilon^{-p} \order{\eta + \partial_x^2 n}$, yielding
+$\order{\partial_x} = \epsilon^{p+1} \order{P}/\order{\eta}$.
+
+Finally, we introduce one more parameter $q \in \mathbb{N} \ge 0$
+controlling the order at which the intrinsic conductivity $\sigma_Q$
+appears.
+Similar to the parameter $p$, the parameter $q=0$ yields $\sigma_Q$
+terms at first-order while $q>0$ corresponds to higher-order terms
+(which will be neglected in this analysis).
+It is easy to check that of the two $\sigma_Q$ terms, the
+electromagnetic term $\order{F^{\nu \rho} u_{\rho}} = \order{A
+\partial_x n}$ is always larger than the thermoelectric term $\order{T
+\partial_x(\mu/T)} \le \order{A \partial_x n}$.
+Thus, we introduce the parameter $q$ as $\order{\epsilon \partial_t n} =
+\epsilon^{-q} \order{\sigma_Q \partial^2_x A n}$.
+This implies that $\order{T} = \epsilon^{q/2 -p/2+\absm/2}
+\sqrt{\order{\eta}/\order{\sigma_Q}}$.
+Using these various relations reproduces the results given at the
+beginning of \cref{sec:nondim}.
+
 \begin{widetext}
+
 \section{\label{sec:full_equations} Full Equations}
 \begin{minipage}{\linewidth}
 Leading Order:
@@ -1782,6 +2045,7 @@ with
 \[
   v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
 \]
+
 
 \end{widetext}
 
