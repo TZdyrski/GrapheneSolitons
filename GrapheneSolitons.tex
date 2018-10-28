@@ -342,13 +342,21 @@ fill the intervening space with a dielectric of relative permittivity
 $\kappa$.
 This gives a potential of the form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
-  \phi = \frac{-4 \pi e d_1 d_2}{\kappa(d_1 + d_2)} \left( 1 + d_1
+  \phi = \frac{-\alpha d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1 + d_1
     d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4 \,.
   \label{eq:electric_potential}
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
 $\phi$.
 Here, we have assumed that $d_i \partial_x \ll 1$.
+Furthermore, we have replaced $4 \pi e^2$ with $\alpha(T)$, the
+renormalized coupling constant; this accounts for the effect of
+screening and is given by~\citep{lucas2018hydrodynamics}
+\[
+  \alpha(t) = \frac{4}{\frac{4}{\alpha_0} +
+    \ln{\frac{\SI{e4}{\kelvin}}{T}}} \,,
+\]
+with $\alpha_0 \approx 1$ depending on the graphene's substrate.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric field from a uniform charge gradient.
@@ -539,7 +547,7 @@ First-Order Correction:
 \end{subequations}
 \end{minipage}
 \end{widetext}
-with $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq 4 \pi e^2 d_1
+with $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq \alpha d_1
 d_2/[\kappa(d_1 + d_2)]$.
 
 \subsection{Leading Order Equations}
@@ -846,7 +854,7 @@ First-Order Correction:
 \end{subequations}
 \end{minipage}
 \end{widetext}
-Again, we have defined $A \coloneqq 4 \pi e^2 d_1 d_2/[\kappa(d_1 +
+Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
 d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
 
