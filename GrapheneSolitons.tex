@@ -16,7 +16,7 @@
 
 \begin{document}
 
-\title{Solitons in the Dirac Regime of Graphene}
+\title{Solitons in the Hydrodynamic Regime of Graphene}
 
 \author{Thomas J Zdyrski}
 \author{John McGreevy}
@@ -27,17 +27,17 @@
 \begin{abstract}
   We use hydrodynamic techniques to analyze the one-dimensional
   propagation of solitons in gated graphene.
-  Specifically, we focus on the Dirac fluid regime ($\mu \ll
-  T$), as previous studies have addressed the Fermi liquid case.
   Perturbative hydrodynamics is used to study propagation on an
   arbitrary background current.
+  Results are compared for both the Fermi liquid and Dirac fluid
+  regimes.
   Viscous dissipation and ohmic heating cause the solitons to decay.
   Experimental setups are proposed to measure this decay and thereby
   quantify the shear viscosity in graphene.
 \end{abstract}
 
 \pacs{72.80.Vp, 47.35.Fg}
-\keywords{Dirac fluid, solitons, electron hydrodynamics}
+\keywords{graphene, solitons, electron hydrodynamics}
 
 \maketitle
 
@@ -52,8 +52,10 @@ In certain thermodynamic regimes, the electrons in graphene become
 strongly interacting.
 Hydrodynamics is a useful tool to study strongly interacting systems not
 amenable to ordinary perturbation methods.
-It is most useful when systems rapidly thermalize and when both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are short compared to
-relevant length scales of the problem~\citep{lucas2018hydrodynamics}.
+It is most useful when systems rapidly thermalize and when both the
+mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are short
+compared to relevant length scales of the
+problem~\citep{lucas2018hydrodynamics}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
@@ -112,8 +114,9 @@ liquid regime.
 However, previous theories~\citep{muller2009graphene} predict that
 the viscosity $\eta$ depends on $\mu/T$; thus, these measurements are
 not immediately applicable to the Dirac fluid regime.
-Many of these proposals---like negative nonlocal resistance~\citep{levitov2016electron}---do not
-apply in the Dirac regime~\citep{lucas2018hydrodynamics}.
+Many of these proposals---like negative nonlocal
+resistance~\citep{levitov2016electron}---do not apply in the Dirac
+regime~\citep{lucas2018hydrodynamics}.
 Therefore, different hydrodynamic predictions are necessary in order to
 measure $\eta$ for Dirac fluids.
 
@@ -144,7 +147,7 @@ weak dispersive force that permits the formation of solitons.
 
 While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to inviscid Fermi liquids.
-This study will extend the results to the Dirac regime.
+This study will extend the results to include the Dirac regime as well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
 theory, we will instead treat the system with a hydrodynamic expansion.
 Additionally, this paper will be extend the results of both
@@ -514,13 +517,30 @@ terms is given solely by powers of $\epsilon$.
 Let us emphasize that, unlike the choice of parameters to normalize
 above, this choice of nondimensionalization \emph{is} physically
 relevant and determines our regime of interest.
-This nondimensionalization sets the relative size of different terms and
+
+Nondimensionalization sets the relative size of different terms and
 corresponds to a specification of our location in parameter space.
 Indeed, this choice dictates which terms and processes are relevant and
 which are negligible.
+Naturally, investigations of the Fermi and Dirac regimes entail
+different nondimensionalizations.
+Additionally, even without a set regime, there are different
+nondimensionalization choices highlighting different areas of parameter
+space.
+\Cref{sec:nondim} outlines a general nondimensionalization that
+encompasses various parameter spaces in both the Dirac and Fermi
+regimes.
+For concreteness, we will examine one particular nondimensionalization
+in the Dirac regime in this section.
+Nevertheless, the equations and solutions generated in the remainder of
+the paper are largely similar for both the Dirac and Fermi regimes; we
+will explicitly highlight the few terms that do differ between the two
+regimes.
+The nondimensionalization utilized in the Fermi regime is laid out in
+\cref{sec:param_choice}.
 
-Using a bit of foresight, we will choose to nondimensionalize the
-dynamical variables as follows:
+Restricting to the Dirac regime and using a bit of foresight, we will
+choose to nondimensionalize the dynamical variables as follows:
 \begin{align*}
   n &= \epsilon^{(d+2)/4} n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
   \energy &= \epsilon^{(d+1)/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
@@ -1387,7 +1407,7 @@ experiment.
   \end{tabular}
   \caption{A table giving the values of the various parameters in terms
     of the small parameter $\epsilon$.
-    Sample values are given for $\epsilon = 0.01$.
+    Sample values are given for $\epsilon = 0.01$ and dimension $d=2$.
   }
   \label{table:values}
 \end{table}
@@ -1396,9 +1416,17 @@ It has been more convenient to deal with nondimensional variables
 throughout the derivation.
 However, we now convert back to dimensionful quantities to better
 understand their physical magnitude.
+It is worth emphasizing that this conversion is dependent on the
+nondimensionalization we chose.
+The values calculated in this section are specific to the Dirac regime
+nondimensionalization laid out in \cref{sec:normalization}; a similar
+analysis could be performed for the Fermi regime nondimensionalization
+specified in \cref{sec:param_choice}.
 
 The dimensional and nondimensional values of the various parameters in
 the problem are listed in \cref{table:values}.
+For the remainder of this section, we will specialize to dimension
+$d=2$.
 Note that we are using the values $v_F = c/300$ and $l_{ee} =
 \SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}.
 For computing the sample values, we have chosen $\epsilon = 0.01$.
@@ -1649,8 +1677,11 @@ Graphene offers a fantastic environment for studying strong-coupling
 phenomena.
 Hydrodynamic analysis presents a useful set of tools for analyzing the
 long-wavelength physics in such a system.
-In particular, the Dirac fluid regime hosts a number of intriguing
-phenomena; this paper focused on the propagation of solitons.
+The Fermi liquid regime is related to ordinary metals and has been the
+focus of many experiments in graphene; meanwhile, the Dirac fluid regime
+hosts a number of intriguing phenomena.
+When graphene is placed in a hydrodynamic regime, the electrons obey
+relativistic Navier-Stokes equations and can form solitonic solutions.
 An ordinary perturbation expansion was used to derive the special case
 of a stationary soliton on a background counter flow.
 Additionally, a full multiple scales asymptotic analysis was utilized to
@@ -1664,8 +1695,12 @@ By including dissipation in our system, we were able to model the decay
 of the solitons.
 The analysis showed that dissipation causes both a decay of the
 soliton's height as well as its speed.
-This decay rate offers a means to experimentally measure the viscosity
-of the Dirac fluid in graphene.
+This decay rate offers a means to experimentally measure dissipation in
+the hydrodynamic regime of graphene.
+The results of this paper help elucidate the connection between solitons
+in the Fermi and Dirac regimes of graphene and put forward a new
+method for measuring hydrodynamically relevant parameters such as the
+intrinsic conductivity and shear viscosity.
 
 \begin{acknowledgments}
   This work was supported in part by funds provided by the U.S.\
