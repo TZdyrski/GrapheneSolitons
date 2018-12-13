@@ -17,7 +17,8 @@ plot_int_entropy = False
 
 ### Set runtime options
 plt.rc('text', usetex=True)
-plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}']
+plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
+        '\\usepackage{physics}']
 
 ### Set global parameters
 ## Physical parameters
@@ -190,7 +191,7 @@ if(plot_int_entropy):
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
     ax.set_xlabel('Time $t$')
-    ax.set_ylabel('Entropy Production $\\partial_{\\mu} s^{\\mu}$')
+    ax.set_ylabel('Entropy Production $\\int \\partial_{\\mu} s^{\\mu} \\dd{x}$')
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Figures/Int-Entropy')
