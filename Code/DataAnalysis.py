@@ -111,8 +111,8 @@ if(plot_double_soliton):
     clb = fig.colorbar(cax)
     clb.set_label('Charge Density $n$')
 
-    ax.set_xlabel('$t$')
-    ax.set_ylabel('$x$')
+    ax.set_xlabel('Time $t$')
+    ax.set_ylabel('Distance $x$')
     plt.axis('normal')
     ax.set_title('Fission of Soliton')
 
@@ -130,8 +130,8 @@ if(plot_decay):
     fig, ax = texplot.new3Dfig(0.9)
 
     ax.plot_surface(T,X,sol)
-    ax.set_xlabel('$t$')
-    ax.set_ylabel('$x$')
+    ax.set_xlabel('Time $t$')
+    ax.set_ylabel('Distance $x$')
     ax.set_title('Decay of KdV-Burgers Soliton')
 
     texplot.savefig(fig,'../Figures/Decay')
@@ -146,8 +146,8 @@ if(plot_snapshots):
     ax.annotate('', xy=(0.2,0.7), xytext=(0.02,0.7),
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
-    ax.set_xlabel('$x$')
-    ax.set_ylabel('$n$')
+    ax.set_xlabel('Distance $x$')
+    ax.set_ylabel('$Charge Density n$')
     ax.set_title('Density Profile at Successive Times')
 
     ax.legend(snapshot_ts, title='Time $t$')
@@ -162,9 +162,9 @@ if(plot_entropy):
     ax[0].plot(x,entropy[:,entropy_ts_indxs])
     ax[1].plot(x,sol[:,entropy_ts_indxs])
 
-    ax[1].set_xlabel('$x$')
-    ax[0].set_ylabel('Entropy Production $\partial_{\\mu} s^{\\mu}$')
-    ax[1].set_ylabel('Charge Density $n$')
+    ax[1].set_xlabel('Distance $x$')
+    ax[0].set_ylabel('Entropy\nProduction $\partial_{\\mu} s^{\\mu}$')
+    ax[1].set_ylabel('Charge\nDensity $n$')
     ax[0].set_title('Entropy Production and Charge Density')
 
     ax[0].legend(entropy_ts, title='Time $t$')
@@ -189,8 +189,8 @@ if(plot_int_entropy):
     ax.plot(t,int_entropy)
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
-    ax.set_xlabel('$t$')
-    ax.set_ylabel('$\partial_{\\mu} s^{\\mu}$')
+    ax.set_xlabel('Time $t$')
+    ax.set_ylabel('Entropy Production $\\partial_{\\mu} s^{\\mu}$')
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Figures/Int-Entropy')
