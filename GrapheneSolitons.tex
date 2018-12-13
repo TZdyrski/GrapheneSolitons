@@ -522,9 +522,9 @@ which are negligible.
 Using a bit of foresight, we will choose to nondimensionalize the
 dynamical variables as follows:
 \begin{align*}
-  n &= \epsilon n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
-  \energy &= \epsilon^{3/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
-    & P &= \epsilon^{3/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
+  n &= \epsilon^{(d+2)/4} n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
+  \energy &= \epsilon^{(d+1)/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
+    & P &= \epsilon^{(d+1)/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
   \mu &= \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1} \,, \qq{and}
     & T &= \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
 \end{align*}
@@ -533,23 +533,23 @@ Here, we made use of the fact that we are in the Dirac regime
 ensuring
 \[
   \order{n l_{ee}^d} = \order{\frac{\mu l_{ee}^{d+1}}{\hbar v_F}}
-  \order{\frac{T l_{ee}^{d+1}}{\hbar v_F}}
+  \order{\frac{T l_{ee}^{d+1}}{\hbar v_F}}^{d-1}
 \]
 and
 \[
   \order{\frac{P l_{ee}^{d+1}}{\hbar v_F}} =
-  \order{\left(\frac{k_B T l_{ee}^{d+1}}{\hbar v_F} \right)^3}.
+  \order{\frac{k_B T l_{ee}^{d+1}}{\hbar v_F}}^{d+1}.
 \]
 Note that we took $\mu$ to be small but finite; as we will see later,
 taking $\mu$ to be identically zero causes disturbances to be ``frozen''
 in place.
 
 The gating distance will be normalized as $d_i = l_{ee} d'_i
-\epsilon^{-5/4}$.
+\epsilon^{-(d+3)/4}$.
 The static permittivity is given by $\kappa = \kappa'$.
 For convenience, we define the combination  $A \coloneqq 4\pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = A'
-\epsilon^{-5/4} \hbar l_{ee} v_F$.
+\epsilon^{-(d+3)/4} \hbar l_{ee} v_F$.
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
 represents another non-dimensional parameter in our problem.
@@ -592,11 +592,11 @@ If we normalize the length scales by $\xi$ as $x = x' \xi$, then the
 derivatives are normalized by
 \begin{gather*}
   \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{7/4} \frac{1}{l_{ee}} \pdv{x'}
+  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}} \pdv{x'}
   \,.
 \end{gather*}
 This is precisely why the derivative expansion works: each derivative
-carries a factor of $\epsilon^{7/4}$ with it, making higher-derivative
+carries a factor of $\epsilon^{(d+5)/4}$ with it, making higher-derivative
 terms less relevant.
 For the remainder of this paper, primes denoting normalized variables
 will be dropped for convenience.
