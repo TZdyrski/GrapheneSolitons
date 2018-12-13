@@ -14,6 +14,7 @@ plot_decay = False
 plot_snapshots = False
 plot_entropy = False
 plot_int_entropy = False
+plot_mathcal_B = False
 
 ### Set runtime options
 plt.rc('text', usetex=True)
@@ -43,6 +44,11 @@ tNum = 1001 # Number of time points
 ## Plotting parameters
 snapshot_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot snapshots
 entropy_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot entropy
+
+# Mathcal_B values
+mathcal_B_d = 2 # spatial dimension
+mathcal_B_n0_array = sp.array([0.5,1,1.5,2]) # densities $n_0$ to print
+mathcal_B_A = sp.linspace(0,2,100) # Range of electrostatic $A$ to print
 
 # Convert plotting times to indices
 snapshot_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
@@ -196,6 +202,32 @@ if(plot_int_entropy):
 
     texplot.savefig(fig,'../Figures/Int-Entropy')
 
+if(plot_mathcal_B):
 
+    # Make names shorter for writing formulas
+    d = mathcal_B_d
+    A = mathcal_B_A
+    n0_array = mathcal_B_n0_array
 
+    mathcal_B = sp.zeros((A.size,n0_array.size))
+    for i in range(0,n0_array.size):
+        n0 = n0_array[i]
+        P0= 2*sp.pi/3/sp.sqrt(4*sp.pi)*sp.absolute(n0)**((d+1)/d)
+        v0=1/sp.sqrt(d)*sp.sqrt(1+A*d*n0**2/P0/(d+1))
 
+        mathcal_B[:,i] = v0*(A**2*n0**4*d**2 - (3*d-4)*(d+1)*A*n0**2*P0 -
+                2*(d-1)*P0**2*(d+1)**2)/(P0*(d+1)*d)
+
+    # Initialize figure
+    fig, ax = texplot.newfig(1.0,columnWidth=True,orientation='portrait')
+
+    ax.plot(A,mathcal_B)
+
+    ax.axhline(y=0,linestyle='--',color='k')
+
+    ax.set_xlabel('$A$')
+    ax.set_ylabel(r'Nonlinearity Coefficient $\mathcal{B}$')
+
+    ax.legend(n0_array,title='$n_0$')
+
+    texplot.savefig(fig,'../Figures/Mathcal-B')

@@ -1371,16 +1371,203 @@ Then, solving this equation and converting back to time $t_1$ gives
 where we took $c_1(0) = 1$, the original non-linearity parameter.
 
 \section{\label{sec:analysis} Analysis}
-\subsection{Bright or Dark?}
-\Citet{akbari2013universal} found that only dark solitons are permitted
-in ungated graphene.
-However, our solution---for gated graphene---permits both types
-of solitons; that is, $n_1$ can be either positive (bright) or negative
-(dark).
-We see the condition for a bright soliton is $\mathcal{BC} >
-0$; otherwise, it will be dark.
-By appropriate choices of the various parameters ($A$, $P_0$, $n_0$),
-the soliton can be chosen to be either bright or dark.
+\subsection{Relation to Previous Results}
+As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
+performed a similar perturbative analysis of solitons, though that
+analysis was restricted to the inviscid, Fermi liquid regime.
+It is straightforward to compare the inviscid results presented
+in \cref{sec:strained} to those of \citet{svintsov2013hydrodynamic}.
+
+First, our results for $v_0$ in the case of no background flow, $u_0 =
+0$, are in agreement for the regime where $\mu/T \gg 1$ and
+$\mu/T > 0$, but they differ otherwise.
+However, this is to be expected: in setting up the problem,
+\citet{svintsov2013hydrodynamic} neglects the contribution of holes.
+If the contribution of holes is included in their thermodynamic
+quantities, then our results are in agreement in both Fermi regimes,
+$\abs{\mu/T} \gg 1$.
+
+While our results agree with those of \citet{svintsov2013hydrodynamic}
+in the Fermi regime, they disagree in the Dirac regime.
+This is because we assume our system is adiabatic (\ie no sources of
+sinks of heat) while \citet{svintsov2013hydrodynamic} assumes the
+system is isothermal.
+Though this isothermal assumption is not directly stated,
+\citet{svintsov2013hydrodynamic} uses this fact when stating the
+formula%
+\footnote{
+  Note \citet{svintsov2013hydrodynamic} includes factors of $\gamma$ in
+  the definitions of $\energy$ and $n$; here, they have been factored
+  out to match our definitions.
+}
+\[
+  \frac{\dd{\energy}}{\energy} = 2 \xi \frac{\dd{n}}{n} + (3-4\xi)
+  \frac{\dd{T}}{T} \,,
+\]
+with $\xi \coloneqq n^2/\energy \langle\energy^{-1}\rangle$, and
+$\langle \energy^{-1} \rangle \neq \energy^{-1}$ the average inverse
+energy.
+While $\energy$ depends on both $n$ and $T$ the corresponding formula
+for $\dd{\energy}/\energy$ in \citet{svintsov2013hydrodynamic} only has
+the $\dd{n}/n$ term.
+In the Fermi regime $\abs{\mu/T} \gg 1$, $\xi = 3/4$ and this is a valid
+simplification.
+However, in the Dirac regime, $\xi \ll 1$, so this implies $\dd{T} = 0$,
+\ie an isothermal system.
+For isothermal systems, the equation for $\dd{\energy}/\energy$ allows
+one to solve for $\energy$ as a function of $n$ immediately; since we
+instead use an adiabatic system, we must instead use the energy
+conservation equation $\partial_{\mu} T^{0 \mu} = F^{0 \nu} J_{\nu}$ to
+solve our system of equations.
+
+Furthermore, the Fermi-Dirac distribution function chosen by
+\citet{svintsov2013hydrodynamic} differs from the one chosen by
+\citet{lucas2018hydrodynamics} (and hence, used in this paper):
+\citet{svintsov2013hydrodynamic} chose $f(\vec{p})$ as
+\[
+  f(\vec{p}) = \frac{1}{1+\exp(\frac{\energy(\vec{p}) - \vec{u} \vdot
+    \vec{p} - \mu}{k_B T})} \,,
+\]
+while \citet{lucas2018hydrodynamics} chose the manifestly covariant
+\[
+  f(\vec{p}) = \frac{1}{1+\exp(\frac{p^{\nu} u_{\nu} - \mu}{k_B T})} \,,
+\]
+with $p^{\nu} = (\abs{\vec{p}}, \vec{p})$ and $u^{\nu} =
+(1,\vec{u})/\sqrt{1-\abs{\vec{u}}^2/v_F^2}$.
+
+Additionally, the form of electrostatic forcing also differs from our
+analysis.
+In using Gauss's law, $\laplacian{\phi} = 4 \pi e n$, we used the
+rest-frame number density, while \citet{svintsov2013hydrodynamic} used
+the density observed in the lab frame, $\laplacian{\phi} = 4 \pi e
+\gamma n$.
+
+
+After, accounting for these two differences, our results are nearly in
+agreement.
+A few mathematical errors remain in the KdV equation and corresponding
+soliton solution of \citet{svintsov2013hydrodynamic}; once these are
+corrected, our results are consistent.
+Similarly, once a minor error is fixed in the $u_0 \neq 0$ linearized
+equation, we both derive consistent $v_0$ dispersion relations.
+
+\subsection{Role of gating}
+Our setup involves the use of conducting gates to screen the
+electrostatic interactions and make the problem local, and hence
+more mathematical tractable.
+However, \citet{akbari2013universal} instead considered solitons in
+ungated graphene; that analysis was restricted to the inviscid, $T=0$
+Fermi regime%
+\footnote{
+  Note that \citet{akbari2013universal} uses a different terminology.
+  He uses  the term Dirac fluid to refer to massless fermions (as in
+  graphene) while Fermi liquid refers to massive fermions.
+  Both of these are dealt with in the completely degenerate $T=0$ limit.
+  By contrast, we follow the terminology of
+  \citet{lucas2018hydrodynamics} to analyze both a Fermi liquid ($k_B T
+  \ll \mu$) and Dirac fluid ($\mu \ll k_B T$) regime for massless
+  fermions.
+  Therefore, the Dirac results of \citet{akbari2013universal} correspond
+  to our $T=0$ Fermi regime, while his Fermi results correspond to
+  massive fermions not discussed here.
+}
+with no background flow.
+While \citet{akbari2013universal} also derived solitonic solutions,
+a number of their properties differed markedly from the ones derived
+here.
+
+First, \citet{akbari2013universal} found there was a critical
+propagation velocity $v_c$ that separated periodic, wavelike solutions
+($v<v_c$) and solitonic solutions ($v>v_c$).
+This was found to be $v_c = 3/\sqrt{38}$ for $d=2$ and $v_c = 2/3$ for
+$d=3$.
+However, there appears to be small error in his manipulations (his
+formula for $\phi$ involves a term $n^{-2/3}$ which should be
+$n^{-3/2}$); repeating his derivation more carefully shows that the
+critical propagation velocity is $v_c = 1/\sqrt{d}$.
+
+Our ($u_0=0$) solutions have velocity
+\[
+  v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A n_0^2 d}{P_0 (d+1)}} +
+  \epsilon v_1 \ge \frac{1}{\sqrt{d}} = v_c \,,
+\]
+where we have used the fact that $\sgn{v_1} = \sgn{v_0}$.
+Thus, we see that our soliton's speeds are bounded \emph{below} by
+the critical speed, while \citet{akbari2013universal} found that solitons
+speeds should be bounded \emph{above} by the critical speed.
+
+Another difference involves the relation between the soliton height and
+speed.
+Using our expression for $v_1$, we found that the total speed is
+\[
+  v = v_0 \qty( 1 + \epsilon \frac{c_1
+  \abs{\mathcal{B}}}{3\abs{\mathcal{A}}})
+\]
+while the soliton height is $\epsilon c_1$, with a free parameter $c_1>0$.
+Thus, increasing the height corresponds to increasing the speed, and
+\viceversa.
+However, \citet{akbari2013universal} found that increasing the height
+causes the speed to \emph{decrease}.
+Nevertheless, we both find the same, inverse relation between the height
+and width (as required by total charge conservation).
+
+Thus, it appears that a number of our findings are directly opposed to
+those of \citet{akbari2013universal}.
+While one might be tempted to compare the results of
+\citet{akbari2013universal} with our solutions by taking $d_i \to
+\infty$, various quantities (\eg $v_0$, $W$, \etc) would no longer be
+order-1, violating our expansion assumptions.
+Instead, it appears that the presence or absence can create
+qualitatively different results.
+However, this should not be surprising: the electric field with gates is
+given by derivatives of the density $E \propto \partial_x n +
+\partial^3_x n + \ldots$.
+On the other hand, the electric field without gates is given by the
+\emph{anti-derivative} of $n$: $E(x) \propto \int \dd{y}
+n(x)/\abs{x-y}^2$.
+Given that this is the only difference between the setup of the two
+problems, it appears this is the main cause of the discrepancy.
+
+In additional to its mathematical simplifications, the tunable gates
+allow some control over the strength of the electrostatic interaction.
+This can be seen most clearly in the sign of the soliton.
+\Citet{akbari2013universal} finds only dark ($n_1/n_0 < 0$) solitons.
+However, our solitons can be bright (dark) if $\mathcal{B}\mathcal{C}$ is
+positive (negative).
+While the sign of $\mathcal{C}n_0$ is fixed, the sign of
+the nonlinearity $\mathcal{B}/n_0$ can be tuned by adjusting the
+magnitude of the electrostatic nonlinearity $n \partial_x \phi \propto
+A$ relative to the convective nonlinearity $P u \partial_x u \propto
+P_0$.
+For instance, inserting the definition of $v_0$ into $\mathcal{B}$ with
+$u_0=0$ gives
+\begin{align*}
+  \mathcal{B} &= v_0 \frac{A^2 n_0^4 d^2 - (3d-4)(d+1) A
+    n_0^2 P_0}{P_0 (d+1) d} \\
+  &\qquad - \frac{2 (d-1) P_0^2(d+1)^2}{P_0 (d+1) d}  \,.
+\end{align*}
+See, for instance, \cref{fig:mathcal_B}, where the thermodynamic
+relation was used to express $P_0$ in terms of $n_0$.
+When the gating distance $d_i \propto A$ becomes large, the
+electrostatic nonlinearity dominates and only dark solitons are
+permitted, similar to the result found by \citet{akbari2013universal}.
+\begin{figure}
+  \centering
+  \inputpgf{Figures}{Mathcal-B.pgf}
+  \caption{Value of $\mathcal{B}$ as a function of electrostatic
+    strength $A \sim d_1 d_2/\kappa(d_1+d_2)$ and pressure $n_0$ for
+    $d=2$.}
+  \label{fig:mathcal_B}
+\end{figure}
+
+There were a number of other minor differences between our work and that
+of \citet{akbari2013universal}: he normalized velocities by $c$ while we
+found it more useful to normalize by $v_F$.
+Furthermore, our expressions for the pressure differ: it appears
+\citet{akbari2013universal} considered only $g=2$ spin degeneracy rather
+than graphene's $g=4$ spin/valley degeneracy.
+This only affects his normalization constant ($A_{2D}$ or
+$A_{3D}$), and the subsequent conclusions are unaffected.
 
 \subsection{\label{sec:blowup} Blow-up?}
 The width $W$ of our soliton solution \cref{eq:ideal_solution} appears
