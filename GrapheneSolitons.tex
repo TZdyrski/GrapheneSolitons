@@ -638,6 +638,22 @@ useful to expand the dependent variables in a perturbation series:
   P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots \,, \\
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots \,.
 \end{align*}
+We will be using the thermodynamic relationships of \cref{sec:thermo} to
+write $\mu$ and $T$ in terms of $n$ and $P$.
+However, in the Fermi regime, this perturbation expansion introduces a
+peculiarity.
+If the thermodynamic equations of state are expanded in a perturbation
+series, we see that $n_0$ and $P_0$, are not independent for Fermi
+liquids; instead $P_0 =
+\abs{n_0}^{(d+1)/d}/\mathcal{C}_0^{1/d}(d+1)^{(d+1)/d}$.
+Similarly, in order to impose our restriction that $T_0(x,t) = T_0$ is
+independent of $x$ and $t$ requires relating $P_1$ and $n_1$ as
+\[
+  \frac{P_1}{P_0} = \frac{n_1}{n_0}\frac{d+1}{d} +
+  \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{1}{d}
+  \qty(\frac{T_0}{\mu_0})^2 \,.
+\]
+This requirement will be utilized later.
 
 First, let us investigate a scenario with a constant, uniform background
 flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
@@ -670,7 +686,9 @@ First-Order Correction:
   &\pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) = \\
   &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
     u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
-    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x} \,,
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x} \\
+  &\qquad + \Theta \gamma \sigma_Q \pdv[2]{x} \qty(\mu_1 -
+    \frac{T_0}{\mu_0} T_1) \,,
   \end{aligned} \label{eq:pert_charge_2} \\
   &\begin{aligned}
   &\pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
@@ -732,12 +750,30 @@ each term inside $\partial_x$ to be zero, giving
 \begin{gather*}
   u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \,, \\
   P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
-    \right) n_1 \,.
+    \right) n_1 + \Theta \frac{P_0}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+    \qty(\frac{T_0}{\mu_0})^2 \,.
 \end{gather*}
 Here, we have included a constant, uniform current $U_1(x,t_0,t_1) =
 U_1$; this will allow us---at the next order---to cancel the
 disturbance's propagation speed (similar to our use of $u_0$ at this
 order).
+
+Furthermore, in the Dirac regime, we can impose $P_1 = 0$ at $x=\pm
+\infty$ giving $P_1 \propto n_1$.
+However, in the Fermi regime, the thermodynamic relations from
+\cref{sec:thermo} relate $T_0$, $n_1$, and $P_1$.
+Therefore, requiring that $T_0(x,t) = T_0$ independent of $(x,t)$
+restricts the relationship between $P_1$ and $n_1$.
+In order to handle both the Dirac and Fermi cases, we have introduced
+the factor $\Theta$ defined as
+\[
+  \Theta =
+  \begin{cases}
+    0 & \text{Dirac regime} \\
+    1 & \text{Fermi regime}
+  \end{cases}
+  \,.
+\]
 
 \subsection{First-Order Corrections}
 Now, we can do the same for the first-order corrections.
@@ -777,7 +813,9 @@ with
   \mathcal{F} &= U_1 \frac{\gamma^3}{n_0} \Bigl(A d n_0^2 u_0^2 (d-2)
     \\
   &\qquad - \gamma u_0 P_0(d+1) \qty[d^2 u_0^3 - d u_0
-    \qty(3+u_0^2) +3 u_0] \Bigr) \,,
+    \qty(3+u_0^2) +3 u_0] \Bigr) \\
+  &\qquad -\Theta \frac{(d+1)P_0}{n_0 d} \gamma^2 u_0 \qty(1-d u_0^2)
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,,
   \end{aligned} \\
   \mathcal{G} = \frac{d \gamma}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,.
@@ -1092,8 +1130,8 @@ are given by
 \end{gather}
 \end{subequations}
 Here, we have arbitrary functions $F_1(t_1)$, $F_2(t_2)$, and
-$F_3(t_2)$; by imposing boundary conditions $n_1 = P_1 = 0$ at $x = \pm
-\infty$, we set $F_1 = F_3 = 0$.
+$F_3(t_2)$; by imposing boundary conditions $n_1 = 0$ at $x = \pm
+\infty$, we set $F_1 = 0$.
 We will allow $U_1(t_2) \coloneqq F_2(t_2)$ to remain arbitrary; this
 uniform background current can be superimposed on the soliton solution
 as in \cref{sec:stationary} if desired.%
@@ -1102,6 +1140,17 @@ as in \cref{sec:stationary} if desired.%
   appropriate choice of $F_1$ or $F_3$ instead, though the resulting
   coefficients will be different.
 }
+In the Dirac regime, we can impose $P_1 = 0$ at $x=\pm \infty$ to set
+$F_3=0$; however, for the Fermi regime, requiring that $T_0(x,t) = T_0$
+independent of $(x,t)$ restricts the relationship between $P_1$ and
+$n_1$.
+Hence, we will write $F_2$ as
+\[
+  F_2(t_1) = \Theta \frac{P_0}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  \qty(\frac{T_0}{\mu_0})^2 \,,
+\]
+with $\Theta = 0$ for Dirac and $\Theta = 1$ for Fermi, as defined
+previously.
 
 Now, we can also see why it was important to take $\mu_0 \ll T_0$ small
 but finite.
@@ -1133,8 +1182,9 @@ We can manipulate the system to obtain
 \end{align*}
 to obtain
 \[
-  \quad d (d+1) P_0 \left(v^2 \pdv[2]{u_2}{x} - \pdv[2]{u_2}{t_0}
-    \right) = \text{L.O.T.} \,.
+  \quad d (d+1) P_0 \qty(\pdv{x} + \frac{3\sigma_Q}{2\pi}
+    \frac{\mu_0}{T_0}\pdv[2]{x}) \left(v^2 \pdv[2]{x} - \pdv[2]{t_0}
+    \right)u_2 = \text{L.O.T.} \,.
 \]
 where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
 
@@ -1997,7 +2047,12 @@ First-Order Corrections:
     u_0 n_1) \pdv{u_1}{t_0} \\
   &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
     u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} + u_0 A \sigma_Q
-    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x} \,, \\
+    \pdv{n_1}{t_0}{x} + A \sigma_Q \pdv[2]{n_1}{x} \\
+  &\qquad + \Theta \gamma \sigma_Q
+    \qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
+    - \Theta \gamma \sigma_Q \frac{T_0}{\mu_0}
+    \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})
+    \,, \\
   &\gamma^2 \pdv{\energy_2}{t_0} + \gamma^2 u_0^2 \pdv{P_2}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_2}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_2}{x} + u_0 \gamma^2 \pdv{x}(\energy_2 +
@@ -2058,7 +2113,11 @@ with
       A \\
   &\qquad -P_0(d+1) \gamma \qty[d^2 (v_0+u_0)^3 - d (v_0+u_0) \qty{(6
     u_0^2-2) v_0^2+(3 u_0^3+5 u_0) v_0+u_0^2+3} +3 u_0 (1+ u_0 v_0)^3]
-    \Bigr) \,,
+    \Bigr) \\
+  &\qquad -\Theta \frac{(d+1)P_0}{n_0 d} \gamma^2 \frac{u_0+v_0}{1+u_0
+    v_0} \qty((1+u_0 v_0)(2u_0
+    v_0+1+u_0^2)-(u_0+v_0)\qty[v_0(u_0^2+d)+u_0(1+d)])
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,,
   \end{aligned}\\
   \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
@@ -2080,7 +2139,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{B}' = \frac{v_0}{n_0^2} \qty(-A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
     + v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \,, \\
   \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = 0 \,, \\
+  \mathcal{F}' = \Theta A n_0 v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
+    \qty(\frac{T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
     \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
 \end{gather*}
