@@ -166,11 +166,20 @@ Following the example of \citet{lucas2018hydrodynamics}, we begin
 with the conserved currents of our system:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
-  \partial_{\nu} T^{\mu \nu} = F^{\mu \nu} J_{\mu} \,.
+  \partial_{\mu} T^{\mu \nu} = F^{\nu \mu} J_{\mu} \,.
 \end{gather*}
 Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
 is the energy-momentum tensor, and $F^{\mu \nu}$ is the
-electromagnetic tensor (including self-interactions).
+electromagnetic tensor (including self-interactions).%
+\footnote{
+  Note that the energy-momentum equation differs by a sign from that of
+  \citet{lucas2018hydrodynamics}.
+  However, it matches the sign of \citet{bhattacharya2014theory} and
+  later equations used by \citet{lucas2018hydrodynamics}.
+  Furthermore, it can be verified by starting from $\partial_{\nu}T^{\mu
+  \nu}_{\text{tot}}=0$ with $T^{\mu \nu}_{\text{tot}}$ the combined
+  matter and electromagnetic field energy-momentum tensor.
+}
 Additionally, $n = (n_{el} - n_{hol})$ is the number density of charge
 carriers and $n_{el}$ ($n_{hol}$) the number density of electrons
 (holes).
