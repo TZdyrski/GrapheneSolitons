@@ -200,7 +200,7 @@ at higher orders; however, truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
 \begin{gather*}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
-    \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- e
+    \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
     F_{\nu \rho} u^{\rho} \right] \,,\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
@@ -212,7 +212,14 @@ find~\citep{lucas2018hydrodynamics}
   \end{aligned}
 \end{gather*}
 with $\energy$ the energy density and $P$ the pressure in the rest
-frame.
+frame.%
+\footnote{
+  Note that the $e F_{\nu \rho} u^{\rho}$ term also differs by a sign
+  from the derivation by \citet{lucas2018hydrodynamics}.
+  However, it matches the sign used later by
+  \citet{lucas2018hydrodynamics} and can be verified by explicitly
+  redoing the calculation outlined in \citet{lucas2018hydrodynamics}.
+}
 We have defined the spacelike projection operator%
 \footnote{
   We are utilizing a spacelike sign convention.
@@ -1132,7 +1139,7 @@ divergence of the entropy current $s^{\mu}$
     \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
   & \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] +
     \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
-    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu
+    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ F_{\nu
     \rho} u^{\rho} \right] \,.
 \end{align*}
 
