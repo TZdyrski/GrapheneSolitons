@@ -1117,9 +1117,9 @@ Multiplying this equation by $u_1$ gives
 If we integrate once over all of $x$-space and impose boundary
 conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
 \[
-  \frac{1}{2} \qty( \mathcal{A}' \partial_{t_1} + \mathcal{F}'
-    \partial_x) \int \dd{x} u_1^2 = - \mathcal{G}' \int \dd{x}
-    \qty(\partial_x u_1)^2 \,.
+  \frac{1}{2} \qty( \partial_{t_1} + \frac{\mathcal{F}'}{\mathcal{A}'}
+    \partial_x) \int \dd{x} u_1^2 = - \frac{\mathcal{G}'}{\mathcal{A}'}
+    \int \dd{x} \qty(\partial_x u_1)^2 \,.
 \]
 The left-hand side represents the time rate-of-change of the kinetic
 energy in a moving reference frame; this is more easily seen if the
@@ -1130,17 +1130,22 @@ energy to decrease.
 
 In order to investigate this further, it is helpful to analyze
 entropy generation.
-\Citet{lucas2018hydrodynamics} provide the following formula for the
-divergence of the entropy current $s^{\mu}$
+\Citet{lucas2018hydrodynamics} provide the following formula%
+\footnote{
+  Note that we have added an additional term to the $\sigma_Q$ term to
+  account for the electromagnetic interactions.
+}
+for the divergence of the entropy current $s^{\mu}$
 \begin{align*}
   &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
     \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
     \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
     \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
-  & \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] +
-    \sigma_Q \partial_{\mu} \frac{\mu}{T} \proj^{\mu \nu}
-    \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ F_{\nu
-    \rho} u^{\rho} \right] \,.
+	& \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] +
+	  \frac{\sigma_Q}{T} \qty[T\partial_{\mu} \frac{\mu}{T} +F_{\mu
+		\rho} u^{\rho} ] \\
+	& \quad \times \proj^{\mu \nu} \left[ T
+		\partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right] \,.
 \end{align*}
 
 For simplicity, consider the case with no background flow, $u_0=U_1=0$.
@@ -1151,21 +1156,21 @@ Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
     \frac{\eta}{T_0} \partial^{i} u_1^{j}
     \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
     \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
-    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2.
+    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
+    \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
 \end{align*}
 Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
 \[
   \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \qty[\zeta + 2\eta
-    \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \order{\epsilon} \,.
+  \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \frac{\sigma_Q}{T_0}
+  \qty(A \partial_x n_1)^2 + \order{\epsilon} \,.
 \]
 
 We see that entropy is generated at locations where the derivative of
 $n_1$ is largest: for solitons, this occurs at the leading and trailing
 faces (\cref{fig:entropy}).
-Further, we see that, the conductivity $\sigma_Q$ does not generate
-entropy at this order.
-Finally, as the soliton spreads out, the entropy production slows over
+Further, as the soliton spreads out, the entropy production slows over
 time (\cref{fig:entropy_prod}).
 
 \begin{figure*}
