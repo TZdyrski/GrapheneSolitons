@@ -204,10 +204,10 @@ find~\citep{lucas2018hydrodynamics}
     F_{\nu \rho} u^{\rho} \right] \,,\\
   \begin{aligned}
     T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
-    - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \big[ \partial_{\rho}
+    - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \bigl[ \partial_{\rho}
     u_{\alpha} \\
   & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
-    g_{\rho \alpha} \partial_{\beta} u^{\beta}\big] - \zeta \proj^{\mu
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr] - \zeta \proj^{\mu
     \nu} \partial_{\alpha} u^{\alpha} \,,
   \end{aligned}
 \end{gather*}
@@ -630,16 +630,16 @@ with
     \qty(d u_0 \qty[u_0^2-2]+u_0) \,, \\
   \begin{aligned}
   \mathcal{B} &= \frac{u_0 \gamma}{n_0^2}
-    \Big(A n_0^2 \qty[d^2 u_0^2+ d(1-2u_0^2)-1] \\
+    \Bigl(A n_0^2 \qty[d^2 u_0^2+ d(1-2u_0^2)-1] \\
   &\qquad - \gamma u_0 P_0 (d+1) \qty[d^2 u_0^3 - d u_0
-    \qty(3+u_0^2) + 3 u_0] \Big) \,,
+    \qty(3+u_0^2) + 3 u_0] \Bigr) \,,
   \end{aligned}\\
   \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \,, \\
   \begin{aligned}
-  \mathcal{F} &= - U_1 \frac{\gamma^3}{n_0} \Big(A d n_0^2 u_0^2 (d-2)
+  \mathcal{F} &= - U_1 \frac{\gamma^3}{n_0} \Bigl(A d n_0^2 u_0^2 (d-2)
     \\
   &\qquad - \gamma u_0 P_0(d+1) \qty[d^2 u_0^3 - d u_0
-    \qty(3+u_0^2) +3 u_0] \Big) \,,
+    \qty(3+u_0^2) +3 u_0] \Bigr) \,,
   \end{aligned} \\
   \mathcal{G} = -\frac{d \gamma}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,.
@@ -656,11 +656,11 @@ reduces to the KdV equation.
 The KdV equation has solutions of the form
 \begin{align*}
   &n_1(x,t_1) = \\
-  & c_1 \sgn{\mathcal{(BC)}} \sech^2 \Bigg( \sqrt{\frac{c_1
+  & c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl( \sqrt{\frac{c_1
     \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
-  &\qquad \times \bigg[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
+  &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
     \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
-    \frac{\mathcal{F}}{\mathcal{A}}) t_1 \bigg] \Bigg) \,,
+    \frac{\mathcal{F}}{\mathcal{A}}) t_1 \biggr] \Biggr) \,,
   \end{align*}
 for arbitrary, order-$1$ constant $c_1>0$.
 
@@ -1138,14 +1138,14 @@ entropy generation.
 for the divergence of the entropy current $s^{\mu}$
 \begin{align*}
   &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
-    \big[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \big(
+    \bigl[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \bigl(
     \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
-    \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\big) \\
-	& \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \big] +
+    \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr) \\
+	& \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \bigr] +
 	  \frac{\sigma_Q}{T} \qty[T\partial_{\mu} \frac{\mu}{T} +F_{\mu
 		\rho} u^{\rho} ] \\
 	& \quad \times \proj^{\mu \nu} \left[ T
-		\partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right] \,.
+	  \partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right] \,.
 \end{align*}
 
 For simplicity, consider the case with no background flow, $u_0=U_1=0$.
@@ -1154,8 +1154,8 @@ Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
 \begin{align*}
   \partial_{\mu} s^{\mu} &=
     \frac{\eta}{T_0} \partial^{i} u_1^{j}
-    \big( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\big) \\
+    \bigl( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
+    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr) \\
     &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
     \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
 \end{align*}
@@ -1576,21 +1576,21 @@ with
     v_0)^2) \,, \\
   \begin{aligned}
   \mathcal{B}' &= \frac{(u_0+v_0) \gamma}{(1+u_0 v_0)^3 n_0^2}
-    \Big(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
+    \Bigl(A (1+u_0 v_0) n_0^2 \qty[d^2 (u_0+v_0)^2+ d\qty{u_0 v_0
     (1-3u_0^2)+(1+v_0^2) (1-2u_0^2)} -(1+u_0 v_0)^2] \\
-  &\qquad - \gamma(u_0+v_0) P_0 (d+1) \big[d^2 (u_0+v_0)^3 - d (u_0+v_0)
+  &\qquad - \gamma(u_0+v_0) P_0 (d+1) \bigl[d^2 (u_0+v_0)^3 - d (u_0+v_0)
     \qty{3 (1+u_0 v_0)^2 +(u_0+v_0) (u_0 (1+3 u_0
     v_0)-2 v_0)} \\
-  &\qquad + 3 u_0 (1+u_0 v_0)^3\big] \Big) \,,
+  &\qquad + 3 u_0 (1+u_0 v_0)^3\bigr] \Bigr) \,,
   \end{aligned}\\
   \mathcal{C}' = A d d_1 d_2 \gamma n_0 (u_0+v_0) \,, \\
   \begin{aligned}
   \mathcal{F}' &= U_1 \frac{\gamma^3 (u_0+v_0)}{(u_0 v_0+1)^2 n_0}
-    \Big(-(1+ u_0 v_0) \qty[(d+1) (u_0+v_0)-3 u_0 (1+u_0 v_0)] d n_0^2
+    \Bigl(-(1+ u_0 v_0) \qty[(d+1) (u_0+v_0)-3 u_0 (1+u_0 v_0)] d n_0^2
       A \\
   &\qquad +P_0(d+1) \gamma \qty[d^2 (v_0+u_0)^3 - d (v_0+u_0) \qty{(6
     u_0^2-2) v_0^2+(3 u_0^3+5 u_0) v_0+u_0^2+3} +3 u_0 (1+ u_0 v_0)^3]
-    \Big) \,,
+    \Bigr) \,,
   \end{aligned}\\
   \mathcal{G}' = -\frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
