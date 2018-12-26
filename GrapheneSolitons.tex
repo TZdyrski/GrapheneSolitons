@@ -779,14 +779,21 @@ the factor $\Theta$ defined as
 Now, we can do the same for the first-order corrections.
 Manipulating them as before gives
 \begin{align*}
-  & \gamma A n_0 d \mbox{(\ref{eq:pert_charge_2})} +
-    \mbox{(\ref{eq:pert_energy_2})} - \gamma (d+1)u_0
+  & u_0 \Bigl[A d n_0 \gamma \mbox{(\ref{eq:pert_charge_2})} +
+    \mbox{(\ref{eq:pert_energy_2})} - \gamma u_0 (d+1)
+    \mbox{(\ref{eq:pert_mom_2})} \Bigr] \\
+  &\quad +\Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2} \pdv{x} \biggl(
+    -\mbox{(\ref{eq:pert_energy_2})} + \gamma u_0(d+1)
     \mbox{(\ref{eq:pert_mom_2})} \\
-  &\qquad = \gamma^3 \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d
+  &\quad + \frac{Adn_0^2}{P_0(d+1)} \bigl[u_0
+    \mbox{(\ref{eq:pert_mom_2})} - \mbox{(\ref{eq:pert_energy_2})}\bigr]
+    \biggr) \\
+  &\quad = \gamma^3 \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d
     \right) u_2 \\
-  &\qquad = \text{RHS} \,.
+  &\quad = \text{RHS} \,.
 \end{align*}
-With the right-hand side (RHS) depending only on $n_1$, $u_1$,
+Here, the right-hand side (RHS) depends only on $n_1$, $u_1$,
 $\energy_1$ and $P_1$.
 However, inserting our solution for $u_0$ causes the left-hand side to
 vanish, giving us our desired compatibility condition on $n_1$.
@@ -1087,14 +1094,14 @@ gives
 This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
 t_0)$ with $v_0$ given by
 \begin{align*}
-  v_0 &= -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
-    (d+1) P_0 (d - u_0^2)} \\
+  v_0^{(\pm)} &= -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2
+    \gamma (d+1) P_0 (d - u_0^2)} \\
   &\qquad \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
     \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
     n_0^4 u_0^2}{4 (d+1)^2 P_0^2}} \,.
 \end{align*}
-We will take the $(+)$ sign; the other can be recovered by taking $u_0
-\to -u_0$ and $v_0 \to -v_0$.
+We will take the $(+)$ sign so that $v_0 = v_0^{(+)}$; the other can be
+recovered by taking $u_0 \to -u_0$ and $v_0 \to -v_0$.
 Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
 \pm v_0 t_0, t_1)$ for a definite choice of $\pm$; here, we choose $(+)$
 as well---the other propagation direction can be recovered by taking
@@ -1175,34 +1182,54 @@ requires imposing a compatibility condition on the lower-order terms
 (\ie $n_1$, $u_1$, \etc).
 We can manipulate the system to obtain
 \begin{align*}
-  & A d n_0 \gamma \pdv{x} \mbox{(\ref{eq:MMS_charge_2})} + \qty[u_0
-    \pdv{t_0} + \pdv{x} ] \mbox{(\ref{eq:MMS_energy_2})} \\
+  & \qty(\pdv{t_0}+u_0\pdv{x})\Biggl\{A d n_0 \gamma \pdv{x}
+    \mbox{(\ref{eq:MMS_charge_2})} + \qty[u_0 \pdv{t_0} + \pdv{x} ]
+    \mbox{(\ref{eq:MMS_energy_2})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
-    \mbox{(\ref{eq:MMS_mom_2})}
+    \mbox{(\ref{eq:MMS_mom_2})} \Biggr\} \\
+  & +\Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2}
+    \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ -\pdv{x}
+    \mbox{(\ref{eq:MMS_energy_2})} \\
+  &\qquad + \gamma\qty[(d+u_0^2)\pdv{t_0} + u_0(d+1)\pdv{x}]
+    \mbox{(\ref{eq:MMS_mom_2})} \\
+  &\qquad + \frac{Adn_0^2}{P_0(d+1)} \pdv{x} \bigl[u_0
+    \mbox{(\ref{eq:MMS_mom_2})} - \mbox{(\ref{eq:MMS_energy_2})}\bigr]
+    \Biggr\}
 \end{align*}
 to obtain
-\[
-  \quad d (d+1) P_0 \qty(\pdv{x} + \frac{3\sigma_Q}{2\pi}
-    \frac{\mu_0}{T_0}\pdv[2]{x}) \left(v^2 \pdv[2]{x} - \pdv[2]{t_0}
-    \right)u_2 = \text{L.O.T.} \,.
-\]
+\begin{align}
+  &-\gamma^4 P_0 (d+1) (d-u_0^2) \qty(1 + \Theta \frac{3\sigma_Q}{2\pi}
+    \frac{\mu_0}{T_0}\qty[\pdv{x}+u_0\pdv{t_0}]) \nonumber \\
+  &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
+    \pdv{x} - \pdv{t_0}) \nonumber \\
+  &\qquad \times \qty(\pdv{x} + u_0 \pdv{t_0}) u_2 \nonumber \\
+  & = \text{L.O.T.} \,, \label{eq:HOT_inhom}
+\end{align}
 where L.O.T.\ represent lower-order terms (\ie $n_1$, $u_1$, \etc).
 
-It is instructive here to change variables to $\chi^{(-)}_0=x-v_0 t_0$ and
-$\chi^{(+)}_0=x+v_0 t_0$.
+It is instructive here to change variables to
+$\chi^{(\pm)}_0=x+v_0^{(\pm)} t_0$.
 Then, the equation becomes
-\[
-  4 \pdv{u_2}{\chi^{(-)}_0}{\chi^{(+)}_0} = \text{L.O.T.} \,.
-\]
+\begin{align*}
+  &\gamma^4 P_0 (d+1) (d-u0^2) (v_0^{(+)}-v_0^{(-)})^2 \\
+  &\qquad \times \qty(1 + \Theta \frac{3\sigma_Q}{2\pi}
+    \frac{\mu_0}{T_0}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
+    \pdv{\chi_0^{(\pm)}}]) \\
+  &\qquad \times \qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
+    \pdv{\chi_0^{(\pm)}}] \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
+  & = \text{L.O.T.}
+\end{align*}
 This is where we encounter an apparent problem.
 Upon inserting our solutions for the lower-order terms, we find the
 right-hand side depends on products and derivatives of
 $f\qty(\chi^{(+)}_0)$.
 This implies that the L.O.T.\ is solely a function of $\chi^{(+)}_0$.
 
-However, we know the solution to the homogeneous equation
-$\pdv{u_2}{\chi^{(-)}_0}{\chi^{(+)}_0}=0$ is $m\qty(\chi^{(-)}_0) +
-n\qty(\chi^{(+)}_0)$.
+However, we see that functions of the form $f(\chi^{(+)})$ are also
+solutions to the homogeneous equation in \cref{eq:HOT_inhom} due to the
+presence of the $\partial_{\chi_0^{(-)}}$ operator.
+
 So, products and derivatives of $f(\chi^{(+)}_0)$ appear as inhomogeneous
 forcing terms that give rise to secular terms.
 For instance, terms proportional to $f^{(4)}\qty(\chi^{(+)}_0)$ give
@@ -1215,22 +1242,131 @@ $\chi^{(\pm)}_0$-secular terms in $u_2$---\ie solutions growing
 unbounded in $t_0$ or $x$.
 
 Hence, we require the right-hand side to vanish and we are left with the
-desired compatibility equation:%
-\footnote{
-  Technically, the $\chi^{(+)}_0$-derivative of this compatibility
-  equation is equal to zero, so the $0$ on the right-hand side should
-  actually be a generic function $h(t_1)$.
-  However, since we know $n_1=0$ is a solution for all times $t_1$, we
-  must have $h(t_1)=0$.
-}
+desired compatibility equation:
+\begin{align}
+  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) \nonumber \\
+  &\quad - \Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{P_0} \frac{\mu_0^3}{T_0^2}
+    \pdv[3]{{\chi_0^{(+)}}} (\text{KdV}[n_1]) \,.
+  \label{eq:MMS_compat}
+\end{align}
+Here, (KdVB$[n_1]$) represents the Korteweg-de Vries-Burgers equation,
+discussed earlier, acting on $n_1$:
+\begin{align*}
+  &\mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{\chi^{(+)}_0} + \mathcal{B}'
+    n_1 \pdv{n_1}{\chi^{(+)}_0} \\
+  &\qquad + \mathcal{C}' \pdv[3]{n_1}{{\chi^{(+)}_0}} -
+    \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1  = 0 \,;
+\end{align*}
+see \cref{sec:kdv_burgers} for the functional form of the coefficients.
+Likewise, (KdV$[n_1]$) represents the Korteweg-de Vries equation without
+the dissipative $\mathcal{G}'$ term.
+
+\subsection{Solving the Compatibility Equation}
+In the Fermi regime ($\Theta = 1$), the compatibility equation
+\cref{eq:MMS_compat} no longer has the simple, decaying soliton solution
+derived in \cref{sec:dissipation}.
+However, if we assume that $\order{\mathcal{G}'/\mathcal{A}'},
+\order{\sigma_Q \mu^4/P_0 T_0^2} \ll 1$, (but $\gg \epsilon$ to prevent
+them from falling to the next order in our perturbation expansion), we
+can use the same trick as we did in \cref{sec:dissipation}.
+Namely, we factor out a small parameter $\delta \sim
+\order{\mathcal{G}'}, \order{\sigma_Q}$ from $\mathcal{G}' = \delta
+\hat{\mathcal{G}}'$ and $\sigma_Q = \delta \hat{\sigma}_Q$.
+Then, $\order{\hat{\mathcal{G}}'/\mathcal{A}} = \order{\hat{\sigma}_Q
+\mu^4/P_0 T_0^2} = 1$, and we can expand in factors of $\delta$.
+
+Then, another short multiple scales expansion for $n_1$ can be done in
+$\delta = \order{\mathcal{G}/\mathcal{A}}$.
+In order to be consistent in our original perturbation series, we
+require that $\epsilon \ll \delta \ll 1$.
+As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
+$\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
+Then, to leading order, we have
 \[
-  \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{\chi^{(+)}_0} + \mathcal{B}'
-    n_1 \pdv{n_1}{\chi^{(+)}_0} + \mathcal{C}'
-    \pdv[3]{n_1}{{\chi^{(+)}_0}} =
-    \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1 \,.
+  (u_0 + v_0) \partial_{\chi_0^{(+)}}^2 (\text{KdV}[n_1^{(0)}]) = 0 \,.
 \]
-This is again the KdV-Burgers equation.
-See \cref{sec:kdv_burgers} for the functional form of the coefficients.
+This is satisfied when the KdV equation is satisfied:
+\begin{align*}
+  \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
+    n_1^{(0)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
+    n_1^{(0)} + \frac{\mathcal{B}'}{2}
+    \partial_{\chi_0^{(+)}} \qty( n_1^{(0)} )^2 \\
+  &\quad + \mathcal{C}'
+    \partial_{\chi_0^{(+)}}^3 n_1^{(0)} \\
+  &= 0 \,,
+\end{align*}
+which has solutions
+\begin{align*}
+  &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn{\mathcal{(B'C')}} \sech^2
+    \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}'}}{12 \abs{\mathcal{C}'}}} \\
+  &\qquad \times \biggl[\chi_0^{(+)} - \qty(\frac{c_1
+    \abs{\mathcal{B}'}}{3 \abs{\mathcal{A}'}} \sgn{(\mathcal{A'C'})}  +
+    \frac{\mathcal{F}'}{\mathcal{A}'}) \tau_0 \biggr] \Biggr) \,,
+  \end{align*}
+for arbitrary, order-$1$ constant $c_1>0$.
+
+At next order in $\delta$, we must allow the constant $c_1$ to become
+time-dependent on a slow time-scale $c_1 = c_1(\tau_1)$.
+Now, our equation is
+\begin{align*}
+  &(u_0+v_0)\partial_{\chi_0^{(+)}}^2 \Bigl( \mathcal{A}'
+    \partial_{\tau_0}
+    n_1^{(1)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
+    n_1^{(1)} \\
+  &\qquad +\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
+    n_1^{(1)} )+ \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \Bigr)
+    \\
+  &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
+    \mathcal{A}' n_1^{(0)}
+    + \partial_{\chi_0^{(+)}}^4 \hat{\mathcal{G}}' n_1^{(0)}] \\
+  &\qquad
+    + \Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{P_0} \frac{\mu_0^3}{T_0^2}
+    \partial{\chi_0^{(+)}}^3 (\text{KdV}[n_1^{(0)}]) \\
+  &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
+    \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}'
+    n_1^{(0)}] \,.
+\end{align*}
+In the last line, we used the fact that $n_1^{(0)}$ satisfies the KdV
+equation to simplify the right hand side.
+Integrating twice and dropping constants of integration (we want
+$n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
+\begin{align*}
+  \mathcal{L}_1 n_1^{(1)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
+    n_1^{(1)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
+    n_1^{(1)}+\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
+    n_1^{(1)} ) \\
+  &\quad + \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \\
+  &= -\partial_{t_1} \mathcal{A}' n_1^{(0)}
+    +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}' n_1^{(0)} \,.
+\end{align*}
+
+As before, we note that $\mathcal{L}_0$ and $-\mathcal{L}_1$ are
+adjoints:
+\[
+  \int \dd{x} \qty( n_1^{(1)} \mathcal{L}_0 n_1^{(0)} + n_1^{(0)}
+  \mathcal{L}_1 n_1^{(1)} ) = 0 \,.
+\]
+Thus, we get the compatibility condition
+\[
+  (u_0+v_0) \int n_1^{(0)} \qty(\mathcal{A}'\partial_{\tau_1}n_1^{(0)} -
+    \hat{\mathcal{G}}'\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,,
+\]
+which yields the equation
+\[
+  \dot{c}_1 = -\frac{c_1^2
+    \abs{\mathcal{B}'}\hat{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
+    \frac{4}{45} \,.
+\]
+Then, solving this equation and converting back to time $t_1$ gives
+\[
+  c_1(t_1) = \frac{1}{1 + \frac{t_1}{t_d}}
+  \qq{with}
+  t_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 \mathcal{G}'
+    \abs{\mathcal{B}'}} \,,
+\]
+where we took $c_1(0) = 1$, the original non-linearity parameter.
 
 \section{\label{sec:analysis} Analysis}
 \subsection{Bright or Dark?}
