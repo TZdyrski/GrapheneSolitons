@@ -707,7 +707,7 @@ However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
 then an approximate solution is given by \cref{eq:ideal_solution} but
 with time-dependent $c_1$, as described in~\citet{kivshar1989dynamics}.
 For clarity, we can factor out this smallness as $\mathcal{G} = \delta
-\mathcal{G}'$ so that $\delta \ll 1$ and $\mathcal{G}'$ is the same
+\hat{\mathcal{G}}$ so that $\delta \ll 1$ and $\hat{\mathcal{G}}$ is the same
 order as $\mathcal{A}$.
 Then, another short perturbation expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
@@ -742,7 +742,7 @@ Then, our equation is
     \partial_{\chi_1} n_1^{(1)} + \mathcal{B}
     \partial_{\chi_1} \qty(n_1^{(0)} n_1^{(1)} ) +
     \mathcal{C} \partial_{\chi_1}^3 n_1^{(1)} \nonumber \\
-  & = -\mathcal{G}' \partial_{\tau}n_1^{(0)} + \mathcal{A}
+    & = -\hat{\mathcal{G}} \partial_{\tau}n_1^{(0)} + \mathcal{A}
     \partial_{\chi_1}^2 n_1^{(0)} \,,
   \label{eq:decay_second_order}
 \end{align}
@@ -763,14 +763,14 @@ $\mathcal{L}_1 n_1^{(0)} = 0$.
 Therefore, the inner product of $n_1^{(0)}$ and the inhomogeneous
 terms must vanish:
 \[
-  \int n_1^{(0)} \qty(\mathcal{G}'\partial_{\tau}n_1^{(0)} -
+  \int n_1^{(0)} \qty(\hat{\mathcal{G}}\partial_{\tau}n_1^{(0)} -
     \mathcal{A}\partial_{\chi_1}^2 n_1^{(0)}) \dd{\chi_1} = 0 \,.
 \]
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau)$:
 \[
   \dot{c}_1 = -\frac{c_1^2
-    \abs{\mathcal{B}}\mathcal{G}'}{\abs{\mathcal{C}}\mathcal{A}}
+    \abs{\mathcal{B}}\hat{\mathcal{G}}}{\abs{\mathcal{C}}\mathcal{A}}
     \frac{4}{45} \,.
 \]
 Then, solving this equation and converting back to time $t_1$ gives
