@@ -704,7 +704,7 @@ It does not appear that the KdV-Burgers equation with $\mathcal{G} \neq
 0$ has an analytic, solitonic solution.
 However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
 then an approximate solution is given by \cref{eq:ideal_solution} but
-with time-dependent $c_1$, as described in~\citet{kivshar1989dynamics}.
+with time-dependent $c_1$, as described in~\citet{mei2005theory}.
 For clarity, we can factor out this smallness as $\mathcal{G} = \delta
 \hat{\mathcal{G}}$ so that $\delta \ll 1$ and $\hat{\mathcal{G}}$ is the same
 order as $\mathcal{A}$.
@@ -720,14 +720,19 @@ First, we transform to a co-moving coordinate system with new variables
     \frac{\mathcal{F}}{\mathcal{A}}) \int^{t_1} c_1(t') \dd{t'}
 \]
 and $\tau = \delta t_1$ with unknown function $c_1(t')$.
-Then, to leading order, the equation
-\[
-  - c_1 \frac{\abs{\mathcal{B}}\sgn{\mathcal{C}}}{3}
+Then, to leading order, the equation is
+\begin{align}
+  \mathcal{L}_0 n_1^{(0)} &\coloneqq - c_1
+    \frac{\abs{\mathcal{B}}\sgn{\mathcal{C}}}{3}
     \partial_{\chi_1} n_1^{(0)} + \frac{\mathcal{B}}{2}
     \partial_{\chi_1} \qty( n_1^{(0)} )^2 + \mathcal{C}
-    \partial_{\chi_1}^3 n_1^{(0)} = 0
-\]
-gives the same dissipationless soliton we have already derived:
+    \partial_{\chi_1}^3 n_1^{(0)} \nonumber \\
+  &= 0 \,,
+  \label{eq:decay_first_order}
+\end{align}
+where we have again defined the linear operator $\mathcal{L}_1$ acting
+on $n_1^{(1)}$.
+This gives the same dissipationless soliton we have already derived:
 \[
   n_1^{(0)} = c_1 \sgn{\mathcal{(BC)}} \sech[2]( \sqrt{\frac{c_1
     \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \chi_1) \,.
@@ -745,22 +750,25 @@ Then, our equation is
     \partial_{\chi_1}^2 n_1^{(0)} \,,
   \label{eq:decay_second_order}
 \end{align}
-where we have defined the linear operator $\mathcal{L}_1$ acting on
-$n_1^{(1)}$.
+where we have again defined the linear operator $\mathcal{L}_1$ acting
+on $n_1^{(1)}$.
 
 For certain inhomogeneous terms in \cref{eq:decay_second_order}, it is
 possible to generate secular (\ie unbounded) growth in the spacelike
 variable $\chi_1$; since this is clearly no longer a localized solution,
 we wish to avoid this.
-Such terms arise when from inhomogeneous terms that are in the null space
-of the homogeneous operator $\mathcal{L}_1$~\citep{cross2005lecture}.
-Put another way, the inhomogeneous terms should be orthogonal to the
-solutions $f$ of the secular equation $\mathcal{L}_1 f = 0$.
-
-It is easy to check that our first-order solution $n_1^{(0)}$ satisfies
-$\mathcal{L}_1 n_1^{(0)} = 0$.
-Therefore, the inner product of $n_1^{(0)}$ and the inhomogeneous
-terms must vanish:
+Here, we have to use a slightly different approach than our previous
+multiple scale method since the homogeneous operator $\mathcal{L}_0$ is
+nonlinear.
+Following the example of \citet{mei2005theory}, we note that
+$\mathcal{L}_0$ and $-\mathcal{L}_1$ are adjoints:
+\[
+  \int \dd{\chi_1} \qty( n_1^{(1)} \mathcal{L}_0 n_1^{(0)} + n_1^{(0)}
+  \mathcal{L}_1 n_1^{(1)} ) = 0 \,.
+\]
+Then, substituting the right hand sides of
+\cref{eq:decay_first_order,eq:decay_second_order}, we get the
+compatibility condition
 \[
   \int n_1^{(0)} \qty(\mathcal{A}\partial_{\tau}n_1^{(0)} -
     \hat{\mathcal{G}}\partial_{\chi_1}^2 n_1^{(0)}) \dd{\chi_1} = 0 \,.
