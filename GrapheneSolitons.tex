@@ -240,14 +240,15 @@ It is sometimes more instructive to write-out four-vectors in terms of
 their three-vector and time-like components.
 For instance, $J^{\mu}$ is
 \begin{align*}
-  J^0 &= -\gamma e n + \frac{\sigma_Q}{e} T \left[ \gamma^2 \left(
-    u^2 \pdv{t} + \vec{u} \vdot \grad \right) \left( \frac{\mu}{T} \right)
-    - \gamma e \vec{E} \vdot \vec{u} \right] \,, \\
-  J^i &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e} T \left[
+  J^0 &= -\gamma e n + \frac{\sigma_Q}{e} \Bigl[ T \gamma^2 \left(
+    \abs{\vec{u}}^2 \pdv{t} + \vec{u} \vdot \grad \right) \left(
+    \frac{\mu}{T} \right) \\
+  &\qquad + \gamma e \vec{E} \vdot \vec{u} \Bigr] \,, \\
+  \vec{J} &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e} \Bigl[ T
     \left(\grad + \gamma^2 \vec{u} D\right) \left( \frac{\mu}{T} \right)
-    \right. \\
-  &\qquad \left. - \gamma e \left( \vec{E} + \vec{u} \cross \vec{B}
-    \right) \right] \,.
+    \\
+  &\qquad + \gamma e \left( \vec{E} + \vec{u} \cross \vec{B}
+    \right) \Bigr] \,.
 \end{align*}
 where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
 \vec{u} \vdot \grad$ is a material derivative.
