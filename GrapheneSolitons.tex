@@ -162,8 +162,19 @@ Finally, in \cref{sec:experimental}, we will detail potential
 experimental setups using these solitons to measure the viscosity.
 
 \section{\label{sec:derivation} Governing Equations}
-Following the example of \citet{lucas2018hydrodynamics}, we begin
-with the conserved currents of our system:
+The electrons in graphene satisfy a pseudo-relativistic dispersion
+relation~\citep{lucas2018hydrodynamics}
+\[
+  \energy(\vec{p}) = \pm v_F \abs{\vec{p}} \,,
+\]
+with $\vec{p}$ the momentum, $v_F \approx c/300$ the Fermi velocity,,
+and $\energy(\vec{p})$ the energy density.
+In this analysis, we will only consider the conduction band, taking the
+$(+)$ sign.
+
+Given the pseudo-relativistic dispersion, it makes sense to right the
+conserved currents in relativistic
+notation~\citep{lucas2018hydrodynamics}:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
   \partial_{\mu} T^{\mu \nu} = F^{\nu \mu} J_{\mu} \,.
