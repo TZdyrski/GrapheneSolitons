@@ -364,8 +364,9 @@ fill the intervening space with a dielectric of relative permittivity
 $\kappa$.
 This gives a potential of the form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
-  \phi = \frac{-\alpha d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1 + d_1
-    d_2 \pdv[2]{x} \right) n + \order{d_i \partial_x}^4 \,.
+  \phi = \frac{-\alpha d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1 +
+    \frac{d_1 d_2}{3} \pdv[2]{x} \right) n + \order{d_i \partial_x}^4
+    \,.
   \label{eq:electric_potential}
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
@@ -554,14 +555,16 @@ First-Order Correction:
     \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
     \pdv[2]{u_1}{x}) \\
   &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
-    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} \,,
+    \pdv{n_1}{x} - A n_0 u_0 \gamma \frac{d_1 d_2}{3} \pdv[3]{n_1}{x}
+    \,,
   \end{aligned} \label{eq:pert_energy_2} \\
   &\begin{aligned}
   &\pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
     ) = \\
   &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
     (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
-    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
+    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 \frac{d_1 d_2}{3}
+    \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,,
   \end{aligned} \label{eq:pert_mom_2}
@@ -641,7 +644,7 @@ with
   &\qquad - \gamma u_0 P_0 (d+1) \qty[d^2 u_0^3 - d u_0
     \qty(3+u_0^2) + 3 u_0] \Bigr) \,,
   \end{aligned}\\
-  \mathcal{C} = A d d_1 d_2 \gamma n_0 u_0 \,, \\
+  \mathcal{C} = A d \frac{d_1 d_2}{3} \gamma n_0 u_0 \,, \\
   \begin{aligned}
   \mathcal{F} &= - U_1 \frac{\gamma^3}{n_0} \Bigl(A d n_0^2 u_0^2 (d-2)
     \\
@@ -1300,7 +1303,7 @@ coefficients in the KdV and KdV-Burgers equations (\ie $\mathcal{A}$,
 $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$).
 For instance, considering the case with $v_0 = 0$, $u_0>0$, and $U_1=0$,
 and using the above values, we find $\mathcal{A}=-7.1$,
-$\mathcal{B}=6.1$, $\mathcal{C}=1.2$, $\mathcal{F}=0$, and
+$\mathcal{B}=6.1$, $\mathcal{C}=0.4$, $\mathcal{F}=0$, and
 $\mathcal{G}=-3.9$ (\cf \cref{fig:soliton}).
 Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
@@ -1564,7 +1567,8 @@ First-Order Corrections:
     \qty(u_0^2 \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} +
     \pdv[2]{u_1}{x}) \\
   &\qquad - A n_0 u_1 \gamma^3 \pdv{n_1}{x} - A u_0 n_1 \gamma
-    \pdv{n_1}{x} - A n_0 u_0 \gamma d_1 d_2 \pdv[3]{n_1}{x} \,, \\
+    \pdv{n_1}{x} - A n_0 u_0 \gamma \frac{d_1 d_2}{3} \pdv[3]{n_1}{x}
+    \,, \\
   &\gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
     \gamma \pdv{P_2}{x} + A n_0 \pdv{n_2}{x} = \\
@@ -1573,7 +1577,8 @@ First-Order Corrections:
     + (\energy_1 + P_1))\pdv{u_1}{t_0} - u_1 \gamma \pdv{P_1}{t_0} \\
   &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
     (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \pdv{n_1}{x} + A n_0 u_0
-    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 d_1 d_2 \pdv[3]{n_1}{x} \\
+    (1-u_0^2) u_1 \gamma^4 \pdv{n_1}{x} - A n_0 \frac{d_1 d_2}{3}
+    \pdv[3]{n_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,.
 \end{align*}
@@ -1599,7 +1604,7 @@ with
     v_0)-2 v_0)} \\
   &\qquad + 3 u_0 (1+u_0 v_0)^3\bigr] \Bigr) \,,
   \end{aligned}\\
-  \mathcal{C}' = A d d_1 d_2 \gamma n_0 (u_0+v_0) \,, \\
+  \mathcal{C}' = A d \frac{d_1 d_2}{3} \gamma n_0 (u_0+v_0) \,, \\
   \begin{aligned}
   \mathcal{F}' &= U_1 \frac{\gamma^3 (u_0+v_0)}{(u_0 v_0+1)^2 n_0}
     \Bigl(-(1+ u_0 v_0) \qty[(d+1) (u_0+v_0)-3 u_0 (1+u_0 v_0)] d n_0^2
@@ -1627,7 +1632,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{A}' = -2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
   \mathcal{B}' = \frac{v_0}{n_0^2} \qty(A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
     - v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \,, \\
-  \mathcal{C}' = A d d_1 d_2 n_0 v_0 \,, \\
+  \mathcal{C}' = A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
   \mathcal{F}' = 0 \,, \\
   \mathcal{G}' = -\frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
     \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
