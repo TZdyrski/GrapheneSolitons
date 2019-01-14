@@ -644,14 +644,16 @@ However, in the Fermi regime, this perturbation expansion introduces a
 peculiarity.
 If the thermodynamic equations of state are expanded in a perturbation
 series, we see that $n_0$ and $P_0$, are not independent for Fermi
-liquids; instead $P_0 =
-\abs{n_0}^{(d+1)/d}/\mathcal{C}_0^{1/d}(d+1)^{(d+1)/d}$.
+liquids; instead
+\[
+  P_0 = \frac{2 \pi \abs{n_0}^{(d+1)/d}}{d+1} \qty(\frac{d}{4
+    \Omega_{d-1}})^{1/d} \,.
+\]
 Similarly, in order to impose our restriction that $T_0(x,t) = T_0$ is
 independent of $x$ and $t$ requires relating $P_1$ and $n_1$ as
 \[
   \frac{P_1}{P_0} = \frac{n_1}{n_0}\frac{d+1}{d} +
-  \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{1}{d}
-  \qty(\frac{T_0}{\mu_0})^2 \,.
+    \frac{\pi^2 (d+1)d}{6} \frac{1}{d} \qty(\frac{T_0}{\mu_0})^2 \,.
 \]
 This requirement will be utilized later.
 
@@ -749,9 +751,12 @@ Additionally, if we restrict to solutions bounded in $x$, we can require
 each term inside $\partial_x$ to be zero, giving
 \begin{gather*}
   u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \,, \\
-  P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
-    \right) n_1 + \Theta \frac{P_0}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \,.
+  \begin{aligned}
+    P_1 &= \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
+      \right) n_1 \\
+    &\qquad + \Theta \frac{\pi^2 P_0 (d+1)}{6} \qty(\frac{T_0}{\mu_0})^2
+      \,.
+  \end{aligned}
 \end{gather*}
 Here, we have included a constant, uniform current $U_1(x,t_0,t_1) =
 U_1$; this will allow us---at the next order---to cancel the
@@ -782,7 +787,7 @@ Manipulating them as before gives
   & u_0 \Bigl[A d n_0 \gamma \mbox{(\ref{eq:pert_charge_2})} +
     \mbox{(\ref{eq:pert_energy_2})} - \gamma u_0 (d+1)
     \mbox{(\ref{eq:pert_mom_2})} \Bigr] \\
-  &\quad +\Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+  &\quad +\Theta \frac{1}{2} \frac{6}{\pi^2 (d+1) d}
     \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2} \pdv{x} \biggl(
     -\mbox{(\ref{eq:pert_energy_2})} + \gamma u_0(d+1)
     \mbox{(\ref{eq:pert_mom_2})} \\
@@ -822,7 +827,7 @@ with
   &\qquad - \gamma u_0 P_0(d+1) \qty[d^2 u_0^3 - d u_0
     \qty(3+u_0^2) +3 u_0] \Bigr) \\
   &\qquad -\Theta \frac{(d+1)P_0}{n_0 d} \gamma^2 u_0 \qty(1-d u_0^2)
-    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,,
+    \frac{\pi^2 (d+1) d}{6} \qty(\frac{T_0}{\mu_0})^2 \,,
   \end{aligned} \\
   \mathcal{G} = \frac{d \gamma}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,.
@@ -1153,7 +1158,7 @@ independent of $(x,t)$ restricts the relationship between $P_1$ and
 $n_1$.
 Hence, we will write $F_2$ as
 \[
-  F_2(t_1) = \Theta \frac{P_0}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  F_2(t_1) = \Theta \frac{P_0}{d} \frac{\pi^2 (d+1) d}{6}
   \qty(\frac{T_0}{\mu_0})^2 \,,
 \]
 with $\Theta = 0$ for Dirac and $\Theta = 1$ for Fermi, as defined
@@ -1187,8 +1192,7 @@ We can manipulate the system to obtain
     \mbox{(\ref{eq:MMS_energy_2})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2})} \Biggr\} \\
-  & +\Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
-    \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2}
+  & +\Theta \frac{3 \sigma_Q}{\pi^2 P_0 d} \frac{\mu_0^3}{T_0^2}
     \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ -\pdv{x}
     \mbox{(\ref{eq:MMS_energy_2})} \\
   &\qquad + \gamma\qty[(d+u_0^2)\pdv{t_0} + u_0(d+1)\pdv{x}]
@@ -1245,9 +1249,8 @@ Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
   0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) \nonumber \\
-  &\quad - \Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
-    \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{P_0} \frac{\mu_0^3}{T_0^2}
-    \pdv[3]{{\chi_0^{(+)}}} (\text{KdV}[n_1]) \,.
+  &\quad - \Theta \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 P_0 d}
+    \frac{\mu_0^3}{T_0^2} \pdv[3]{{\chi_0^{(+)}}} (\text{KdV}[n_1]) \,.
   \label{eq:MMS_compat}
 \end{align}
 Here, (KdVB$[n_1]$) represents the Korteweg-de Vries-Burgers equation,
@@ -1320,10 +1323,9 @@ Now, our equation is
   &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
     \mathcal{A}' n_1^{(0)}
     + \partial_{\chi_0^{(+)}}^4 \hat{\mathcal{G}}' n_1^{(0)}] \\
-  &\qquad
-    + \Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
-    \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{P_0} \frac{\mu_0^3}{T_0^2}
-    \partial{\chi_0^{(+)}}^3 (\text{KdV}[n_1^{(0)}]) \\
+  &\qquad + \Theta \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 P_0 d}
+    \frac{\mu_0^3}{T_0^2} \partial{\chi_0^{(+)}}^3
+    (\text{KdV}[n_1^{(0)}]) \\
   &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
     \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}'
     n_1^{(0)}] \,.
@@ -2253,7 +2255,7 @@ with
   &\qquad -\Theta \frac{(d+1)P_0}{n_0 d} \gamma^2 \frac{u_0+v_0}{1+u_0
     v_0} \qty((1+u_0 v_0)(2u_0
     v_0+1+u_0^2)-(u_0+v_0)\qty[v_0(u_0^2+d)+u_0(1+d)])
-    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,,
+    \frac{\pi^2 (d+1) d}{6} \qty(\frac{T_0}{\mu_0})^2 \,,
   \end{aligned}\\
   \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(A^2 n_0^2
     \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
@@ -2275,7 +2277,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{B}' = \frac{v_0}{n_0^2} \qty(-A n_0^2 \qty[d (d+1) v_0^2+d-1 ]
     + v_0^2 P_0 d (d+1) \qty[(d+2) v_0^2 - 3]) \,, \\
   \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \Theta A n_0 v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  \mathcal{F}' = \Theta A n_0 v_0 \frac{\pi^2 (d+1) d}{6}
     \qty(\frac{T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{n_0} \qty(A^2 n_0^2 \sigma_Q+ v_0^2
     \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
