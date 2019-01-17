@@ -6,18 +6,37 @@ import matplotlib as mpl
 from mpl_toolkits.mplot3d.axes3d import Axes3D
 
 # return figure size [width,height] for a given scale
-def figsize(scale):
-    fig_width_pt = 469.75502                     # Get this from LaTeX
+def figsize(scale,golden=True,orientation='landscape',columnWidth=False):
+    text_width_pt = 469.75502             # Get this from LaTeX
                                                  #using \the\textwidth
-    fig_height_pt = 211.3                        # Get this from LaTeX
+    text_height_pt = 211.3                # Get this from LaTeX
                                                  #using \the\textheight
+
+    column_width_pt = 225.8775                   # Get this from LaTeX
+                                                 #using \the\textheight
+
     inches_per_pt = 1.0/72.27                    # Convert pt to inch
     golden_mean = (np.sqrt(5.0)-1.0)/2.0         # Aesthetic ratio (you
                                                  # could change this)
-    fig_width = fig_width_pt*inches_per_pt*scale # width in inches
-#    fig_height = fig_height_pt*inches_per_pt*scale   # height in inches
-    fig_height = fig_width*golden_mean           # height in inches
+
+    if columnWidth:
+        fig_width = column_width_pt*inches_per_pt*scale # width in inches
+    else:
+        fig_width = text_width_pt*inches_per_pt*scale # width in inches
+
+    if golden:
+        if orientation == 'landscape':
+            fig_height = fig_width*golden_mean
+        elif orientation == 'portrait':
+            fig_height = fig_width/golden_mean
+        else:
+            print(orientation)
+            raise ValueError('Option `orientation` must be either `landscape` (default) or `portrait`')
+    else:
+        fig_height = text_height_pt*inches_per_pt*scale   # height in inches
+
     fig_size = [fig_width,fig_height]
+
     return fig_size
 
 # set matplotlibrc params
@@ -33,6 +52,9 @@ pgf_with_latex = {                      # setup matplotlib to use latex
                                         # plots to inherit fonts from
                                         # the document
     "font.sans-serif": [],
+    "font.size": 10,                    # text size must be specified
+                                        # (for spacing)
+
     "font.monospace": [],
     "figure.figsize": figsize(0.9),     # default fig size of 0.9
                                         # textwidth
@@ -53,17 +75,21 @@ import matplotlib.pyplot as plt
 
 # Create a new figure
 def newfig(width, nrows=1, ncols=1,sharex=False,sharey=True,
-        *args, **kargs):
+        orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
-    fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width),
-            sharex=sharex,sharey=sharey,*args,**kargs)
+    fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
+        orientation=orientation,columnWidth=columnWidth),
+        sharex=sharex,sharey=sharey,*args,**kargs)
     return fig, ax
 
 # Create a new 3D figure
-def new3Dfig(width, nrows=1, ncols=1,sharex=False,sharey=True):
+def new3Dfig(width, nrows=1, ncols=1,sharex=False,sharey=True,
+        orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
-    fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width),
-            sharex=sharex,sharey=sharey,subplot_kw={'projection': '3d'})
+    fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
+        orientation=orientation,columnWidth=columnWidth),
+        sharex=sharex,sharey=sharey,
+        subplot_kw={'projection': '3d'},*args,**kargs)
     return fig, ax
 
 # Save a pdf and pgf version of the figure
