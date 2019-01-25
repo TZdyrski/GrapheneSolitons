@@ -178,15 +178,14 @@ notation (with $x^{\mu} = (v_F t,
 \vec{x})$)~\citep{lucas2018hydrodynamics}:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
-  \partial_{\mu} T^{\mu \nu} = F^{\nu \mu} J_{\mu} \,.
+  \partial_{\mu} T^{\mu \nu} = \frac{1}{v_F} F^{\nu \mu} J_{\mu} \,.
 \end{gather*}
 Here, $T^{\mu \nu}$ is the energy-momentum tensor, and $F^{\mu \nu}$ is
 the
 electromagnetic tensor (including self-interactions).
-Additionally, $J^{\mu} = (-e \gamma n, \vec{J})$ is the charge
-4-current, with $\gamma = 1/sqrt(1-\abs{\vec{u}}^2)$ a Lorentz
-factor, and $\vec{u}$ the fluid 3-velocity.
-%
+Additionally, $J^{\mu} = (-e \gamma n v_F, \vec{J})$ is the charge
+4-current, with $\gamma = 1/\sqrt{1-(\abs{\vec{u}}/v_F)^2}$ a Lorentz
+factor, and $\vec{u}$ the fluid 3-velocity.%
 \footnote{
   Note that some of our variable definitions differ from those of
   \citet{lucas2018hydrodynamics} to better match usual conventions.
@@ -215,50 +214,52 @@ The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
 at higher orders; however, truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
 \begin{gather*}
-  J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
-    \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
+  J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e l_{ee}^{d-2}} \proj^{\mu
+    \nu} \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
     F_{\nu \rho} u^{\rho} \right] \,,\\
   \begin{aligned}
-    T^{\mu \nu} &= (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu}
-    - \eta \proj^{\mu \rho} \proj^{\nu \alpha} \bigl[ \partial_{\rho}
-    u_{\alpha} \\
+  T^{\mu \nu} &= (\energy + P) \frac{u^{\mu}}{v_F} \frac{u^{\nu}}{v_F}
+    + P g^{\mu \nu} - \frac{\hbar \eta}{v_F l_{ee}^{d+1}} \proj^{\mu \rho}
+    \proj^{\nu \alpha} \bigl[ \partial_{\rho} u_{\alpha} \\
   & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
-    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr] - \zeta \proj^{\mu
-    \nu} \partial_{\alpha} u^{\alpha} \,,
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr] - \frac{\hbar
+    \zeta}{v_F l_{ee}^{d+1}} \proj^{\mu \nu} \partial_{\alpha}
+    u^{\alpha} \,,
   \end{aligned}
 \end{gather*}
 with $\energy$ the energy density $P$ pressure, $\mu$ chemical
 potential, and temperature $T$ in the rest frame.
 We have defined the spacelike projection operator
-$\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu} u^{\nu}$ and used
-$u^{\mu} u_{\mu} = -1$ to write the four-velocity as $u^{\mu} =
-\gamma(1,\vec{u})$.
+$\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu} u^{\nu}/v_F^2$ and used
+$u^{\mu} u_{\mu} = -v_F^2$ to write the four-velocity as $u^{\mu} =
+\gamma(v_F,\vec{u})$.
 Further, we have chosen the Landau frame, where
 \[
-  u_{\mu} J^{\mu} = e n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}
-    \,.
+  u_{\mu} J^{\mu} = e n v_F^2 \qq{and} u_{\mu} T^{\mu \nu} = -\energy
+    u^{\mu} \,.
 \]
 
 It is sometimes more instructive to write-out four-vectors in terms of
 their three-vector and time-like components.
 For instance, $J^{\mu}$ is
 \begin{align*}
-  J^0 &= -\gamma e n + \frac{\sigma_Q}{e} \Bigl[ T \gamma^2 \left(
-    \abs{\vec{u}}^2 \pdv{t} + \vec{u} \vdot \grad \right) \left(
-    \frac{\mu}{T} \right) \\
-  &\qquad + \gamma e \vec{E} \vdot \vec{u} \Bigr] \,, \\
-  \vec{J} &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e} \Bigl[ T
-    \left(\grad + \gamma^2 \vec{u} D\right) \left( \frac{\mu}{T} \right)
-    \\
-  &\qquad + \gamma e \left( \vec{E} + \vec{u} \cross \vec{B}
+  J^0 &= -\gamma e n v_F + \frac{\sigma_Q}{e l_{ee}^{d-2}} \Bigl[ \frac{T
+      \gamma^2}{v_F} \left(
+      \frac{\abs{\vec{u}}^2}{v_F^2} \pdv{t} + \vec{u} \vdot \grad
+      \right) \left( \frac{\mu}{T} \right) \\
+  &\qquad + \gamma e \frac{\vec{E} \vdot \vec{u}}{v_F} \Bigr] \,, \\
+    \vec{J} &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e l_{ee}^{d-2}}
+    \Bigl[ T \left(\grad + \gamma^2 \frac{\vec{u}}{v_F^2} D\right)
+    \left( \frac{\mu}{T} \right) \\
+  &\qquad + \gamma e \left( \vec{E} + \frac{\vec{u}}{v_F} \cross \vec{B}
     \right) \Bigr] \,.
 \end{align*}
-where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
-\vec{u} \vdot \grad$ is a material derivative.
+where $D \coloneqq \partial_t + \vec{u} \vdot \grad$ is a material
+derivative.
 
 In order to facilitate comparison with the existing literature, it is
-useful to re-write the spacelike components as $\partial_{\nu} T^{i \nu}
-- u^i \partial_{\nu} T^{0 \nu} = F^{\mu i} J_{\mu} - u^i
+useful to re-write the spacelike components as $v_F \partial_{\nu} T^{i
+\nu} - u^i \partial_{\nu} T^{0 \nu} = v_F F^{\mu i} J_{\mu} - u^i
 F^{\mu 0} J_{\mu}$.
 Thus, our system becomes
 \begin{gather}
@@ -266,8 +267,8 @@ Thus, our system becomes
   \label{eq:charge_cons}\\
   \partial_{\nu} T^{0 \nu} = F^{\mu 0} J_{\mu} \,,
   \label{eq:energy_cons}\\
-  \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
-    F^{\mu i} J_{\mu} - u^i F^{\mu 0} J_{\mu}
+  v_F \partial_{\nu} T^{i \nu} - u^i \partial_{\nu} T^{0 \nu} =
+    v_F F^{\mu i} J_{\mu} - u^i F^{\mu 0} J_{\mu}
   \label{eq:mom_cons} \,.
 \end{gather}
 
@@ -284,11 +285,11 @@ $3$-vector notation as
   & \qquad -\gamma n e \vec{E} \vdot \vec{u} \,,
   \end{aligned}\\
   \begin{aligned}
-  &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
+  &\gamma^2 \frac{(\energy + P)}{v_F^2} \left(\pdv{\vec{u}}{t} +
     \vec{u}\vdot\grad\vec{u}\right) + \left(\vec{u} \pdv{P}{t} +
     \grad{P}\right) =\\
-  &\qquad- n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u}
-    \vec{E} \vdot \vec{u}\right) \,.
+  &\qquad- n e \gamma \left(\vec{E} + \frac{\vec{u}}{v_F} \cross \vec{B}
+    - \frac{\vec{u}}{v_F} \vec{E} \vdot \frac{\vec{u}}{v_F} \right) \,.
   \end{aligned}
 \end{gather*}
 Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
@@ -368,8 +369,8 @@ fill the intervening space with a dielectric of relative permittivity
 $\kappa$.
 This gives a potential of the form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
-  \phi = \frac{-\alpha d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1 +
-    \frac{d_1 d_2}{3} \pdv[2]{x} \right) n + \order{d_i \partial_x}^4
+  \phi = \frac{-\alpha \hbar v_F d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1
+    + \frac{d_1 d_2}{3} \pdv[2]{x} \right) n + \order{d_i \partial_x}^4
     \,.
   \label{eq:electric_potential}
 \end{equation}
