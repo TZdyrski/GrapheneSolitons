@@ -755,8 +755,8 @@ Then, our equation is
 \begin{align}
   \mathcal{L}_1 n_1^{(1)} &\coloneqq \mathcal{A} \partial_{\tau_0} n_1^{(1)} +
     \mathcal{F} \partial_{x} n_1^{(1)}+\mathcal{B}
-    \partial_{x} \qty(n_1^{(0)} n_1^{(1)} ) +
-    \mathcal{C} \partial_{x}^3 n_1^{(1)} \nonumber \\
+    \partial_{x} \qty(n_1^{(0)} n_1^{(1)} ) \nonumber \\
+  &\qquad + \mathcal{C} \partial_{x}^3 n_1^{(1)} \nonumber \\
   & = -\mathcal{A} \partial_{\tau_1} n_1^{(0)} + \hat{\mathcal{G}}
     \partial_{x}^2 n_1^{(0)} \,,
   \label{eq:decay_second_order}
@@ -955,8 +955,11 @@ are given by
 \begin{subequations}
 \begin{gather}
   n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) \,, \\
-  u_1(x,t_0,t_1) = -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
-    + v_0 t_0, t_1) + F_2(t_1) \label{eq:u_from_n} \,, \\
+  \begin{aligned}
+    u_1(x,t_0,t_1) &= -\frac{(u_0 + v_0)}{n_0 \gamma^2 (1+u_0 v_0)} n_1(x
+      + v_0 t_0, t_1) \\
+    &\qquad + F_2(t_1) \label{eq:u_from_n} \,,
+  \end{aligned} \\
   \begin{aligned}
   P_1(x,t_0,t_1) &= \qty(\frac{P_0(d+1)(u_0 + v_0)^2}{n_0 (1+u_0 v_0)^2}
     - \frac{A n_0}{\gamma (1+u_0 v_0)} ) \\
@@ -1188,14 +1191,14 @@ helpful to analyze entropy generation.
 }
 for the divergence of the entropy current $s^{\mu}$
 \begin{align*}
-  &  \partial_{\mu} s^{\mu} = \frac{1}{T} \partial_{\mu} u_{\nu}
+  \partial_{\mu} s^{\mu} &= \frac{1}{T} \partial_{\mu} u_{\nu}
     \bigl[ \eta  \proj^{\mu \rho} \proj^{\nu \alpha} \bigl(
     \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
     \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr) \\
-	& \quad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \bigr] +
+	& \qquad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \bigr] +
 	  \frac{\sigma_Q}{T} \qty[T\partial_{\mu} \frac{\mu}{T} +F_{\mu
 		\rho} u^{\rho} ] \\
-	& \quad \times \proj^{\mu \nu} \left[ T
+	& \qquad \times \proj^{\mu \nu} \left[ T
 	  \partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right] \,.
 \end{align*}
 
@@ -1207,16 +1210,17 @@ Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
     \frac{\eta}{T_0} \partial^{i} u_1^{j}
     \bigl( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
     \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr) \\
-    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
+  &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
     \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
 \end{align*}
 Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
-\[
-  \partial_{\mu} s^{\mu} = (\partial_x n_1)^2 \qty[\zeta + 2\eta
-  \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \frac{\sigma_Q}{T_0}
-  \qty(A \partial_x n_1)^2 + \order{\epsilon} \,.
-\]
+\begin{align*}
+  \partial_{\mu} s^{\mu} &= (\partial_x n_1)^2 \qty[\zeta + 2\eta
+    \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} \\
+  &\qquad + \frac{\sigma_Q}{T_0} \qty(A \partial_x n_1)^2 +
+    \order{\epsilon} \,.
+\end{align*}
 
 We see that entropy is generated at locations where the derivative of
 $n_1$ is largest: for solitons, this occurs at the leading and trailing
