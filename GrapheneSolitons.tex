@@ -188,11 +188,12 @@ notation (with $x^{\mu} = (v_F t,
 \vec{x})$)~\citep{lucas2018hydrodynamics}:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
-  \partial_{\mu} T^{\mu \nu} = \frac{1}{v_F} F^{\nu \mu} J_{\mu} \,.
+  \partial_{\mu} T^{\mu \nu} = \frac{1}{v_F} F^{\nu \mu} J^{\mu} +
+    \delta^{\nu}_0 \div{\vec{S}} \,.
 \end{gather*}
 Here, $T^{\mu \nu}$ is the energy-momentum tensor, and $F^{\mu \nu}$ is
-the
-electromagnetic tensor (including self-interactions).
+the electromagnetic tensor with $\vec{B} = 0$ (including
+self-interactions, \cf \cref{sec:electro_deriv}).
 Additionally, $J^{\mu}$ is the charge 4-current.%
 \footnote{
   Note that some of our variable definitions differ from those of
@@ -202,6 +203,8 @@ Additionally, $J^{\mu}$ is the charge 4-current.%
   J^{\mu}_{\text{L}}$, $F^{\mu,\nu} = -F^{\mu \nu}_{\text{L}}/e$, and
   $\sigma_Q = e^2 \sigma_{Q, \text{L}}$.
 }
+Finally, $\vec{S}=\vec{E}\cross\vec{B}c/8\pi$ is the Poynting vector.
+
 Note that we will be using Gaussian units with $e = \abs{e}$ positive.
 Finally, we will define the time-like components of four-vectors with a
 factor of $v_F$, like $x^{\mu} = (v_F t, \vec{x})$, so that the metric
@@ -442,8 +445,9 @@ and
 We will be restricting our attention to one-dimensional propagation of
 localized disturbances in an infinite sample of two-dimensional
 graphene.
-We are only concerned with the electric potential $\phi$ since the
-magnetic terms are smaller by a factor of $v_F/c \approx 1/300$.
+As discussed in \cref{sec:electro_approx}, we can approximate $\vec{E}$
+as irrotational to write it solely as a function of the electric
+potential: $\vec{E} = -\grad{\phi}$.
 The self-interaction of the charge distribution
 $n(x,t)$ generates an electric potential in the Lorenz gauge as
 \[
@@ -2085,6 +2089,200 @@ intrinsic conductivity and shear viscosity.
 \end{acknowledgments}
 
 \appendix
+
+\section{\label{sec:electro_deriv} Electrodynamic Coupling}
+Since our 4-vectors are defined with limit velocity $v_F$ rather than
+$c$, a number of changes arise.
+Therefore, we will carefully re-derive the coupling between the
+energy-momentum tensor $T^{\mu \nu}$ and the electromagnetic tensor
+$F^{\mu \nu}$.
+For clarity, we will explicitly include factors of $v_F$ here.
+
+Energy-momentum conservation dictates that the total energy-momentum
+$T_{\text{total}}^{\mu \nu}$ is conserved $\partial_{\nu} T^{\mu
+\nu}_{\text{total}} = 0$.
+The total energy-momentum tensor has the usual, dynamical matter
+component $T^{\mu \nu}$ as well as the electromagnetic component
+\[
+  T^{\mu \nu}_{\text{EM}} = \frac{1}{4 \pi} \qty( F^{\mu \alpha}
+  \tensor{F}{^\nu_\alpha} - \frac{1}{4} g^{\mu \nu} F^{\alpha \beta}
+  F_{\alpha \beta} ) \,.
+\]
+
+The full energy-momentum conservation equation gives
+\[
+  0 = \partial_{\nu} \qty(T^{\mu \nu} + T_{\text{EM}}^{\mu \nu}) \,.
+\]
+Here, $\partial_{\nu}$ is taken to mean derivatives with respect to
+$(v_F t, \vec{x})$, as it does throughout this paper.
+However, in order to simplify derivatives of $T_{\text{EM}}^{\mu \nu}$
+using Maxwell's equations, this needs to be re-written using derivatives
+with respect to $(c t, \vec{x})$.
+This can be accomplished by re-writing it as
+\begin{align}
+  \partial_{\nu} T^{\mu \nu} &= -\partial_{\nu} T^{\mu \nu}_{\text{EM}}
+    = -\pdv{(v_F t)}T^{\mu t}_{\text{EM}}-\partial_i T^{\mu i}_{\text{EM}}
+    \nonumber \\
+  &= \qty(1-\frac{c}{v_F}) \pdv{(c t)}T^{\mu t}_{\text{EM}}
+    - \qty(\pdv{(c t)}T^{\mu t}_{\text{EM}}+
+    \partial_i T^{\mu i}_{\text{EM}}) \,. \label{eq:EM_expansion}
+\end{align}
+Now, we can utilize Maxwell's equation to rewrite the second term in the
+last line using the electromagnetic 4-current $I^{\mu}$ and the
+electromagnetic tensor~\citep{jackson2007classical}:
+\[
+  -\qty(\pdv{(c t)}T^{\mu t}_{\text{EM}}+\partial_i T^{\mu i}_{\text{EM}})
+  = \frac{1}{c} F^{\mu \nu} I_{\nu} \,.
+\]
+
+It is useful to clarify the relation between the electromagnetic
+4-current $I^{\mu}$ and our 4-current $J^{\mu}$.
+The electromagnetic 4-current satisfies a charge conservation equation
+\[
+  0 = \pdv{I^0}{(ct)} + \pdv{I^k}{x^k} = \frac{v_F}{c} \pdv{I^0}{(v_F
+  t)} + \pdv{I^k}{x^k} \,.
+\]
+If we wish for our $J^{\mu}$ so satisfy our continuity equation
+\[
+  0 = \pdv{J^0}{(v_F t)} + \pdv{J^k}{x^k} \,,
+\]
+then we see that $J^0 = I^0 v_F/c$ and $J^k = I^k$.
+
+Using this relation between $J^{\mu}$ and $I^{\mu}$,
+we can explicitly write out $F^{\mu \nu} I_{\nu}$ to highlight the
+factors of $c$:
+\[
+  \frac{1}{c} F^{\mu \nu} I_{\nu} =
+  \frac{1}{c}
+  \begin{pmatrix}
+    \vec{E} \vdot \vec{J} \\
+    \vec{E} J^0 \frac{c}{v_F} + \vec{J} \cross \vec{B}
+  \end{pmatrix}^{\mu} \,.
+\]
+
+The term proportional to $(1-c/v_F)$ in \cref{eq:EM_expansion} can be
+evaluated using the form of the stress energy
+tensor~\citep{jackson2007classical}
+\[
+  T^{\mu t}_{\text{EM}} =
+  \frac{1}{4 \pi}
+  \begin{pmatrix}
+    \frac{1}{2} (E^2 + B^2) \\
+    \vec{E} \cross \vec{B}
+  \end{pmatrix}^{\mu} \,.
+\]
+Taking the time-derivative of this term gives
+\[
+  \partial_t T_{\text{EM}}^{\mu t} =
+  \begin{pmatrix}
+    -\vec{E} \vdot \vec{J} - \div{\vec{S}} \\
+    \frac{1}{c} \partial_t \vec{S}
+  \end{pmatrix}^{\mu} \,,
+\]
+with $\vec{S} \coloneqq c \vec{E} \cross \vec{B} / 4\pi$ the Poynting
+vector.
+
+Combining all of this together gives
+\begin{align*}
+  \partial_{\nu} T^{\mu \nu} &=
+  \frac{1}{v_F} \Biggl[ \begin{pmatrix}
+    \vec{E} \vdot \vec{J} + \div{\vec{S}} \\
+    \vec{E} J^0
+  \end{pmatrix}^{\mu} \\
+  &\qquad + \frac{v_F}{c} \begin{pmatrix}
+    -\div{\vec{S}} \\
+    \vec{J} \cross \vec{B} + \frac{1}{v_F} \partial_t \vec{S}
+  \end{pmatrix}^{\mu}
+  - \qty(\frac{v_F}{c})^2 \begin{pmatrix}
+    0 \\
+    \frac{1}{v_F} \partial_t \vec{S}
+  \end{pmatrix}^{\mu} \Biggr] \,.
+\end{align*}
+
+Since $v_F/c \approx 1/300$, we will assume that $v_F/c \ll \epsilon$;
+therefore, the $v_F/c$ will be smaller than our first-order corrections,
+and hence can be neglected.
+Thus, neglecting terms of order $v_F/c$, we find
+\begin{align}
+  \partial_{\nu} T^{\mu \nu} &=
+  \frac{1}{v_F} \begin{pmatrix}
+      \vec{E} \vdot \vec{J} + \div{\vec{S}} \\
+      \vec{E} J^0
+    \end{pmatrix}^{\mu} + \order{\frac{v_F}{c}} \nonumber \\
+  &= \frac{1}{v_F} F_{B=0}^{\mu \nu} J_{\nu} +
+    \frac{\delta^{\mu}_{0}}{v_F} \div{\vec{S}} + \order{\frac{v_F}{c}}
+    \,, \label{eq:EM_coupling}
+\end{align}
+where $F_{B = 0}^{\mu \nu}$ is the ordinary electromagnetic tensor with
+$\vec{B} = 0$.
+
+\subsection{\label{sec:electro_approx} Irrotationality of
+  \texorpdfstring{$\vec{E}$}{the Electric Field}}
+In order to calculate $\vec{E}$ in \cref{sec:electrodynamics}, it will
+be useful to characterize the electric field $\vec{E}$ further.
+As described in \cref{sec:derivation}, we have $\vec{J} = -e \gamma n
+\vec{u} = \vec{u} J^0$ to leading order in $l_{ee} \partial_x$.
+For this section, we will only be concerned with the dependence on
+$v_F/c$ as a small parameter and ignore the smallness of $l_{ee}
+\partial_x$.
+
+Gauss' law shows that $\div{\vec{E}} \sim J^0$.
+Using the facts that $\vec{J}/c = J^0 \vec{u}/c$ and $\abs{\vec{u}} \sim
+v \sim v_F \ll c$ implies
+\[
+  \curl{\vec{B}} = \frac{4 \pi}{c} \vec{J} + \frac{1}{c}
+  \pdv{\vec{E}}{t} \sim \frac{v_F}{c} J^0 \ll J^0 \,.
+\]
+Combined with $\div{\vec{B}} = 0$, this means $\vec{B}/\vec{E} \sim
+v_F/c \ll 1$.
+Similarly, $\curl{\vec{E}} = -\partial_t \vec{B} /c  \sim J^0 (v_F/c)^2
+\ll J^0 \sim \div{\vec{E}}$.
+Thus, to leading order in $(v_F/c)^2$, we can say $\vec{E}$ is
+irrotational and write $\vec{E} = -\grad{\phi}$.
+
+\subsection{Dissipative Corrections to \texorpdfstring{$J^{\mu}$ and
+$T^{\mu \nu}$}{the Charge 4-current and Energy-Momentum Tensor}}
+The form of our coupling in \cref{eq:EM_coupling} differs from the one
+utilized by \citet{lucas2018hydrodynamics} (namely, the presence of the
+Poynting divergence), we need to determine if this changes the expansion
+of $J^{\mu}$ and $T^{\mu \nu}$ in terms of our hydrodynamic variables.
+We will once again set $v_F=1$ since $c$ will not appear in this
+section.
+
+Following the example of \citet{lucas2018hydrodynamics}, we will
+determine the corrections to $J^{\mu}$ and $T^{\mu \nu}$ by enforcing
+the second law of thermodynamics: $\partial_{\mu} s^{\nu} \ge 0$.
+It is easy to show that
+\[
+  T \partial_{\nu} \qty(s u^{\nu}) = (\energy+P)\partial_{\nu} u^{\nu} +
+  u^{\nu} \partial_{\nu} \energy + \mu \partial_{\nu} \hat{J}^{\nu} \,,
+\]
+with $\hat{J}^{\nu} = J^{\nu} - n u^{\nu}$ the particle diffusion
+current.
+Additionally, we have that
+\begin{align*}
+  u_{\nu} \partial_{\mu} T^{\mu \nu} &= u_{\nu} F_{B=0}^{\nu \mu} J_{\mu}
+    + u_{\nu} \delta^{\nu}_0 \div{\vec{S}} \\
+  &= u_{\nu} F_{B=0}^{\nu \mu} \hat{J}_{\mu} + u_0 \div{\vec{S}} \\
+  &= -(\energy+P)\partial_{\nu} u^{\nu} - u^{\nu} \partial_{\nu} \energy
+    + u_{\nu} \partial_{\mu} \hat{T}^{\mu \nu} \,,
+\end{align*}
+with $\hat{T}^{\mu \nu} = T^{\mu \nu} - (\energy+P) u^{\mu} u^{\nu}
+- P g^{\mu \nu}$ the energy diffusion current.
+
+Using the Landau frame $u_{\nu} T^{\mu \nu} = -\energy u^{\mu}$, we
+thus find
+\begin{align*}
+  & \partial_{\nu} \qty(su^{\nu} - \frac{\mu}{T} \hat{J}^{\nu}) =
+    -\hat{J}^{\nu} \partial_{\nu} \frac{\mu}{T} - \frac{\hat{T}^{\alpha
+    \nu}}{T} \partial_{\alpha} u_{\nu} \\
+  &\qquad - \frac{u_{\nu} \hat{J}_{\alpha}}{T}
+    F_{B=0}^{\nu \alpha} + \frac{u^0}{T} \div{\vec{S}} \,.
+\end{align*}
+Therefore, we see that, defining $su^{\nu} - \hat{J}^{\nu} \mu/T$ as the
+entropy current and taking the definitions for $\hat{J}^{\nu}$ and
+$\hat{T}^{\mu \nu}$ given in \cref{sec:derivation}, the entropy current
+still has positive divergence if $\div{\vec{S}} \ge 0$.
 
 \section{\label{sec:nondim} General Nondimensionalization}
 A critical aspect of these derivations was the correct choice of
