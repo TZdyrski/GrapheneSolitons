@@ -174,14 +174,19 @@ $(+)$ sign.
 
 Given the pseudo-relativistic dispersion, it makes sense to right the
 conserved currents in relativistic
-notation~\citep{lucas2018hydrodynamics}:
+notation (with $x^{\mu} = (v_F t,
+\vec{x})$)~\citep{lucas2018hydrodynamics}:
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
   \partial_{\mu} T^{\mu \nu} = F^{\nu \mu} J_{\mu} \,.
 \end{gather*}
-Here, $J^{\mu} = (-e n, \vec{J})$ is the charge 4-current, $T^{\mu \nu}$
-is the energy-momentum tensor, and $F^{\mu \nu}$ is the
-electromagnetic tensor (including self-interactions).%
+Here, $T^{\mu \nu}$ is the energy-momentum tensor, and $F^{\mu \nu}$ is
+the
+electromagnetic tensor (including self-interactions).
+Additionally, $J^{\mu} = (-e \gamma n, \vec{J})$ is the charge
+4-current, with $\gamma = 1/sqrt(1-\abs{\vec{u}}^2)$ a Lorentz
+factor, and $\vec{u}$ the fluid 3-velocity.
+%
 \footnote{
   Note that some of our variable definitions differ from those of
   \citet{lucas2018hydrodynamics} to better match usual conventions.
@@ -190,10 +195,11 @@ electromagnetic tensor (including self-interactions).%
   $F^{\mu,\nu} = -F^{\mu \nu}_{\text{L}}/e$, and $\sigma_Q = e^2
   \sigma_{Q, \text{L}}$.
 }
-Additionally, $n = (n_{el} - n_{hol})$ is the number density of charge
-carriers and $n_{el}$ ($n_{hol}$) the number density of electrons
+Finally, $n = (n_{el} - n_{hol})$ is the (rest-frame) number density of
+charge carriers and $n_{el}$ ($n_{hol}$) the number density of electrons
 (holes).
-Note that we use the convention that $e = \abs{e}$ is positive.
+Note that we will be using Gaussian units with $e = \abs{e}$ is positive
+and signature $(-,+,+,+)$.
 
 It is often preferable to write these equations in terms of more
 conventional quantities such as the velocity $\vec{u}$.
@@ -221,15 +227,12 @@ find~\citep{lucas2018hydrodynamics}
     \nu} \partial_{\alpha} u^{\alpha} \,,
   \end{aligned}
 \end{gather*}
-with $\energy$ the energy density and $P$ the pressure in the rest
-frame.
-We have defined the spacelike projection operator%
-\footnote{
-  We are utilizing a spacelike sign convention.
-}
+with $\energy$ the energy density $P$ pressure, $\mu$ chemical
+potential, and temperature $T$ in the rest frame.
+We have defined the spacelike projection operator
 $\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu} u^{\nu}$ and used
 $u^{\mu} u_{\mu} = -1$ to write the four-velocity as $u^{\mu} =
-\gamma(1,\vec{u})$, with $\gamma$ the Lorentz factor.
+\gamma(1,\vec{u})$.
 Further, we have chosen the Landau frame, where
 \[
   u_{\mu} J^{\mu} = e n \qq{and} u_{\mu} T^{\mu \nu} = -\energy u^{\mu}
