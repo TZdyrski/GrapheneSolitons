@@ -1082,21 +1082,23 @@ See \cref{sec:full_equations} for the terms on the right-hand side.
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like
 \begin{align*}
-  & A d n_0 \gamma \pdv{x} \mbox{(\ref{eq:MMS_charge_1})} + \qty[u_0
+  &\qty[\pdv{t_0}+u_0\pdv{x}] \Biggl[ A d n_0 \gamma \pdv{x}
+    \mbox{(\ref{eq:MMS_charge_1})} + \qty[u_0
     \pdv{t_0} + \pdv{x} ] \mbox{(\ref{eq:MMS_energy_1})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
-    \mbox{(\ref{eq:MMS_mom_1})}
+    \mbox{(\ref{eq:MMS_mom_1})} \Biggr]
 \end{align*}
 gives
 \begin{align*}
-  0 &= \gamma (d+1) P_0 (u_0^2 -d) \pdv[2]{u_1}{t_0} \\
+  0 &= \qty(\pdv{t_0} + u_0 \pdv{x}) \Biggl[\gamma (d+1) P_0 (u_0^2 -d)
+  \pdv[2]{u_1}{t_0} \\
   &\quad + \qty( A d n_0^2 u_0 - 2 \gamma (d+1) P_0 u_0 (d-1))
   \pdv{u_1}{t_0}{x} \\
   &\quad + \qty( A d n_0^2 + \gamma (d+1) P_0 (1-d u_0^2) )
-    \pdv[2]{u_1}{x} \,.
+  \pdv[2]{u_1}{x} \Biggr] \,.
 \end{align*}
-This is the wave equation and has solutions $f(x+v_0 t_0) + g(x-v_0
-t_0)$ with $v_0$ given by
+This wave equation has solutions $f(x+v_0 t_0) + g(x-v_0 t_0)$ with
+$v_0$ given by
 \begin{align*}
   v_0^{(\pm)} &= -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2
     \gamma (d+1) P_0 (d - u_0^2)} \\
@@ -1123,8 +1125,9 @@ background flow ($u_0 = 0$) is
   v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
 \]
 
-In general, $n_1$, $u_1$, and $P_1$ have traveling wave solutions and
-are given by
+In general, $n_1$, $u_1$, and $P_1$ have traveling wave solutions;
+neglecting solutions of the form $f(x-u_0 t_0,t_1)$ that are simply
+adverted by the background current, we find solutions given by
 \begin{subequations}
 \begin{gather}
   n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) \,, \\
