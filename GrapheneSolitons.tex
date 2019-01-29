@@ -1206,11 +1206,12 @@ We can manipulate the system to obtain
 \end{align*}
 to obtain
 \begin{align}
-  &\gamma^4 P_0 (d+1) (u_0^2-d) \qty(1 + \Theta \frac{3\sigma_Q}{2\pi}
-    \frac{\mu_0}{T_0}\qty[\pdv{x}+u_0\pdv{t_0}]) \nonumber \\
+  &\gamma^4 P_0 (d+1) (u_0^2-d) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
+    \nonumber \\
+  &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
+    \frac{\mu_0}{T_0}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \nonumber \\
   &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
-    \pdv{x} - \pdv{t_0}) \nonumber \\
-  &\qquad \times \qty(\pdv{x} + u_0 \pdv{t_0}) u_2 \nonumber \\
+    \pdv{x} - \pdv{t_0}) u_2 \nonumber \\
   & = \text{L.O.T.} \,, \label{eq:HOT_inhom}
 \end{align}
 where L.O.T.\ represents lower-order terms (\ie $n_1$, $u_1$, \etc).
@@ -1220,11 +1221,13 @@ $\chi^{(\pm)}_0=x+v_0^{(\pm)} t_0$.
 Then, the equation becomes
 \begin{align*}
   &\gamma^4 P_0 (d+1) (d-u_0^2) (v_0^{(+)}-v_0^{(-)})^2 \\
-  &\qquad \times \qty(1 + \Theta \frac{3\sigma_Q}{2\pi}
+  &\qquad \times \Biggl\{
+   \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
+    \pdv{\chi_0^{(\pm)}}] \\
+  &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
     \frac{\mu_0}{T_0}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
-    \pdv{\chi_0^{(\pm)}}]) \\
-  &\qquad \times \qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
-    \pdv{\chi_0^{(\pm)}}] \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
+    \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
+  &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
   & = \text{L.O.T.}
 \end{align*}
 This is where we encounter an apparent problem.
