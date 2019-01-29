@@ -752,12 +752,10 @@ in parentheses to vanish.
 We see that this gives an equation for $u_0$ (recall $\gamma =
 1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
 time-independent:
-\begin{gather*}
-  u_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1-\frac{\lambda^2 d}{2} +
-    \lambda d  \sqrt{1-\frac{1}{d} + \frac{\lambda^2}{4}}} \,, \\
-  \shortintertext{with}
-  \lambda \coloneqq \frac{A n_0^2}{P_0 (d+1)} \,.
-\end{gather*}
+\[
+  u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
+  (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
+\]
 It is easy to check that that $u_0^2 < 1$ for $d \neq 1$; this is
 required, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would be imaginary.
 
@@ -1117,11 +1115,9 @@ gives
 This wave equation has solutions $f(x+v_0 t_0) + g(x-v_0 t_0)$ with
 $v_0$ given by
 \begin{align*}
-  v_0^{(\pm)} &= -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2
-    \gamma (d+1) P_0 (d - u_0^2)} \\
-  &\qquad \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
-    \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
-    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}} \,.
+  v_0^{(\pm)} &= -\frac{u_0 (d-1)}{d-u_0^2} \pm
+    \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
+    \sqrt{1 + \frac{A n_0^2 \gamma^2 (d-u_0^2)}{P_0 (d+1)}} \,.
 \end{align*}
 We will take the $(+)$ sign so that $v_0 = v_0^{(+)}$; the other can be
 recovered by taking $u_0 \to -u_0$ and $v_0 \to -v_0$.
@@ -1133,8 +1129,8 @@ $v_0 \to -v_0$.
 For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to
 recover the result from \cref{sec:stationary}:
 \[
-  u_0 = \pm \sqrt{\frac{d}{\gamma^3(d-1)}} \sqrt{\frac{(d+1) P_0 + A \gamma
-    n_0^2 d}{(d-1)(d+1)P_0 + A n_0^2 d}} \,.
+  u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
+  (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
 \]
 For reference, the velocity of propagation in the absence of a
 background flow ($u_0 = 0$) is
@@ -2486,10 +2482,9 @@ with
 \end{gather*}
 and
 \[
-  v_0 = -\frac{u_0 (d-1)}{d - u_0^2} + \frac{d A n_0^2 u_0}{2 \gamma
-    (d+1) P_0 (d - u_0^2)} \pm \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
-    \sqrt{1 + \frac{A d \gamma n_0^2}{(d+1) P_0} + \frac{A^2 d \gamma^2
-    n_0^4 u_0^2}{4 (d+1)^2 P_0^2}} \,.
+  v_0^{(\pm)} = -\frac{u_0 (d-1)}{d-u_0^2} \pm
+    \frac{\sqrt{d}}{(d-u_0^2) \gamma^2} \sqrt{1 + \frac{A n_0^2 \gamma^2
+    (d-u_0^2)}{P_0 (d+1)}} \,.
 \]
 
 If we impose $v_0 =0$, then the coefficients take the form given in
