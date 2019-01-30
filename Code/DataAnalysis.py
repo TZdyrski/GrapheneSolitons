@@ -30,8 +30,8 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 
 # A/G*C/B = decay time
 
-A=-7.1
-B=6.1
+A=-17
+B=7.3
 C=1.2
 G=-3.9
 
