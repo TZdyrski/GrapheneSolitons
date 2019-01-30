@@ -208,26 +208,28 @@ if(plot_mathcal_B):
     d = mathcal_B_d
     A = mathcal_B_A
     n0_array = mathcal_B_n0_array
+    n0 = 1
+    u0 = sp.linspace(-0.95,0.95,100) # Range of electrostatic $A$ to print
+    A_array = sp.array([0,0.4,0.8,1.2,1.6])
 
-    mathcal_B = sp.zeros((A.size,n0_array.size))
-    for i in range(0,n0_array.size):
-        n0 = n0_array[i]
+    mathcal_B = sp.zeros((u0.size,A_array.size))
+    for i in range(0,A_array.size):
+        A = A_array[i]
         P0= 2*sp.pi/3/sp.sqrt(4*sp.pi)*sp.absolute(n0)**((d+1)/d)
-        v0=1/sp.sqrt(d)*sp.sqrt(1+A*d*n0**2/P0/(d+1))
+        v0=u0*(d-1)/(u0**2-d)+sp.sqrt(d)/(u0**2-d)*sp.sqrt(1+A*d*n0**2/P0/(d+1)*(d-u0**2)/(1-u0**2))
 
-        mathcal_B[:,i] = v0*(A**2*n0**4*d**2 - (3*d-4)*(d+1)*A*n0**2*P0 -
-                2*(d-1)*P0**2*(d+1)**2)/(P0*(d+1)*d)
+        mathcal_B[:,i] = 3*d*(u0+v0)**2-(1+u0*v0)**2
 
     # Initialize figure
     fig, ax = texplot.newfig(1.0,columnWidth=True,orientation='portrait')
 
-    ax.plot(A,mathcal_B)
+    ax.plot(u0,mathcal_B)
 
     ax.axhline(y=0,linestyle='--',color='k')
 
-    ax.set_xlabel('$A$')
+    ax.set_xlabel('$u_0$')
     ax.set_ylabel(r'Nonlinearity Coefficient $\mathcal{B}$')
 
-    ax.legend(n0_array,title='$n_0$')
+    ax.legend(A_array,title='$A$')
 
     texplot.savefig(fig,'../Figures/Mathcal-B')
