@@ -190,9 +190,7 @@ notation (with $x^{\mu} = (v_F t,
 Here, $T^{\mu \nu}$ is the energy-momentum tensor, and $F^{\mu \nu}$ is
 the
 electromagnetic tensor (including self-interactions).
-Additionally, $J^{\mu} = \gamma (-e n v_F, \vec{J})$ is the charge
-4-current, with $\gamma = 1/\sqrt{1-(\abs{\vec{u}}/v_F)^2}$ a Lorentz
-factor, and $\vec{u}$ the fluid 3-velocity.%
+Additionally, $J^{\mu}$ is the charge 4-current.%
 \footnote{
   Note that some of our variable definitions differ from those of
   \citet{lucas2018hydrodynamics} to better match usual conventions.
@@ -201,14 +199,14 @@ factor, and $\vec{u}$ the fluid 3-velocity.%
   $F^{\mu,\nu} = -F^{\mu \nu}_{\text{L}}/e$, and $\sigma_Q = e^2
   \sigma_{Q, \text{L}}$.
 }
-Finally, $n = (n_{el} - n_{hol})$ is the (rest-frame) number density of
-charge carriers and $n_{el}$ ($n_{hol}$) the number density of electrons
-(holes).
 Note that we will be using Gaussian units with $e = \abs{e}$ is positive
 and signature $(-,+,+,+)$.
 
 It is often preferable to write these equations in terms of more
-conventional quantities such as the velocity $\vec{u}$.
+conventional quantities such as the fluid 3-velocity $\vec{u}$ and the
+(rest-frame) number density of charge carriers, $n = (n_{el} -
+n_{hol})$, with $n_{el}$ ($n_{hol}$) the number density of electrons
+(holes).
 To do so, $J^{\mu}$ and $T^{\mu \nu}$ are expanded in the small
 parameter $\epsilon \coloneqq l_{ee} \delta$.
 In this equation, $l_{ee}$ is the electron-electron scattering mean free
@@ -239,7 +237,8 @@ potential, and temperature $T$ in the rest frame.
 We have defined the spacelike projection operator
 $\proj^{\mu \nu} \coloneqq g^{\mu \nu} + u^{\mu} u^{\nu}/v_F^2$ and used
 $u^{\mu} u_{\mu} = -v_F^2$ to write the four-velocity as $u^{\mu} =
-\gamma(v_F,\vec{u})$.
+\gamma(v_F,\vec{u})$ with $\gamma = 1/\sqrt{1-(\abs{\vec{u}}/v_F)^2}$ a
+Lorentz factor.
 Further, we have chosen the Landau frame, where
 \[
   u_{\mu} J^{\mu} = e n v_F^2 \qq{and} u_{\mu} T^{\mu \nu} = -\energy
