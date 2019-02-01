@@ -14,7 +14,6 @@ plot_decay = False
 plot_snapshots = False
 plot_entropy = False
 plot_int_entropy = False
-plot_mathcal_B = False
 
 ### Set runtime options
 plt.rc('text', usetex=True)
@@ -201,35 +200,3 @@ if(plot_int_entropy):
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Figures/Int-Entropy')
-
-if(plot_mathcal_B):
-
-    # Make names shorter for writing formulas
-    d = mathcal_B_d
-    A = mathcal_B_A
-    n0_array = mathcal_B_n0_array
-    n0 = 1
-    u0 = sp.linspace(-0.95,0.95,100) # Range of electrostatic $A$ to print
-    A_array = sp.array([0,0.4,0.8,1.2,1.6])
-
-    mathcal_B = sp.zeros((u0.size,A_array.size))
-    for i in range(0,A_array.size):
-        A = A_array[i]
-        P0= 2*sp.pi/3/sp.sqrt(4*sp.pi)*sp.absolute(n0)**((d+1)/d)
-        v0=u0*(d-1)/(u0**2-d)+sp.sqrt(d)/(u0**2-d)*sp.sqrt(1+A*d*n0**2/P0/(d+1)*(d-u0**2)/(1-u0**2))
-
-        mathcal_B[:,i] = 3*d*(u0+v0)**2-(1+u0*v0)**2
-
-    # Initialize figure
-    fig, ax = texplot.newfig(1.0,columnWidth=True,orientation='portrait')
-
-    ax.plot(u0,mathcal_B)
-
-    ax.axhline(y=0,linestyle='--',color='k')
-
-    ax.set_xlabel('$u_0$')
-    ax.set_ylabel(r'Nonlinearity Coefficient $\mathcal{B}$')
-
-    ax.legend(A_array,title='$A$')
-
-    texplot.savefig(fig,'../Figures/Mathcal-B')

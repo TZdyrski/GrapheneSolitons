@@ -1311,13 +1311,15 @@ This is satisfied by the KdV equation,
   &= 0 \,,
 \end{align*}
 which has solutions
-\begin{align*}
+\begin{align}
   &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn{\mathcal{(B'C')}} \sech^2
-    \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}'}}{12 \abs{\mathcal{C}'}}} \\
+    \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}'}}{12 \abs{\mathcal{C}'}}}
+      \nonumber \\
   &\qquad \times \biggl[\chi_0^{(+)} - \qty(\frac{c_1
     \abs{\mathcal{B}'}}{3 \abs{\mathcal{A}'}} \sgn{(\mathcal{A'C'})}  +
     \frac{\mathcal{F}'}{\mathcal{A}'}) \tau_0 \biggr] \Biggr) \,,
-  \end{align*}
+    \label{eq:soliton}
+\end{align}
 for arbitrary, order-$1$ constant $c_1>0$.
 
 At next order in $\delta$, we must allow the constant $c_1$ to become
@@ -1513,6 +1515,37 @@ causes the speed to \emph{decrease}.
 Nevertheless, we both find the same, inverse relation between the height
 and width (as required by total charge conservation).
 
+Furthermore, \citet{akbari2013universal} finds only dark ($n_1/n_0 < 0$)
+solitons.
+However, our solutions only give \emph{bright} ($n_1/n_0 > 0$) solitons.
+Referring to \cref{eq:soliton}, we have $\sgn(n_1) =
+\sgn\qty(\mathcal{B}'\mathcal{C}')$.
+Then, using the expressions for $\mathcal{B}'$ and $\mathcal{C}'$ from
+\cref{sec:kdv_burgers}, we see
+\[
+  \sgn\qty(\frac{n_1}{n_0}) = \sgn\qty(3d[u_0+v_0]^2-[1 + u_0 v_0]^2)
+  \,.
+\]
+We see that this is clearly positive when $u_0 = 0$; using the
+expression for $v_0$, we find it only crosses zero%
+\footnote{
+  Note: this expression has a removable singularity at $u_0 = 0$;
+  however, the double-sided limit exists and is $0$.
+}
+when $u_0$ is given by
+\begin{gather*}
+  u_0 = \pm 1 \qq{or} \frac{\sqrt{2\lambda(3d-1)+4} \pm \lambda\sqrt{3d}
+    }{2-\lambda} \\
+  \qq{or} -\frac{\sqrt{2\lambda(3d-1)+4} \pm \lambda\sqrt{3d}
+    }{2-\lambda} \,,
+\end{gather*}
+with $\lambda \coloneqq A n_0^2 / P_0(d+1)$ as before.
+Finally, it can be checked that each of these solutions are larger (in
+magnitude) than unity; that is, $\mathcal{B}'\mathcal{C}'$ does not
+cross zero in the range $u_0 \in (-1,1)$.
+Thus, for $\abs{u_0} < 1$, we find that $n_1/n_0 > 0$, and only bright
+solitons are permitted.
+
 Thus, it appears that a number of our findings are directly opposed to
 those of \citet{akbari2013universal}.
 While one might be tempted to compare the results of
@@ -1529,38 +1562,6 @@ On the other hand, the electric field without gates is given by the
 n(x)/\abs{x-y}^2$.
 Given that this is the only difference between the setup of the two
 problems, it appears this is the main cause of the discrepancy.
-
-In additional to its mathematical simplifications, the tunable gates
-allow some control over the strength of the electrostatic interaction.
-This can be seen most clearly in the sign of the soliton.
-\Citet{akbari2013universal} finds only dark ($n_1/n_0 < 0$) solitons.
-However, our solitons can be bright (dark) if $\mathcal{B}\mathcal{C}$ is
-positive (negative).
-While the sign of $\mathcal{C}n_0$ is fixed, the sign of
-the nonlinearity $\mathcal{B}/n_0$ can be tuned by adjusting the
-magnitude of the electrostatic nonlinearity $n \partial_x \phi \propto
-A$ relative to the convective nonlinearity $P u \partial_x u \propto
-P_0$.
-For instance, inserting the definition of $v_0$ into $\mathcal{B}$ with
-$u_0=0$ gives
-\begin{align*}
-  \mathcal{B} &= v_0 \frac{A^2 n_0^4 d^2 - (3d-4)(d+1) A
-    n_0^2 P_0}{P_0 (d+1) d} \\
-  &\qquad - \frac{2 (d-1) P_0^2(d+1)^2}{P_0 (d+1) d}  \,.
-\end{align*}
-See, for instance, \cref{fig:mathcal_B}, where the thermodynamic
-relation was used to express $P_0$ in terms of $n_0$.
-When the gating distance $d_i \propto A$ becomes large, the
-electrostatic nonlinearity dominates and only dark solitons are
-permitted, similar to the result found by \citet{akbari2013universal}.
-\begin{figure}
-  \centering
-  \inputpgf{Figures}{Mathcal-B.pgf}
-  \caption{Value of $\mathcal{B}$ as a function of electrostatic
-    strength $A \sim d_1 d_2/\kappa(d_1+d_2)$ and pressure $n_0$ for
-    $d=2$.}
-  \label{fig:mathcal_B}
-\end{figure}
 
 There were a number of other minor differences between our work and that
 of \citet{akbari2013universal}: he normalized velocities by $c$ while we
