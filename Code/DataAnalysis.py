@@ -14,7 +14,6 @@ plot_decay = False
 plot_snapshots = False
 plot_entropy = False
 plot_int_entropy = False
-plot_mathcal_B = False
 
 ### Set runtime options
 plt.rc('text', usetex=True)
@@ -30,8 +29,8 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 
 # A/G*C/B = decay time
 
-A=-7.1
-B=6.1
+A=-17
+B=7.3
 C=1.2
 G=-3.9
 
@@ -201,33 +200,3 @@ if(plot_int_entropy):
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Figures/Int-Entropy')
-
-if(plot_mathcal_B):
-
-    # Make names shorter for writing formulas
-    d = mathcal_B_d
-    A = mathcal_B_A
-    n0_array = mathcal_B_n0_array
-
-    mathcal_B = sp.zeros((A.size,n0_array.size))
-    for i in range(0,n0_array.size):
-        n0 = n0_array[i]
-        P0= 2*sp.pi/3/sp.sqrt(4*sp.pi)*sp.absolute(n0)**((d+1)/d)
-        v0=1/sp.sqrt(d)*sp.sqrt(1+A*d*n0**2/P0/(d+1))
-
-        mathcal_B[:,i] = v0*(A**2*n0**4*d**2 - (3*d-4)*(d+1)*A*n0**2*P0 -
-                2*(d-1)*P0**2*(d+1)**2)/(P0*(d+1)*d)
-
-    # Initialize figure
-    fig, ax = texplot.newfig(1.0,columnWidth=True,orientation='portrait')
-
-    ax.plot(A,mathcal_B)
-
-    ax.axhline(y=0,linestyle='--',color='k')
-
-    ax.set_xlabel('$A$')
-    ax.set_ylabel(r'Nonlinearity Coefficient $\mathcal{B}$')
-
-    ax.legend(n0_array,title='$n_0$')
-
-    texplot.savefig(fig,'../Figures/Mathcal-B')
