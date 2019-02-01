@@ -1659,29 +1659,45 @@ for the case with no background flow $u_0 = 0$.
 Thus, we see that---as expected---the viscosity causes the kinetic
 energy to decrease.
 
-Even when $u_0 \neq 0$, $\mathcal{G}'$ is still manifestly positive
-semi-definite.
-However, it is not immediately obvious that $\mathcal{A}'$ is always
-positive definite.
-Inserting the definition of $v_0$ into the questionable part of
-$\mathcal{A}'$,
+When $u_0 \neq 0$, it is more difficult to see that $\mathcal{G}'/
+\mathcal{A}' \ge 0$, as it must be for viscosity to remove energy.
+Using the expressions for $\mathcal{A}'$ and $\mathcal{G}'$ from
+\cref{sec:kdv_burgers}, we find
+\begin{align*}
+  &\sgn\qty(\frac{\mathcal{G}'}{\mathcal{A}'}) =
+    \sgn \Biggl((u_0+v_0)\qty(v_0(d-u_0^2)+u_0(d-1)) \\
+  & \times \qty(\frac{A^2
+    n_0^2}{1+u_0 v_0} \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
+    \qty(1-\frac{1}{d})]) \Biggr) \,.
+\end{align*}
+It is easy to show%
+\footnote{
+  This can be seen by noting the expression is positive for $u_0=0$ and
+  only crosses zero at $\pm 1$, $\pm \sqrt{1+\lambda d}$, or $\pm
+  \sqrt{1+\lambda d}/\sqrt{1+\lambda}$, which are each greater than
+  (or equal to) unity for $d\ge 1$.
+  Therefore, the entire expression is non-negative for $\abs{u_0} \le
+  1$.
+}
+that $(u_0 + v_0) \qty[v_0 (d-u_0^2)+u_0 (d-1)] > 0$
+for $d > 1$ and $\abs{u_0} < 1$; recall that we already required
+$\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow-up.
+Therefore, the $\eta$ and $\zeta$ terms are positive.
+
+The other questionable term is $\sigma_Q/(1+u_0 v_0)$.
+This term is positive for
 \[
-  \qty(d \qty(u_0+v_0) \qty[2-u_0 \qty(u_0-v_0)]-u_0 \qty(1+u_0
-    v_0)^2) \,,
+  \abs{u_0} < \frac{1}{\sqrt{1+\frac{A n_0^2}{P_0(d+1)}}} \,.
 \]
-and rearranging gives
-\begin{gather*}
-  \frac{2 d^2}{d-u_0^2} \frac{\sqrt{K}}{\abs{u_0}\gamma^4} \qty[
-    1+\frac{\lambda u_0^2}{2 \gamma} + \sqrt{K} \sgn{u_0} ] \,, \\
-  \shortintertext{with}
-  K \coloneqq \qty(1+\frac{\lambda u_0^2}{2
-    \gamma})^2-\qty(\frac{d-u_0^2}{d}) \,.
-\end{gather*}
-Since $\abs{u_0} < d$, $K$ is strictly less than $(1+\lambda u_0^2/2
-\gamma)^2$, so $\mathcal{A}'$ is positive definite, even when $u_0 < 0$.
-Thus, we see that the energy dissipation rate
-$-\mathcal{G}'/\mathcal{A}$ is always positive semi-definite, as
-required by the second law of thermodynamics.
+However, it blows up when $\abs{u_0} \to 1/\sqrt{1+A n_0^2/P_0(d+1)}$,
+causing $u_1$ and $P_1$ to become unbounded and invalidating our
+perturbation expansion.
+Thus, $u_0 < 1/\sqrt{1+A n_0^2/P_0(d+1)}$ is a constraint on the
+allowed parameters that make our derivation consistent.
+Nevertheless, as long as $\abs{u_0} < 1/\sqrt{1+\lambda}$, we see that
+our theory is well-defined, $\mathcal{A}'\mathcal{G}' \ge 0$, and
+viscosity causes energy to decrease, as required by the second law of
+thermodynamics.
 
 In order to further investigate the soliton's decay further, it is
 helpful to analyze entropy generation.
