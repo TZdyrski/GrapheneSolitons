@@ -45,19 +45,18 @@
 \maketitle
 
 \section{Introduction}
-The hydrodynamics of graphene has recently attracted a good deal of
-attention owing to its many desirable
+The hydrodynamics of electrons in graphene has recently attracted a good
+deal of attention owing to its many desirable
 properties~\citep{lucas2018hydrodynamics}.
-Graphene serves as a good model system for theorists due to its
-rather simple electronic structure; likewise, it is utilized by
+Graphene serves as an excellent model system for theorists due to its
+simple electronic band structure; likewise, it is utilized by
 experimentalists for the relative ease of manufacturing pure samples.
 In certain thermodynamic regimes, the electrons in graphene become
-strongly interacting.
-Hydrodynamics is a useful tool to study strongly interacting systems not
-amenable to ordinary perturbation methods.
-It is most useful when systems rapidly thermalize and when both the
-mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are short
-compared to relevant length scales of the
+strongly interacting; hydrodynamics is a useful tool to study strongly
+interacting systems not amenable to ordinary perturbation methods.
+Hydrodynamics is applicable when systems rapidly thermalize and when
+both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are
+short compared to relevant length scales of the
 problem~\citep{lucas2018hydrodynamics}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
@@ -72,18 +71,18 @@ gas and then turns on interactions adiabatically; thus, Fermi liquids
 exhibit \emph{weakly} interacting quasiparticles.
 The excitations, no longer pure electron states, are instead described
 by quasiparticles.
-Graphene can actually exhibit hydrodynamic effects in this regime.
-Though weak interactions imply long mean-free paths, electrons in
-graphene only weakly interact with phonons (which typically disrupt the
-hydrodynamic signature), so it is still possible to have $l_{ee} \ll
-l_{phonon}$.
+Though weak interactions imply long mean-free paths graphene can
+actually exhibit hydrodynamic effects in this regime.
+The electrons in graphene only weakly interact with phonons (which
+typically disrupt the hydrodynamic signature), so it is still possible
+to have $l_{ee} \ll l_{phonon}$.
 Likewise, graphene samples can be made very pure; therefore, the
 impurity scattering distances can be made large compared to the
 mean-free path as well ($l_{ee} \ll l_{imp}$).
 
 In the opposite limit---\ie when $\mu \ll T$---graphene enters a
 strongly coupled state known as a Dirac fluid (also known as a ``quantum
-critical'' regime due to it).
+critical'').
 In the Fermi liquid regime, the presence of a Fermi surface imposes
 strong kinematic constraints on the possible scattering pathways;
 this prevents electrons far from the Fermi surface from interacting
@@ -102,9 +101,11 @@ hydrodynamic analysis.
 
 A hydrodynamic analysis of electron motion in graphene is governed by a
 number of phenomenological parameters.
-The first-order corrections in the derivative expansion generate three
-such parameters: the shear viscosity $\eta$, the bulk viscosity $\zeta$,
-and the ``intrinsic'' conductivity $\sigma_Q$.
+A derivative expansion can be utilized to derive the hydrodynamic
+equation~\citep{lucas2018hydrodynamics};
+The first-order corrections contain three such parameters: the shear
+viscosity $\eta$, the bulk viscosity $\zeta$, and the ``intrinsic''
+conductivity $\sigma_Q$.
 These cannot be predicted from the hydrodynamic theory and must be
 measured or calculated microscopically.
 
@@ -117,8 +118,8 @@ liquid regime.
 However, previous theories~\citep{muller2009graphene} predict that
 the viscosity $\eta$ depends on $\mu/T$; thus, these measurements are
 not immediately applicable to the Dirac fluid regime.
-Many of these proposals---like negative nonlocal
-resistance~\citep{levitov2016electron}---do not apply in the Dirac
+Many of these proposals---such as negative nonlocal resistance
+measurements~\citep{levitov2016electron}---do not apply in the Dirac
 regime~\citep{lucas2018hydrodynamics}.
 Therefore, different hydrodynamic predictions are necessary in order to
 measure $\eta$ for Dirac fluids.
@@ -127,7 +128,7 @@ Solitons---disturbances that propagate without changing shape, even
 after interacting with each other---serve as prototypical phenomena
 amenable to analytic tools.
 Solitons are made possible when dispersion balances
-focusing nonlinearities.
+focusing-nonlinearities.
 \Citet{akbari2013universal} analyzed solitons and periodic waves in
 both the 2D and 3D completely degenerate ($T=0$) Fermi regimes.
 Solitons are permitted due to the inherently nonlinear nature of the
@@ -135,18 +136,19 @@ hydrodynamic equations; to capture this behavior,
 a Bernoulli pseudo-potential was used to analyze the fully nonlinear
 equations.
 However, while this method predicted some parameters---such as minimum
-propagation speeds---it did not generate the soliton's profile.
+propagation speeds---it did not generate an analytic expression for the
+soliton's profile.
 
-A different approach to studying solitons is presented by
+A different approach to studying solitons was presented by
 \citet{svintsov2013hydrodynamic} using standard perturbation theory.
-This produces a Korteweg-de Vries (KdV) equation to describe the
-solitons' propagation and generates analytic approximations to the
-disturbances.
-Unlike the system studied by \citet{akbari2013universal},
-this linearized approach lacks a dispersive term to balance the
+This produced a Korteweg-de Vries (KdV) equation to describe the
+solitons' propagation and generated analytic approximations to the
+disturbances' shapes.
+Unlike the analysis of \citet{akbari2013universal},
+this linearized approach lacked a dispersive term to balance the
 nonlinearities.
-Instead, the graphene is placed on a gated substrate; this provides a
-weak dispersive force that permits the formation of solitons.
+Instead, the graphene was placed on a gated substrate; this provided a
+weak dispersive force that permitted the formation of solitons.
 
 While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to inviscid Fermi liquids.
@@ -166,7 +168,8 @@ for the special case of stationary solitons.
 of solitons on an arbitrary background flow.
 We will provide a short analysis of the results in \cref{sec:analysis}.
 Finally, in \cref{sec:experimental}, we will detail potential
-experimental setups using these solitons to measure the viscosity.
+experimental setups using these solitons to measure graphene's
+viscosity.
 
 \section{\label{sec:derivation} Governing Equations}
 The electrons in graphene satisfy a pseudo-relativistic dispersion
@@ -179,7 +182,7 @@ and $\energy(\vec{p})$ the energy density.
 In this analysis, we will only consider the conduction band, taking the
 $(+)$ sign.
 
-Given the pseudo-relativistic dispersion, it makes sense to right the
+Given the pseudo-relativistic dispersion, it makes sense to write the
 conserved currents in relativistic
 notation (with $x^{\mu} = (v_F t,
 \vec{x})$)~\citep{lucas2018hydrodynamics}:
@@ -199,7 +202,7 @@ Additionally, $J^{\mu}$ is the charge 4-current.%
   $F^{\mu,\nu} = -F^{\mu \nu}_{\text{L}}/e$, and $\sigma_Q = e^2
   \sigma_{Q, \text{L}}$.
 }
-Note that we will be using Gaussian units with $e = \abs{e}$ is positive
+Note that we will be using Gaussian units with $e = \abs{e}$ positive
 and signature $(-,+,+,+)$.
 
 It is often preferable to write these equations in terms of more
@@ -212,7 +215,7 @@ parameter $\epsilon \coloneqq l_{ee} \delta$.
 In this equation, $l_{ee}$ is the electron-electron scattering mean free
 path and $\delta$ is a characteristic length scale of the observables.
 Since $\delta \sim \partial$ (with the partial derivative acting on slow
-observables) this is usually called the derivative expansion: see
+observables) this is called the derivative expansion: see
 \citet{lucas2018hydrodynamics} for more details.
 
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
@@ -279,7 +282,7 @@ Thus, our system becomes
 \end{gather}
 
 \subsection{Ideal Fluid}
-It can be illuminating to temporarily consider the dissipationless case
+It is illuminating to temporarily consider the dissipationless case
 $\sigma_Q = \eta = \zeta = 0$.
 We are then able to write \crefrange{eq:charge_cons}{eq:mom_cons} in
 $3$-vector notation as
@@ -951,7 +954,7 @@ $\mathcal{L}_0$ and $-\mathcal{L}_1$ are adjoints:
   \int \dd{x} \qty( n_1^{(1)} \mathcal{L}_0 n_1^{(0)} + n_1^{(0)}
   \mathcal{L}_1 n_1^{(1)} ) = 0 \,.
 \]
-Then, substituting the right hand sides of
+Then, substituting the right-hand sides of
 \cref{eq:decay_first_order,eq:decay_second_order}, we get the
 compatibility condition
 \[
@@ -972,7 +975,7 @@ Then, solving this equation and converting back to time $t_1$ gives
   t_d = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
     \abs{\mathcal{B}}} \,,
 \]
-where we took $c_1(0) = 1$, the original non-linearity parameter.
+where we took $c_1(0) = 1$.
 Recall that this is derived under the assumption that
 $\epsilon \ll \order{\mathcal{G}/\mathcal{A}} \ll 1$.
 
@@ -1297,7 +1300,7 @@ Then, to leading order, we have
 \[
   (u_0 + v_0) \partial_{\chi_0^{(+)}}^2 (\text{KdV}[n_1^{(0)}]) = 0 \,.
 \]
-This is satisfied when the KdV equation is satisfied:
+This is satisfied by the KdV equation,
 \begin{align*}
   \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
     n_1^{(0)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
@@ -1339,7 +1342,7 @@ Now, our equation is
     n_1^{(0)}] \,.
 \end{align*}
 In the last line, we used the fact that $n_1^{(0)}$ satisfies the KdV
-equation to simplify the right hand side.
+equation to simplify the right-hand side.
 Integrating twice and dropping constants of integration (we want
 $n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
 \begin{align*}
@@ -1376,7 +1379,7 @@ Then, solving this equation and converting back to time $t_1$ gives
   t_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 \mathcal{G}'
     \abs{\mathcal{B}'}} \,,
 \]
-where we took $c_1(0) = 1$, the original non-linearity parameter.
+where we took $c_1(0) = 1$.
 
 \section{\label{sec:analysis} Analysis}
 \subsection{Relation to Previous Results}
@@ -1397,7 +1400,7 @@ $\abs{\mu/T} \gg 1$.
 
 While our results agree with those of \citet{svintsov2013hydrodynamic}
 in the Fermi regime, they disagree in the Dirac regime.
-This is because we assume our system is adiabatic (\ie no sources of
+This is because we assume our system is adiabatic (\ie no sources or
 sinks of heat) while \citet{svintsov2013hydrodynamic} assumes the
 system is isothermal.
 Though this isothermal assumption is not directly stated,
@@ -1418,15 +1421,16 @@ energy.
 While $\energy$ depends on both $n$ and $T$ the corresponding formula
 for $\dd{\energy}/\energy$ in \citet{svintsov2013hydrodynamic} only has
 the $\dd{n}/n$ term.
-In the Fermi regime $\abs{\mu/T} \gg 1$, $\xi = 3/4$ and this is a valid
-simplification.
-However, in the Dirac regime, $\xi \ll 1$, so this implies $\dd{T} = 0$,
+In the Fermi regime $\abs{\mu/T} \gg 1$ and $\xi = 3/4$, so this is a
+valid simplification.
+However, in the Dirac regime, $\xi \ll 1$, and the $\dd{T}/T$ term
+cannot be neglected unless the system is isothermal, $\dd{T} = 0$,
 \ie an isothermal system.
-For isothermal systems, the equation for $\dd{\energy}/\energy$ allows
-one to solve for $\energy$ as a function of $n$ immediately; since we
-instead use an adiabatic system, we must instead use the energy
-conservation equation $\partial_{\mu} T^{0 \mu} = F^{0 \nu} J_{\nu}$ to
-solve our system of equations.
+Additionally, for isothermal systems, the equation for
+$\dd{\energy}/\energy$ allows one to solve for $\energy$ as a function
+of $n$ immediately; since we instead use an adiabatic system, we must
+instead use the energy conservation equation $\partial_{\mu} T^{0 \mu} =
+F^{0 \nu} J_{\nu}$ to solve our system of equations.
 
 Furthermore, the Fermi-Dirac distribution function chosen by
 \citet{svintsov2013hydrodynamic} differs from the one chosen by
@@ -1481,19 +1485,17 @@ Fermi regime%
 }
 with no background flow.
 While \citet{akbari2013universal} also derived solitonic solutions,
-a number of their properties differed markedly from the ones derived
-here.
+a number of their properties differed markedly from those derived here.
 
-First, \citet{akbari2013universal} found there was a critical
-propagation velocity $v_c$ that separated periodic, wavelike solutions
+First, \citet{akbari2013universal} found there exists a critical
+propagation velocity $v_c$ that separates periodic, wavelike solutions
 ($v<v_c$) and solitonic solutions ($v>v_c$).
 This was found to be $v_c = 3/\sqrt{38}$ for $d=2$ and $v_c = 2/3$ for
 $d=3$.
 However, there appears to be small error in his manipulations (his
 formula for $\phi$ involves a term $n^{-2/3}$ which should be
-$n^{-3/2}$); repeating his derivation more carefully shows that the
-critical propagation velocity is $v_c = 1/\sqrt{d}$.
-
+$n^{-3/2}$); repeating his derivation with this change shows that the
+critical propagation velocity is actually $v_c = 1/\sqrt{d}$.
 Our ($u_0=0$) solutions have velocity
 \[
   v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A n_0^2 d}{P_0 (d+1)}} +
@@ -1522,10 +1524,10 @@ and width (as required by total charge conservation).
 Thus, it appears that a number of our findings are directly opposed to
 those of \citet{akbari2013universal}.
 While one might be tempted to compare the results of
-\citet{akbari2013universal} with our solutions by taking $d_i \to
-\infty$, various quantities (\eg $v_0$, $W$, \etc) would no longer be
-order-1, violating our expansion assumptions.
-Instead, it appears that the presence or absence can create
+\citet{akbari2013universal} with our solutions by taking the gating
+distance $d_i \to \infty$, various quantities (\eg $v_0$, $W$, \etc)
+would no longer be order-1, violating our expansion assumptions.
+Instead, it appears that the presence or absence of gates can create
 qualitatively different results.
 However, this should not be surprising: the electric field with gates is
 given by derivatives of the density $E \propto \partial_x n +
@@ -1627,7 +1629,7 @@ $An_0^2$ and $P_0$.
 Namely, we require $\mathcal{B} \neq 0$.
 
 \subsection{\label{sec:entropy} Energy and Entropy}
-It is interesting to determine the rate of energy lost by the soliton to
+It is interesting to determine the rate of energy loss by the soliton to
 dissipation.
 We can accomplish this by integrating the KdV-Burgers equation
 \cref{eq:KdVB}.
@@ -1660,7 +1662,7 @@ energy in a moving reference frame; this is more easily seen if the
 background current $U_1$ is removed so $\mathcal{F}'=0$.
 
 Using the expressions for $\mathcal{A}'$ and $\mathcal{G}'$ (\cf
-\cref{sec:kdv_burgers}), the right hand side is negative semi-definite
+\cref{sec:kdv_burgers}), the right-hand side is negative semi-definite
 for the case with no background flow $u_0 = 0$.
 Thus, we see that---as expected---the viscosity causes the kinetic
 energy to decrease.
@@ -1849,8 +1851,9 @@ require a different nondimensionalization for $\sigma_Q$.
 For $\epsilon$ small enough, it would be more appropriate to take
 $\sigma_Q = \epsilon^{0} \sigma_Q' e^2/\hbar$.
 This alternative would require different nondimensionalizations for all
-variables; nevertheless, similar solutions would result (though the
-viscosity would no longer appear in the first-order corrections).
+variables (\cf \cref{sec:nondim}); nevertheless, similar solutions would
+result (though the viscosity would no longer appear in the first-order
+corrections).
 
 It is also useful to determine the values of the parameters appearing as
 coefficients in the KdV and KdV-Burgers equations (\ie $\mathcal{A}$,
