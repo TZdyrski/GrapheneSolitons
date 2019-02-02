@@ -62,8 +62,8 @@ When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
 Graphene has two different hydrodynamic regimes.
-When the chemical potential $\mu$ is much larger than the temperature $T
-\ll \mu$, graphene behaves like an ordinary conductor and is
+When the chemical potential $\mu$ is much larger than the temperature,
+$T \ll \mu$, graphene behaves like an ordinary conductor and is
 described by Fermi liquid theory.
 First discovered by \citet{landau1959theory} in 1959,
 Fermi liquid theory treats the electrons as a non-interacting Fermi
@@ -154,7 +154,7 @@ While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to inviscid Fermi liquids.
 This study will extend the results to include the Dirac regime as well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
-theory, we will instead treat the system with a hydrodynamic expansion.
+theory, we will instead treat the system using a hydrodynamic expansion.
 Additionally, this paper will be extend the results of both
 \citet{svintsov2013hydrodynamic} and \citet{akbari2013universal} by
 including the effects of dissipation.
@@ -305,7 +305,7 @@ Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and $3$-momentum conservation, respectively.
 
 \subsection{\label{sec:thermo} Thermodynamics}
-Currently, our system \crefrange{eq:charge_cons}{eq:mom_cons} is
+Currently, our system, \crefrange{eq:charge_cons}{eq:mom_cons}, is
 underdetermined.
 This can be remedied by including a thermodynamic equation of state to
 relate $\energy$ and $P$.
@@ -376,7 +376,7 @@ and the carrier density is
   &= \frac{8 \mu (k_B T)^{d-1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
     \Bigl[\eta(d-1) \\
   &\qquad + \frac{\eta(d-3)}{6}\qty(\frac{\mu}{k_B
-    T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
+    T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,.
 \end{align*}
 
 For instance, for $d=2$, we find
@@ -423,7 +423,7 @@ and the carrier density is
   &\qquad + \frac{\pi^2(d-1)}{12}\qty(\frac{k_B T}{\mu})^2 +
     \order{\frac{k_B T}{\mu}}^4 \Biggr] \,,
 \end{align*}
-For $d=2$, we have
+Again, for $d=2$, we have
 \[
   P = \frac{\abs{\mu}^{3}}{(\hbar v_F)^2} \left[\frac{1}{3\pi} +
     \frac{\pi}{3} \left(\frac{k_B T}{\mu}\right)^2 + \order{\frac{k_B
@@ -433,7 +433,7 @@ and
 \[
   n = \frac{\mu^{2}\sgn(\mu)}{(\hbar v_F)^2} \left[\frac{1}{\pi} +
     \frac{\pi}{3} \left(\frac{k_B T}{\mu}\right)^2 + \order{\frac{k_B
-    T}{\mu}}^4 \right] \,,
+    T}{\mu}}^4 \right] \,.
 \]
 
 \subsection{\label{sec:electrodynamics} Electrodynamics}
@@ -684,7 +684,7 @@ Leading Order:
     u_0^2) u_1 + \gamma^2 A n_0 u_0 n_1 + \gamma^4 A n_0^2 u_0^2 u_1) &= 0
     \,, \label{eq:pert_energy_1} \\
     \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + \gamma A n_0 n_1
-    + \gamma^3 A n_0^2 u_0 u_1) &= 0 \,, \label{eq:pert_mom_1}
+    + \gamma^3 A n_0^2 u_0 u_1) &= 0 \,. \label{eq:pert_mom_1}
 \end{align}
 \end{subequations}
 First-Order Correction:
@@ -728,14 +728,14 @@ First-Order Correction:
     \gamma^3 \frac{d_1 d_2}{3} \pdv[3]{u_1}{x} -A n_0 u_0 u_1
     \gamma^3 \pdv{n_1}{x} - 2 A n_0 u_0 n_1 \gamma^3 \pdv{u_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
-    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,,
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,.
   \end{aligned} \label{eq:pert_mom_2}
 \end{align}
 \end{subequations}
 \end{minipage}
 \end{widetext}
-with $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq \alpha d_1
-d_2/[\kappa(d_1 + d_2)]$.
+Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq
+\alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
 
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
@@ -756,7 +756,7 @@ time-independent:
   u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
   (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
 \]
-It is easy to check that that $u_0^2 < 1$ for $d \neq 1$; this is
+It is easy to check that $u_0^2 < 1$ for $d \neq 1$; this is
 required, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would be imaginary.
 
 Additionally, if we restrict to solutions bounded in $x$, we can require
@@ -884,8 +884,8 @@ If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \[
   n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}) \,.
 \]
-Note: since both $\epsilon$ and $c_1$ are free parameters setting the
-amplitude of the soliton, we are free to set $c_1=1$.
+Note that, since both $\epsilon$ and $c_1$ are free parameters
+determining the amplitude of the soliton, we are free to set $c_1=1$.
 
 \subsection{\label{sec:dissipation} Dissipation}
 Now, we return to the full KdVB equation \cref{eq:KdVB}.
@@ -1907,7 +1907,7 @@ Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
     between two conducting gates.
     A source and sink on either edge of the graphene generate the
     background current $u_0$.
-    The pulse generate generates the soliton and the detector detects
+    The pulse generator produces the soliton and the detector detects
     it.
   }
   \label{fig:setup}
@@ -1984,16 +1984,16 @@ next section) is needed.
 Conversely, a no-stress boundary permits our one-dimensional soliton
 solution.
 There is some experimental evidence that no-stress boundaries
-are the correct type~\citep{lucas2018hydrodynamics}, and theory predicts
-that weakly disorder edges at low temperature ($T \lesssim
-\SI{40}{\kelvin}$), the slip-length is on the order of
+are the correct boundary type~\citep{lucas2018hydrodynamics}, and theory
+predicts that weakly disorder edges at low temperature ($T \lesssim
+\SI{40}{\kelvin}$) have a slip-length on the order of
 \SI{50}{\micro\meter}.
 Therefore, it is plausible that, for graphene samples of width at most
 $\sim \SI{100}{\micro\meter}$, a no-stress boundary condition is
 appropriate, allowing for large $u_0$ counter-current.
 
 \subsubsection{No Background Current}
-If graphene instead possesses a no-slip boundary conditions, a
+If graphene instead possesses a no-slip boundary condition, a
 different experimental method will be needed.
 For this setup, we will not use a background flow $u_0 = 0$.
 Then, the boundary conditions are mostly irrelevant, since the
@@ -2063,7 +2063,7 @@ as the relative size of terms (\eg how large $\epsilon$ is compared to
 $\sigma_Q \hbar/e^2$), different nondimensionalization choices may be
 appropriate.
 In order to elucidate the relationship between these various schemes a
-single, general nondimensionalization can been performed.
+single, general nondimensionalization can be performed.
 In this section, we will use a unit system where $\hbar = v_F = k_B =
 l_{ee} = e = 1$.
 
@@ -2265,10 +2265,10 @@ Likewise, the charge density can be nondimensionalized as $\order{n} =
 
 Now, we begin imposing restrictions based on our desire that certain
 terms appear at certain orders.
-Here, we must use some foresight about what terms the equations will
-contain; thus, we will motivated to ensure that the terms appearing in
-the leading order equations match those in \cref{eq:MMS_1} to ensure we
-have wavelike solutions.
+Here, we must use some foresight about which terms the equations will
+contain.
+To ensure that we have wavelike solutions, we want the terms appearing
+in the leading order equations to match those in \cref{eq:MMS_1}.
 Since we want the dispersive electromagnetic terms $d_1 d_2
 \partial^3_x n$ to appear at as first-order corrections, this means the
 nondispersive electromagnetic term $\partial_x n$ must appear at leading
@@ -2334,7 +2334,7 @@ Leading Order:
   &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
     \gamma \pdv{P_1}{x} + A n_0 \gamma \pdv{n_1}{x} + A n_0^2 u_0
-    \gamma^3 \pdv{u_1}{x} = 0 \,,
+    \gamma^3 \pdv{u_1}{x} = 0 \,.
 \end{align*}
 First-Order Corrections:
 \begin{align*}

@@ -153,7 +153,7 @@ if(plot_snapshots):
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
     ax.set_xlabel('Distance $x$')
-    ax.set_ylabel('$Charge Density n$')
+    ax.set_ylabel('Charge Density $n$')
     ax.set_title('Density Profile at Successive Times')
 
     ax.legend(snapshot_ts, title='Time $t$')
