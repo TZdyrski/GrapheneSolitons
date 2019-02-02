@@ -62,8 +62,8 @@ When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
 Graphene has two different hydrodynamic regimes.
-When the chemical potential $\mu$ is much larger than the temperature $T
-\ll \mu$, graphene behaves like an ordinary conductor and is
+When the chemical potential $\mu$ is much larger than the temperature,
+$T \ll \mu$, graphene behaves like an ordinary conductor and is
 described by Fermi liquid theory.
 First discovered by \citet{landau1959theory} in 1959,
 Fermi liquid theory treats the electrons as a non-interacting Fermi
@@ -154,7 +154,7 @@ While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to inviscid Fermi liquids.
 This study will extend the results to include the Dirac regime as well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
-theory, we will instead treat the system with a hydrodynamic expansion.
+theory, we will instead treat the system using a hydrodynamic expansion.
 Additionally, this paper will be extend the results of both
 \citet{svintsov2013hydrodynamic} and \citet{akbari2013universal} by
 including the effects of dissipation.
@@ -197,10 +197,10 @@ Additionally, $J^{\mu}$ is the charge 4-current.%
 \footnote{
   Note that some of our variable definitions differ from those of
   \citet{lucas2018hydrodynamics} to better match usual conventions.
-  The relevant changes (\citet{lucas2018hydrodynamics} variables
-  subscripted with L) are $J^{\mu} = -e J^{\mu}_{\text{L}}$,
-  $F^{\mu,\nu} = -F^{\mu \nu}_{\text{L}}/e$, and $\sigma_Q = e^2
-  \sigma_{Q, \text{L}}$.
+  The relevant changes (with the variables of
+  \citet{lucas2018hydrodynamics} subscripted with L) are $J^{\mu} = -e
+  J^{\mu}_{\text{L}}$, $F^{\mu,\nu} = -F^{\mu \nu}_{\text{L}}/e$, and
+  $\sigma_Q = e^2 \sigma_{Q, \text{L}}$.
 }
 Note that we will be using Gaussian units with $e = \abs{e}$ positive
 and signature $(-,+,+,+)$.
@@ -305,7 +305,7 @@ Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and $3$-momentum conservation, respectively.
 
 \subsection{\label{sec:thermo} Thermodynamics}
-Currently, our system \crefrange{eq:charge_cons}{eq:mom_cons} is
+Currently, our system, \crefrange{eq:charge_cons}{eq:mom_cons}, is
 underdetermined.
 This can be remedied by including a thermodynamic equation of state to
 relate $\energy$ and $P$.
@@ -376,7 +376,7 @@ and the carrier density is
   &= \frac{8 \mu (k_B T)^{d-1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
     \Bigl[\eta(d-1) \\
   &\qquad + \frac{\eta(d-3)}{6}\qty(\frac{\mu}{k_B
-    T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
+    T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,.
 \end{align*}
 
 For instance, for $d=2$, we find
@@ -423,7 +423,7 @@ and the carrier density is
   &\qquad + \frac{\pi^2(d-1)}{12}\qty(\frac{k_B T}{\mu})^2 +
     \order{\frac{k_B T}{\mu}}^4 \Biggr] \,,
 \end{align*}
-For $d=2$, we have
+Again, for $d=2$, we have
 \[
   P = \frac{\abs{\mu}^{3}}{(\hbar v_F)^2} \left[\frac{1}{3\pi} +
     \frac{\pi}{3} \left(\frac{k_B T}{\mu}\right)^2 + \order{\frac{k_B
@@ -433,7 +433,7 @@ and
 \[
   n = \frac{\mu^{2}\sgn(\mu)}{(\hbar v_F)^2} \left[\frac{1}{\pi} +
     \frac{\pi}{3} \left(\frac{k_B T}{\mu}\right)^2 + \order{\frac{k_B
-    T}{\mu}}^4 \right] \,,
+    T}{\mu}}^4 \right] \,.
 \]
 
 \subsection{\label{sec:electrodynamics} Electrodynamics}
@@ -684,7 +684,7 @@ Leading Order:
     u_0^2) u_1 + \gamma^2 A n_0 u_0 n_1 + \gamma^4 A n_0^2 u_0^2 u_1) &= 0
     \,, \label{eq:pert_energy_1} \\
     \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + \gamma A n_0 n_1
-    + \gamma^3 A n_0^2 u_0 u_1) &= 0 \,, \label{eq:pert_mom_1}
+    + \gamma^3 A n_0^2 u_0 u_1) &= 0 \,. \label{eq:pert_mom_1}
 \end{align}
 \end{subequations}
 First-Order Correction:
@@ -728,14 +728,14 @@ First-Order Correction:
     \gamma^3 \frac{d_1 d_2}{3} \pdv[3]{u_1}{x} -A n_0 u_0 u_1
     \gamma^3 \pdv{n_1}{x} - 2 A n_0 u_0 n_1 \gamma^3 \pdv{u_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
-    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,,
+    \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,.
   \end{aligned} \label{eq:pert_mom_2}
 \end{align}
 \end{subequations}
 \end{minipage}
 \end{widetext}
-with $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq \alpha d_1
-d_2/[\kappa(d_1 + d_2)]$.
+Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq
+\alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
 
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
@@ -756,7 +756,7 @@ time-independent:
   u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
   (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
 \]
-It is easy to check that that $u_0^2 < 1$ for $d \neq 1$; this is
+It is easy to check that $u_0^2 < 1$ for $d \neq 1$; this is
 required, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would be imaginary.
 
 Additionally, if we restrict to solutions bounded in $x$, we can require
@@ -884,8 +884,8 @@ If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \[
   n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}) \,.
 \]
-Note: since both $\epsilon$ and $c_1$ are free parameters setting the
-amplitude of the soliton, we are free to set $c_1=1$.
+Note that, since both $\epsilon$ and $c_1$ are free parameters
+determining the amplitude of the soliton, we are free to set $c_1=1$.
 
 \subsection{\label{sec:dissipation} Dissipation}
 Now, we return to the full KdVB equation \cref{eq:KdVB}.
@@ -1156,7 +1156,7 @@ We will allow $U_1(t_2) \coloneqq F_2(t_2)$ to remain arbitrary; this
 uniform background current can be superimposed on the soliton solution
 as in \cref{sec:stationary} if desired.%
 \footnote{
-  Note: it is also possible to generate a stationary soliton by
+  Note that it is possible to generate a stationary soliton by
   appropriate choice of $F_1$ or $F_3$ instead, though the resulting
   coefficients will be different.
 }
@@ -1395,7 +1395,7 @@ First, our results for $v_0$ in the case of no background flow, $u_0 =
 0$, are in agreement for the regime where $\mu/T \gg 1$ and
 $\mu/T > 0$, but they differ otherwise.
 However, this is to be expected: in setting up the problem,
-\citet{svintsov2013hydrodynamic} neglects the contribution of holes.
+\citet{svintsov2013hydrodynamic} neglect the contribution of holes.
 If the contribution of holes is included in their thermodynamic
 quantities, then our results are in agreement in both Fermi regimes,
 $\abs{\mu/T} \gg 1$.
@@ -1403,15 +1403,15 @@ $\abs{\mu/T} \gg 1$.
 While our results agree with those of \citet{svintsov2013hydrodynamic}
 in the Fermi regime, they disagree in the Dirac regime.
 This is because we assume our system is adiabatic (\ie no sources or
-sinks of heat) while \citet{svintsov2013hydrodynamic} assumes the
+sinks of heat) while \citet{svintsov2013hydrodynamic} assume the
 system is isothermal.
 Though this isothermal assumption is not directly stated,
-\citet{svintsov2013hydrodynamic} uses this fact when stating the
+\citet{svintsov2013hydrodynamic} use this fact when stating the
 formula%
 \footnote{
-  Note \citet{svintsov2013hydrodynamic} includes factors of $\gamma$ in
-  the definitions of $\energy$ and $n$; here, they have been factored
-  out to match our definitions.
+  Note that \citet{svintsov2013hydrodynamic} include factors of
+  $\gamma$ in the definitions of $\energy$ and $n$; here, they have been
+  factored out to match our definitions.
 }
 \[
   \frac{\dd{\energy}}{\energy} = 2 \xi \frac{\dd{n}}{n} + (3-4\xi)
@@ -1466,16 +1466,16 @@ ungated graphene; that analysis was restricted to the inviscid, $T=0$
 Fermi regime%
 \footnote{
   Note that \citet{akbari2013universal} uses a different terminology.
-  He uses  the term Dirac fluid to refer to massless fermions (as in
-  graphene) while Fermi liquid refers to massive fermions.
+  He uses  the term ``Dirac fluid'' to refer to massless fermions (as in
+  graphene) while ``Fermi liquid'' refers to massive fermions.
   Both of these are dealt with in the completely degenerate $T=0$ limit.
   By contrast, we follow the terminology of
-  \citet{lucas2018hydrodynamics} to analyze both a Fermi liquid ($k_B T
-  \ll \mu$) and Dirac fluid ($\mu \ll k_B T$) regime for massless
-  fermions.
-  Therefore, the Dirac results of \citet{akbari2013universal} correspond
-  to our $T=0$ Fermi regime, while his Fermi results correspond to
-  massive fermions not discussed here.
+  \citet{lucas2018hydrodynamics} to analyze both a ``Fermi liquid''
+  ($k_B T \ll \mu$) and ``Dirac fluid'' ($\mu \ll k_B T$) regime for
+  massless fermions.
+  Therefore, the ``Dirac'' results of \citet{akbari2013universal}
+  correspond to our $T=0$ Fermi regime, while his ``Fermi'' results
+  correspond to massive fermions not discussed here.
 }
 with no background flow.
 While \citet{akbari2013universal} also derived solitonic solutions,
@@ -1529,7 +1529,7 @@ Then, using the expressions for $\mathcal{B}'$ and $\mathcal{C}'$ from
 We see that this is clearly positive when $u_0 = 0$; using the
 expression for $v_0$, we find it only crosses zero%
 \footnote{
-  Note: this expression has a removable singularity at $u_0 = 0$;
+  Note that this expression has a removable singularity at $u_0 = 0$;
   however, the double-sided limit exists and is $0$.
 }
 when $u_0$ is given by
@@ -1655,8 +1655,8 @@ In order to further investigate the soliton's decay further, it is
 helpful to analyze entropy generation.
 \Citet{lucas2018hydrodynamics} provide the following formula%
 \footnote{
-  Note that we have added an additional term to the $\sigma_Q$ term to
-  account for the electromagnetic interactions.
+  Note that we have added an additional factor to the $\sigma_Q$ term in
+  order to account for the electrostatic interactions.
 }
 for the divergence of the entropy current $s^{\mu}$
 \begin{equation}
@@ -1729,7 +1729,7 @@ experiment.
 \subsection{Values of Parameters}
 \begin{table}
   \centering
-  \begin{tabular}{c||c|c|c}
+  \begin{tabular}{Cc||Cc|Cc|Cc}
     & $\epsilon$-dependence & \shortstack[c]{Sample \\ Nondim. \\ Value} &
       \shortstack[c]{Sample \\ Dim.\ Value} \\
     \hline
@@ -1907,7 +1907,7 @@ Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
     between two conducting gates.
     A source and sink on either edge of the graphene generate the
     background current $u_0$.
-    The pulse generate generates the soliton and the detector detects
+    The pulse generator produces the soliton and the detector detects
     it.
   }
   \label{fig:setup}
@@ -1984,16 +1984,16 @@ next section) is needed.
 Conversely, a no-stress boundary permits our one-dimensional soliton
 solution.
 There is some experimental evidence that no-stress boundaries
-are the correct type~\citep{lucas2018hydrodynamics}, and theory predicts
-that weakly disorder edges at low temperature ($T \lesssim
-\SI{40}{\kelvin}$), the slip-length is on the order of
+are the correct boundary type~\citep{lucas2018hydrodynamics}, and theory
+predicts that weakly disorder edges at low temperature ($T \lesssim
+\SI{40}{\kelvin}$) have a slip-length on the order of
 \SI{50}{\micro\meter}.
 Therefore, it is plausible that, for graphene samples of width at most
 $\sim \SI{100}{\micro\meter}$, a no-stress boundary condition is
 appropriate, allowing for large $u_0$ counter-current.
 
 \subsubsection{No Background Current}
-If graphene instead possesses a no-slip boundary conditions, a
+If graphene instead possesses a no-slip boundary condition, a
 different experimental method will be needed.
 For this setup, we will not use a background flow $u_0 = 0$.
 Then, the boundary conditions are mostly irrelevant, since the
@@ -2063,7 +2063,7 @@ as the relative size of terms (\eg how large $\epsilon$ is compared to
 $\sigma_Q \hbar/e^2$), different nondimensionalization choices may be
 appropriate.
 In order to elucidate the relationship between these various schemes a
-single, general nondimensionalization can been performed.
+single, general nondimensionalization can be performed.
 In this section, we will use a unit system where $\hbar = v_F = k_B =
 l_{ee} = e = 1$.
 
@@ -2174,7 +2174,7 @@ There is some subtlety in choosing these parameters.
 This most obvious manner to proceed involves using existing theoretical
 predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
 \footnote{
-  Note: the expression for $\sigma_Q$ in the Fermi regime lacks
+  Note that the expression for $\sigma_Q$ in the Fermi regime lacks
   numerical factors; see \citet{muller2008quantum} for the exact
   expression for the (screened) Fermi case.
 }
@@ -2243,7 +2243,7 @@ Also, notice we used the square of $\mu/T$; it is easily seen that the
 asymptotic expansion of $P(\mu, T)$ only involves even powers of $\mu/T$
 since it is an even function of $\mu/T$.%
 \footnote{
-  Equivalently, \citet{lucas2016transport} proves $P(\mu,T)$ only
+  Equivalently, \citet{lucas2016transport} prove $P(\mu,T)$ only
   involves even powers by recognizing the equation of state is charge
   conjugation invariant.
 }
@@ -2265,10 +2265,10 @@ Likewise, the charge density can be nondimensionalized as $\order{n} =
 
 Now, we begin imposing restrictions based on our desire that certain
 terms appear at certain orders.
-Here, we must use some foresight about what terms the equations will
-contain; thus, we will motivated to ensure that the terms appearing in
-the leading order equations match those in \cref{eq:MMS_1} to ensure we
-have wavelike solutions.
+Here, we must use some foresight about which terms the equations will
+contain.
+To ensure that we have wavelike solutions, we want the terms appearing
+in the leading order equations to match those in \cref{eq:MMS_1}.
 Since we want the dispersive electromagnetic terms $d_1 d_2
 \partial^3_x n$ to appear at as first-order corrections, this means the
 nondispersive electromagnetic term $\partial_x n$ must appear at leading
@@ -2334,7 +2334,7 @@ Leading Order:
   &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
     \gamma \pdv{P_1}{x} + A n_0 \gamma \pdv{n_1}{x} + A n_0^2 u_0
-    \gamma^3 \pdv{u_1}{x} = 0 \,,
+    \gamma^3 \pdv{u_1}{x} = 0 \,.
 \end{align*}
 First-Order Corrections:
 \begin{align*}
