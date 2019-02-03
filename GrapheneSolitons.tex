@@ -26,15 +26,14 @@
 
 \begin{abstract}
   We use hydrodynamic techniques to analyze the one-dimensional
-  propagation of solitons in gated graphene.
-  Perturbative hydrodynamics is used to study propagation of solitons on
-  an arbitrary background current.
+  propagation of solitons in gated graphene on a uniform arbitrary
+  background current.
   Results are derived for both the Fermi liquid and Dirac fluid
   regimes.
+  We find that the these solutions satisfy the Korteweg-de Vries-Burgers
+  equation.
   Viscous dissipation and ohmic heating are included, causing the
   solitons to decay.
-  It is found that the solutions satisfy the Korteweg-de Vries-Burgers
-  equation.
   Finally, experimental setups are proposed to measure this decay and
   thereby quantify the shear viscosity in graphene.
 \end{abstract}
@@ -45,9 +44,8 @@
 \maketitle
 
 \section{Introduction}
-The hydrodynamics of electrons in graphene has recently attracted a good
-deal of attention owing to its many desirable
-properties~\citep{lucas2018hydrodynamics}.
+Graphene offers a promising platform to realize and explore the
+hydrodynamics of electrons~\citep{lucas2018hydrodynamics}.
 Graphene serves as an excellent model system for theorists due to its
 simple electronic band structure; likewise, it is utilized by
 experimentalists for the relative ease of manufacturing pure samples.
@@ -155,9 +153,11 @@ concrete result, it was limited to inviscid Fermi liquids.
 This study will extend the results to include the Dirac regime as well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
 theory, we will instead treat the system using a hydrodynamic expansion.
-Additionally, this paper will be extend the results of both
+Additionally, this paper will extend the results of both
 \citet{svintsov2013hydrodynamic} and \citet{akbari2013universal} by
 including the effects of dissipation.
+This allows us to propose new experiments to measure the viscosity of
+the electron fluid.
 
 In \cref{sec:derivation} we will derive the governing equations.
 \Cref{sec:normalization} will be devoted to the subtle aspects of
@@ -179,8 +179,8 @@ relation~\citep{lucas2018hydrodynamics}
 \]
 with $\vec{p}$ the momentum, $v_F \approx c/300$ the Fermi velocity,
 and $\energy(\vec{p})$ the energy density.
-In this analysis, we will only consider the conduction band, taking the
-$(+)$ sign.
+Here, the positive (negative) energy corresponds to excitations of
+electron (holes).
 
 Given the pseudo-relativistic dispersion, it makes sense to write the
 conserved currents in relativistic
@@ -333,9 +333,9 @@ Here, we have $\Phi_G$ the grand potential, $\mathcal{Z} =
 We made use of the fact that, for a free Fermi gas, the grand partition
 function is separable over modes ($A$ and $\vec{p}$): $\mathcal{Z} =
 \prod_{A,\vec{p}} \mathcal{Z}_{A,\vec{p}}$.
-Additionally, we have $\energy_A(\vec{p}) = v_F \abs{\vec{p}}$,
-$\Omega_{d-1}$ the surface area of a unit $d-1$-sphere, and $\Li_{d}$
-the polylogarithm of order-$d+1$.
+Additionally, we have the excitation energy $\energy_A(\vec{p}) = v_F
+\abs{\vec{p}}$, $\Omega_{d-1}$ the surface area of a unit $d-1$-sphere,
+and $\Li_{d}$ the polylogarithm of order-$d+1$.
 Note that the sum over species runs over spin/valley degeneracy (giving
 a factor of 4) as well as electrons/holes with $q_A = \pm 1$.
 More specifically, $\sum_A \ln(\mathcal{Z}_A) = 4
@@ -1651,7 +1651,7 @@ our theory is well-defined, $\mathcal{A}'\mathcal{G}' \ge 0$, and
 viscosity causes energy to decrease, as required by the second law of
 thermodynamics.
 
-In order to further investigate the soliton's decay further, it is
+In order to further investigate the soliton's decay, it is
 helpful to analyze entropy generation.
 \Citet{lucas2018hydrodynamics} provide the following formula%
 \footnote{
