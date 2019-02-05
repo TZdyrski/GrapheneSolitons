@@ -1569,9 +1569,17 @@ Given that this is the only difference between the setup of the two
 problems, it appears this is the main cause of the discrepancy.
 
 There were a number of other minor differences between our work and that
-of \citet{akbari2013universal}: he normalized velocities by $c$ while we
-found it more useful to normalize by $v_F$.
-Furthermore, our expressions for the pressure differ: it appears
+of \citet{akbari2013universal}: he normalized velocities by $c$---giving
+$v_c = c/\sqrt{d}$ while we found it more useful to normalize by
+$v_F$---yielding $v_c = v_F/\sqrt{d}$.
+This difference arose from from the definition of $u^{\mu} =
+(c,\vec{u})/\sqrt{1-(u/c)^2}$ in the
+derivation~\citep{zhu2010relativistic}, while we used $u^{\mu} =
+(v_F,\vec{u})/\sqrt{1-(u/v_F)^2}$.
+Again, the choice of $v_F$, as opposed to $c$, is preferred since it
+preserves the form of the dispersion relation.
+
+Finally, our expressions for the pressure differ slightly: it appears
 \citet{akbari2013universal} considered only $g=2$ spin degeneracy rather
 than graphene's $g=4$ spin/valley degeneracy.
 This only affects his normalization constant ($A_{2D}$ or
