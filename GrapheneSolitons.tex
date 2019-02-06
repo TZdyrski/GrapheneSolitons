@@ -1561,10 +1561,16 @@ Instead, it appears that the presence or absence of gates can create
 qualitatively different results.
 However, this should not be surprising: the electric field with gates is
 given by derivatives of the density $E \propto \partial_x n +
-\partial^3_x n + \ldots$.
+(d_1 d_2/3) \partial^3_x n + \ldots$.
 On the other hand, the electric field without gates is given by the
 \emph{anti-derivative} of $n$: $E(x) \propto \int \dd{y}
 n(x)/\abs{x-y}^2$.
+More specifically, the $x$-$k$ Fourier transform of the electric
+potential with gates is $\hat{\phi} \propto (1-k^2 d_1 d_2/3 + \ldots)
+\hat{n}$; highly-dispersive, large $k$-modes \emph{increase} the
+electric field's magnitude.
+The potential without gates is $\hat{\phi} \propto -\hat{n}/k^2$, so
+large $k$-modes \emph{decrease} the electric field's magnitude.
 Given that this is the only difference between the setup of the two
 problems, it appears this is the main cause of the discrepancy.
 
