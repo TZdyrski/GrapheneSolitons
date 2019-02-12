@@ -182,10 +182,11 @@ and $\energy(\vec{p})$ the energy density.
 Here, the positive (negative) energy corresponds to excitations of
 electron (holes).
 
-Given the pseudo-relativistic dispersion, it makes sense to write the
-conserved currents in relativistic
-notation (with $x^{\mu} = (v_F t,
-\vec{x})$)~\citep{lucas2018hydrodynamics}:
+Given the pseudo-relativistic dispersion, it is natural to write the
+conserved currents in relativistic notation with $x^{\mu} =
+(v_F t, \vec{x})^{\mu}$ and $\partial_{\mu} = (\partial_t/v_F,
+\grad)_{\mu}$.
+Then, the equations of motion are~\citep{lucas2018hydrodynamics}
 \begin{gather*}
   \partial_{\mu} J^\mu = 0 \,,\\
   \partial_{\mu} T^{\mu \nu} = \frac{1}{v_F} F^{\nu \mu} J_{\mu} \,.
@@ -203,9 +204,9 @@ Additionally, $J^{\mu}$ is the charge 4-current.%
   $\sigma_Q = e^2 \sigma_{Q, \text{L}}$.
 }
 Note that we will be using Gaussian units with $e = \abs{e}$ positive.
-Finally, we will define the time-like components of four-vectors with a
-factor of $v_F$, like $x^{\mu} = (v_F t, \vec{x})$, so that the metric
-$g^{\mu \nu}$ is dimensionless; we will use a signature $(-,+,+,+)$.
+Finally, we will include a factor of $v_F$ in the time-like components
+of four-vectors, like $x^{\mu} = (v_F t, \vec{x})$, so that the metric
+$g^{\mu \nu} = \text{diag}(-1,1,1,1)$ is dimensionless.
 
 It is often preferable to write these equations in terms of more
 conventional quantities such as the fluid 3-velocity $\vec{u}$ and the
