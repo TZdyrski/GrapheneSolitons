@@ -1,0 +1,280 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{natbib} %  improved bibliography
+\bibliographystyle{unsrtnat}
+\setcitestyle{super,open={},close={}}
+\usepackage{preamble}
+
+% Add references
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 17}
+
+\author{Tom Zdyrski}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Resolution (?) to the \texorpdfstring{$c$ \vs
+$v_F$}{Characteristic Speed} Issue}
+I believe I have found a resolution to the issue raised last time
+regarding the inconsistency with factors of $c$ \vs $v_F$;
+however, the result is simultaneously convenient (my results stand
+unchanged) and underwhelming (the ``discrepancy'' boils down to a matter
+of definitions).
+I'm curious whether you belove I should include the following discussion
+in an appendix, or whether it is simpler to just not mention anything
+(given that all other sources I've read simply use the standard coupling
+I ``derive'' at the end).
+
+Some studies have quoted the conservation equation as
+\[
+  \partial_{\nu} T^{\mu \nu} = \frac{1}{c} F^{\mu \nu} J_{\nu} \,,
+\]
+while others have used
+\[
+  \partial_{\nu} T^{\mu \nu} = \frac{1}{c} F^{\mu \nu} J_{\nu} \,;
+\]
+some utilized $x^0 = v_F t$ while others had $x^0 = c t$.
+Some had $u^{\mu} = (c,\vec{u})/\sqrt{1-u^2/c^2}$ while others had
+$u^{\mu} = (v_F,\vec{u})/\sqrt{1-u^2/v_F^2}$.
+While these may all appear to be drastically different approaches, they
+are in fact simply matters of definition.
+More specifically, the different authors are simply \emph{defining} what
+they mean by $u^{\mu}$ given that this is a thermodynamic variable and
+not directly observable; this is in contrast to $T^{\mu \nu}$ and
+$J^{\mu}$ which are observable.
+We will now justify this claim.
+
+The action governing graphene is given by~\citep{gonzalez1994non}
+\begin{align*}
+  \mathcal{L} &= \bar{\Psi} \Bigl(i\gamma^0 \partial_t + i v_F
+    \vec{\gamma} \vdot \grad \\
+  &\qquad +e \gamma^0 A_0 + e \frac{v_F}{c} \vec{\gamma} \vdot
+    \vec{A} \Bigr) \Psi -\frac{1}{16\pi} F^2 \,.
+\end{align*}
+This is most naturally written in relativistic notation with $\hat{x}^0
+= v_F t$ and $\hat{\partial}_{\nu} = (\partial_t/c,\grad)$ (especially
+since $F^{\mu \nu}$ already has factors of $\hat{\partial}_\mu$ within
+it).
+Then, it is given as
+\begin{equation}
+  \mathcal{L} = \bar{\Psi} \qty( i\tilde{\gamma}^{\mu}
+    \hat{\partial}_{\mu} +e \tilde{\gamma}^{\mu} A_{\nu} )\Psi -
+    \frac{1}{16 \pi} F^2 \,,
+    \label{eq:lagrangian_c}
+\end{equation}
+with $\tilde{\gamma}^{\mu} \coloneqq (\gamma^0, \vec{\gamma}v_F/c)$ and
+$(\gamma^{0},\vec{\gamma})$ the gamma matrices.
+
+Using Noether's theorem, we find three conserved quantities.
+This Lagrangian has a global U(1) symmetry $\Psi \to e^{ie\lambda}
+\Psi$ that gives rise to current conservation with
+\begin{equation}
+  \hat{J}^{\mu} = \bar{\Psi} \tilde{\gamma}^{\mu} \Psi \,.
+  \label{eq:current_def}
+\end{equation}
+Since the field is massless, it also has an axial current
+$\hat{J}_A^{\mu} = \bar{\Psi} \gamma^5 \gamma^{\mu} \Psi$ arising from
+$\Psi \to e^{i e \lambda \gamma^5} \Psi$.
+Most importantly, it has a conserved energy-momentum tensor
+$\hat{T}^{\mu}_{\nu}$ generated from spacetime translational symmetry
+$x^{\mu} \to x^{\mu} + \epsilon^{\mu}$.
+This is given by~\citep{gavrilov2012dirac}
+\begin{align*}
+  \hat{\Theta}^{\mu \nu} &= \frac{1}{4} \qty( [\bar{\Psi},
+    \tilde{\gamma}^{\mu} P^{\nu} \Psi] + [P^{* \nu}
+    \bar{\Psi},\tilde{\gamma}^{\mu} \Psi] ) \\
+  &\qquad - \frac{1}{4\pi} \qty(F^{\mu \alpha} \tensor{F}{_\alpha ^\mu}
+    + \frac{1}{4} g^{\mu \nu} F^2) \,,
+\end{align*}
+and
+\begin{equation}
+  \hat{T}^{\mu \nu}_{\text{total}} = \frac{1}{2} \qty( \Theta^{\mu \nu}
+  + \Theta^{\nu \mu}) \,,
+  \label{eq:energy_def}
+\end{equation}
+with $P^{\mu} = i \hat{\partial}^{\mu} + e A^{\mu}$.
+Here, we have added derivatives of anti-symmetric terms as necessary to
+ensure $T^{\mu \nu}$ is symmetric.
+Then, Noether's theorem gives
+\[
+  0 = \hat{\partial}_{\nu} \hat{T}^{\mu \nu}_{\text{total}} \,,
+\]
+and
+\[
+  0 = \hat{\partial}_{\nu} \hat{J}^{\nu} \,.
+\]
+
+These conservation laws are written with $\hat{x}^0 = ct$; this gives,
+for instance $\hat{u}^{\mu} = (c,\vec{u})/\sqrt{1-u^2/c^2}$.
+Some authors simply use these for their hydrodynamic equations.
+While this definition of $\hat{u}^{\mu}$ is valid, we believe defining
+$x^0 = v_F t$ to be more natural.
+The ``relativistic'' dispersion relation $\energy = \hbar v_F
+\abs{\vec{k}}$ is preserved under Lorentz boosts with characteristic
+velocity $v_F$ rather than $c$ (\ie $\gamma=1/\sqrt{1-u^2/v_F^2}$).
+Since the choice of $x^0 = v_F t$ gives $u^{\mu} = (v_F,
+\vec{u})/\sqrt{1-u^2/v_F^2}$, this choice preserves the form of the
+dispersion relation, making it a natural choice.
+
+Now, we will begin re-writing these conservation equations in terms of
+the $x^0 = v_F t$ with $\partial_{\mu} = (\partial_t/v_F,\grad)$, as we
+use throughout the rest of the paper.
+We will often make use of the fact that, for arbitrary tensor $K^{\nu}$,
+\begin{align*}
+  \hat{\partial}_{\nu} K^{\nu} &= \partial_{\nu} + \qty(\frac{v_F}{c} - 1)
+    \partial_0 \\
+  &= \partial_{\nu} \qty[K^{\nu} + \qty(\frac{v_F}{c}-1)\delta^{\nu}_0
+    K^0] \,,
+\end{align*}
+with $\delta^{\mu}_{\nu} = 1$ if $\mu = \nu$ and $0$ otherwise.
+
+First, the charge conservation equation is modified as
+\[
+  0 = \hat{\partial}_{\nu} \hat{J}^{\nu} = \partial_{\nu}
+  \qty(\hat{J}^{\nu} + \qty(\frac{v_F}{c}-1)\delta^{\nu}_0 \hat{J}^0)
+  \coloneqq \partial_{\nu} J^{\nu} \,,
+\]
+where we have defined a new current $J^{\nu}$ in terms of
+$\hat{J}^{\nu}$.
+This definition can be inverted to give $\hat{J}^{\nu}$ in terms of
+$J^{\nu}$ as
+\[
+  \hat{J}^{\nu} = J^{\nu} + \qty(\frac{c}{v_F} -1) \delta^0_{\nu} J_0
+  \,.
+\]
+
+Moving onto the energy-momentum conservation equation, we will split
+$\hat{T}_{\text{tot}}^{\mu \nu} = \hat{T}^{\mu \nu} + \hat{T}^{\mu
+\nu}_{\text{EM}}$ into matter and electromagnetic field parts.
+Then, using the fact~\citep{jackson2007classical} that
+$\hat{\partial}_{\nu} \hat{T}^{\mu \nu}_{\text{EM}} = - F^{\mu \nu}
+\hat{J}_{\nu}/c$, we find
+\[
+  \hat{\partial}_{\nu} \hat{T}^{\mu \nu} = \frac{1}{c} F^{\mu \nu}
+  \hat{J}_{\nu} \,.
+\]
+Now, replacing $\hat{J}^{\mu}$, we find
+\begin{equation}
+  \hat{\partial}_{\nu} \hat{T}^{\mu \nu} = \frac{1}{c} F^{\mu
+  \nu} J_{\nu} + \qty(1-\frac{v_F}{c}) \frac{1}{v_F} F^{\mu 0} J_0 \,.
+  \label{eq:partial_energy_change}
+\end{equation}
+Now, using $\hat{\partial}_{\nu} \hat{T}^{\mu \nu}_{\text{EM}} = -
+F^{\mu \nu} \hat{J}_{\nu}/c$, we can manipulate the $F^{\mu 0} J_0$ term
+as
+\[
+  -F^{0 \mu} \hat{J}_{\mu} = F^{\mu 0} \hat{J}_{\mu} = F^{\mu 0}
+  \hat{J}_{\alpha} \delta^{\alpha}_{\mu} = c \hat{\partial}_{\nu}
+  \hat{T}_{\text{EM}}^{0 \nu} \,.
+\]
+Contracting with $\delta^{\mu \alpha}$ and recalling that
+$\delta^{\alpha}_{\alpha} = d+1$ (the EM wave propagates in $d+1$ dimensions),
+we find
+\[
+  F^{\mu 0} \hat{J}_{\alpha} = \frac{c}{d+1} \delta^{\mu}_{\alpha}
+  \hat{\partial}_{\nu} \hat{T}_{\text{EM}}^{0 \nu} \,.
+\]
+Finally, setting $\nu = 0$ and making use of the fact that $\hat{J}^0 =
+J^0 c/v_F$, we can substitute into \cref{eq:partial_energy_change} to get
+\[
+  \hat{\partial}_{\nu} \qty[ \hat{T}^{\mu \nu} + \qty(\frac{v_F}{c}-1)
+  \frac{1}{d+1} \delta^{\mu}_0 \hat{T}_{\text{EM}}^{0 \nu}] =
+  \frac{1}{c} F^{\mu \nu} J_{\nu} \,.
+\]
+
+Now, replacing $\hat{\partial}_{\nu}$ gives
+\begin{align*}
+  &\partial_{\nu} \Bigl[ \hat{T}^{\mu \nu} + \qty(\frac{v_F}{c}-1)
+    \frac{1}{d+1} \delta^{\mu}_0 \hat{T}_{\text{EM}}^{0 \nu} \\
+  &\qquad +
+    \qty(\frac{v_F}{c}-1) \delta^{\nu}_0 \partial_0 \hat{T}^{\mu 0} +
+    \qty(\frac{v_F}{c}-1)^2 \frac{1}{d+1} \delta^{\nu}_0
+    \hat{T}_{\text{EM}}^{00} \Bigr] \\
+  &= \frac{1}{c} F^{\mu \nu} J_{\nu} \,.
+\end{align*}
+Finally, making the definition
+\begin{align*}
+  &T^{\mu \nu} \coloneqq \frac{c}{v_F}
+    \Bigl[ \hat{T}^{\mu \nu} + \qty(\frac{v_F}{c}-1)
+    \frac{1}{d+1} \delta^{\mu}_0 \hat{T}_{\text{EM}}^{0 \nu} \\
+  &\qquad +
+    \qty(\frac{v_F}{c}-1) \delta^{\nu}_0 \partial_0 \hat{T}^{\mu 0} +
+    \qty(\frac{v_F}{c}-1)^2 \frac{1}{d+1} \delta^{\nu}_0
+    \hat{T}_{\text{EM}}^{00} \Bigr] \,,
+\end{align*}
+we find
+\[
+  \partial_{\nu} T^{\mu \nu} = \frac{1}{v_F} F^{\mu \nu} J_{\nu} \,.
+\]
+This is the desired form of the energy-momentum conservation equation.
+
+As mentioned at the start of the section, it is important to recall that
+$J^{\mu}$ and $T^{\mu \nu}$ (or $\hat{J}^{\mu}$ and $\hat{T}^{\mu \nu}$)
+are the physical observables whereas the thermodynamic quantities $n$,
+$P$, $\energy$, $\mu$, $T$, and $u^{\mu}$ are not.
+Therefore, there is an arbitrariness in their definition.
+This is \emph{frame choice} can be fixed by choosing a frame.
+We will take the Landau frame by imposing $J^{\mu} u_{\mu} = -n$ and
+$T^{\mu \nu} u_{\mu} u_{\nu} = \energy$.
+These two equations \emph{define} the particle density $n$ and energy
+density $\energy$, respectively.
+Combined with the constant system volume $V$, the particle and energy
+density completely define the thermodynamic state of the system: the
+remaining thermodynamic scalars---$P$, $\mu$, and $T$---can be found
+from the standard thermodynamic relations.
+
+Finally, we can impose the standard form of the energy-momentum tensor
+(more specifically, the components perpendicular to $u^{\mu}$, since the
+parallel component was fixed by our frame choice):
+\[
+  T^{\mu \nu} = (\energy + P)\frac{u^{\mu}}{v_F} \frac{u^{\nu}}{v_F} + P
+    g^{\mu \nu} \,.
+\]
+This fixes the form of $u^{\mu}$ as $u^{\mu} =
+(v_F,\vec{u})/\sqrt{1-u^2/v_F^2}$.
+Thus, by making a frame choice and choosing the form of $T^{\mu \nu}$,
+we were able to fix the form of the thermodynamic variables---$n$,
+$\energy$, $P$, $\mu$, $T$, and $u^{\mu}$---relative to the observables
+$T^{\mu \nu}$ and $J^{\mu}$.
+This observables are related, in turn, to the original observables
+$\hat{T}^{\mu \nu}$ and $\hat{J}^{\mu}$ by our definitions derived
+above.
+Finally, these original observables are related to the fields $\Psi$ and
+$\bar{\Psi}$ by \cref{eq:current_def,eq:energy_def}.
+
+So, in summary, we've found we can define the thermodynamic variables in
+such a way to get the desired conservation equations:
+\[
+  \partial_{\nu} T^{\mu \nu} = \frac{1}{v_F} F^{\mu \nu} J_{\nu} \,.
+\]
+and
+\[
+  \partial_{\nu} J^{\nu} = 0 \,.
+\]
+
+\bibliography{references.bib}
+
+\end{document}
