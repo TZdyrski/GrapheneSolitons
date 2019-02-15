@@ -1490,10 +1490,52 @@ Lorentz boosts (with $\gamma = 1/\sqrt{1-(u/v_F)^2}$).
 After accounting for this difference, our results are nearly in
 agreement.
 A few typographical errors remain in the KdV equation and corresponding
-soliton solution of \citet{svintsov2013hydrodynamic}; once these are
-corrected, our results are consistent.
-Similarly, once a minor error is fixed in the $u_0 \neq 0$ linearized
-equation, we both derive consistent $v_0$ dispersion relations.
+soliton solution and dispersion relation of \citet{svintsov2013hydrodynamic}.%
+\footnote{
+  The sign of the $\beta^2$ term multiplying $u \partial_x u$ in
+  \citet[\eqname{} (16)][]{svintsov2013hydrodynamic} should be flipped.
+  Additionally, the expression for $F(\nu)$ in \eqname{} (26) should
+  read
+  \begin{equation}
+    \begin{aligned}
+      F(\nu) &= \tilde{s}_0^2 -\frac{\beta^2}{2}
+        -\frac{\beta_0^2}{1+\nu} \\
+      &\qquad - \frac{\beta_0^2 \beta^2}{(1+\nu)^2}
+        \frac{5-6\xi}{1-\beta^2} + \frac{\nu \beta_0^2 (3-4
+        \xi)}{(1+\nu)^2} \,.
+    \end{aligned}
+  \end{equation}
+  In the KdV equation, \eqname{} (27), the coefficient of the $\nu
+  \partial_{\zeta} \nu$ term should be
+  \begin{equation}
+    (1-\xi) \qty(2\tilde{s}_0^2-\frac{4}{3}\xi+4\beta_0^2) \,.
+  \end{equation}
+  Also, the solution to the KdV equation, \eqname{} (28), should be
+  \begin{equation}
+    \delta n(z) = \delta n_{\text{max}} \cosh^{-2}\qty[\frac{z}{2}
+      \sqrt{\frac{\bm{2}}{d_1 d_2} \frac{s_0^2}{2
+      s_0^2-v_F^2}\frac{\delta n_{\text{max}}}{n_0}}] \,,
+  \end{equation}
+  with \eqname{} (29) changed to
+  \begin{equation}
+    \delta n_{\text{max}} = \bm{3} \frac{n_0}{2}
+      \frac{u_0^2-s_0^2}{s_0^2} \,,
+  \end{equation}
+  with corrections highlighted in bold.
+
+  For the $u_0 \neq 0$ case, \eqname (34) should be adjusted by
+  flipping the sign of the $\gamma$ term multiplying the $u_0 \partial_x
+  \delta u$ term.
+  Furthermore, the dispersion relation, \eqname (36), should read
+  \begin{equation}
+    \scriptstyle
+    s_{\pm} = \frac{u_0 (2-2 \xi_0+\gamma) \pm \sqrt{s_0^2(1+\gamma) +
+      u_0^2 \qty[(2-2\xi_0+\gamma)^2
+      -(1+\gamma)\qty(3-\frac{10}{3}\xi_0+\gamma)] }}{1+\gamma} \,.
+  \end{equation}
+}
+After repairing these errors, we have consistent solutions and
+dispersion relations.
 
 \subsection{Role of gating}
 Our setup involves the use of conducting gates to screen the
