@@ -26,7 +26,7 @@
 
 \begin{abstract}
   We use hydrodynamic techniques to analyze the one-dimensional
-  propagation of solitons in gated graphene on a uniform arbitrary
+  propagation of solitons in gated graphene on a arbitrary uniform
   background current.
   Results are derived for both the Fermi liquid and Dirac fluid
   regimes.
@@ -68,8 +68,8 @@ Fermi liquid theory treats the electrons as a non-interacting Fermi
 gas and then turns on interactions adiabatically; thus, Fermi liquids
 exhibit \emph{weakly} interacting quasiparticles.
 The excitations, no longer pure electron states, are instead described
-by quasiparticles.
-Though weak interactions imply long mean-free paths graphene can
+as quasiparticles.
+Though weak interactions imply long mean-free paths, graphene can
 actually exhibit hydrodynamic effects in this regime.
 The electrons in graphene only weakly interact with phonons (which
 typically disrupt the hydrodynamic signature), so it is still possible
@@ -85,7 +85,7 @@ In the Fermi liquid regime, the presence of a Fermi surface imposes
 strong kinematic constraints on the possible scattering pathways;
 this prevents electrons far from the Fermi surface from interacting
 strongly.
-However, near charge neutrality, the Fermi surface disappears allowing
+However, near charge neutrality, the Fermi surface shrinks, allowing
 electrons to interact \emph{strongly}.
 The bare coupling constant $\alpha_0$ gives a measure of this
 interaction strength.
@@ -150,7 +150,8 @@ weak dispersive force that permitted the formation of solitons.
 
 While the method of \citet{svintsov2013hydrodynamic} provided a more
 concrete result, it was limited to inviscid Fermi liquids.
-This study will extend the results to include the Dirac regime as well.
+The present study will extend the results to include the Dirac regime as
+well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
 theory, we will instead treat the system using a hydrodynamic expansion.
 Additionally, this paper will extend the results of both
@@ -179,8 +180,6 @@ relation~\citep{lucas2018hydrodynamics}
 \end{equation}
 with $\vec{p}$ the momentum, $v_F \approx c/300$ the Fermi velocity,
 and $\energy(\vec{p})$ the energy density.
-Here, the positive (negative) energy corresponds to excitations of
-electron (holes).
 
 Given the pseudo-relativistic dispersion, it is natural to write the
 conserved currents in relativistic notation with $x^{\mu} =
@@ -216,7 +215,8 @@ n_{hol})$, with $n_{el}$ ($n_{hol}$) the number density of electrons
 To do so, $J^{\mu}$ and $T^{\mu \nu}$ are expanded in the small
 parameter $\epsilon \coloneqq l_{ee} \delta$.
 In this equation, $l_{ee}$ is the electron-electron scattering mean free
-path and $\delta$ is a characteristic length scale of the observables.
+path and $\delta$ is a characteristic inverse length scale of the
+observables.
 Since $\delta \sim \partial$ (with the partial derivative acting on slow
 observables) this is called the derivative expansion: see
 \citet{lucas2018hydrodynamics} for more details.
@@ -510,7 +510,7 @@ screening and is given by~\citep{lucas2018hydrodynamics}
 with $\alpha_0 \approx 1$ depending on the graphene's substrate.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
-represents the electric field from a uniform charge gradient.
+represents the electric potential from a uniform charge density.
 The second term is a weakly non-local correction that causes a weak
 dispersion.
 
@@ -619,9 +619,10 @@ point
 For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta'
 = 1.0$.
 Therefore, we will choose $\eta = \eta' \hbar l_{ee}^{-d}$.
-Though $\zeta$ is usually taken to be much smaller than $\eta$, our
-setup is only sensitive to $\zeta + 2\eta(1-1/d)$; therefore, we will
-simply choose $\zeta = \zeta' \hbar l_{ee}^{-d}$ as well.
+Though $\zeta$ is expected to be much smaller than $\eta$ (due to
+approximate scale invariance), our setup is only sensitive to $\zeta +
+2\eta(1-1/d)$; therefore, we will simply choose $\zeta = \zeta' \hbar
+l_{ee}^{-d}$ as well.
 We can safely take $\zeta' \to 0$ without affecting the derivation.
 
 In performing a derivative expansion, it is assumed that the relevant
@@ -636,12 +637,12 @@ derivatives are normalized by
 \end{equation}
 This is precisely why the derivative expansion works: each derivative
 carries a factor of $\epsilon^{(d+5)/4}$ with it, making higher-derivative
-terms less relevant.
+terms smaller.
 For the remainder of this paper, primes denoting normalized variables
 will be dropped for convenience.
 
 Note that, in addition to our perturbation expansion in terms of
-$\epsilon$, we have already made use of two other Taylor expansions: one
+$\epsilon$, we have already made use of two other expansions: one
 for $\phi$ expanding in $(\partial_x d_i)^2$ and one for $P(\mu,T)$
 expanding in $(\mu/T)^2$.
 Using these normalizations, we see that both $(\partial_x d_i)^2$
@@ -748,8 +749,8 @@ First-Order Correction:
 \end{subequations}
 \end{minipage}
 \end{widetext}
-Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq
-\alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
+Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ (with $v_F=1$) and $A
+\coloneqq \alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
 
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
@@ -763,9 +764,8 @@ equations can be manipulated to write
 \end{align}
 We want nontrivial perturbations $u_1 \neq 0$, so we require the terms
 in parentheses to vanish.
-We see that this gives an equation for $u_0$ (recall $\gamma =
-1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
-time-independent:
+We see that this gives an equation for $u_0$ required to make the
+leading order solutions time-independent:
 \begin{equation}
   u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
   (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
@@ -890,8 +890,6 @@ and
 \begin{equation}
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
 \end{equation}
-Since we have two parameters describing the perturbation amplitude,
-$c_1$ and $\epsilon$, we can freely choose $c_1 = 1$.
 
 However, in this section, we seek a soliton which is stationary in the
 lab frame; we have already accomplished $\partial_{t_0} n_1 = 0$ by a
@@ -917,7 +915,7 @@ For clarity, we can factor out this smallness as $\mathcal{G} = \delta
 order as $\mathcal{A}$.
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
-In order to be consistent in our original perturbation series, we
+In order to be consistent with our original perturbation series, we
 require that $\epsilon \ll \delta \ll 1$.
 
 As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
@@ -999,7 +997,7 @@ where we took $c_1(0) = 1$.
 Recall that this is derived under the assumption that
 $\epsilon \ll \order{\mathcal{G}/\mathcal{A}} \ll 1$.
 
-Additionally, we can solve the KdV-Burgers numerically equation for
+Additionally, we can solve the KdV-Burgers equation numerically for
 arbitrary $\mathcal{G}$; this shows similar behavior to the analytic
 approximation~(\cf \cref{fig:soliton,fig:soliton3d}).
 That is, the soliton slowly decays as it progresses.
@@ -1155,7 +1153,7 @@ background flow ($u_0 = 0$) is
 
 In general, $n_1$, $u_1$, and $P_1$ have traveling wave solutions;
 neglecting solutions of the form $f(x-u_0 t_0,t_1)$ that are simply
-adverted by the background current, we find solutions given by
+advected by the background current, we find solutions given by
 \begin{subequations}
 \begin{gather}
   n_1(x,t_0,t_1) = n_1(x + v_0 t_0, t_1) + F_1(t_1) \,, \\
@@ -1321,7 +1319,7 @@ Then, $\order{\hat{\mathcal{G}}'/\mathcal{A}} = \order{\hat{\sigma}_Q
 
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
-In order to be consistent in our original perturbation series, we
+In order to be consistent with our original perturbation series, we
 require that $\epsilon \ll \delta \ll 1$.
 As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
 $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
@@ -1461,8 +1459,7 @@ the $\dd{n}/n$ term.
 In the Fermi regime $\abs{\mu/T} \gg 1$ and $\xi = 3/4$, so this is a
 valid simplification.
 However, in the Dirac regime, $\xi \ll 1$, and the $\dd{T}/T$ term
-cannot be neglected unless the system is isothermal, $\dd{T} = 0$,
-\ie an isothermal system.
+cannot be neglected unless the system is isothermal, $\dd{T} = 0$.
 Finally, for our adiabatic system, we must
 use the energy conservation equation $\partial_{\mu} T^{0 \mu} =
 F^{0 \nu} J_{\nu}$ to relate the energy to the other variables.
@@ -1491,7 +1488,7 @@ Lorentz boosts (with $\gamma = 1/\sqrt{1-(u/v_F)^2}$).
 
 After accounting for this difference, our results are nearly in
 agreement.
-A few mathematical errors remain in the KdV equation and corresponding
+A few typographical errors remain in the KdV equation and corresponding
 soliton solution of \citet{svintsov2013hydrodynamic}; once these are
 corrected, our results are consistent.
 Similarly, once a minor error is fixed in the $u_0 \neq 0$ linearized
@@ -1500,7 +1497,7 @@ equation, we both derive consistent $v_0$ dispersion relations.
 \subsection{Role of gating}
 Our setup involves the use of conducting gates to screen the
 electrostatic interactions and make the problem local, and hence
-more mathematical tractable.
+more mathematically tractable.
 However, \citet{akbari2013universal} instead considered solitons in
 ungated graphene; that analysis was restricted to the inviscid, $T=0$
 Fermi regime%
@@ -1609,24 +1606,25 @@ electric field's magnitude.
 The potential without gates is $\hat{\phi} \propto -\hat{n}/k^2$, so
 large $k$-modes \emph{decrease} the electric field's magnitude.
 Given that this is the only difference between the setup of the two
-problems, it appears this is the main cause of the discrepancy.
+problems, it appears this is the origin of the differences in results.
+\footnote{
+  There were a number of other minor differences between our work and
+  that of \citet{akbari2013universal}: he normalized velocities by
+  $c$---giving $v_c = c/\sqrt{d}$ while we found it more useful to
+  normalize by $v_F$---yielding $v_c = v_F/\sqrt{d}$.
+  This difference arose from the definition of $u^{\mu} =
+  (c,\vec{u})/\sqrt{1-(u/c)^2}$ in the
+  derivation~\citep{zhu2010relativistic}, while we used $u^{\mu} =
+  (v_F,\vec{u})/\sqrt{1-(u/v_F)^2}$.
+  Again, the choice of $v_F$, as opposed to $c$, is preferred since it
+  preserves the form of the dispersion relation.
 
-There were a number of other minor differences between our work and that
-of \citet{akbari2013universal}: he normalized velocities by $c$---giving
-$v_c = c/\sqrt{d}$ while we found it more useful to normalize by
-$v_F$---yielding $v_c = v_F/\sqrt{d}$.
-This difference arose from from the definition of $u^{\mu} =
-(c,\vec{u})/\sqrt{1-(u/c)^2}$ in the
-derivation~\citep{zhu2010relativistic}, while we used $u^{\mu} =
-(v_F,\vec{u})/\sqrt{1-(u/v_F)^2}$.
-Again, the choice of $v_F$, as opposed to $c$, is preferred since it
-preserves the form of the dispersion relation.
-
-Finally, our expressions for the pressure differ slightly: it appears
-\citet{akbari2013universal} considered only $g=2$ spin degeneracy rather
-than graphene's $g=4$ spin/valley degeneracy.
-This only affects his normalization constant ($A_{2D}$ or
-$A_{3D}$), and the subsequent conclusions are unaffected.
+  Finally, our expressions for the pressure differ slightly: it appears
+  \citet{akbari2013universal} considered only $g=2$ spin degeneracy
+  rather than graphene's $g=4$ spin/valley degeneracy.
+  This only affects his normalization constant ($A_{2D}$ or
+  $A_{3D}$), and the subsequent conclusions are unaffected.
+}
 
 \subsection{\label{sec:entropy} Energy and Entropy}
 It is interesting to determine the rate of energy loss by the soliton to
@@ -1684,10 +1682,10 @@ Using the expressions for $\mathcal{A}'$ and $\mathcal{G}'$ from
 \end{equation}
 It is easy to show%
 \footnote{
-  This can be seen by noting the expression is positive for $u_0=0$ and
-  only crosses zero at $\pm 1$, $\pm \sqrt{1+\lambda d}$, or $\pm
-  \sqrt{1+\lambda d}/\sqrt{1+\lambda}$, which are each greater than
-  (or equal to) unity for $d\ge 1$.
+  This can be seen by noting that the expression is positive for $u_0=0$
+  and only crosses zero at $\pm 1$, $\pm \sqrt{1+\lambda d}$, or $\pm
+  \sqrt{1+\lambda d}/\sqrt{1+\lambda}$, which are each greater than (or
+  equal to) unity for $d\ge 1$.
   Therefore, the entire expression is non-negative for $\abs{u_0} \le
   1$.
 }
@@ -1854,7 +1852,7 @@ In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 15$.
 This is similar to the dielectric constant of many common gating
 dielectrics such as \ch{Al2O3}
-($\approx 12$)~\citep{westphal1972dielectric}.
+($\kappa \approx 12$)~\citep{westphal1972dielectric}.
 
 It is important to reiterate the way we nondimensionalized the
 intrinsic conductivity.
@@ -2021,7 +2019,7 @@ density, it should be possible to detect them with a voltmeter; a
 voltage time-series could then reconstruct the soliton profile.
 The dissipative terms cause two measurable effects: a change in the
 propagation speed and a decay of the soliton's height.
-This requires measuring either the solitons speed or amplitude as a
+This requires measuring either the soliton's speed or amplitude as a
 function of time.
 Depending on the particular experimental setup, one effect might be more
 accessible than the other.
@@ -2323,8 +2321,8 @@ asymptotic expansion of $P(\mu, T)$ only involves even powers of $\mu/T$
 since it is an even function of $\mu/T$.%
 \footnote{
   Equivalently, \citet{lucas2016transport} prove $P(\mu,T)$ only
-  involves even powers by recognizing the equation of state is charge
-  conjugation invariant.
+  involves even powers by recognizing that the equation of state is
+  charge conjugation invariant.
 }
 Thus, we see that the Dirac regime follows when $m > 0$ and the Fermi
 case corresponds to $m<0$; the $m=0$ case is excluded because then the
