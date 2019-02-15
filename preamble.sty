@@ -113,6 +113,11 @@
 \crefname{equations}{Eqs.}{Eqs.} % define plural equations
 \Crefname{equations}{Equations}{Equations}
 
+% Define macro giving cref's representation of equation to use in the
+% text
+\newcommand{\eqname}{\cref@equation@name}
+\newcommand{\Eqname}{\Cref@equation@name}
+
 %% Glossaries
 %\usepackage[acronym, xindy, nonumberlist, nopostdot, nomain]{glossaries} % add glossaries and nomenclature lists (load laster than hyperref)
 %\newglossary[slg]{symbols}{symb}{sbl}{List of Symbols} % define new glossary for symbols

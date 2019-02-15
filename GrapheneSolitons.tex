@@ -1525,7 +1525,7 @@ propagation velocity $v_c$ that separates periodic, wavelike solutions
 This was found to be $v_c = 3/\sqrt{38}$ for $d=2$ and $v_c = 2/3$ for
 $d=3$.
 However, there appears to be small error in his manipulations (his
-formula for $\phi$ involves a term $n^{-2/3}$ which should be
+\eqname{} (7) for $\phi$ involves a term $n^{-2/3}$ which should be
 $n^{-3/2}$); repeating his derivation with this change shows that the
 critical propagation velocity is actually $v_c = 1/\sqrt{d}$.
 Our ($u_0=0$) solutions have velocity
@@ -1611,20 +1611,25 @@ problems, it appears this is the origin of the differences in results.
 \footnote{
   There were a number of other minor differences between our work and
   that of \citet{akbari2013universal}: he normalized velocities by
-  $c$---giving $v_c = c/\sqrt{d}$ while we found it more useful to
-  normalize by $v_F$---yielding $v_c = v_F/\sqrt{d}$.
-  This difference arose from the definition of $u^{\mu} =
-  (c,\vec{u})/\sqrt{1-(u/c)^2}$ in the
-  derivation~\citep{zhu2010relativistic}, while we used $u^{\mu} =
+  $c$, giving $v_c = c/\sqrt{d}$.
+  However, we found it more useful to normalize by $v_F$---yielding $v_c
+  = v_F/\sqrt{d}$.
+  This difference arose because \citet{akbari2013universal} chose to
+  define $u^{\mu} = (c,\vec{u})/\sqrt{1-(u/c)^2}$
+  following~\citet{zhu2010relativistic}, while we defined $u^{\mu} =
   (v_F,\vec{u})/\sqrt{1-(u/v_F)^2}$.
   Again, the choice of $v_F$, as opposed to $c$, is preferred since it
   preserves the form of the dispersion relation.
+  Replacing \citeauthor{akbari2013universal}'s choice of $u^{\mu}$
+  (involving $c$) with our choice (involving $v_F$) in his derivation
+  yields $v_c = v_F/\sqrt{d}$, \ie our minimum propagation speed.
 
   Finally, our expressions for the pressure differ slightly: it appears
-  \citet{akbari2013universal} considered only $g=2$ spin degeneracy
-  rather than graphene's $g=4$ spin/valley degeneracy.
+  \citet{akbari2013universal} considered only $g=2$ spin degeneracy in
+  his \eqname{} (4), rather than graphene's $g=4$ spin/valley degeneracy.
   This only affects his normalization constant ($A_{2D}$ or
-  $A_{3D}$), and the subsequent conclusions are unaffected.
+  $A_{3D}$ in, for example, his \eqname{} (11)), and the subsequent
+  conclusions are unaffected.
 }
 
 \subsection{\label{sec:entropy} Energy and Entropy}
