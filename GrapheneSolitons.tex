@@ -174,9 +174,9 @@ viscosity.
 \section{\label{sec:derivation} Governing Equations}
 The electrons in graphene satisfy a pseudo-relativistic dispersion
 relation~\citep{lucas2018hydrodynamics}
-\[
+\begin{equation}
   \energy(\vec{p}) = \pm v_F \abs{\vec{p}} \,,
-\]
+\end{equation}
 with $\vec{p}$ the momentum, $v_F \approx c/300$ the Fermi velocity,
 and $\energy(\vec{p})$ the energy density.
 Here, the positive (negative) energy corresponds to excitations of
@@ -187,10 +187,10 @@ conserved currents in relativistic notation with $x^{\mu} =
 (v_F t, \vec{x})^{\mu}$ and $\partial_{\mu} = (\partial_t/v_F,
 \grad)_{\mu}$.
 Then, the equations of motion are~\citep{lucas2018hydrodynamics}
-\begin{gather*}
+\begin{gather}
   \partial_{\mu} J^\mu = 0 \,,\\
   \partial_{\mu} T^{\mu \nu} = \frac{1}{v_F} F^{\nu \mu} J_{\mu} \,.
-\end{gather*}
+\end{gather}
 Here, $T^{\mu \nu}$ is the energy-momentum tensor, and $F^{\mu \nu}$ is
 the
 electromagnetic tensor (including self-interactions).
@@ -224,7 +224,7 @@ observables) this is called the derivative expansion: see
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
 at higher orders; however, truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
-\begin{gather*}
+\begin{gather}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e l_{ee}^{d-2}} \proj^{\mu
     \nu} \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
     F_{\nu \rho} u^{\rho} \right] \,,\\
@@ -237,7 +237,7 @@ find~\citep{lucas2018hydrodynamics}
     \zeta}{v_F l_{ee}^{d+1}} \proj^{\mu \nu} \partial_{\alpha}
     u^{\alpha} \,,
   \end{aligned}
-\end{gather*}
+\end{gather}
 with $\energy$ the energy density $P$ pressure, $\mu$ chemical
 potential, and temperature $T$ in the rest frame.
 We have defined the spacelike projection operator
@@ -246,26 +246,26 @@ $u^{\mu} u_{\mu} = -v_F^2$ to write the four-velocity as $u^{\mu} =
 \gamma(v_F,\vec{u})$ with $\gamma = 1/\sqrt{1-(\abs{\vec{u}}/v_F)^2}$ a
 Lorentz factor.
 Further, we have chosen the Landau frame, where
-\[
+\begin{equation}
   u_{\mu} J^{\mu} = e n v_F^2 \qq{and} u_{\mu} T^{\mu \nu} = -\energy
     u^{\mu} \,.
-\]
+\end{equation}
 
 It is sometimes more instructive to write-out four-vectors in terms of
 their three-vector and time-like components.
 For instance, $J^{\mu}$ is
-\begin{align*}
+\begin{align}
   J^0 &= -\gamma e n v_F + \frac{\sigma_Q}{e l_{ee}^{d-2}} \Bigl[ \frac{T
       \gamma^2}{v_F} \left(
       \frac{\abs{\vec{u}}^2}{v_F^2} \pdv{t} + \vec{u} \vdot \grad
-      \right) \left( \frac{\mu}{T} \right) \\
+      \right) \left( \frac{\mu}{T} \right) \nonumber \\
   &\qquad + \gamma e \frac{\vec{E} \vdot \vec{u}}{v_F} \Bigr] \,, \\
     \vec{J} &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e l_{ee}^{d-2}}
     \Bigl[ T \left(\grad + \gamma^2 \frac{\vec{u}}{v_F^2} D\right)
-    \left( \frac{\mu}{T} \right) \\
+    \left( \frac{\mu}{T} \right) \nonumber \\
   &\qquad + \gamma e \left( \vec{E} + \frac{\vec{u}}{v_F} \cross \vec{B}
     \right) \Bigr] \,.
-\end{align*}
+\end{align}
 where $D \coloneqq \partial_t + \vec{u} \vdot \grad$ is a material
 derivative.
 
@@ -289,7 +289,7 @@ It is illuminating to temporarily consider the dissipationless case
 $\sigma_Q = \eta = \zeta = 0$.
 We are then able to write \crefrange{eq:charge_cons}{eq:mom_cons} in
 three-vector notation as
-\begin{gather*}
+\begin{gather}
   \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0 \,,\\
   \begin{aligned}
   &\pdv{t}(\gamma^2 (\energy+P)) + \div(\gamma^2
@@ -303,7 +303,7 @@ three-vector notation as
   &\qquad- n e \gamma \left(\vec{E} + \frac{\vec{u}}{v_F} \cross \vec{B}
     - \frac{\vec{u}}{v_F} \vec{E} \vdot \frac{\vec{u}}{v_F} \right) \,.
   \end{aligned}
-\end{gather*}
+\end{gather}
 Then, it is clear that \crefrange{eq:charge_cons}{eq:mom_cons}
 represent charge, energy, and $3$-momentum conservation, respectively.
 
@@ -345,99 +345,107 @@ More specifically, $\sum_A \ln(\mathcal{Z}_A) = 4
 \ln(\mathcal{Z}_A(\mu,T)) + 4 \ln(\mathcal{Z}_A(-\mu,T))$.
 
 Likewise, the carrier density is given by
-\begin{align*}
+\begin{align}
 	n(\mu, T) &= \pdv{P}{\mu} = \frac{4(k_B T)^d \Omega_{d-1} (d-1)!}{(2 \pi
-	  \hbar v_F)^d} \bigl[-\Li_{d}(-e^{\mu/k_B T}) \\
+	  \hbar v_F)^d} \bigl[-\Li_{d}(-e^{\mu/k_B T}) \nonumber \\
   &\qquad + \Li_{d}(-e^{-\mu/k_B T}) \bigr] \,.
-\end{align*}
+\end{align}
 We can develop series/asymptotic expansions in Dirac/Fermi regimes,
 respectively.
 
 In the Dirac regime ($\mu \ll k_B T$), the polylogarithm can be
 approximated as~\citep{wood1992computation}
-\[
+\begin{equation}
   \Li_s(-e^z) = -\sum_{k=0}^{\infty} \eta(s-k) \frac{z^k}{k!} \,,
-\]
+\end{equation}
 for $\abs{z} < \pi$, with $\eta$ the Dirichlet eta function.
 Thus, the pressure is given by
-\begin{align*}
-  P(\mu,T) &=  8 \frac{(k_B T)^{d+1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar
-    v_F)^d} \\
-  &\qquad  \times \sum_{k=0}^{\infty} \frac{\eta(d+1-2k)}{(2k)!}
-    \qty(\frac{\mu}{k_B T})^{2k} \\
-  &= 8 \frac{(k_B T)^{d+1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
-    \Bigl[\eta(d+1) \\
-  &\qquad + \frac{\eta(d-1)}{2}\qty(\frac{\mu}{k_B
-    T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    P(\mu,T) &=  8 \frac{(k_B T)^{d+1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar
+      v_F)^d} \\
+    &\qquad  \times \sum_{k=0}^{\infty} \frac{\eta(d+1-2k)}{(2k)!}
+      \qty(\frac{\mu}{k_B T})^{2k} \\
+    &= 8 \frac{(k_B T)^{d+1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
+      \Bigl[\eta(d+1) \\
+    &\qquad + \frac{\eta(d-1)}{2}\qty(\frac{\mu}{k_B
+      T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
+  \end{aligned}
+\end{equation}
 and the carrier density is
-\begin{align*}
-  n(\mu,T) &=  \frac{8 \mu (k_B T)^{d-1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar
-    v_F)^d} \\
-  &\qquad \times \sum_{k=0}^{\infty} \frac{\eta(d-1-2k)}{(2k+1)!}
-    \qty(\frac{\mu}{k_B T})^{2k} \\
-  &= \frac{8 \mu (k_B T)^{d-1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
-    \Bigl[\eta(d-1) \\
-  &\qquad + \frac{\eta(d-3)}{6}\qty(\frac{\mu}{k_B
-    T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    n(\mu,T) &=  \frac{8 \mu (k_B T)^{d-1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar
+      v_F)^d} \\
+    &\qquad \times \sum_{k=0}^{\infty} \frac{\eta(d-1-2k)}{(2k+1)!}
+      \qty(\frac{\mu}{k_B T})^{2k} \\
+    &= \frac{8 \mu (k_B T)^{d-1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
+      \Bigl[\eta(d-1) \\
+    &\qquad + \frac{\eta(d-3)}{6}\qty(\frac{\mu}{k_B
+      T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,.
+  \end{aligned}
+\end{equation}
 
 For instance, for $d=2$, we find
-\[
+\begin{equation}
   P = \frac{(k_B T)^3}{(\hbar v_F)^2} \Bigl[ \frac{4 \eta(3)}{\pi} +
     \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
     \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
-\]
+\end{equation}
 and
-\[
+\begin{equation}
   n = \frac{\mu (k_B T)}{(\hbar v_F)^2} \left[
     \frac{4 \ln(2)}{\pi} + \frac{1}{6\pi}
     \qty(\frac{\mu}{k_B T})^2 + \order{\frac{\mu}{k_B T}}^6 \right] \,.
-\]
+\end{equation}
 
 Instead, in the Fermi regime ($\mu \gg k_B T$), an asymptotic expansion
 of the polylogarithm is given by~\citep{wood1992computation}
-\[
+\begin{equation}
   \Li_s(-e^z) = -2\sum_{k=0}^{\lfloor {s/2} \rfloor}
     \frac{\eta(2k)}{(s-2k)!} (z)^{s-2k} + \order{e^{-z}} \,,
-\]
+\end{equation}
 for $\Re{z} \gg 1$, while $\Li_s(-\exp(-z))$ is sub-dominant and
 therefore can be neglected.
 Thus, we find
-\begin{align*}
-  P(\mu,T) &=  \frac{8 \abs{\mu}^{d+1} \Omega_{d-1}}{(2 \pi \hbar
-    v_F)^d} \\
-  &\qquad \times \sum_{k=0}^{\lfloor {(d+1)/2} \rfloor}
-    \frac{\eta(2k)(d-1)!}{(d+1-2k)!} \qty(\frac{k_B T}{\mu})^{2k} \\
-  &= \frac{8 \abs{\mu}^{d+1} \Omega_{d-1}}{(2 \pi \hbar v_F)^d}
-    \Biggl[\frac{1}{2(d+1)d} \\
-  &\qquad + \frac{\pi^2}{12}\qty(\frac{k_B T}{\mu})^2 +
-    \order{\frac{k_B T}{\mu}}^4 \Biggr] \,,
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    P(\mu,T) &=  \frac{8 \abs{\mu}^{d+1} \Omega_{d-1}}{(2 \pi \hbar
+      v_F)^d} \\
+    &\qquad \times \sum_{k=0}^{\lfloor {(d+1)/2} \rfloor}
+      \frac{\eta(2k)(d-1)!}{(d+1-2k)!} \qty(\frac{k_B T}{\mu})^{2k} \\
+    &= \frac{8 \abs{\mu}^{d+1} \Omega_{d-1}}{(2 \pi \hbar v_F)^d}
+      \Biggl[\frac{1}{2(d+1)d} \\
+    &\qquad + \frac{\pi^2}{12}\qty(\frac{k_B T}{\mu})^2 +
+      \order{\frac{k_B T}{\mu}}^4 \Biggr] \,,
+  \end{aligned}
+\end{equation}
 and the carrier density is
-\begin{align*}
-	n(\mu,T) &=  \frac{8 \abs{\mu}^{d} \sgn(\mu) \Omega_{d-1}}{(2 \pi
-    \hbar v_F)^d} \\
-  &\qquad \times \sum_{k=0}^{\lfloor {d/2} \rfloor}
-    \frac{ \eta(2k)(d-1)!}{(d-2k)!} \qty(\frac{k_B
-    T}{\mu})^{2k} \\
-  &= \frac{8 \abs{\mu}^{d} \sgn(\mu) \Omega_{d-1}}{(2 \pi \hbar v_F)^d}
-    \Biggl[\frac{1}{2d} \\
-  &\qquad + \frac{\pi^2(d-1)}{12}\qty(\frac{k_B T}{\mu})^2 +
-    \order{\frac{k_B T}{\mu}}^4 \Biggr] \,,
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+  	n(\mu,T) &=  \frac{8 \abs{\mu}^{d} \sgn(\mu) \Omega_{d-1}}{(2 \pi
+      \hbar v_F)^d} \\
+    &\qquad \times \sum_{k=0}^{\lfloor {d/2} \rfloor}
+      \frac{ \eta(2k)(d-1)!}{(d-2k)!} \qty(\frac{k_B
+      T}{\mu})^{2k} \\
+    &= \frac{8 \abs{\mu}^{d} \sgn(\mu) \Omega_{d-1}}{(2 \pi \hbar v_F)^d}
+      \Biggl[\frac{1}{2d} \\
+    &\qquad + \frac{\pi^2(d-1)}{12}\qty(\frac{k_B T}{\mu})^2 +
+      \order{\frac{k_B T}{\mu}}^4 \Biggr] \,,
+  \end{aligned}
+\end{equation}
 Again, for $d=2$, we have
-\[
+\begin{equation}
   P = \frac{\abs{\mu}^{3}}{(\hbar v_F)^2} \left[\frac{1}{3\pi} +
     \frac{\pi}{3} \left(\frac{k_B T}{\mu}\right)^2 + \order{\frac{k_B
     T}{\mu}}^4 \right] \,,
-\]
+\end{equation}
 and
-\[
+\begin{equation}
   n = \frac{\mu^{2}\sgn(\mu)}{(\hbar v_F)^2} \left[\frac{1}{\pi} +
     \frac{\pi}{3} \left(\frac{k_B T}{\mu}\right)^2 + \order{\frac{k_B
     T}{\mu}}^4 \right] \,.
-\]
+\end{equation}
 
 \subsection{\label{sec:electrodynamics} Electrodynamics}
 We will be restricting our attention to one-dimensional propagation of
@@ -447,22 +455,22 @@ We are only concerned with the electric potential $\phi$ since the
 magnetic terms are smaller by a factor of $v_F/c \approx 1/300$.
 The self-interaction of the charge distribution
 $n(x,t)$ generates an electric potential in the Lorenz gauge as
-\[
+\begin{equation}
   -\frac{1}{c^2} \pdv[2]{\phi}{t} + \laplacian{\phi} = -4 \pi J^0 = -4
   \pi (-e n(x,t) \gamma ) \,.
-\]
+\end{equation}
 Neglecting the $1/c^2$ time derivative, we can solve the equation as
-\[
+\begin{equation}
   \phi(\vec{x},t) = -e 4 \pi \int \frac{n(y,t) \gamma}{\abs{x-y}}
     \dd[3]{y} \,.
-\]
+\end{equation}
 Making the quasi-static approximation that $\partial_t/\partial_x \ll
 c$---so we can neglect electrodynamic effects like $\partial_t
 \vec{A}$---we find
-\[
+\begin{equation}
   \vec{E} = e 4 \pi \int \frac{(\vec{x} - \vec{y}) n(y,t)
     \gamma}{\abs{x-y}^{3}} \dd[3]{y} \,.
-\]
+\end{equation}
 This equation is highly non-local in $n$, and using it in the
 energy-momentum tensor equation would produce a complicated
 integro-differential equation.
@@ -495,10 +503,10 @@ Here, we have assumed that $d_i \partial_x \ll 1$.
 Furthermore, we have replaced $4 \pi e^2/\hbar v_F$ with $\alpha(T)$, the
 renormalized coupling constant; this accounts for the effect of
 screening and is given by~\citep{lucas2018hydrodynamics}
-\[
+\begin{equation}
   \alpha(t) = \frac{4}{\frac{4}{\alpha_0} +
     \ln{\frac{\SI{e4}{\kelvin}}{T}}} \,,
-\]
+\end{equation}
 with $\alpha_0 \approx 1$ depending on the graphene's substrate.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
@@ -550,25 +558,27 @@ The nondimensionalization utilized in the Fermi regime is laid out in
 
 Restricting to the Dirac regime and using a bit of foresight, we will
 choose to nondimensionalize the dynamical variables as follows:
-\begin{align*}
-  n &= \epsilon^{(d+2)/4} n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
-  \energy &= \epsilon^{(d+1)/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
-    & P &= \epsilon^{(d+1)/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
-  \mu &= \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1} \,, \qq{and}
-    & T &= \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    n &= \epsilon^{(d+2)/4} n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
+    \energy &= \epsilon^{(d+1)/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
+      & P &= \epsilon^{(d+1)/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
+    \mu &= \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1} \,, \qq{and}
+      & T &= \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
+  \end{aligned}
+\end{equation}
 Here, we made use of the fact that we are in the Dirac regime
 ($\mu/T \ll 1$) and the thermodynamic equations of \cref{sec:thermo} by
 ensuring
-\[
+\begin{equation}
   \order{n l_{ee}^d} = \order{\frac{\mu l_{ee}^{d+1}}{\hbar v_F}}
   \order{\frac{T l_{ee}^{d+1}}{\hbar v_F}}^{d-1}
-\]
+\end{equation}
 and
-\[
+\begin{equation}
   \order{\frac{P l_{ee}^{d+1}}{\hbar v_F}} =
   \order{\frac{k_B T l_{ee}^{d+1}}{\hbar v_F}}^{d+1}.
-\]
+\end{equation}
 Note that we took $\mu$ to be small but finite; as we will see later,
 taking $\mu$ to be identically zero causes disturbances to be ``frozen''
 in place.
@@ -583,12 +593,12 @@ d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = A'
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
 represents another non-dimensional parameter in our problem.
 In the hydrodynamic regime, we have~\citep{fritz2008quantum}
-\[
+\begin{equation}
   \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
     \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
     \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2
     \,.
-\]
+\end{equation}
 We see that for $T \approx \text{\SI{30}{\kelvin}}$, we have $\sigma_Q
 = 0.26 e^2/\hbar$.
 Therefore, $\sigma_Q \hbar/e^2$ is now a second small parameter (after
@@ -602,10 +612,10 @@ Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \sigma_Q'
 
 According to \citet{lucas2018hydrodynamics}, near the charge neutrality
 point
-\[
+\begin{equation}
   \eta \approx 0.028 \frac{(k_B T)^2}{\hbar v_F^2 }
     \ln(\frac{\SI{e4}{\kelvin}}{T})^2 \,.
-\]
+\end{equation}
 For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta'
 = 1.0$.
 Therefore, we will choose $\eta = \eta' \hbar l_{ee}^{-d}$.
@@ -619,11 +629,11 @@ variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
 l_{ee}$.
 If we normalize the length scales by $\xi$ as $x = x' \xi$, then the
 derivatives are normalized by
-\begin{gather*}
+\begin{equation}
   \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
   \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}} \pdv{x'}
   \,.
-\end{gather*}
+\end{equation}
 This is precisely why the derivative expansion works: each derivative
 carries a factor of $\epsilon^{(d+5)/4}$ with it, making higher-derivative
 terms less relevant.
@@ -641,12 +651,12 @@ in the problem have the same accuracy.
 \section{\label{sec:stationary} Perturbation Expansion}
 In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
-\begin{align*}
+\begin{align}
   \vec{u} &= \vec{u}_0 + \alpha \vec{u}_1 + \alpha^2 \vec{u}_2 +
     \ldots \,, \\
   P &= P_0 + \beta P_1 + \beta^2 P_2 + \ldots \,, \\
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots \,.
-\end{align*}
+\end{align}
 We will be using the thermodynamic relationships of \cref{sec:thermo} to
 write $\mu$ and $T$ in terms of $n$ and $P$.
 However, in the Fermi regime, this perturbation expansion introduces a
@@ -654,16 +664,16 @@ peculiarity.
 If the thermodynamic equations of state are expanded in a perturbation
 series, we see that $n_0$ and $P_0$, are not independent for Fermi
 liquids; instead
-\[
+\begin{equation}
   P_0 = \frac{2 \pi \abs{n_0}^{(d+1)/d}}{d+1} \qty(\frac{d}{4
     \Omega_{d-1}})^{1/d} \,.
-\]
+\end{equation}
 Similarly, in order to impose our restriction that $T_0(x,t) = T_0$ is
 independent of $x$ and $t$ requires relating $P_1$ and $n_1$ as
-\[
+\begin{equation}
   \frac{P_1}{P_0} = \frac{n_1}{n_0}\frac{d+1}{d} +
     \frac{\pi^2 (d+1)d}{6} \frac{1}{d} \qty(\frac{T_0}{\mu_0})^2 \,.
-\]
+\end{equation}
 This requirement will be utilized later.
 
 First, let us investigate a scenario with a constant, uniform background
@@ -744,28 +754,28 @@ Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ and $A \coloneqq
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
 equations can be manipulated to write
-\begin{align*}
+\begin{align}
   0 &= A d n_0 \gamma^2 \mbox{(\ref{eq:pert_charge_1})} +
     \mbox{(\ref{eq:pert_energy_1})} -
-    \gamma (d+1)u_0 \mbox{(\ref{eq:pert_mom_1})} \\
+    \gamma (d+1)u_0 \mbox{(\ref{eq:pert_mom_1})} \nonumber \\
   & \qquad = \gamma^2 \left(\gamma^2 P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d
     \right) u_1 \,.
-\end{align*}
+\end{align}
 We want nontrivial perturbations $u_1 \neq 0$, so we require the terms
 in parentheses to vanish.
 We see that this gives an equation for $u_0$ (recall $\gamma =
 1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
 time-independent:
-\[
+\begin{equation}
   u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
   (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
-\]
+\end{equation}
 It is easy to check that $u_0^2 < 1$ for $d \neq 1$; this is
 required, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would be imaginary.
 
 Additionally, if we restrict to solutions bounded in $x$, we can require
 each term inside $\partial_x$ to be zero, giving
-\begin{gather*}
+\begin{gather}
   u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \,, \\
   \begin{aligned}
     P_1 &= \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma^2}
@@ -773,7 +783,7 @@ each term inside $\partial_x$ to be zero, giving
     &\qquad + \Theta \frac{\pi^2 P_0 (d+1)}{6} \qty(\frac{T_0}{\mu_0})^2
       \,.
   \end{aligned}
-\end{gather*}
+\end{gather}
 Here, we have included a constant, uniform current $U_1(x,t_0,t_1) =
 U_1$; this will allow us---at the next order---to cancel the
 disturbance's propagation speed (similar to our use of $u_0$ at this
@@ -787,33 +797,35 @@ Therefore, requiring that $T_0(x,t) = T_0$ independent of $(x,t)$
 restricts the relationship between $P_1$ and $n_1$.
 In order to handle both the Dirac and Fermi cases, we have introduced
 the factor $\Theta$ defined as
-\[
+\begin{equation}
   \Theta =
   \begin{cases}
     0 & \text{Dirac regime} \\
     1 & \text{Fermi regime}
   \end{cases}
   \,.
-\]
+\end{equation}
 
 \subsection{First-Order Corrections}
 Now, we can do the same for the first-order corrections.
 Manipulating them as before gives
-\begin{align*}
-  & u_0 \Bigl[A d n_0 \gamma \mbox{(\ref{eq:pert_charge_2})} +
-    \mbox{(\ref{eq:pert_energy_2})} - \gamma u_0 (d+1)
-    \mbox{(\ref{eq:pert_mom_2})} \Bigr] \\
-  &\quad +\Theta \frac{1}{2} \frac{6}{\pi^2 (d+1) d}
-    \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2} \pdv{x} \biggl(
-    -\mbox{(\ref{eq:pert_energy_2})} + \gamma u_0(d+1)
-    \mbox{(\ref{eq:pert_mom_2})} \\
-  &\quad + \frac{Adn_0^2}{P_0(d+1)} \bigl[u_0
-    \mbox{(\ref{eq:pert_mom_2})} - \mbox{(\ref{eq:pert_energy_2})}\bigr]
-    \biggr) \\
-  &\quad = \gamma^3 \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d
-    \right) u_2 \\
-  &\quad = \text{RHS} \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    & u_0 \Bigl[A d n_0 \gamma \mbox{(\ref{eq:pert_charge_2})} +
+      \mbox{(\ref{eq:pert_energy_2})} - \gamma u_0 (d+1)
+      \mbox{(\ref{eq:pert_mom_2})} \Bigr] \\
+    &\quad +\Theta \frac{1}{2} \frac{6}{\pi^2 (d+1) d}
+      \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2} \pdv{x} \biggl(
+      -\mbox{(\ref{eq:pert_energy_2})} + \gamma u_0(d+1)
+      \mbox{(\ref{eq:pert_mom_2})} \\
+    &\quad + \frac{Adn_0^2}{P_0(d+1)} \bigl[u_0
+      \mbox{(\ref{eq:pert_mom_2})} - \mbox{(\ref{eq:pert_energy_2})}\bigr]
+      \biggr) \\
+    &\quad = \gamma^3 \left(\gamma P_0 (d+1) (1 - u_0^2 d) + A n_0^2 d
+      \right) u_2 \\
+    &\quad = \text{RHS} \,.
+  \end{aligned}
+\end{equation}
 Here, the right-hand side (RHS) depends only on $n_1$, $u_1$,
 $\energy_1$ and $P_1$.
 However, inserting our solution for $u_0$ causes the left-hand side to
@@ -851,13 +863,15 @@ simpler inviscid problem with $\sigma_Q = \eta = \zeta = 0$.
 In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
 reduces to the KdV equation.
 The KdV equation has solutions of the form
-\begin{align*}
-  &n_1(x,t_1) = c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl( \sqrt{\frac{c_1
-    \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
-  &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
-    \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
-    \frac{\mathcal{F}}{\mathcal{A}}) t_1 \biggr] \Biggr) \,,
-  \end{align*}
+\begin{equation}
+  \begin{aligned}
+    &n_1(x,t_1) = c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl( \sqrt{\frac{c_1
+      \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
+    &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
+      \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
+      \frac{\mathcal{F}}{\mathcal{A}}) t_1 \biggr] \Biggr) \,,
+  \end{aligned}
+\end{equation}
 for arbitrary, order-$1$ constant $c_1>0$.
 
 Substituting the coefficients, we find
@@ -873,9 +887,9 @@ with
   \label{eq:ideal_v}
 \end{equation}
 and
-\[
+\begin{equation}
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
-\]
+\end{equation}
 Since we have two parameters describing the perturbation amplitude,
 $c_1$ and $\epsilon$, we can freely choose $c_1 = 1$.
 
@@ -885,9 +899,9 @@ choice of $u_0$; we can similarly set $\partial_{t_1} = 0$ by an
 appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn{\mathcal{BC}}$, then the soliton is stationary:
-\[
+\begin{equation}
   n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}) \,.
-\]
+\end{equation}
 Note that, since both $\epsilon$ and $c_1$ are free parameters
 determining the amplitude of the soliton, we are free to set $c_1=1$.
 
@@ -922,13 +936,15 @@ where we have again defined the linear operator $\mathcal{L}_1$ acting
 on $n_1^{(1)}$.
 This is the ordinary KdV equation and gives the same dissipationless
 soliton we have already derived:
-\begin{align*}
-  &n_1^{(0)}(x,\tau_0) = c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl(
-    \sqrt{\frac{c_1 \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
-  &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
-    \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
-    \frac{\mathcal{F}}{\mathcal{A}}) \tau_0 \biggr] \Biggr) \,,
-  \end{align*}
+\begin{equation}
+  \begin{aligned}
+    &n_1^{(0)}(x,\tau_0) = c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl(
+      \sqrt{\frac{c_1 \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
+    &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
+      \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
+      \frac{\mathcal{F}}{\mathcal{A}}) \tau_0 \biggr] \Biggr) \,,
+  \end{aligned}
+\end{equation}
 for arbitrary, order-$1$ constant $c_1>0$.
 
 At next order in $\delta$, we must allow the constant $c_1$ to become
@@ -954,31 +970,31 @@ multiple scale method since the homogeneous operator $\mathcal{L}_0$ is
 nonlinear.
 Following the example of \citet{mei2005theory}, we note that
 $\mathcal{L}_0$ and $-\mathcal{L}_1$ are adjoints:
-\[
+\begin{equation}
   \int \dd{x} \qty( n_1^{(1)} \mathcal{L}_0 n_1^{(0)} + n_1^{(0)}
   \mathcal{L}_1 n_1^{(1)} ) = 0 \,.
-\]
+\end{equation}
 Then, substituting the right-hand sides of
 \cref{eq:decay_first_order,eq:decay_second_order}, we get the
 compatibility condition
-\[
+\begin{equation}
   \int n_1^{(0)} \qty(\mathcal{A}\partial_{\tau_1}n_1^{(0)} -
     \hat{\mathcal{G}}\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,.
-\]
+\end{equation}
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau_1)$:
-\[
+\begin{equation}
   \dot{c}_1 = -\frac{c_1^2
     \abs{\mathcal{B}}\hat{\mathcal{G}}}{\abs{\mathcal{C}}\mathcal{A}}
     \frac{4}{45} \,.
-\]
+\end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
-\[
+\begin{equation}
   c_1(t_1) = \frac{1}{1 + \frac{t_1}{t_d}}
   \qq{with}
   t_d = \frac{45 \mathcal{A} \abs{\mathcal{C}}}{4 \mathcal{G}
     \abs{\mathcal{B}}} \,,
-\]
+\end{equation}
 where we took $c_1(0) = 1$.
 Recall that this is derived under the assumption that
 $\epsilon \ll \order{\mathcal{G}/\mathcal{A}} \ll 1$.
@@ -1038,10 +1054,10 @@ timescale so that $\partial_t = \partial_x$.
 Now, if we introduce a series of timescales $t_0 = t$, $t_1 = \epsilon
 t$, $t_2 = \epsilon^2 t$, \ldots each presumed independent, the chain
 rule gives
-\[
+\begin{equation}
   \pdv{t} = \pdv{t_0} + \epsilon \pdv{t_1} + \epsilon^2 \pdv{t_2} +
   \ldots \,.
-\]
+\end{equation}
 Further, we now assume that each variable is a function of all time
 scales: $n = n(x,t_0,t_1,t_2,\ldots)$.
 
@@ -1102,20 +1118,22 @@ Using $\energy = P d$ and combining equations like
     \mbox{(\ref{eq:MMS_mom_1})} \Biggr]
 \end{align*}
 gives
-\begin{align*}
-  0 &= \gamma^2 \qty(\pdv{t_0} + u_0 \pdv{x}) \Biggl[\gamma^2 (d+1) P_0
-  (u_0^2 -d) \pdv[2]{u_1}{t_0} \\
-  &\quad -2 \gamma^2 (d+1) P_0 u_0 (d-1) \pdv{u_1}{t_0}{x} \\
-  &\quad + \qty( A d n_0^2 + \gamma^2 (d+1) P_0 (1-d u_0^2) )
-  \pdv[2]{u_1}{x} \Biggr] \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    0 &= \gamma^2 \qty(\pdv{t_0} + u_0 \pdv{x}) \Biggl[\gamma^2 (d+1) P_0
+    (u_0^2 -d) \pdv[2]{u_1}{t_0} \\
+    &\quad -2 \gamma^2 (d+1) P_0 u_0 (d-1) \pdv{u_1}{t_0}{x} \\
+    &\quad + \qty( A d n_0^2 + \gamma^2 (d+1) P_0 (1-d u_0^2) )
+    \pdv[2]{u_1}{x} \Biggr] \,.
+  \end{aligned}
+\end{equation}
 This wave equation has solutions $f(x+v_0 t_0) + g(x-v_0 t_0)$ with
 $v_0$ given by
-\begin{align*}
-  v_0^{(\pm)} &= -\frac{u_0 (d-1)}{d-u_0^2} \pm
+\begin{equation}
+  v_0^{(\pm)} = -\frac{u_0 (d-1)}{d-u_0^2} \pm
     \frac{\sqrt{d}}{(d-u_0^2) \gamma^2}
     \sqrt{1 + \frac{A n_0^2 \gamma^2 (d-u_0^2)}{P_0 (d+1)}} \,.
-\end{align*}
+\end{equation}
 We will take the $(+)$ sign so that $v_0 = v_0^{(+)}$; the other can be
 recovered by taking $u_0 \to -u_0$ and $v_0 \to -v_0$.
 Further, we restrict to unidirectional solutions $u_1(x,t_0,t_1) = f(x
@@ -1125,15 +1143,15 @@ $v_0 \to -v_0$.
 
 For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to
 recover the result from \cref{sec:stationary}:
-\[
+\begin{equation}
   u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
   (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
-\]
+\end{equation}
 For reference, the velocity of propagation in the absence of a
 background flow ($u_0 = 0$) is
-\[
+\begin{equation}
   v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
-\]
+\end{equation}
 
 In general, $n_1$, $u_1$, and $P_1$ have traveling wave solutions;
 neglecting solutions of the form $f(x-u_0 t_0,t_1)$ that are simply
@@ -1169,10 +1187,10 @@ $F_3=0$; however, for the Fermi regime, requiring that $T_0(x,t) = T_0$
 independent of $(x,t)$ restricts the relationship between $P_1$ and
 $n_1$.
 Hence, we will write $F_2$ as
-\[
+\begin{equation}
   F_2(t_1) = \Theta \frac{\pi^2 P_0 (d+1)}{6}
   \qty(\frac{T_0}{\mu_0})^2 \,,
-\]
+\end{equation}
 with $\Theta = 0$ for Dirac and $\Theta = 1$ for Fermi, as defined
 previously.
 
@@ -1214,31 +1232,36 @@ We can manipulate the system to obtain
     \Biggr\}
 \end{align*}
 to obtain
-\begin{align}
-  &\gamma^4 P_0 (d+1) (u_0^2-d) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
-    \nonumber \\
-  &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
-    \frac{\mu_0}{T_0}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \nonumber \\
-  &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
-    \pdv{x} - \pdv{t_0}) u_2 \nonumber \\
-  & = \text{L.O.T.} \,, \label{eq:HOT_inhom}
-\end{align}
+\begin{equation}
+  \begin{aligned}
+    &\gamma^4 P_0 (d+1) (u_0^2-d) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
+      \\
+    &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
+      \frac{\mu_0}{T_0}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
+    &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
+      \pdv{x} - \pdv{t_0}) u_2 \\
+    & = \text{L.O.T.} \,,
+  \end{aligned}
+  \label{eq:HOT_inhom}
+\end{equation}
 where L.O.T.\ represents lower-order terms (\ie $n_1$, $u_1$, \etc).
 
 It is instructive here to change variables to
 $\chi^{(\pm)}_0=x+v_0^{(\pm)} t_0$.
 Then, the equation becomes
-\begin{align*}
-  &\gamma^4 P_0 (d+1) (d-u_0^2) (v_0^{(+)}-v_0^{(-)})^2 \\
-  &\qquad \times \Biggl\{
-   \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
-    \pdv{\chi_0^{(\pm)}}] \\
-  &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
-    \frac{\mu_0}{T_0}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
-    \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
-  &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
-  & = \text{L.O.T.}
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    &\gamma^4 P_0 (d+1) (d-u_0^2) (v_0^{(+)}-v_0^{(-)})^2 \\
+    &\qquad \times \Biggl\{
+     \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
+      \pdv{\chi_0^{(\pm)}}] \\
+    &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
+      \frac{\mu_0}{T_0}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
+      \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
+    &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
+    & = \text{L.O.T.}
+  \end{aligned}
+\end{equation}
 This is where we encounter an apparent problem.
 Upon inserting our solutions for the lower-order terms, we find the
 right-hand side depends on products and derivatives of
@@ -1270,12 +1293,14 @@ desired compatibility equation:
 \end{align}
 Here, (KdVB$[n_1]$) represents the Korteweg-de Vries-Burgers equation,
 discussed earlier, acting on $n_1$:
-\begin{align*}
-  &\mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{\chi^{(+)}_0} + \mathcal{B}'
-    n_1 \pdv{n_1}{\chi^{(+)}_0} \\
-  &\qquad + \mathcal{C}' \pdv[3]{n_1}{{\chi^{(+)}_0}} -
-    \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1  = 0 \,;
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    &\mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{\chi^{(+)}_0}
+      + \mathcal{B}' n_1 \pdv{n_1}{\chi^{(+)}_0} \\
+    &\qquad + \mathcal{C}' \pdv[3]{n_1}{{\chi^{(+)}_0}} -
+      \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1  = 0 \,;
+  \end{aligned}
+\end{equation}
 see \cref{sec:kdv_burgers} for the functional form of the coefficients.
 Likewise, (KdV$[n_1]$) represents the Korteweg-de Vries equation without
 the dissipative $\mathcal{G}'$ term.
@@ -1301,19 +1326,21 @@ require that $\epsilon \ll \delta \ll 1$.
 As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
 $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
 Then, to leading order, we have
-\[
+\begin{equation}
   (u_0 + v_0) \partial_{\chi_0^{(+)}}^2 (\text{KdV}[n_1^{(0)}]) = 0 \,.
-\]
+\end{equation}
 This is satisfied by the KdV equation,
-\begin{align*}
-  \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
-    n_1^{(0)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
-    n_1^{(0)} + \frac{\mathcal{B}'}{2}
-    \partial_{\chi_0^{(+)}} \qty( n_1^{(0)} )^2 \\
-  &\quad + \mathcal{C}'
-    \partial_{\chi_0^{(+)}}^3 n_1^{(0)} \\
-  &= 0 \,,
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
+      n_1^{(0)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
+      n_1^{(0)} + \frac{\mathcal{B}'}{2}
+      \partial_{\chi_0^{(+)}} \qty( n_1^{(0)} )^2 \\
+    &\quad + \mathcal{C}'
+      \partial_{\chi_0^{(+)}}^3 n_1^{(0)} \\
+    &= 0 \,,
+  \end{aligned}
+\end{equation}
 which has solutions
 \begin{align}
   &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn{\mathcal{(B'C')}} \sech^2
@@ -1329,62 +1356,66 @@ for arbitrary, order-$1$ constant $c_1>0$.
 At next order in $\delta$, we must allow the constant $c_1$ to become
 time-dependent on a slow time-scale $c_1 = c_1(\tau_1)$.
 Now, our equation is
-\begin{align*}
-  &(u_0+v_0)\partial_{\chi_0^{(+)}}^2 \Bigl( \mathcal{A}'
-    \partial_{\tau_0}
-    n_1^{(1)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
-    n_1^{(1)} \\
-  &\qquad +\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
-    n_1^{(1)} )+ \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \Bigr)
-    \\
-  &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
-    \mathcal{A}' n_1^{(0)}
-    + \partial_{\chi_0^{(+)}}^4 \hat{\mathcal{G}}' n_1^{(0)}] \\
-  &\qquad + \Theta \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 P_0 d}
-    \frac{\mu_0^3}{T_0^2} \partial{\chi_0^{(+)}}^3
-    (\text{KdV}[n_1^{(0)}]) \\
-  &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
-    \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}'
-    n_1^{(0)}] \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    &(u_0+v_0)\partial_{\chi_0^{(+)}}^2 \Bigl( \mathcal{A}'
+      \partial_{\tau_0}
+      n_1^{(1)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
+      n_1^{(1)} \\
+    &\qquad +\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
+      n_1^{(1)} )+ \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \Bigr)
+      \\
+    &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
+      \mathcal{A}' n_1^{(0)}
+      + \partial_{\chi_0^{(+)}}^4 \hat{\mathcal{G}}' n_1^{(0)}] \\
+    &\qquad + \Theta \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 P_0 d}
+      \frac{\mu_0^3}{T_0^2} \partial{\chi_0^{(+)}}^3
+      (\text{KdV}[n_1^{(0)}]) \\
+    &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
+      \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}'
+      n_1^{(0)}] \,.
+  \end{aligned}
+\end{equation}
 In the last line, we used the fact that $n_1^{(0)}$ satisfies the KdV
 equation to simplify the right-hand side.
 Integrating twice and dropping constants of integration (we want
 $n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
-\begin{align*}
-  \mathcal{L}_1 n_1^{(1)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
-    n_1^{(1)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
-    n_1^{(1)}+\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
-    n_1^{(1)} ) \\
-  &\quad + \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \\
-  &= -\partial_{t_1} \mathcal{A}' n_1^{(0)}
-    +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}' n_1^{(0)} \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    \mathcal{L}_1 n_1^{(1)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
+      n_1^{(1)} + \mathcal{F}' \partial_{\chi_0^{(+)}}
+      n_1^{(1)}+\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
+      n_1^{(1)} ) \\
+    &\quad + \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \\
+    &= -\partial_{t_1} \mathcal{A}' n_1^{(0)}
+      +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}' n_1^{(0)} \,.
+  \end{aligned}
+\end{equation}
 
 As before, we note that $\mathcal{L}_0$ and $-\mathcal{L}_1$ are
 adjoints:
-\[
+\begin{equation}
   \int \dd{x} \qty( n_1^{(1)} \mathcal{L}_0 n_1^{(0)} + n_1^{(0)}
   \mathcal{L}_1 n_1^{(1)} ) = 0 \,.
-\]
+\end{equation}
 Thus, we get the compatibility condition
-\[
+\begin{equation}
   (u_0+v_0) \int n_1^{(0)} \qty(\mathcal{A}'\partial_{\tau_1}n_1^{(0)} -
     \hat{\mathcal{G}}'\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,,
-\]
+\end{equation}
 which yields the equation
-\[
+\begin{equation}
   \dot{c}_1 = -\frac{c_1^2
     \abs{\mathcal{B}'}\hat{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
     \frac{4}{45} \,.
-\]
+\end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
-\[
+\begin{equation}
   c_1(t_1) = \frac{1}{1 + \frac{t_1}{t_d}}
   \qq{with}
   t_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 \mathcal{G}'
     \abs{\mathcal{B}'}} \,,
-\]
+\end{equation}
 where we took $c_1(0) = 1$.
 
 \section{\label{sec:analysis} Analysis}
@@ -1417,10 +1448,10 @@ formula%
   $\gamma$ in the definitions of $\energy$ and $n$; here, they have been
   factored out to match our definitions.
 }
-\[
+\begin{equation}
   \frac{\dd{\energy}}{\energy} = 2 \xi \frac{\dd{n}}{n} + (3-4\xi)
   \frac{\dd{T}}{T} \,,
-\]
+\end{equation}
 with $\xi \coloneqq n^2/\energy \langle\energy^{-1}\rangle$, and
 $\langle \energy^{-1} \rangle \neq \energy^{-1}$ the average inverse
 energy.
@@ -1444,14 +1475,14 @@ Furthermore, the Fermi-Dirac distribution function chosen by
 \citet{svintsov2013hydrodynamic} differs from the one chosen by
 \citet{lucas2018hydrodynamics} (and hence, used in this paper):
 \citet{svintsov2013hydrodynamic} chose $f(\vec{p})$ as
-\[
+\begin{equation}
   f(\vec{p}) = \frac{1}{1+\exp(\frac{\energy(\vec{p}) - \vec{u} \vdot
     \vec{p} - \mu}{k_B T})} \,,
-\]
+\end{equation}
 while \citet{lucas2018hydrodynamics} chose the manifestly covariant
-\[
+\begin{equation}
   f(\vec{p}) = \frac{1}{1+\exp(\frac{p^{\nu} u_{\nu} - \mu}{k_B T})} \,,
-\]
+\end{equation}
 with $p^{\nu} = (\abs{\vec{p}}, \vec{p})$ and $u^{\nu} =
 (1,\vec{u})/\sqrt{1-\abs{\vec{u}}^2/v_F^2}$.
 This choice of distribution function is preferable as it preserves the
@@ -1500,10 +1531,10 @@ formula for $\phi$ involves a term $n^{-2/3}$ which should be
 $n^{-3/2}$); repeating his derivation with this change shows that the
 critical propagation velocity is actually $v_c = 1/\sqrt{d}$.
 Our ($u_0=0$) solutions have velocity
-\[
+\begin{equation}
   v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A n_0^2 d}{P_0 (d+1)}} +
   \epsilon v_1 \ge \frac{1}{\sqrt{d}} = v_c \,,
-\]
+\end{equation}
 where we have used the fact that $\sgn{v_1} = \sgn{v_0}$.
 Thus, we see that our soliton's speeds are bounded \emph{below} by
 the critical speed, while \citet{akbari2013universal} found that solitons
@@ -1512,10 +1543,10 @@ speeds should be bounded \emph{above} by the critical speed.
 Another difference involves the relation between the soliton height and
 speed.
 Using our expression for $v_1$, we found that the total speed is
-\[
+\begin{equation}
   v = v_0 \qty( 1 + \epsilon \frac{c_1
   \abs{\mathcal{B}}}{3\abs{\mathcal{A}}})
-\]
+\end{equation}
 while the soliton height is $\epsilon c_1$, with a free parameter $c_1>0$.
 Thus, increasing the height corresponds to increasing the speed, and
 \viceversa.
@@ -1531,10 +1562,10 @@ Referring to \cref{eq:soliton}, we have $\sgn(n_1) =
 \sgn\qty(\mathcal{B}'\mathcal{C}')$.
 Then, using the expressions for $\mathcal{B}'$ and $\mathcal{C}'$ from
 \cref{sec:kdv_burgers}, we see
-\[
+\begin{equation}
   \sgn\qty(\frac{n_1}{n_0}) = \sgn\qty(3d[u_0+v_0]^2-[1 + u_0 v_0]^2)
   \,.
-\]
+\end{equation}
 We see that this is clearly positive when $u_0 = 0$; using the
 expression for $v_0$, we find it only crosses zero%
 \footnote{
@@ -1542,12 +1573,14 @@ expression for $v_0$, we find it only crosses zero%
   however, the double-sided limit exists and is $0$.
 }
 when $u_0$ is given by
-\begin{gather*}
-  u_0 = \pm 1 \qq{or} \frac{\sqrt{2\lambda(3d-1)+4} \pm \lambda\sqrt{3d}
-    }{2-\lambda} \\
-  \qq{or} -\frac{\sqrt{2\lambda(3d-1)+4} \pm \lambda\sqrt{3d}
-    }{2-\lambda} \,,
-\end{gather*}
+\begin{equation}
+  \begin{gathered}
+    u_0 = \pm 1 \qq{or} \frac{\sqrt{2\lambda(3d-1)+4} \pm
+      \lambda\sqrt{3d}}{2-\lambda} \\
+    \qq{or} -\frac{\sqrt{2\lambda(3d-1)+4} \pm \lambda\sqrt{3d}
+      }{2-\lambda} \,,
+  \end{gathered}
+\end{equation}
 with $\lambda \coloneqq A n_0^2 / P_0(d+1)$ as before.
 Finally, it can be checked that each of these solutions are larger (in
 magnitude) than unity; that is, $\mathcal{B}'\mathcal{C}'$ does not
@@ -1602,28 +1635,30 @@ We can accomplish this by integrating the KdV-Burgers equation
 \cref{eq:KdVB}.
 Using \cref{eq:u_from_n} to replace $n_1$ with $u_1$, we get (with new
 coefficients denoted by primes)
-\[
+\begin{equation}
   \mathcal{A}' \partial_{t_1}u_1 + \mathcal{F}' \partial_{x} u_1 +
     \mathcal{C}' \partial^3_x u_1 + \mathcal{B}' u_1 \partial_x u_1 =
     \mathcal{G}' \partial^2_x u_1 \,.
-\]
+\end{equation}
 Multiplying this equation by $u_1$ gives
-\begin{align*}
-  &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \frac{1}{2}
-    \mathcal{F}' \partial_x u_1^2 \\
-  &\qquad + \mathcal{C}' \partial_x \qty(u_1 \partial^2_x u_1) -
-    \frac{1}{2} \mathcal{C}' \partial_x \qty(\partial_x u_1)^2 +
-    \frac{1}{3} \mathcal{B}' \partial_x u_1^3 \\
-  &\qquad = \mathcal{G}' \partial_x \qty(u_1 \partial_x u_1) -
-    \mathcal{G}' \qty(\partial_x u_1)^2 \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    &\frac{1}{2} \mathcal{A}' \partial_{t_1} u_1^2 + \frac{1}{2}
+      \mathcal{F}' \partial_x u_1^2 \\
+    &\qquad + \mathcal{C}' \partial_x \qty(u_1 \partial^2_x u_1) -
+      \frac{1}{2} \mathcal{C}' \partial_x \qty(\partial_x u_1)^2 +
+      \frac{1}{3} \mathcal{B}' \partial_x u_1^3 \\
+    &\qquad = \mathcal{G}' \partial_x \qty(u_1 \partial_x u_1) -
+      \mathcal{G}' \qty(\partial_x u_1)^2 \,.
+  \end{aligned}
+\end{equation}
 If we integrate once over all of $x$-space and impose boundary
 conditions $u_1 = \partial_x u_1 = 0$ at $x = \pm \infty$, we find
-\[
+\begin{equation}
   \frac{1}{2} \qty( \partial_{t_1} + \frac{\mathcal{F}'}{\mathcal{A}'}
     \partial_x) \int \dd{x} u_1^2 = - \frac{\mathcal{G}'}{\mathcal{A}'}
     \int \dd{x} \qty(\partial_x u_1)^2 \,.
-\]
+\end{equation}
 The left-hand side represents the time rate-of-change of the kinetic
 energy in a moving reference frame; this is more easily seen if the
 background current $U_1$ is removed so $\mathcal{F}'=0$.
@@ -1638,13 +1673,15 @@ When $u_0 \neq 0$, it is more difficult to see that $\mathcal{G}'/
 \mathcal{A}' \ge 0$, as it must be for viscosity to remove energy.
 Using the expressions for $\mathcal{A}'$ and $\mathcal{G}'$ from
 \cref{sec:kdv_burgers}, we find
-\begin{align*}
-  &\sgn\qty(\frac{\mathcal{G}'}{\mathcal{A}'}) =
-    \sgn \Biggl((u_0+v_0)\qty(v_0(d-u_0^2)+u_0(d-1)) \\
-  & \times \qty(\frac{A^2
-    n_0^2}{1+u_0 v_0} \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
-    \qty(1-\frac{1}{d})]) \Biggr) \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    &\sgn\qty(\frac{\mathcal{G}'}{\mathcal{A}'}) =
+      \sgn \Biggl((u_0+v_0)\qty(v_0(d-u_0^2)+u_0(d-1)) \\
+    & \times \qty(\frac{A^2
+      n_0^2}{1+u_0 v_0} \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
+      \qty(1-\frac{1}{d})]) \Biggr) \,.
+  \end{aligned}
+\end{equation}
 It is easy to show%
 \footnote{
   This can be seen by noting the expression is positive for $u_0=0$ and
@@ -1661,9 +1698,9 @@ Therefore, the $\eta$ and $\zeta$ terms are positive.
 
 The other questionable term is $\sigma_Q/(1+u_0 v_0)$.
 This term is positive for
-\[
+\begin{equation}
   \abs{u_0} < \frac{1}{\sqrt{1+\frac{A n_0^2}{P_0(d+1)}}} \,.
-\]
+\end{equation}
 However, it blows up when $\abs{u_0} \to 1/\sqrt{1+A n_0^2/P_0(d+1)}$,
 causing $u_1$ and $P_1$ to become unbounded and invalidating our
 perturbation expansion.
@@ -1700,22 +1737,26 @@ for the divergence of the entropy current $s^{\mu}$
 For simplicity, consider the case with no background flow, $u_0=U_1=0$.
 Upon nondimensionalizing and using the fact that $\zeta \ll \eta \sim
 \sigma_Q$, we see the highest-order terms are
-\begin{align*}
-  \partial_{\mu} s^{\mu} &=
-    \frac{\eta}{T_0} \partial^{i} u_1^{j}
-    \bigl( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-    \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr) \\
-  &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
-    \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    \partial_{\mu} s^{\mu} &=
+      \frac{\eta}{T_0} \partial^{i} u_1^{j}
+      \bigl( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
+      \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr) \\
+    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
+      \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
+  \end{aligned}
+\end{equation}
 Then, restricting to 1-dimensional motion and using our thermodynamic
 relations and first-order solutions, we find
-\begin{align*}
-  \partial_{\mu} s^{\mu} &= (\partial_x n_1)^2 \qty[\zeta + 2\eta
-    \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} \\
-  &\qquad + \frac{\sigma_Q}{T_0} \qty(A \partial_x n_1)^2 +
-    \order{\epsilon} \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    \partial_{\mu} s^{\mu} &= (\partial_x n_1)^2 \qty[\zeta + 2\eta
+      \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} \\
+    &\qquad + \frac{\sigma_Q}{T_0} \qty(A \partial_x n_1)^2 +
+      \order{\epsilon} \,.
+  \end{aligned}
+\end{equation}
 
 We see that entropy is generated at locations where the derivative of
 $n_1$ is largest: for solitons, this occurs at the leading and trailing
@@ -1868,10 +1909,10 @@ In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
 
 As shown previously, the system has a (dimensional) characteristic decay
 time of
-\[
+\begin{equation}
   t_d = \frac{45 l_{ee} \mathcal{A} \abs{\mathcal{C}}}{4
     \epsilon^{11/4} v_F \mathcal{G} \abs{\mathcal{B}}} \,.
-\]
+\end{equation}
 Inserting the previously chosen values for these coefficients, we find
 $t_d \approx \SI{0.1}{\micro\second}$.
 
@@ -2101,36 +2142,38 @@ l_{ee} = e = 1$.
 
 
 For convenience, the main results are collected here:
-\begin{gather*}
-  \order{\mu} = \epsilon^{\frac{1}{2} q - \frac{1}{2} p + \frac{1}{2} m
-    + \frac{1}{2} \abs{m}}
-    \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}} \,, \\
-  \order{T} = \epsilon^{\frac{1}{2} q - \frac{1}{2} p + \frac{1}{2}
-    \abs{m}} \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}} \,, \\
-  \order{P} = \epsilon^{\frac{d+1}{2} q - \frac{d+1}{2} p +
-    \frac{d+1}{4} m + \frac{d+1}{4} \abs{m}}
-    \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}}^{d+1} \,, \\
-  \order{n} = \epsilon^{\frac{d}{2} q - \frac{d}{2} p + \frac{d+1}{4} m
-    + \frac{d+1}{4} \abs{m}}
-    \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}}^d \,, \\
-  \order{\partial_x} = \epsilon^{1 + \frac{d+1}{2} q - \frac{d-1}{2} p +
-    \frac{d+1}{4} m + \frac{d+1}{4} \abs{m}}
-    \sqrt{\frac{\order{\eta}^{d-1}}{\order{\sigma_Q}^{d+1}}} \,, \\
-  \order{d_i} = \epsilon^{-\frac{1}{2} - \frac{d+1}{2} q + \frac{d-1}{2}
-    p - \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
-    \sqrt{\frac{\order{\sigma_Q}^{d+1}}{\order{\eta}^{d-1}}} \,, \\
-  \order{u} = 1 \,, \\
-  \order{A} = \epsilon^{ \frac{-d+1}{2} q + \frac{d-1}{2} p -
-    \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
-    \sqrt{\frac{\order{\sigma_Q}}{\order{\eta}}}^{d-1} \,.
-\end{gather*}
+\begin{equation}
+   \begin{gathered}
+     \order{\mu} = \epsilon^{\frac{1}{2} q - \frac{1}{2} p + \frac{1}{2}
+       m + \frac{1}{2} \abs{m}}
+       \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}} \,, \\
+     \order{T} = \epsilon^{\frac{1}{2} q - \frac{1}{2} p + \frac{1}{2}
+       \abs{m}} \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}} \,, \\
+     \order{P} = \epsilon^{\frac{d+1}{2} q - \frac{d+1}{2} p +
+       \frac{d+1}{4} m + \frac{d+1}{4} \abs{m}}
+       \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}}^{d+1} \,, \\
+     \order{n} = \epsilon^{\frac{d}{2} q - \frac{d}{2} p + \frac{d+1}{4}
+       m + \frac{d+1}{4} \abs{m}}
+       \sqrt{\frac{\order{\eta}}{\order{\sigma_Q}}}^d \,, \\
+     \order{\partial_x} = \epsilon^{1 + \frac{d+1}{2} q - \frac{d-1}{2}
+       p + \frac{d+1}{4} m + \frac{d+1}{4} \abs{m}}
+       \sqrt{\frac{\order{\eta}^{d-1}}{\order{\sigma_Q}^{d+1}}} \,, \\
+     \order{d_i} = \epsilon^{-\frac{1}{2} - \frac{d+1}{2} q + \frac{d-1}{2}
+       p - \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
+       \sqrt{\frac{\order{\sigma_Q}^{d+1}}{\order{\eta}^{d-1}}} \,, \\
+     \order{u} = 1 \,, \\
+     \order{A} = \epsilon^{ \frac{-d+1}{2} q + \frac{d-1}{2} p -
+       \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
+       \sqrt{\frac{\order{\sigma_Q}}{\order{\eta}}}^{d-1} \,.
+   \end{gathered}
+\end{equation}
 Here, we have defined four parameters: $d$ the spatial dimension, $m \in
 \mathbb{Z} \setminus \{0\}$, $p \in \mathbb{N} \ge 0$, and $q \in
 \mathbb{N} \ge 0$.
 The parameter $m$ is defined as%
-\[
+\begin{equation}
   \order{\frac{\mu}{k_B T}}^2 = \epsilon^m \,,
-\]
+\end{equation}
 and represents the ``Dirac'' or ``Fermi'' quality of the system: $m>0$
 corresponds to increasingly strong ``Dirac''-character while $m<0$ is
 more ``Fermi''-like.
@@ -2171,24 +2214,28 @@ Using our expressions for the generalized nondimensionalization, we can
 investigate what occurs for different parameter regimes.
 
 Recall that \cref{eq:entropy_div} showed that
-\begin{align*}
-  & \order{\partial_{\nu} s^{\nu}} = \frac{1}{\order{T}}
-    \order{\partial_x u}^2 \qty[\order{\eta} +
-    \order{\zeta}] \\
-  & \qquad + \frac{\order{\sigma_Q}}{\order{T}} \qty[ \order{\partial_x
-    \mu} + \order{F^{x \rho} u_{\rho}} ]^2 \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    & \order{\partial_{\nu} s^{\nu}} = \frac{1}{\order{T}}
+      \order{\partial_x u}^2 \qty[\order{\eta} +
+      \order{\zeta}] \\
+    & \qquad + \frac{\order{\sigma_Q}}{\order{T}} \qty[
+      \order{\partial_x \mu} + \order{F^{x \rho} u_{\rho}} ]^2 \,.
+  \end{aligned}
+\end{equation}
 Restricting our attention, as usual, to $u < 1$ such that $\gamma =
 1/\sqrt{1-u^2} \approx 1$, we see that $\order{F_{i \rho} u^{\rho}} =
 \order{E_x} = \order{\partial_x \phi} = \order{\partial_x A n}$.
 Thus, using the results from \cref{sec:nondim}, we have
-\begin{align*}
-  \order{\partial_{\nu} s^{\nu}} &= \frac{\order{\eta}
-    \order{\partial_x}^2 \epsilon^{2-p}}{\order{T}} \Bigl[\epsilon^p +
-    \frac{\order{\zeta}}{\order{\eta}} \epsilon^p \\
-  & \qquad + \epsilon^{q} + \epsilon^{q + \frac{1}{2} m + \frac{1}{2}
-    \abs{m}} + \epsilon^{q + m + \abs{m}}\Bigr] \,.
-\end{align*}
+\begin{equation}
+  \begin{aligned}
+    \order{\partial_{\nu} s^{\nu}} &= \frac{\order{\eta}
+      \order{\partial_x}^2 \epsilon^{2-p}}{\order{T}} \Bigl[\epsilon^p +
+      \frac{\order{\zeta}}{\order{\eta}} \epsilon^p \\
+    & \qquad + \epsilon^{q} + \epsilon^{q + \frac{1}{2} m + \frac{1}{2}
+      \abs{m}} + \epsilon^{q + m + \abs{m}}\Bigr] \,.
+  \end{aligned}
+\end{equation}
 Here, the terms in the square brackets represent the $\eta$, $\zeta$,
 $\sigma_Q E_x^2 $, $\sigma_Q E_x \partial_x \mu$, and
 $\sigma_Q (\partial_x \mu)^2$ terms respectively.
@@ -2210,22 +2257,22 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
   numerical factors; see \citet{muller2008quantum} for the exact
   expression for the (screened) Fermi case.
 }
-\[
+\begin{equation}
   \eta' \approx
   \begin{cases}
     \frac{0.45 T^2}{\alpha^2} & \text{Dirac} \,. \\
     \frac{3 \mu^2 \abs{n}}{64 \pi \alpha^2 \ln(\alpha^{-1})
       T^2} & \text{Fermi} \,,
   \end{cases}
-\]
+\end{equation}
 and
-\[
+\begin{equation}
   \sigma'_Q =
   \begin{cases}
     \frac{0.12}{\alpha^2} & \text{Dirac} \,, \\
     \hfil 1 & \text{Fermi} \,,
   \end{cases}
-\]
+\end{equation}
 with $\alpha \approx 4/\ln(\SI{e4}{\kelvin}/T)$.
 Ignoring logarithmic corrections, these will then generate compatibility conditions on the parameters $m$, $p$, and $q$.
 Nevertheless, such a choice is only valid in the infinitesimal
@@ -2264,9 +2311,9 @@ $\epsilon$: $\order{\partial_{\mu} y(x,t)} = \order{\partial_{\mu}
 \epsilon y_1(x,t)} = \epsilon \order{\partial_{\mu}} \order{y}$.
 
 Next, we introduce the parameter $m \in \mathbb{Z} \setminus \{0\}$ as
-\[
+\begin{equation}
   \order{\frac{\mu}{T}}^2 = \epsilon^{m} \,.
-\]
+\end{equation}
 We require that $m$ be an integer since it enters in an asymptotic
 expansion of the equation of state $P(\mu,T)$; since our main equations
 are expanded in integer powers of $\epsilon$, we must also have this
@@ -2354,22 +2401,26 @@ beginning of \cref{sec:nondim}.
 \section{\label{sec:full_equations} Full Equations}
 \begin{minipage}{\linewidth}
 Leading Order:
-\begin{align*}
+\begin{subequations}
+\begin{align}
   &\pdv{n_1}{t_0} + \gamma^2 n_0 u_0 \pdv{u_1}{t_0} + u_0
     \pdv{n_1}{x} + n_0 \gamma^2 \pdv{u_1}{x} = 0 \,,\\
   &\gamma^2 \pdv{\energy_1}{t_0} + \gamma^2 u_0^2 \pdv{P_1}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_1}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
-    P_1) \\
+    P_1) \nonumber \\
   &\qquad + A n_0 u_0 \gamma^2 \pdv{n_1}{x} + A n_0^2 u_0^2 \gamma^4
     \pdv{u_1}{x} = 0 \,,\\
   &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
     \gamma \pdv{P_1}{x} + A n_0 \gamma \pdv{n_1}{x} + A n_0^2 u_0
     \gamma^3 \pdv{u_1}{x} = 0 \,.
-\end{align*}
+\end{align}
+\end{subequations}
 First-Order Corrections:
-\begin{align*}
+\begin{subequations}
+\begin{align}
+  &\begin{aligned}
   &\pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
     \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} = \\
   &\qquad -\pdv{n_1}{t_1} - n_0 u_0 \gamma^2 \pdv{u_1}{t_1} - u_0 u_1
@@ -2384,7 +2435,9 @@ First-Order Corrections:
     \qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
     - \Theta \gamma \sigma_Q \frac{T_0}{\mu_0}
     \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})
-    \,, \\
+    \,,
+  \end{aligned} \\
+  &\begin{aligned}
   &\gamma^2 \pdv{\energy_2}{t_0} + \gamma^2 u_0^2 \pdv{P_2}{t_0} + 2 u_0
     (\energy_0 + P_0) \gamma^4 \pdv{u_2}{t_0} + (1 + u_0^2) (\energy_0 +
     P_0) \gamma^4 \pdv{u_2}{x} + u_0 \gamma^2 \pdv{x}(\energy_2 +
@@ -2407,7 +2460,9 @@ First-Order Corrections:
     - 2 A n_0^2 u_0 (1+u_0^2) u_1 \gamma^6 \pdv{u_1}{x} \\
   &\qquad - 2 A n_0 u_0^2 n_1 \gamma^4 \pdv{u_1}{x} - A n_0^2 u_0^2
     \gamma^4 \frac{d_1 d_2}{3} \pdv[3]{u_1}{x} -A n_0 u_0^2 u_1 \gamma^4
-    \pdv{n_1}{x} \,, \\
+    \pdv{n_1}{x} \,,
+  \end{aligned} \\
+  &\begin{aligned}
   &\gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
     \gamma \pdv{P_2}{x} + A n_0 \gamma \pdv{n_2}{x} + A n_0^2 u_0
@@ -2424,17 +2479,19 @@ First-Order Corrections:
     \gamma^3 \pdv{n_1}{x} - 2 A n_0 u_0 n_1 \gamma^3 \pdv{u_1}{x} \\
   &\qquad +\gamma^4 \qty[\zeta + 2 \eta \qty(1 - \frac{1}{d})] \qty(u_0^2
     \pdv[2]{u_1}{t_0} + 2 u_0 \pdv{u_1}{t_0}{x} + \pdv[2]{u_1}{x}) \,.
-\end{align*}
+  \end{aligned}
+\end{align}
+\end{subequations}
 \end{minipage}
 
 \section{\label{sec:kdv_burgers} KdV-Burgers}
-\[
+\begin{equation}
   0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
     \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
     \mathcal{G}' \pdv[2]{n_1}{x} \,,
-\]
+\end{equation}
 with
-\begin{gather*}
+\begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
     (d+1)}{n_0} \qty(v_0 \qty(d-u_0^2)+u_0 (d-1)) \,, \\
   \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
@@ -2452,18 +2509,18 @@ with
   \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(\frac{A^2
     n_0^2}{1+u_0 v_0} \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
     \qty(1-\frac{1}{d})]) \,,
-\end{gather*}
+\end{gather}
 and
-\[
+\begin{equation}
   v_0^{(\pm)} = -\frac{u_0 (d-1)}{d-u_0^2} \pm
     \frac{\sqrt{d}}{(d-u_0^2) \gamma^2} \sqrt{1 + \frac{A n_0^2 \gamma^2
     (d-u_0^2)}{P_0 (d+1)}} \,.
-\]
+\end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
-\begin{gather*}
+\begin{gather}
   \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
   \mathcal{B}' = -\frac{P_0 (d+1)}{n_0^2} \frac{d-1}{d} v_0 \qty(3d
     v_0^2-1) \,, \\
@@ -2472,12 +2529,11 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \qty(\frac{T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{n_0} \qty( \frac{A^2 n_0^2}{1+u_0 v_0}
     \sigma_Q+ v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
-\end{gather*}
+\end{gather}
 with
-\[
+\begin{equation}
   v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
-\]
-
+\end{equation}
 
 \end{widetext}
 
