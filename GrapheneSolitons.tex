@@ -2283,6 +2283,7 @@ For convenience, the main results are collected here:
        \frac{d+1}{4} m - \frac{d+1}{4} \abs{m}}
        \sqrt{\frac{\order{\sigma_Q}}{\order{\eta}}}^{d-1} \,.
    \end{gathered}
+   \label[equations]{eq:orders}
 \end{equation}
 Here, we have defined four parameters: $d$ the spatial dimension, $m \in
 \mathbb{Z} \setminus \{0\}$, $p \in \mathbb{N} \ge 0$, and $q \in
@@ -2307,8 +2308,9 @@ Note that we have specified $\order{u}=1$ to allow for large background
 flows $\order{u_0} = 1$.
 Nevertheless, these results still apply if $u_0 = 0$ (no background
 flow), in which case $u \sim \epsilon u_1$ and $\order{u} = \epsilon$.
-Finally, these nondimensionalizations assume that $u<1$ is small enough
-that $\gamma = 1/\sqrt{1-u^2}$ is order $\order{\gamma} = 1$.
+Additionally, these nondimensionalizations assume that $u<1$ is small
+enough that $\gamma = 1/\sqrt{1-u^2}$ is order $\order{\gamma} = 1$.
+Finally, note that we have assumed $\order{\eta} \ge \order{\zeta}$.
 
 \subsection{\label{sec:param_choice} Parameter Choice}
 For concreteness, the main paper utilizes a Dirac regime
@@ -2352,6 +2354,7 @@ Thus, using the results from \cref{sec:nondim}, we have
     & \qquad + \epsilon^{q} + \epsilon^{q + \frac{1}{2} m + \frac{1}{2}
       \abs{m}} + \epsilon^{q + m + \abs{m}}\Bigr] \,.
   \end{aligned}
+  \label{eq:entropy_div}
 \end{equation}
 Here, the terms in the square brackets represent the $\eta$, $\zeta$,
 $\sigma_Q E_x^2 $, $\sigma_Q E_x \partial_x \mu$, and
@@ -2362,6 +2365,9 @@ $\sigma_Q$ terms.
 Furthermore, the leading factor of $\mu/T$ for the $\sigma_Q$ terms in
 \cref{eq:entropy_div} causes these terms to be higher order when $m>0$
 (\ie when $\mu/T$ is small), as expected.
+Finally, note that \cref{eq:orders} were defined under the assumption
+$\order{\eta} \le \order{\zeta}$, so $\order{\zeta}/\order{\eta}$ in
+\cref{eq:entropy_div} can be, at most, unity.
 
 \subsection{Order of Dissipative Coefficients}
 Notice that we have left $\order{\sigma'_Q}$ and $\order{\eta'}$
