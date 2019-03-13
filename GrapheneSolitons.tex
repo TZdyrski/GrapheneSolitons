@@ -1232,12 +1232,12 @@ We can manipulate the system to obtain
     \mbox{(\ref{eq:MMS_energy_2})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2})} \Biggr\} \\
-  & +\Theta \frac{3 \sigma_Q}{\pi^2 P_0 d} \frac{\mu_0^3}{T_0^2}
-    \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ -\pdv{x}
-    \mbox{(\ref{eq:MMS_energy_2})} \\
+  & +\Theta \gamma \frac{3 \sigma_Q}{\pi^2 n_0 d} \frac{\mu_0^3}{T_0^2}
+    \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ \\
+  &\qquad -\qty(\pdv{x}+u_0\pdv{t_0}) \mbox{(\ref{eq:MMS_energy_2})} \\
   &\qquad + \gamma\qty[(d+u_0^2)\pdv{t_0} + u_0(d+1)\pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2})} \\
-  &\qquad + \frac{Adn_0^2 \gamma}{P_0(d+1)} \pdv{x} \bigl[u_0
+  &\qquad + \frac{Adn_0^2}{P_0(d+1)} \pdv{x} \bigl[\gamma u_0
     \mbox{(\ref{eq:MMS_mom_2})} - \mbox{(\ref{eq:MMS_energy_2})}\bigr]
     \Biggr\}
 \end{align*}
@@ -1246,8 +1246,8 @@ to obtain
   \begin{aligned}
     &\gamma^4 P_0 (d+1) (u_0^2-d) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
       \\
-    &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
-      \frac{\mu_0}{T_0}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
+    &\qquad - \Theta \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
+      \frac{\mu_0^3}{T_0^2}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
     &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
       \pdv{x} - \pdv{t_0}) u_2 \\
     & = \text{L.O.T.} \,,
@@ -1265,8 +1265,8 @@ Then, the equation becomes
     &\qquad \times \Biggl\{
      \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}] \\
-    &\qquad + \Theta \frac{3\sigma_Q}{2\pi}
-      \frac{\mu_0}{T_0}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
+    &\qquad - \Theta \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
+      \frac{\mu_0^3}{T_0^2}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
     &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
     & = \text{L.O.T.}
@@ -1297,7 +1297,7 @@ Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
   0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) \nonumber \\
-  &\quad - \Theta \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 P_0 d}
+  &\quad - \Theta \gamma \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 n_0 d}
     \frac{\mu_0^3}{T_0^2} \pdv[3]{{\chi_0^{(+)}}} (\text{KdV}[n_1]) \,.
   \label{eq:MMS_compat}
 \end{align}
@@ -1321,14 +1321,14 @@ In the Fermi regime ($\Theta = 1$), the compatibility equation
 \cref{eq:MMS_compat} no longer has the simple, decaying soliton solution
 derived in \cref{sec:dissipation}.
 However, if we assume that $\order{\mathcal{G}'/\mathcal{A}'},
-\order{\sigma_Q \mu^4/P_0 T_0^2} \ll 1$, (but $\gg \epsilon$ to prevent
+\order{\sigma_Q \mu_0^3/n_0 T_0^2} \ll 1$, (but $\gg \epsilon$ to prevent
 them from falling to the next order in our perturbation expansion), we
 can use the same trick as we did in \cref{sec:dissipation}.
 Namely, we factor out a small parameter $\delta \sim
 \order{\mathcal{G}'}, \order{\sigma_Q}$ from $\mathcal{G}' = \delta
 \hat{\mathcal{G}}'$ and $\sigma_Q = \delta \hat{\sigma}_Q$.
 Then, $\order{\hat{\mathcal{G}}'/\mathcal{A}} = \order{\hat{\sigma}_Q
-\mu^4/P_0 T_0^2} = 1$, and we can expand in factors of $\delta$.
+\mu_0^3/n_0 T_0^2} = 1$, and we can expand in factors of $\delta$.
 
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
@@ -1379,7 +1379,7 @@ Now, our equation is
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)}
       + \partial_{\chi_0^{(+)}}^4 \hat{\mathcal{G}}' n_1^{(0)}] \\
-    &\qquad + \Theta \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 P_0 d}
+    &\qquad - \Theta \gamma \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 n_0 d}
       \frac{\mu_0^3}{T_0^2} \partial{\chi_0^{(+)}}^3
       (\text{KdV}[n_1^{(0)}]) \\
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
