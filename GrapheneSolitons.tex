@@ -1296,9 +1296,12 @@ unbounded in $t_0$ or $x$.
 Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
-  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) \nonumber \\
-  &\quad - \Theta \gamma \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 n_0 d}
-    \frac{\mu_0^3}{T_0^2} \pdv[3]{{\chi_0^{(+)}}} (\text{KdV}[n_1]) \,.
+  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) - \Theta
+    \gamma \nonumber \\
+  &\quad \times \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 n_0 d}
+    \frac{\mu_0^3}{T_0^2} \nonumber \\
+  &\qquad \times \pdv[3]{{\chi_0^{(+)}}}
+    \eval{(\text{KdVB}[n_1])}_{\sigma_Q=0} \,.
   \label{eq:MMS_compat}
 \end{align}
 Here, (KdVB$[n_1]$) represents the Korteweg-de Vries-Burgers equation,
@@ -1313,22 +1316,23 @@ discussed earlier, acting on $n_1$:
   \label{eq:kdv_burgers}
 \end{equation}
 see \cref{sec:kdv_burgers} for the functional form of the coefficients.
-Likewise, (KdV$[n_1]$) represents the Korteweg-de Vries equation without
-the dissipative $\mathcal{G}'$ term.
+Likewise, ($\eval{\text{KdVB}[n_1]}_{\sigma_Q=0}$) represents the
+Korteweg-de Vries-Burgers equation without $\sigma_Q$ terms.
 
 \subsection{Solving the Compatibility Equation}
 In the Fermi regime ($\Theta = 1$), the compatibility equation
 \cref{eq:MMS_compat} no longer has the simple, decaying soliton solution
 derived in \cref{sec:dissipation}.
-However, if we assume that $\order{\mathcal{G}'/\mathcal{A}'},
-\order{\sigma_Q \mu_0^3/n_0 T_0^2} \ll 1$, (but $\gg \epsilon$ to prevent
-them from falling to the next order in our perturbation expansion), we
-can use the same trick as we did in \cref{sec:dissipation}.
+This can certainly be solved numerically.
+Additionally, we can generate an approximate solution if we assume that
+$\order{\sigma_Q} \ll 1$,
+(but $\gg \epsilon$ to prevent them from falling to the next order in
+our perturbation expansion) and use the same trick as we did in
+\cref{sec:dissipation}.
 Namely, we factor out a small parameter $\delta \sim
-\order{\mathcal{G}'}, \order{\sigma_Q}$ from $\mathcal{G}' = \delta
-\hat{\mathcal{G}}'$ and $\sigma_Q = \delta \hat{\sigma}_Q$.
-Then, $\order{\hat{\mathcal{G}}'/\mathcal{A}} = \order{\hat{\sigma}_Q
-\mu_0^3/n_0 T_0^2} = 1$, and we can expand in factors of $\delta$.
+\order{\sigma_Q}$ from $\sigma_Q = \delta \hat{\sigma}_Q$.
+Then, $\order{\hat{\sigma}_Q} = 1$, and we can expand in factors of
+$\delta$.
 
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
@@ -1338,9 +1342,10 @@ As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
 $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
 Then, to leading order, we have
 \begin{equation}
-  (u_0 + v_0) \partial_{\chi_0^{(+)}}^2 (\text{KdV}[n_1^{(0)}]) = 0 \,.
+  (u_0 + v_0) \partial_{\chi_0^{(+)}}^2
+    \eval{(\text{KdVB}[n_1^{(0)}])}_{\hat{\sigma}_Q=0} = 0 \,.
 \end{equation}
-This is satisfied by the KdV equation,
+This is satisfied by the KdVB equation,
 \begin{equation}
   \begin{aligned}
     \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
@@ -1348,13 +1353,20 @@ This is satisfied by the KdV equation,
       n_1^{(0)} + \frac{\mathcal{B}'}{2}
       \partial_{\chi_0^{(+)}} \qty( n_1^{(0)} )^2 \\
     &\quad + \mathcal{C}'
-      \partial_{\chi_0^{(+)}}^3 n_1^{(0)} \\
-    &= 0 \,,
+      \partial_{\chi_0^{(+)}}^3 n_1^{(0)}  -
+      \eval{\mathcal{G}'}_{\hat{\sigma}_Q=0} \partial_{\chi_0^{(+)}}^2
+      n_1^{(0)} \\
+    &= 0 \,.
   \end{aligned}
 \end{equation}
-which has solutions
+Now, we further assume that $\eta$ and $\zeta$ are small; specifically,
+we assume $1 \gg \order{\eta}, \order{\zeta} \gg \order{\delta} \gg
+\epsilon$.
+Then, the solution was found in \cref{sec:dissipation} upon replacing
+$\mathcal{G}'$ with $\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}$:
 \begin{align}
-  &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn{\mathcal{(B'C')}} \sech^2
+  &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1\qty(\tau_0)
+    \sgn{\mathcal{(B'C')}} \sech^2
     \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}'}}{12 \abs{\mathcal{C}'}}}
       \nonumber \\
   &\qquad \times \biggl[\chi_0^{(+)} - \qty(\frac{c_1
@@ -1362,10 +1374,23 @@ which has solutions
     \frac{\mathcal{F}'}{\mathcal{A}'}) \tau_0 \biggr] \Biggr) \,,
     \label{eq:soliton}
 \end{align}
-for arbitrary, order-$1$ constant $c_1>0$.
+where
+\begin{equation}
+  c_1(\tau_0) = \frac{c_1(0)}{1 + \tau_0/\tau^{(0)}_d}
+  \label{eq:MMS_c1}
+\end{equation}
+with
+\begin{equation}
+  \tau^{(0)}_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 c_1(0)
+    \abs{\mathcal{B}'} \eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}} \,.
+  \label{eq:MMS_tau_d}
+\end{equation}
+As mentioned above, we have assumed $1 \gg
+\order{\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}/\mathcal{A}'} \gg
+\order{\delta}$, so $1 \gg 1/\tau^{(0)}_d$.
 
-At next order in $\delta$, we must allow the constant $c_1$ to become
-time-dependent on a slow time-scale $c_1 = c_1(\tau_1)$.
+At next order in $\delta$, we must allow the constant $c_1(0)$ to become
+time-dependent on a slow time-scale $c_1(0) = c_1(0,\tau_1)$.
 Now, our equation is
 \begin{equation}
   \begin{aligned}
@@ -1378,17 +1403,19 @@ Now, our equation is
       \\
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)}
-      + \partial_{\chi_0^{(+)}}^4 \hat{\mathcal{G}}' n_1^{(0)}] \\
+      + \partial_{\chi_0^{(+)}}^4 \mathcal{G}' n_1^{(0)}] \\
     &\qquad - \Theta \gamma \frac{3 \sigma_Q (1+u_0 v_0)^2}{\pi^2 n_0 d}
-      \frac{\mu_0^3}{T_0^2} \partial{\chi_0^{(+)}}^3
-      (\text{KdV}[n_1^{(0)}]) \\
+      \frac{\mu_0^3}{T_0^2} \\
+    &\qquad \times \partial{\chi_0^{(+)}}^3
+      \eval{(\text{KdVB}[n_1^{(0)}])}_{\hat{\sigma}_Q=0} \\
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
-      \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}'
+      \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \mathcal{G}'
       n_1^{(0)}] \,.
   \end{aligned}
 \end{equation}
-In the last line, we used the fact that $n_1^{(0)}$ satisfies the KdV
-equation to simplify the right-hand side.
+In the last line, we used the fact that $n_1^{(0)}$ satisfies the
+$\eval{\text{KdVB}}_{\hat{\sigma}_Q=0}$ equation to simplify the
+right-hand side.
 Integrating twice and dropping constants of integration (we want
 $n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
 \begin{equation}
@@ -1399,7 +1426,7 @@ $n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
       n_1^{(1)} ) \\
     &\quad + \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \\
     &= -\partial_{t_1} \mathcal{A}' n_1^{(0)}
-      +\partial_{\chi_0^{(+)}}^2 \hat{\mathcal{G}}' n_1^{(0)} \,.
+      +\partial_{\chi_0^{(+)}}^2 \mathcal{G}' n_1^{(0)} \,.
   \end{aligned}
 \end{equation}
 
@@ -1412,23 +1439,36 @@ adjoints:
 Thus, we get the compatibility condition
 \begin{equation}
   (u_0+v_0) \int n_1^{(0)} \qty(\mathcal{A}'\partial_{\tau_1}n_1^{(0)} -
-    \hat{\mathcal{G}}'\partial_{x}^2 n_1^{(0)}) \dd{\chi_0^{(+)}} = 0
+    \mathcal{G}'\partial_{x}^2 n_1^{(0)}) \dd{\chi_0^{(+)}} = 0
     \,,
 \end{equation}
 which yields the equation
 \begin{equation}
-  \dot{c}_1 = -\frac{c_1^2
+  \partial_{\tau_1} c_1(0,\tau_1) = -\frac{c_1(0,\tau_1)^2
     \abs{\mathcal{B}'}\hat{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
     \frac{4}{45} \,.
 \end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
 \begin{equation}
-  c_1(t_1) = \frac{c_1(0)}{1 + \frac{t_1}{t_d}}
-  \qq{with}
-  t_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 c_1(0) \mathcal{G}'
-    \abs{\mathcal{B}'}} \,,
+  c_1(0,t_1) = \frac{c_1(0,0)}{1 + t_1/t^{(1)}_d}
 \end{equation}
-with $c_1(0)$ the initial value of the parameter $c_1(t_1)$.
+with
+\begin{equation}
+  t^{(1)}_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 c_1(0,0)
+     \abs{\mathcal{B}'} \mathcal{G}'} \,,
+\end{equation}
+with $c_1(0,0)$ the initial value of the parameter $c_1(t_0,t_1)$.
+Combined with the result for $c_1(t_0, t_1)$
+(\cref{eq:MMS_c1,eq:MMS_tau_d}),
+\begin{equation}
+  c_1(t_0,t_1) = \frac{c_1(0,t_1)}{1 + t_0/t^{(0)}_d}
+\end{equation}
+with
+\begin{equation}
+  t^{(0)}_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 c_1(0,t_1)
+    \abs{\mathcal{B}'} \eval{\mathcal{G}'}_{\sigma_Q=0}} \,,
+\end{equation}
+we now have a complete solution.
 
 \section{\label{sec:results} Results}
 The KdV-Burger equation we've derived, \cref{eq:kdv_burgers}, contains a
