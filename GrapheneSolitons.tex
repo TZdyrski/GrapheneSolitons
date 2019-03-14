@@ -11,6 +11,7 @@
 \newcommand{\rhs}{\text{rhs}}
 \newcommand{\proj}{\mathcal{P}}
 \newcommand{\absm}{\abs{m}}
+\newcommand{\Kronecker}{\delta}
 \DeclareMathOperator{\Li}{Li}
 \DeclareMathOperator{\sgn}{sgn}
 
@@ -2437,6 +2438,13 @@ Likewise, the parameter $q$ measures the importance of the conductive
 terms $\sigma_Q$: if
 $q=0$, the conductive terms enter our first-order correction equations,
 while $q>0$ are higher order.
+
+The KdV-Burgers coefficients specified in \cref{sec:kdv_burgers} and
+throughout the paper assume $p=q=0$.
+When using other choices of $p$ and $q$, it is important to replace
+$\eta \to \eta \Kronecker_{p,0}$, $\zeta \to \zeta \Kronecker_{p,0}$,
+and $\sigma_Q \to \sigma \Kronecker_{q,0}$.
+This ensures that only the relevant dissipative coefficients appear.
 
 Note that we have specified $\order{u}=1$ to allow for large background
 flows $\order{u_0} = 1$.
