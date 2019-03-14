@@ -2418,6 +2418,7 @@ Here, we have defined four parameters%
   If $q > 0$, then $\mu_1$ and $T_1$ do not appear in our first-order
   corrections, so this is acceptable; if $q = 0$, we would have these
   $n_{1+\abs{m}}$ and $P_{1+\abs{m}}$ terms which can't be eliminated.
+  \label{foot:disallowed_params}
 }:
 $d$ the spatial dimension, $m \in \mathbb{Z} \setminus \{0\}$, $p \in
 \mathbb{N} \ge 0$, and $q \in \mathbb{N} \ge 0$.
@@ -2458,6 +2459,21 @@ with $\order{\eta'} = \order{\sigma'_Q} = 1$.
 The alternate derivation for small $\epsilon$ mentioned in
 \cref{sec:experimental} would correspond to $m=p=1$ and $q=0$ with
 $\order{\eta'} = \order{\sigma'_Q} = 1$.
+
+It is worth highlighting that differing choices of $\order{\sigma_Q}$
+and $\order{\eta}$ do not affect the calculated results or observables
+(\cf \cref{sec:diss_order}).
+Likewise, the parameters $m$, $p$, and $q$ have minimal, straightforward
+effects on the results: $p$ determines whether $\eta$ and $\zeta$ terms
+appear in $\mathcal{G}'$; $q$ determines if $\sigma_Q$ appears in
+$\mathcal{G}'$; and $m$ determines if $P_1$ has a constant term, which
+also yields a contribution to $\mathcal{F}$~
+\footnote{
+  Furthermore, $m<-1$ precludes the choice of $q=0$; see
+  \ref{foot:disallowed_params}.
+}.
+Otherwise, the results are independent of the choice of $m$, $p$, and
+$q$.
 
 \subsection{Entropy Divergence}
 In \cref{sec:entropy}, we found that the entropy divergence only
@@ -2502,7 +2518,7 @@ Finally, note that \cref{eq:orders} were defined under the assumption
 $\order{\eta} \le \order{\zeta}$, so $\order{\zeta}/\order{\eta}$ in
 \cref{eq:entropy_div_order} can be, at most, unity.
 
-\subsection{Order of Dissipative Coefficients}
+\subsection{\label{sec:diss_order} Order of Dissipative Coefficients}
 Notice that we have left $\order{\sigma'_Q}$ and $\order{\eta'}$
 undetermined.
 There is some subtlety in choosing these parameters.
