@@ -1806,9 +1806,10 @@ It is easy to show%
 \footnote{
   This can be seen by noting that the expression is positive for $u_0=0$
   and only crosses zero at $\pm 1$, $\pm \sqrt{1+\lambda d}$, or $\pm
-  \sqrt{1+\lambda d}/\sqrt{1+\lambda}$, which are each greater than (or
-  equal to) unity for $d\ge 1$.
-  Therefore, the entire expression is non-negative for $\abs{u_0} \le
+  \sqrt{1+\lambda d}/\sqrt{1+\lambda}$, with $\lambda \coloneqq A
+  n_0^2/P_0(d+1)$.
+  These are each greater than (or equal to) unity for $d\ge 1$;
+  therefore, the entire expression is non-negative for $\abs{u_0} \le
   1$.
 }
 that $(u_0 + v_0) \qty[v_0 (d-u_0^2)+u_0 (d-1)] > 0$
@@ -1821,10 +1822,11 @@ This term is positive for
 \begin{equation}
   \abs{u_0} < \frac{1}{\sqrt{1+\frac{A n_0^2}{P_0(d+1)}}} \,.
 \end{equation}
-However, it blows up when $\abs{u_0} \to 1/\sqrt{1+A n_0^2/P_0(d+1)}$,
-causing $u_1$ and $P_1$ to become unbounded and invalidating our
+However, it blows up when $\abs{u_0} \to 1/\sqrt{1+\lambda}$, with
+$\lambda \coloneqq A n_0^2/P_0(d+1)$.
+This causes $u_1$ and $P_1$ to become unbounded and invalidates our
 perturbation expansion.
-Thus, $u_0 < 1/\sqrt{1+A n_0^2/P_0(d+1)}$ is a constraint on the
+Thus, $u_0 < 1/\sqrt{1+\lambda}$ is a constraint on the
 allowed parameters that make our derivation consistent.
 Nevertheless, as long as $\abs{u_0} < 1/\sqrt{1+\lambda}$, we see that
 our theory is well-defined, $\mathcal{A}'\mathcal{G}' \ge 0$, and
