@@ -1303,6 +1303,7 @@ discussed earlier, acting on $n_1$:
     &\qquad + \mathcal{C}' \pdv[3]{n_1}{{\chi^{(+)}_0}} -
       \mathcal{G}' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1  = 0 \,;
   \end{aligned}
+  \label{eq:kdv_burgers}
 \end{equation}
 see \cref{sec:kdv_burgers} for the functional form of the coefficients.
 Likewise, (KdV$[n_1]$) represents the Korteweg-de Vries equation without
@@ -1420,6 +1421,44 @@ Then, solving this equation and converting back to time $t_1$ gives
     \abs{\mathcal{B}'}} \,,
 \end{equation}
 with $c_1(0)$ the initial value of the parameter $c_1(t_1)$.
+
+\section{\label{sec:results} Results}
+The KdV-Burger equation we've derived, \cref{eq:kdv_burgers}, contains a
+coefficient $\mathcal{F}'$ that depends on the correction to the
+background current, $U_1$, and the correction to the pressure,
+proportional to $\Theta (T_0/\mu_0)^2$ (\cf \cref{sec:kdv_burgers}).
+It is straightforward to verify that this term can be eliminated by
+rewriting the background velocity in terms of $u_0' = u_0 + \epsilon
+U_1$ and the pressure in terms of
+\begin{equation}
+  P_0' = P_0 + \epsilon \Theta \frac{\pi^2 P_0 (d+1)}{6}
+  \qty(\frac{T_0}{\mu_0})^2 \,.
+\end{equation}
+That is, making these substitutions yields the KdV-Burgers equation
+\begin{equation}
+  \begin{aligned}
+    &\mathcal{A}'' \pdv{n_1}{t_1}
+      + \mathcal{B}'' n_1 \pdv{n_1}{\chi^{(+)}_0} \\
+    &\qquad + \mathcal{C}'' \pdv[3]{n_1}{{\chi^{(+)}_0}} -
+      \mathcal{G}'' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1  = 0 \,,
+  \end{aligned}
+\end{equation}
+with the double-primed coefficients identical to those of
+\cref{sec:kdv_burgers}, but with the above-mentioned substitution and
+retaining terms to order $\order{\epsilon}$.
+Under this substitution, the solution simplifies to
+\begin{align}
+  &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn{\mathcal{(B''C'')}} \sech^2
+    \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}''}}{12 \abs{\mathcal{C}''}}}
+      \nonumber \\
+  &\qquad \times \biggl[\chi_0^{(+)} - \frac{c_1 \abs{\mathcal{B}''}}{3
+    \abs{\mathcal{A}''}} \sgn{(\mathcal{A''C''})} \tau_0 \biggr] \Biggr)
+    \,,
+\end{align}
+for arbitrary, order-$1$ constant $c_1>0$.
+Thus, while we included $U_1$ and $\Theta (T_0/\mu_0)^2$ explicitly for
+conceptual and mathematical simplicity, it is straightforward to see the
+origin of the $\mathcal{F}$ term.
 
 \section{\label{sec:analysis} Analysis}
 \subsection{Relation to Previous Results}
