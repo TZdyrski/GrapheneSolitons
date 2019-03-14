@@ -880,10 +880,10 @@ reduces to the KdV equation.
 The KdV equation has solutions of the form
 \begin{equation}
   \begin{aligned}
-    &n_1(x,t_1) = c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl( \sqrt{\frac{c_1
+    &n_1(x,t_1) = c_1 \sgn(\mathcal{BC}) \sech^2 \Biggl( \sqrt{\frac{c_1
       \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
     &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
-      \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
+      \abs{\mathcal{A}}} \sgn(\mathcal{AC})  +
       \frac{\mathcal{F}}{\mathcal{A}}) t_1 \biggr] \Biggr) \,,
   \end{aligned}
 \end{equation}
@@ -891,13 +891,13 @@ for arbitrary, order-$1$ constant $c_1>0$.
 
 Substituting the coefficients, we find
 \begin{equation}
-  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x+vt}{W}) \,,
+  n = n_0 + \epsilon c_1 \sgn(\mathcal{BC}) \sech[2](\frac{x+vt}{W}) \,,
   \label{eq:ideal_solution}
 \end{equation}
 with
 \begin{equation}
   v = -\epsilon \qty(\frac{c_1 \abs{\mathcal{B}}}{3
-    \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
+    \abs{\mathcal{A}}} \sgn(\mathcal{AC})  +
     \frac{\mathcal{F}}{\mathcal{A}}) \,,
   \label{eq:ideal_v}
 \end{equation}
@@ -911,9 +911,9 @@ lab frame; we have already accomplished $\partial_{t_0} n_1 = 0$ by a
 choice of $u_0$; we can similarly set $\partial_{t_1} = 0$ by an
 appropriate choice of $U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
-\sgn{\mathcal{BC}}$, then the soliton is stationary:
+\sgn \mathcal{BC}$, then the soliton is stationary:
 \begin{equation}
-  n = n_0 + \epsilon c_1 \sgn{(\mathcal{BC})} \sech[2](\frac{x}{W}) \,.
+  n = n_0 + \epsilon c_1 \sgn(\mathcal{BC}) \sech[2](\frac{x}{W}) \,.
 \end{equation}
 Note that, since both $\epsilon$ and $c_1$ are free parameters
 determining the amplitude of the soliton, we are free to set $c_1=1$.
@@ -951,10 +951,10 @@ This is the ordinary KdV equation and gives the same dissipationless
 soliton we have already derived:
 \begin{equation}
   \begin{aligned}
-    &n_1^{(0)}(x,\tau_0) = c_1 \sgn{\mathcal{(BC)}} \sech^2 \Biggl(
+    &n_1^{(0)}(x,\tau_0) = c_1 \sgn(\mathcal{BC}) \sech^2 \Biggl(
       \sqrt{\frac{c_1 \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
     &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
-      \abs{\mathcal{A}}} \sgn{(\mathcal{AC})}  +
+      \abs{\mathcal{A}}} \sgn(\mathcal{AC})  +
       \frac{\mathcal{F}}{\mathcal{A}}) \tau_0 \biggr] \Biggr) \,,
   \end{aligned}
 \end{equation}
@@ -1366,11 +1366,11 @@ Then, the solution was found in \cref{sec:dissipation} upon replacing
 $\mathcal{G}'$ with $\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}$:
 \begin{align}
   &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1\qty(\tau_0)
-    \sgn{\mathcal{(B'C')}} \sech^2
+    \sgn(\mathcal{B'C'}) \sech^2
     \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}'}}{12 \abs{\mathcal{C}'}}}
       \nonumber \\
   &\qquad \times \biggl[\chi_0^{(+)} - \qty(\frac{c_1
-    \abs{\mathcal{B}'}}{3 \abs{\mathcal{A}'}} \sgn{(\mathcal{A'C'})}  +
+    \abs{\mathcal{B}'}}{3 \abs{\mathcal{A}'}} \sgn(\mathcal{A'C'})  +
     \frac{\mathcal{F}'}{\mathcal{A}'}) \tau_0 \biggr] \Biggr) \,,
     \label{eq:soliton}
 \end{align}
@@ -1496,11 +1496,11 @@ with the double-primed coefficients identical to those of
 retaining terms to order $\order{\epsilon}$.
 Under this substitution, the solution simplifies to
 \begin{align}
-  &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn{\mathcal{(B''C'')}} \sech^2
+  &n_1^{(0)}(\chi_0^{(+)},\tau_0) = c_1 \sgn(\mathcal{B''C''}) \sech^2
     \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}''}}{12 \abs{\mathcal{C}''}}}
       \nonumber \\
   &\qquad \times \biggl[\chi_0^{(+)} - \frac{c_1 \abs{\mathcal{B}''}}{3
-    \abs{\mathcal{A}''}} \sgn{(\mathcal{A''C''})} \tau_0 \biggr] \Biggr)
+    \abs{\mathcal{A}''}} \sgn(\mathcal{A''C''}) \tau_0 \biggr] \Biggr)
     \,,
 \end{align}
 for arbitrary, order-$1$ constant $c_1>0$.
@@ -1689,7 +1689,7 @@ Our ($u_0=0$) solutions have velocity
   v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A n_0^2 d}{P_0 (d+1)}} +
   \epsilon v_1 \ge \frac{1}{\sqrt{d}} = v_c \,,
 \end{equation}
-where we have used the fact that $\sgn{v_1} = \sgn{v_0}$.
+where we have used the fact that $\sgn v_1 = \sgn v_0$.
 Thus, we see that our soliton's speeds are bounded \emph{below} by
 the critical speed, while \citet{akbari2013universal} found that solitons
 speeds should be bounded \emph{above} by the critical speed.
