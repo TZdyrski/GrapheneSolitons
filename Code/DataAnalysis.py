@@ -29,14 +29,14 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 
 # A/G*C/B = decay time
 
-A=-17
-B=7.3
-C=1.2
-G=-3.9
-F=0
+A=3.5
+B=-2.4
+C=-0.2
+G=4.1
+F=-0.1
 
 ## Code parameters
-xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
+xMax = 60.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
 xNum = 128 # Number of space points
 tMax = 14*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B)) # Length of time domain
 tNum = 1001 # Number of time points
@@ -56,7 +56,7 @@ entropy_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
-x = np.linspace(-0.5*xMax, (0.5-1.0/xNum)*xMax, xNum)
+x = np.linspace(-0.25*xMax, (0.25-1.0/xNum)*xMax, xNum)
 t = np.linspace(0, tMax, tNum)
 
 # Define functions
