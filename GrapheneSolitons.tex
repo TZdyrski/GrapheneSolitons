@@ -331,7 +331,7 @@ Graphene has a natural energy scale at which the band structure's
 curvature becomes relevant.
 However, for temperatures much lower than this scale $\Lambda \sim
 \SI{e4}{\kelvin}$, there are only two energy scales in the problem: $k_B
-T$ and $\mu$
+T$ and $\mu$.
 Therefore, from dimensional analysis, the pressure must be expressed
 as~\citep{lucas2018hydrodynamics}
 \begin{equation}
@@ -340,8 +340,8 @@ as~\citep{lucas2018hydrodynamics}
 \end{equation}
 for a function $F$ subject to constraints imposed by the positivity of
 the entropy density $s = \pdv*{P}{T} \ge 0$.
-Additionally, since our system is charge symmetric with $\mu \to -\mu$,
-$F$ must be an even function.
+Additionally, since our system is charge conjugation symmetric with $\mu
+\to -\mu$, $F$ must be an even function.
 
 In the Dirac regime ($\mu \ll k_B T$), $P$ can be expanded as
 \begin{align}
@@ -351,20 +351,20 @@ In the Dirac regime ($\mu \ll k_B T$), $P$ can be expanded as
 \end{align}
 Similarly, the carrier density can be expressed as
 \begin{align}
-  n(\mu, T) &= \pdv{P}{\mu} = \frac{(k_B T)^d)}{(\hbar v_F)^d}
+  n(\mu, T) &= \pdv{P}{\mu} = \frac{(k_B T)^d}{(\hbar v_F)^d}
     \frac{\mu}{k_B T} \Bigl(2 \mathcal{C}_1^D  \nonumber \\
   &\qquad + 4 \mathcal{C}_2^d \qty(\frac{\mu}{k_B T})^2 + \ldots \Bigr)
       \,.
 \end{align}
 
-Instead, in the Fermi regime ($\mu \gg k_B T$), $P$ can be expanded as
+Instead, in the Fermi regime ($\mu \gg k_B T$), we can write $P$ as
 \begin{align}
   P(\mu, T) &= \frac{\abs{\mu}^{d+1}}{(\hbar v_F)^d} \Bigl(
     \mathcal{C}_0^F + \mathcal{C}_1^F \qty(\frac{k_B T}{\mu})^2
     \nonumber \\
   &\qquad + \mathcal{C}_2^F \qty(\frac{k_B T}{\mu})^4 + \ldots \Bigr) \,.
 \end{align}
-Similarly, the carrier density can be expressed as
+Likewise, the carrier density is given by
 \begin{align}
   n(\mu, T) &= (d+1) \frac{\abs{\mu}^d \sgn{\mu}}{(\hbar v_F)^d} \Bigl(
     \mathcal{C}_0^F + \frac{d-1}{d+1} \mathcal{C}_1^F \qty(\frac{k_B
@@ -375,9 +375,9 @@ Similarly, the carrier density can be expressed as
 
 Throughout the remainder of this paper, we will generically write
 $\mathcal{C}_0$, $\mathcal{C}_1$, \etc; the current regime of interest
-will determine whether to use $\mathcal{C}_0^D$ or $\mathcal{C}_0^F$.
-For explicit expressions for these coefficients, see
-\cref{sec:thermo_coeffs}
+will determine whether to use $\mathcal{C}^D$ or $\mathcal{C}^F$.
+Explicit expressions for these coefficients are given in
+\cref{sec:thermo_coeffs}.
 
 \subsection{\label{sec:electrodynamics} Electrostatics}
 We will be restricting our attention to one-dimensional propagation of
@@ -594,19 +594,102 @@ useful to expand the dependent variables in a perturbation series:
   P &= P_0 + \epsilon P_1 + \epsilon^2 P_2 + \ldots \,, \\
   n &= n_0 + \epsilon n_1 + \epsilon^2 n_2 + \ldots \,.
 \end{align}
+
+\subsection{Perturbative Thermodynamics}
 We will be using the thermodynamic relationships of \cref{sec:thermo} to
 write $\mu$ and $T$ in terms of $n$ and $P$.
+It is useful to define $m$ as the order of $(\mu_0/T_0)^2$; that is,
+\begin{equation}
+  \order{\frac{\mu}{k_B T}}^2 = \epsilon^m \,.
+\end{equation}
+For the nondimensionalization specified in \cref{sec:normalization}, $m
+= 1$.
+
+Expanding the thermodynamic variables and collecting powers of
+$\epsilon$ yields the following relations for the Dirac regime:
+\begin{gather}
+  P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
+  n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \\
+  P_1 = P_0 \qty(\frac{T_1}{T_0} (d+1) +
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^2
+    \Kronecker_{m,1}) \,, \\
+  n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + \frac{T_1}{T_0} (d-1) + 2
+    \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
+    \Kronecker_{m,1}) \,, \\
+  \begin{aligned}
+    &P_2 = P_0 \Bigl(\frac{T_2}{T_0} (d+1) + \frac{T_1^2}{T_0^2}
+      \frac{(d+1) d}{2} \\
+    &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(2
+      \frac{\mu_1}{\mu_0} + (d-1) \frac{T_1}{T_0})
+      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,1} \\
+    &\qquad +
+      \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
+      \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
+      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2}) \,,
+  \end{aligned} \\
+  \begin{aligned}
+    &n_2 = n_0 \Bigl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) +
+    \frac{T_1^2}{T_0^2} \frac{(d-1) (d-2)}{2} \\
+   &\qquad + \frac{\mu_1}{\mu_0} \frac{T_1}{T_0} (d-1) \\
+   &\qquad + 2 \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(3
+    \frac{\mu_1}{\mu_0} + (d-3) \frac{T_1}{T_0})
+    \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,1} \\
+   &\qquad + 3
+    \frac{\mathcal{C}_3}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^4
+    \Kronecker_{m,1} + 2 \frac{\mathcal{C}_2}{\mathcal{C}_1}
+    \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Bigr) \,,
+  \end{aligned}
+\end{gather}
+with $\Kronecker_{a,b}$ the Kronecker delta function.
+Similarly, for the Fermi regime, we find
+\begin{gather}
+  P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
+  n_0 = \abs{\mu_0}^d \sgn(\mu_0) \mathcal{C}_0 (d+1) \,, \\
+  P_1 = P_0 \qty(\frac{\mu_1}{\mu_0} (d+1) +
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+  n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+  \begin{aligned}
+    &P_2 = P_0 \Bigl(\frac{\mu_2}{\mu_0} (d+1) + \frac{\mu_1^2}{\mu_0^2}
+      \frac{(d+1) d}{2} \\
+    &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(2
+      \frac{T_1}{T_0} + (d-1) \frac{\mu_1}{\mu_0})
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1} \\
+    &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
+      \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Bigr) \,,
+  \end{aligned} \\
+  \begin{aligned}
+    &n_2 = n_0 \Bigl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
+      \frac{d (d-1)}{2} \\
+    &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
+      \frac{d-1}{d+1} \qty(2 \frac{T_1}{T_0} + (d-2)
+      \frac{\mu_1}{\mu_0}) \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1} \\
+    &\qquad +
+      \frac{\mathcal{C}_2}{\mathcal{C}_0} \frac{d-3}{d+1}
+      \qty(\frac{T_0}{\mu_0})^4 \Kronecker_{m,-1} +
+      \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Bigr) \,.
+  \end{aligned}
+\end{gather}
+
+In the Dirac regime, we can invert these relations to write $\mu$ and
+$T$ in terms of $P$ and $n$, treating these as the independent
+variables at each order.
 However, in the Fermi regime, this perturbation expansion introduces a
 peculiarity.
-If the thermodynamic equations of state are expanded in a perturbation
-series, we see that $n_0$ and $P_0$, are not independent for Fermi
-liquids; instead
+The $P_0$ and $n_0$ equations don't contain $T_0$; therefore, rather
+than giving the value of $T_0$, these equations provide a constraint on
+$P_0$ and $n_0$:
 \begin{equation}
   P_0 = \frac{\abs{n_0}^{(d+1)/d}}{\abs{\mathcal{C}_0}^{1/d}
     (d+1)^{(d+1)/d}} \sgn{C_0} \,.
 \end{equation}
-Similarly, in order to impose our restriction that $T_0(x,t) = T_0$ is
-independent of $x$ and $t$ requires relating $P_1$ and $n_1$ as
+Similarly, the $P_1(x,t)$ and $n_1(x,t)$ equations only depend on a single
+dynamical variable $\mu_1(x,t)$ (but not $T_1(x,t)$);
+therefore, these also, give a restriction of $P_1$ and $n_1$ to ensure
+that $T_0(x,t) = T_0$ is independent of $x$ and $t$:
 \begin{equation}
   \frac{P_1}{P_0} = \frac{n_1}{n_0}\frac{d+1}{d} +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{1}{d}
@@ -614,6 +697,7 @@ independent of $x$ and $t$ requires relating $P_1$ and $n_1$ as
 \end{equation}
 This requirement will be utilized later.
 
+\subsection{Governing Equations}
 First, let us investigate a scenario with a constant, uniform background
 flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
 the lab frame.
