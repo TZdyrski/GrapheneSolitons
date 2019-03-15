@@ -733,7 +733,7 @@ First-Order Correction:
   &\qquad + \gamma u_0 A \sigma_Q
     \pdv{n_1}{t_0}{x} + \gamma A \sigma_Q \pdv[2]{n_1}{x} + \gamma^3
     u_0 A \sigma_Q n_0 \qty(\pdv[2]{u_1}{x} + u_0 \pdv{u_1}{t_0}{x}) \\
-  &\qquad + \Theta \gamma \sigma_Q \pdv[2]{x} \qty(\mu_1 -
+  &\qquad + \Theta(-m) \gamma \sigma_Q \pdv[2]{x} \qty(\mu_1 -
     \frac{T_0}{\mu_0} T_1) \,,
   \end{aligned} \label{eq:pert_charge_2} \\
   &\begin{aligned}
@@ -772,6 +772,15 @@ First-Order Correction:
 \end{widetext}
 Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ (with $v_F=1$) and $A
 \coloneqq \alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
+Additionally, we have used the Heaviside function
+\begin{equation}
+  \Theta(-m) =
+  \begin{cases}
+    0 & \text{$m > 0$ (Dirac regime)} \\
+    1 & \text{$m < 0$ (Fermi regime)}
+  \end{cases}
+  \,.
+\end{equation}
 
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
@@ -799,7 +808,7 @@ each term inside $\partial_x$ to be zero, giving
 \begin{gather}
   u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \,, \\
   \frac{P_1}{P_0} = \frac{d+1}{d} \frac{n_1}{n_0}
-    + \Theta \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+    + \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \,.
 \end{gather}
 Here, we have included a constant, uniform current $U_1(x,t_0,t_1) =
@@ -814,15 +823,7 @@ However, in the Fermi regime, the thermodynamic relations from
 Therefore, requiring that $T_0(x,t) = T_0$ independent of $(x,t)$
 restricts the relationship between $P_1$ and $n_1$.
 In order to handle both the Dirac and Fermi cases, we have introduced
-the factor $\Theta$ defined as
-\begin{equation}
-  \Theta =
-  \begin{cases}
-    0 & \text{$m > 0$ (Dirac regime)} \\
-    1 & \text{$m < 0$ (Fermi regime)}
-  \end{cases}
-  \,.
-\end{equation}
+a factor proportional to the Heaviside function $\Theta(-m)$.
 
 \subsection{First-Order Corrections}
 Now, we can do the same for the first-order corrections.
@@ -832,7 +833,7 @@ Manipulating them as before gives
     & u_0 \Bigl[A d n_0 \gamma \mbox{(\ref{eq:pert_charge_2})} +
       \mbox{(\ref{eq:pert_energy_2})} - \gamma u_0 (d+1)
       \mbox{(\ref{eq:pert_mom_2})} \Bigr] \\
-    &\quad +\Theta \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    &\quad +\Theta(-m) \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
       \frac{\sigma_Q (d+1)}{P_0} \frac{\mu_0^3}{T_0^2} \pdv{x} \biggl(
       -\mbox{(\ref{eq:pert_energy_2})} \\
     &\quad + \gamma u_0(d+1) \mbox{(\ref{eq:pert_mom_2})} \\
@@ -865,7 +866,7 @@ with
   \begin{aligned}
   \mathcal{F}  &= \gamma^2 \frac{P_0 (d+1)}{n_0}
     \Bigl(2 U_1 \gamma^2 (d-1) u_0^2 \\
-  &\qquad + \Theta \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  &\qquad + \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 u_0 \qty[d u_0^2-1] \Bigr) \,,
   \end{aligned} \\
   \mathcal{G} = \frac{d \gamma}{n_0} \qty(A^2 n_0^2
@@ -1201,10 +1202,10 @@ independent of $(x,t)$ restricts the relationship between $P_1$ and
 $n_1$.
 Hence, we will write $F_3$ as
 \begin{equation}
-  F_3(t_1) = \Theta \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  F_3(t_1) = \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \,,
 \end{equation}
-with $\Theta = 0$ for Dirac and $\Theta = 1$ for Fermi, as defined
+with $\Theta(-m) = 0$ for Dirac and $\Theta(-m) = 1$ for Fermi, as defined
 previously.
 
 Now, we can also see why it was important to take $\mu_0 \ll T_0$ small
@@ -1235,7 +1236,7 @@ We can manipulate the system to obtain
     \mbox{(\ref{eq:MMS_energy_2})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2})} \Biggr\} \\
-  & +\Theta \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+  & +\Theta(-m) \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
     \frac{\sigma_Q (d+1)}{n_0} \frac{\mu_0^3}{T_0^2}
     \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ \\
   &\qquad -\qty(\pdv{x}+u_0\pdv{t_0}) \mbox{(\ref{eq:MMS_energy_2})} \\
@@ -1250,7 +1251,7 @@ to obtain
   \begin{aligned}
     &\gamma^4 P_0 (d+1) (d-u_0^2) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
       \\
-    &\qquad - \Theta \gamma \frac{1}{2}
+    &\qquad - \Theta(-m) \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)}{n_0}
       \frac{\mu_0^3}{T_0^2}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
     &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
@@ -1270,7 +1271,7 @@ Then, the equation becomes
     &\qquad \times \Biggl\{
      \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}] \\
-    &\qquad - \Theta \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
+    &\qquad - \Theta(-m) \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
       \frac{\mu_0^3}{T_0^2}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
     &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
@@ -1301,7 +1302,7 @@ unbounded in $t_0$ or $x$.
 Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
-  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) - \Theta
+  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) - \Theta(-m)
     \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1} \nonumber \\
   &\quad \times \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{n_0}
     \frac{\mu_0^3}{T_0^2} \nonumber \\
@@ -1325,7 +1326,7 @@ Likewise, ($\eval{\text{KdVB}[n_1]}_{\sigma_Q=0}$) represents the
 Korteweg-de Vries-Burgers equation without $\sigma_Q$ terms.
 
 \subsection{Solving the Compatibility Equation}
-In the Fermi regime ($\Theta = 1$), the compatibility equation
+In the Fermi regime ($\Theta(-m) = 1$), the compatibility equation
 \cref{eq:MMS_compat} no longer has the simple, decaying soliton solution
 derived in \cref{sec:dissipation}.
 This can certainly be solved numerically.
@@ -1409,7 +1410,7 @@ Now, our equation is
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)}
       + \partial_{\chi_0^{(+)}}^4 \mathcal{G}' n_1^{(0)}] \\
-    &\qquad - \Theta \gamma \frac{1}{2}
+    &\qquad - \Theta(-m) \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
       v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \\
     &\qquad \times \partial{\chi_0^{(+)}}^3
@@ -1480,12 +1481,12 @@ we now have a complete solution.
 The KdV-Burger equation we've derived, \cref{eq:kdv_burgers}, contains a
 coefficient $\mathcal{F}'$ that depends on the correction to the
 background current, $U_1$, and the correction to the pressure,
-proportional to $\Theta (T_0/\mu_0)^2$ (\cf \cref{sec:kdv_burgers}).
+proportional to $\Theta(-m) (T_0/\mu_0)^2$ (\cf \cref{sec:kdv_burgers}).
 It is straightforward to verify that this term can be eliminated by
 rewriting the background velocity in terms of $u_0' = u_0 + \epsilon
 U_1$ and the pressure in terms of
 \begin{equation}
-  P_0' = P_0 + \epsilon \Theta \frac{P_0}{d}
+  P_0' = P_0 + \epsilon \Theta(-m) \frac{P_0}{d}
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,,
 \end{equation}
 That is, making these substitutions yields the KdV-Burgers equation
@@ -1510,7 +1511,7 @@ Under this substitution, the solution simplifies to
     \,,
 \end{align}
 for arbitrary, order-$1$ constant $c_1>0$.
-Thus, while we included $U_1$ and $\Theta (T_0/\mu_0)^2$ explicitly for
+Thus, while we included $U_1$ and $\Theta(-m) (T_0/\mu_0)^2$ explicitly for
 conceptual and mathematical simplicity, it is straightforward to see the
 origin of the $\mathcal{F}$ term.
 
@@ -2878,9 +2879,9 @@ First-Order Corrections:
   &\qquad + \gamma u_0 A \sigma_Q
     \pdv{n_1}{t_0}{x} + \gamma A \sigma_Q \pdv[2]{n_1}{x} + \gamma^3
     u_0 A \sigma_Q n_0 \qty(\pdv[2]{u_1}{x} + u_0 \pdv{u_1}{t_0}{x}) \\
-  &\qquad + \Theta \gamma \sigma_Q
+  &\qquad + \Theta(-m) \gamma \sigma_Q
     \qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
-    - \Theta \gamma \sigma_Q \frac{\mu_0}{T_0}
+    - \Theta(-m) \gamma \sigma_Q \frac{\mu_0}{T_0}
     \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})
     \,,
   \end{aligned} \\
@@ -2952,7 +2953,7 @@ with
   \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1)}{n_0}
     \frac{u_0+v_0}{1+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1) (u_0+v_0)
     (1+u_0 v_0) \\
-  &\qquad + \Theta \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  &\qquad + \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \qty[d (u_0+v_0)^2 - (1+u_0 v_0)^2] \Bigr)
     \,,
   \end{aligned}\\
@@ -2975,7 +2976,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{B}' = -\frac{P_0 (d+1)}{n_0^2} \frac{d-1}{d} v_0 \qty(3d
     v_0^2-1) \,, \\
   \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \Theta A n_0 v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  \mathcal{F}' = \Theta(-m) A n_0 v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{n_0} \qty( \frac{A^2 n_0^2}{1+u_0 v_0}
     \sigma_Q+ v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
