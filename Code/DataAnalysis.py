@@ -33,6 +33,7 @@ A=-17
 B=7.3
 C=1.2
 G=-3.9
+F=0
 
 ## Code parameters
 xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
@@ -67,7 +68,7 @@ def kdv(u, t, xMax):
     uxxx = psdiff(u, period=xMax, order=3)
 
     # Compute du/dt
-    dudt = -u*ux*B/A -uxxx*C/A + uxx*G/A
+    dudt = -u*ux*B/A -uxxx*C/A -ux*F/A + uxx*G/A
 
     return dudt
 
