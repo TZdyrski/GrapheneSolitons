@@ -841,11 +841,11 @@ equations can be manipulated to write
 	0 &= \gamma^2 d \qty(A n_0 + \frac{P_0 K_0}{n_0})
 		\mbox{(\ref{eq:pert_charge_1})} - \gamma d u_0
     \mbox{(\ref{eq:pert_mom_1})} \\
-	& \qquad = \gamma^2 d \qty(A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
-    (d+1))) u_1 \,.
+	& \qquad = \gamma^2 d \qty[A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
+    (d+1))] u_1 \,.
 \end{align*}
 We want nontrivial perturbations $u_1 \neq 0$, so we require the terms
-in parentheses to vanish.
+in square brackets to vanish.
 We see that this gives an equation for $u_0$ required to make the
 leading order solutions time-independent:
 \begin{equation}
@@ -856,7 +856,8 @@ It is easy to check that $u_0^2 < 1$ for $d \neq 1$; this is
 required, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would be imaginary.
 
 Additionally, if we restrict to solutions bounded in $x$, we can require
-each term inside $\partial_x$ to be zero, giving
+each term inside $\partial_x$ from \cref{eq:pert_charge_1,eq:pert_mom_1}
+to be zero, giving
 \begin{equation}
   u_1 = - \frac{u_0}{\gamma^2 n_0} n_1 + U_1 \,.
 \end{equation}
