@@ -7,22 +7,317 @@
 # 15 January 2019
 
 #############
-### Verify KdV coefficients are positive
+
+### Check Thermo expansion
+
+# Define a Kronecker delta function
+# Source: https://stackoverflow.com/questions/15389034/is-there-a-kronecker-symbol-in-maple
+delta := (m,n)-> `if`(evalb(m < n)::truefalse, # check if the two inputs can be compared
+  `if`(m=n,1,0), # if they can be compared, check for equality
+  'procname'(m,n)): # otherwise, return delta(m,n)
+
+## Fermi Regime abs(mu) >> T
+
+# Expansion of P(mu,T) and n(mu,T) in terms of mu0, mu1, T0, T1, etc
+FermiExpansion := {
+  P0 = abs(mu0)^(d+1)*C__0,
+  n0 = abs(mu0)^d*signum(mu0)*C__0*(d+1),
+  P1 = P0*(mu1/mu0*(d+1) + C__1/C__0*(T0/mu0)^2*delta(m,-1)),
+  n1 = n0*(mu1/mu0*(d) + C__1/C__0*(d-1)/(d+1)*(T0/mu0)^2*delta(m,-1)),
+  P2 = P0*(mu2/mu0*(d+1) + mu1^2/mu0^2*(d+1)*d/2 + C__1/C__0*(2*T1/T0 + (d-1)*mu1/mu0)*(T0/mu0)^2*delta(m,-1) + C__2/C__0*(T0/mu0)^4*delta(m,-1) + C__1/C__0*(T0/mu0)^2*delta(m,-2)),
+  n2 = n0*(mu2/mu0*(d) + mu1^2/mu0^2*(d)*(d-1)/2 + C__1/C__0*(d-1)/(d+1)*(2*T1/T0 + (d-2)*mu1/mu0)*(T0/mu0)^2*delta(m,-1) + C__2/C__0*(d-3)/(d+1)*(T0/mu0)^4*delta(m,-1) + C__1/C__0*(d-1)/(d+1)*(T0/mu0)^2*delta(m,-2))
+}:
+
+# Verify expansion of P(mu,T) and n(mu,T) in terms of mu0, mu1, T0, T1, etc
+{P = abs(mu)^(d+1)*(C__0+epsilon^(-m)*C__1*(T/mu)^2+epsilon^(-2*m)*C__2*(T/mu)^4+epsilon^(-3*m)*C__3*(T/mu)^6)}:
+% union {n = diff(rhs(%[1]), mu)} assuming mu <> 0, mu::real:
+
+convert(%, signum) assuming mu::real:
+
+eval(%, {
+  signum(mu) = signum(mu0), # abs(mu) > abs(epsilon*mu1+epsilon^2*mu2), so simplify this first
+  P = P0 + epsilon*P1 + epsilon^2*P2,
+  n = n0 + epsilon*n1 + epsilon^2*n2,
+  mu = mu0 + epsilon*mu1 + epsilon^2*mu2,
+  T = T0 + epsilon*T1 + epsilon^2*T2
+}):
+
+eval['recurse'](%, FermiExpansion):
+
+eval(%, m=-1):
+map(x->lhs(x)-rhs(x),%):
+expand(%):
+map(taylor, %, epsilon=0, 3):
+map(convert, %, polynom):
+convert(%, signum):
+simplify(%) assuming mu0::real, d::integer:
+convert(%, signum):
+
+CodeTools:-Test(%,{0}):
+
+# Test inversion of expansion, mu(n,P) and T(n,P)
+{
+  mu0 = (abs(n0)/abs(C__0)/(d+1))^(1/d)*signum(n0/C__0),
+  T0 = abs(mu0)*sqrt(C__0/C__1*(P1/P0*d-n1/n0*(d+1)))*delta(m,-1) +abs(mu0)*sqrt(C__0/C__1*(P2/P0*d-n2/n0*(d+1)-n1^2/n0^2*(d+1)/d/2))*delta(m,-2),
+  mu1 = mu0*(n1/n0/d*(1+delta(m,-1)*(d-1)) - P1/P0*(d-1)/(d+1)*delta(m,-1)),
+  T1 = T0*(-(d-1)*mu1/mu0+d/2*C__0/C__1*(mu0/T0)^2*(P2/P0-n2/n0*(d+1)/d-mu1^2/mu0^2*(d+1)/2-3/d*C__2/C__0*(T0/mu0)^4))*delta(m,-1)+T1*delta(m,-2),
+  mu2 = mu0/d*(n2/n0 - mu1^2/mu0^2*d*(d-1)/2 - C__1/C__0*(d-1)/(d+1)*(2*T1/T0 + (d-2)*mu1/mu0)*(T0/mu0)^2*delta(m,-1) - C__2/C__0*(d-3)/(d+1)*(T0/mu0)^4*delta(m,-1) - C__1/C__0*(d-1)/(d+1)*(T0/mu0)^2*delta(m,-2))
+}:
+
+eval['recurse'](%, FermiExpansion):
+
+eval(%, m=-1): # Valid for m<0 integer
+map(x->lhs(x)-rhs(x),%):
+expand(%):
+convert(%, signum):
+simplify(%) assuming mu0::real, d::integer, d>0, T0::positive:
+convert(%, signum):
+
+CodeTools:-Test(%,{0}):
+
+# Verify expansion of P(n) for isothermal (dT = 0) case
+{
+  mu0 = (abs(n0)/abs(C__0)/(d+1))^(1/d)*signum(n0/C__0),
+  mu0 = P0/n0*(d+1),
+  mu1 = mu0/d*(n1/n0 - C__1/C__0*(d-1)/(d+1)*(T0/mu0)^2*delta(m,-1)),
+  mu2 = mu0/d*(n2/n0 - mu1^2/mu0^2*(d)*(d-1)/2 - C__1/C__0*(d-1)/(d+1)*(d-2)*mu1/mu0*(T0/mu0)^2*delta(m,-1) - C__2/C__0*(d-3)/(d+1)*(T0/mu0)^4*delta(m,-1) - C__1/C__0*(d-1)/(d+1)*(T0/mu0)^2*delta(m,-2)),
+  P0 = abs(n0)^(1+1/d)/(d+1)^(1+1/d)/abs(C__0)^(1/d)*signum(C__0),
+  P1 = P0*(n1/n0*(d+1)/d + C__1/C__0/d*(T0/mu0)^2*delta(m,-1)),
+  P2 = P0*(n2/n0*(d+1)/d + n1^2/n0^2*(d+1)/2/d^2 + C__1/C__0*(d-1)/d^2*(T0/mu0)^2*(n1/n0 - 3/2*C__1/C__0*(d-1)/(d+1)*(T0/mu0)^2)*delta(m,-1) + 3*C__2/C__0/d*(T0/mu0)^4*delta(m,-1) + 1/d*C__1/C__0*(T0/mu0)^2*delta(m,-2))
+}:
+
+eval['recurse'](%, FermiExpansion):
+
+eval(%, {T1=0,T2=0}): # Isothermal implies dynamic temperature T1=0, T2=0
+
+eval(%, m=-1):
+map(x->lhs(x)-rhs(x),%):
+expand(%):
+convert(%, signum):
+combine(%, powers):
+simplify(%) assuming mu0::real, d::integer, d>0:
+convert(%, signum):
+
+CodeTools:-Test(%,{0}):
+
+## Dirac Regime abs(mu) << T
+
+# Expansion of P(mu,T) and n(mu,T) in terms of mu0, mu1, T0, T1, etc
+DiracExpansion := {
+  P0 = T0^(d+1)*C__0,
+  n0 = 2*T0^(d-1)*mu0*C__1,
+  P1 = P0*(T1/T0*(d+1) + C__1/C__0*(mu0/T0)^2*delta(m,1)),
+  n1 = n0*(mu1/mu0 + T1/T0*(d-1) + 2*C__2/C__1*(mu0/T0)^2*delta(m,1)),
+  P2 = P0*(T2/T0*(d+1) + T1^2/T0^2*(d+1)*d/2 + C__1/C__0*(2*mu1/mu0 + (d-1)*T1/T0)*(mu0/T0)^2*delta(m,1) + C__2/C__0*(mu0/T0)^4*delta(m,1) + C__1/C__0*(mu0/T0)^2*delta(m,2)),
+  n2 = n0*(mu2/mu0 + T2/T0*(d-1) + T1^2/T0^2*(d-1)*(d-2)/2 + mu1/mu0*T1/T0*(d-1) + 2*C__2/C__1*(3*mu1/mu0 + (d-3)*T1/T0)*(mu0/T0)^2*delta(m,1) + 3*C__3/C__1*(mu0/T0)^4*delta(m,1) + 2*C__2/C__1*(mu0/T0)^2*delta(m,2))
+}:
+
+# Verify expansion of P(mu,T) and n(mu,T) in terms of mu0, mu1, T0, T1, etc
+{P = T^(d+1)*(C__0+epsilon^m*C__1*(mu/T)^2+epsilon^(2*m)*C__2*(mu/T)^4+epsilon^(3*m)*C__3*(mu/T)^6)}:
+% union {n = diff(rhs(%[1]), mu)/epsilon^(m)}:
+
+eval(%, {
+  P = P0 + epsilon*P1 + epsilon^2*P2,
+  n = n0 + epsilon*n1 + epsilon^2*n2,
+  mu = mu0 + epsilon*mu1 + epsilon^2*mu2,
+  T = T0 + epsilon*T1 + epsilon^2*T2
+}):
+
+eval['recurse'](%, DiracExpansion):
+
+eval(%, m=1): # Valid for m>0 integer
+map(x->lhs(x)-rhs(x),%):
+expand(%):
+map(taylor, %, epsilon=0, 3):
+map(convert, %, polynom):
+convert(%, signum):
+simplify(%) assuming d::integer:
+convert(%, signum):
+
+CodeTools:-Test(%,{0}):
+
+# Test inversion of expansion, mu(n,P) and T(n,P)
+{
+  T0 = (P0/C__0)^(1/(d+1)),
+  mu0 = n0/2/C__1/T0^(d-1),
+  T1 = T0/(d+1)*(P1/P0-C__1/C__0*(mu0/T0)^2*delta(m,1)),
+  mu1 = mu0*(n1/n0 - P1/P0*(d-1)/(d+1) + (mu0/T0)^2*(C__1/C__0*(d-1)/(d+1)-2*C__2/C__1)*delta(m,1))
+}:
+
+eval['recurse'](%, DiracExpansion):
+
+eval(%, m=1):
+map(x->lhs(x)-rhs(x),%):
+expand(%):
+convert(%, signum):
+simplify(%) assuming mu0::real, d::integer, d>0, T0::positive:
+convert(%, signum):
+
+CodeTools:-Test(%,{0}):
+
+# Verify expansion of P(n) for isothermal (dT = 0) case
+{
+  mu0 = n0/2/C__1/T0^(d-1),
+  mu1 = mu0*(n1/n0 - 2*C__2/C__1*(mu0/T0)^2*delta(m,1)),
+  mu2 = mu0*(n2/n0 - 2*C__2/C__1*3*mu1/mu0*(mu0/T0)^2*delta(m,1) - 3*C__3/C__1*(mu0/T0)^4*delta(m,1) - 2*C__2/C__1*(mu0/T0)^2*delta(m,2)),
+  P0 = P0,
+  P1 = P0*(C__1/C__0*(mu0/T0)^2*delta(m,1)),
+  P2 = P0*(2*n1/n0*C__1/C__0*(mu0/T0)^2*delta(m,1) - 3*C__2/C__0*(mu0/T0)^4*delta(m,1) + C__1/C__0*(mu0/T0)^2*delta(m,2))
+}:
+
+eval['recurse'](%, DiracExpansion):
+
+eval(%, {T1=0,T2=0}): # Isothermal implies dynamic temperature T1=0, T2=0
+
+eval(%, m=1):
+map(x->lhs(x)-rhs(x),%):
+expand(%):
+convert(%, signum):
+combine(%, powers):
+simplify(%) assuming T0::positive, d::integer, d>0:
+convert(%, signum):
+
+CodeTools:-Test(%,{0}):
+
+#############
+
+### Verify that \mathcal{F} terms can be absorbed by redefinitions of u_0 and P_0 for adiabatic
+
+Fermi := 1:
+
+coefficients:=
+{
+A = 2*(u0+v0)*Gamma^2*(d+1)*P0/n0/(1+u0*v0)*(v0*(d-u0^2)+u0*(d-1)),
+B = Gamma^2*P0*(d+1)/n0^2*(u0+v0)/(1+u0*v0)*(d-1)/d*((1+u0*v0)^2-3*d*(u0+v0)^2),
+C = -1/3*AA*d*d1*d2*n0*(u0+v0)/(1+u0*v0),
+F = Gamma^2*P0*(d+1)/n0*(u0+v0)/(1+u0*v0)*(2*U1*Gamma^2*(d-1)*(u0+v0)*(1+u0*v0) +Fermi/d*C__1/C__0*(T0/mu0)^2*(v0^2*(d-u0^2)+2*u0*v0*(d-1)+d*u0^2-1)),
+G = -d*Gamma*(1+u0*v0)/n0*(n0^2*AA^2/(1+u0*v0)*sigma_Q/ee^2+Gamma^2*(u0+v0)^2*(zeta+2*eta*(1-1/d)))
+}:
+
+v0 - eps*F/A:
+
+eval(%, coefficients):
+eval(%, v0 = u0*(d-1)/(u0^2-d)+sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+AA*Gamma^2*n0^2/P0/(d+1)*(d-u0^2))):
+eval(%, Gamma = 1/sqrt(1-u0^2)):
+eval(%, {u0 = U__B - eps*U1, P0 = P0 - eps*Fermi*P0*(C__1/C__0/d*(T0/mu0)^2)}):
+
+v0__1 := convert(taylor(%, eps=0,2),polynom):
+v0__0 := convert(taylor(%, eps=0,1),polynom):
+
+# We only care that the order(epsilon) terms can be absored
+v0__1 - v0__0:
+
+expand(%):
+simplify(%):
+
+CodeTools:-Test(%,0):
+
+### Verify that \mathcal{F} terms can be absorbed by redefinitions of u_0 and P_0 for isothermal
+
+# Define a Kronecker delta function
+# Source: https://stackoverflow.com/questions/15389034/is-there-a-kronecker-symbol-in-maple
+delta := (m,n)-> `if`(evalb(m < n)::truefalse, # check if the two inputs can be compared
+  `if`(m=n,1,0), # if they can be compared, check for equality
+  'procname'(m,n)): # otherwise, return delta(m,n)
+
+coefficients:=
+{
+A = 2*Gamma^2*(u0+v0)/(1+u0*v0)*P0*d/n0*(v0*(d+1-u0^2*K0)+u0*(d+1-K0)),
+B = Gamma^2*P0/n0^2/d*(u0+v0)/(1+u0*v0)*(d^2*(u0+v0)^2*(K0*(d+3)-4*(d+1))+(1+u0*v0)^2*(K0*d^2+(d+1)*(-1+Heaviside(m)))), # Heaviside comes from P__2 = Heaviside*n1^2 term
+C = -AA*n0*d*d1*d2/3*(u0+v0)/(1+u0*v0),
+F = Gamma^2*d*P0/n0*(2*Gamma^2*(u0+v0)^2*(d+1-K0)*U1
+    +(u0+v0)/(1+u0*v0)*C__1/C__0*(mu0/T0)^(2*m)*(   (d+1)*(u0+v0)^2*(1/d*delta(m,-1)+delta(m,1))
+                                                 -(1+u0*v0)^2*((d-1)/d^2*delta(m,-1)+2*delta(m,1)))),
+G = -Gamma^3*(1+u0*v0)/n0*(Gamma^2*(u0+v0)*(1+u0*v0)*(d+1)*sigma_Q_delta/ee^2*P0^2/n0^2*((v0*(d+1-K0*u0^2)+u0*(d+1-K0))*(d*(u0+v0)^2/(1+u0*v0)^2+Thermo_sigma_Q_delta-K0*d/(d+1)))
+  +d*(u0+v0)^2*(zeta_delta+2*eta_delta*(1-1/d)))
+}:
+
+v0 - eps*F/A:
+
+eval(%, coefficients):
+eval(%, v0 = (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)):
+eval(%, Gamma = 1/sqrt(1-u0^2)):
+eval(%, K0 = (d+1)/d*Heaviside(-m)):
+
+temp := %:
+
+# Check for Fermi case
+temp:
+eval(%, {u0 = U__B - eps*U1 - eps*U__B*(T0/mu0)^2*C__1/C__0*2/(d+1)/(d-1)*(1-U__B^2)/(d+U__B^2), P0 = P0 - eps*delta(m,-1)*P0*C__1/C__0*(T0/mu0)^2*P0/AA/d/n0^2/(d+U__B^2)*(1-U__B^2)*(2+AA*n0^2/P0/(d+1)/(1-U__B^2)*(d^2+d*(1+U__B^2)-U__B^2))}):
+eval(%, m=-1):
+
+
+v0__1 := convert(taylor(%, eps=0,2),polynom):
+v0__0 := convert(taylor(%, eps=0,1),polynom):
+
+# We only care that the order(epsilon) terms can be absored
+v0__1 - v0__0:
+
+radnormal(%):
+expand(%):
+CodeTools:-Test(%,0):
+
+# Check for Dirac case
+temp:
+eval(%, {u0 = U__B - eps*U1 + eps*U__B*(mu0/T0)^2*C__1/C__0*2/(d+1)*(1-U__B^2), P0 = P0 + eps*delta(m,1)*P0*C__1/C__0*(mu0/T0)^2*P0/AA/n0^2*(1-U__B^2)*(2-AA*n0^2/P0/(1-U__B^2)/(d+1)*(1+2*U__B^2+d))}):
+eval(%, m=1):
+
+v0__1 := convert(taylor(%, eps=0,2),polynom):
+v0__0 := convert(taylor(%, eps=0,1),polynom):
+
+# We only care that the order(epsilon) terms can be absored
+v0__1 - v0__0:
+
+radnormal(%):
+expand(%):
+CodeTools:-Test(%,0):
+
+#############
+
+#### Verify KdV coefficients are positive (for adiabatic or Fermi isothermal)
 
 ### Verify KdV coefficient $\mathcal{B}\mathcal{C}n_0$ is positive
-BC := (3*d*(u0+v0p)^2-(1+u0*v0p)^2): # either works
-BC := (3*d*(u0+v0m)^2-(1+u0*v0m)^2):
 
+## First, verify that the true velocities are equivalent to the cleaner ones
 #lambda := AA*n0^2/P0/(d+1):
-eval(%, {
-v0p = u0*(d-1)/(u0^2-d)+sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2)),
-v0m = u0*(d-1)/(u0^2-d)-sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2))}):
+
+# Adiabatic velocities
+v0s := [
+v0p = u0*(d-1)/(u0^2-d)-sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2)),
+v0m = u0*(d-1)/(u0^2-d)+sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2))
+]:
+
+# Isothermal Fermi velocities
+v0s - [
+v0p = (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0),
+v0m = (u0*(K0-(d+1))-1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)
+]:
+
+eval(%, {K0=(d+1)/d, lambda=AA*n0^2/P0/(d+1)}):
+eval(%, Gamma=1/sqrt(1-u0^2)):
+simplify(%) assuming d>0, u0^2<1:
+CodeTools:-Test(%, [0=0,0=0]):
+
+## Verify adiabatic BC is equivalent to isothermal Fermi BC
+adi_BC := (3*d*(u0+v0p)^2-(1+u0*v0p)^2): # either works
+adi_BC := (3*d*(u0+v0m)^2-(1+u0*v0m)^2):
+
+Fermi_BC := (d^2*(u0+v0p)^2*(4*(d+1)-K0*(d+3))+(1+u0*v0p)^2*((d+1)*Heaviside(-m)-K0*d^2))/(d+1)/(d-1): # either works
+Fermi_BC := (d^2*(u0+v0m)^2*(4*(d+1)-K0*(d+3))+(1+u0*v0m)^2*((d+1)*Heaviside(-m)-K0*d^2))/(d+1)/(d-1):
+
+adi_BC - Fermi_BC:
+eval(%, {K0=(d+1)/d,m=-1}):
+
+simplify(%):
+CodeTools:-Test(%, 0):
+
+## Check that BC is positive at u0=0
+eval(adi_BC, v0s):
 
 expr := eval(%, Gamma = 1/sqrt(1-u0^2)) assuming lambda>0:
 
 #plot(eval(expr,{d=2,lambda=1}),u0=-1..1);
 
-## Check that this expression is positive at u0=0
 eval(expr, u0=0):
 signum(%) assuming d>0, lambda>0:
 CodeTools:-Test(%,1):
@@ -101,13 +396,21 @@ CodeTools:-Test(%,1):
 
 ### Verify KdV coefficient $\mathcal{G}/\mathcal{A}$ is positive
 
-# Check that this expression is positive
-(u0+v0p)*(v0p*(d-u0^2)+u0*(d-1)): # either works
-(u0+v0m)*(v0m*(d-u0^2)+u0*(d-1)):
+## Verify adiabatic BC is equivalent to isothermal Fermi BC
+adi_GA := (u0+v0p)*(v0p*(d-u0^2)+u0*(d-1)): # either works
+adi_GA := (u0+v0m)*(v0m*(d-u0^2)+u0*(d-1)):
 
-eval(%, {
-v0p = u0*(d-1)/(u0^2-d)+sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2)),
-v0m = u0*(d-1)/(u0^2-d)-sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2))}):
+Fermi_GA := (u0+v0p)*(v0p*(d+1-u0^2*K0)+u0*(d+1-K0))/(d+1)*d: # either works
+Fermi_GA := (u0+v0m)*(v0m*(d+1-u0^2*K0)+u0*(d+1-K0))/(d+1)*d:
+
+adi_GA - Fermi_GA:
+eval(%, {K0=(d+1)/d,m=-1}):
+
+simplify(%):
+CodeTools:-Test(%, 0):
+
+## Check that this expression is positive
+eval(adi_GA, v0s):
 
 expr := eval(%, Gamma = 1/sqrt(1-u0^2)) assuming lambda>0:
 
@@ -141,9 +444,7 @@ CodeTools:-Test(%, [0,0,0]):
 1+u0*v0p: # either works
 1+u0*v0m:
 
-eval(%, {
-v0p = u0*(d-1)/(u0^2-d)+sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2)),
-v0m = u0*(d-1)/(u0^2-d)-sqrt(d)/Gamma^2/(u0^2-d)*sqrt(1+lambda*Gamma^2*(d-u0^2))}):
+eval(%, v0s):
 
 expr := eval(%, Gamma = 1/sqrt(1-u0^2)) assuming lambda>0:
 
@@ -167,9 +468,81 @@ CodeTools:-Test(limit(expr,u0=-1),0):
 
 CodeTools:-Test(%, [0,0]):
 
+#### Verify KdV coefficients are positive (for Dirac isothermal)
+
+### KdV coefficient $\mathcal{B}\mathcal{C}n_0$ is manifestly positive (all squared quantities)
+
+### Verify KdV coefficient $\mathcal{G}/\mathcal{A}$ is positive
+
+# First, verify that the true velocities are equivalent to the cleaner ones
+v0s := [
+v0p = -u0+1/Gamma*sqrt(lambda),
+v0m = -u0-1/Gamma*sqrt(lambda)
+]:
+
+v0s - [
+v0p = (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0),
+v0m = (u0*(K0-(d+1))-1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)
+]:
+
+eval(%, {K0=0, lambda=AA*n0^2/P0/(d+1)}):
+simplify(%) assuming d>0:
+CodeTools:-Test(%, [0=0,0=0]):
+
+## The only questionable term for the Dirac regime is 1+u0*v0
+1+u0*v0p: # either works
+1+u0*v0m:
+
+eval(%, v0s):
+
+expr := eval(%, Gamma = 1/sqrt(1-u0^2)) assuming lambda>0:
+
+#plot(eval(expr,{d=2,lambda=1}),u0=-1..1);
+
+## Check that expr is positive for u0=0
+eval(expr, u0=0):
+
+signum(%) assuming d>0, lambda>0:
+CodeTools:-Test(%, 1):
+
+## Check cleaner form of other zero-crossings
+[solve(expr=0,u0)]:
+
+% - [1,-1,1/sqrt(1+lambda),-1/sqrt(1+lambda)]:
+
+CodeTools:-Test(%, [0,0,0,0]):
+
 #############
 
-## Verify charge and energy eqns are proportional for $T=0$
+### Check MMS simplifications of diff(c__1(t0,t1),t1)
+
+## Verify diff(c__1)(t0,t1),t1) = diff(c__1(0,t1),t1)*(c__1(t0,t1)/c__1(t0,t1))^2
+
+td := (t1 -> 45*A*C/4/G/B/c1(t1)):
+c__1 := ((t0,t1) -> c1(t1)/(1+t0/td(t1))): # Note: c1(t1) is c__1(0,t1)
+
+diff(c__1(t0,t1),t1) - diff(c1(t1),t1)*(c__1(t0,t1)/c1(t1))^2:
+
+radnormal(%):
+expand(%):
+CodeTools:-Test(%, 0):
+
+## Verify diff(c__1(0,t1),t1) = -c(0,t1)^2/(1+t1/t__d) (see writeup)
+
+# Given this equation for c__1(t0,t1) (resulting from discussion of adjoints: see writeup)
+diff(c__1(t0,t1),t1) = -c__1(t0,t1)^2*B*G/C/A*4/45:
+
+# Show it is equivalent to the same equation with c__1(t0,t1) replaced by c__1(0,t1)
+c1(t1)^2/c__1(t0,t1)^2*% - (diff(c1(t1),t1) = -c1(t1)^2*B*G/C/A*4/45):
+
+radnormal(%):
+expand(%):
+CodeTools:-Test(%, 0=0):
+
+#############
+
+### Verify leading order charge and energy eqns are proportional for $T=0$ and $u0=0$ (aka, the first case Svintsov considers)
+### However, they are inequivalent for $u0!=0$ or first-order corrections
 
 # For the special case that $T=0$, we have $P = Pcoeff n^(2*Xi)$ with Svintsov's notation (see below)
 # From the thermodnaymics alone, it can be shown (again, see Svintsov)
@@ -184,7 +557,7 @@ CodeTools:-Test(%, [0,0]):
 #
 # Here, we will show that these two are proportional
 
-## Check charge eqn and energy eqn are equivalent for leading order equations for u0!=0
+## Show charge eqn and energy eqn are equivalent for leading order equations for u0=0
 PDEs1 :=
 [(-u0^2+1)^(1/2)*(n0/(-u0^2+1)^(1/2)*D[1](u__1)(x,t__0,t__1)+D[1](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)*u0+n0/(-u0^2+1)^(3/2)*u0^2*D[1](u__1)(x,t__0,
 t__1)+n0/(-u0^2+1)^(3/2)*u0*D[2](u__1)(x,t__0,t__1)+D[2](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)) = 0, 2/(u0^2-1)^2*u0^2*D[1](u__1)(x,t__0,t__1)*P0+2/(u0^
@@ -196,26 +569,53 @@ u__1)(x,t__0,t__1)*P0*d+1/(-u0^2+1)*u0*D[1](u__1)(x,t__0,t__1)*P0*d+1/(-u0^2+1)*
 /2)*(-AA*(D[1](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1](u__1)(x,t__0,t__1))*n0/(-u0^2+1)^(1/2)+AA*(D[1](n__1)(x,t__0,t__1)/(-u0^
 2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1](u__1)(x,t__0,t__1))*n0/(-u0^2+1)^(1/2)*u0^2) = 0]:
 
-eval(%, u__1 = ((x,t0,t1) -> -1/n0/GGamma0^2*(v0+u0)/(1+u0*v0)*n__1(x,t0,t1))):
-eval(%, P__1 = ((x,t0,t1) -> (P0*(d+1)*(u0+v0)^2/(1+u0*v0)^2 - AA*n0^2/(1+u0*v0)^2/GGamma0^2)/n0*n__1(x,t0,t1))):
-eval(%, n__1 = ((x,t0,t1) -> n__1Trav(x+v0*t0,t1))):
+# Use T=0 thermo relation
+eval(%, P__1 = ((x,t0,t1) -> P0*(d+1)/d/n0*n__1(x,t0,t1))):
 
 PDEs1Simp := %:
 
 GGamma0 := 1/sqrt(1-u0^2):
 
-PDEs1Simp[1]*(GGamma0^2*AA*n0*u0+P0/n0*(d+1)/d*GGamma0^2*(v0*(u0^2+d)+(d+1)*u0))-PDEs1Simp[2]*(u0+v0):
+PDEs1Simp[1]*P0/n0*(d+1)/d*(d+u0^2)*GGamma0^2-PDEs1Simp[2]:
 lhs(%)-rhs(%):
 
-eval(%, v0 = u0*(d-1)/(u0^2-d)+sqrt(d)/GGamma0^2/(u0^2-d)*sqrt(1+AA*GGamma0^2*n0^2/P0/(d+1)*(d-u0^2))):
+eval(%,u0=0):
+expand(%):
+radnormal(%):
+simplify(%):
+
+CodeTools:-Test(%, 0):
+
+## Show charge eqn and energy eqn are *inequivalent* for leading order equations for u0!=0
+PDEs1 :=
+[(-u0^2+1)^(1/2)*(n0/(-u0^2+1)^(1/2)*D[1](u__1)(x,t__0,t__1)+D[1](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)*u0+n0/(-u0^2+1)^(3/2)*u0^2*D[1](u__1)(x,t__0,
+t__1)+n0/(-u0^2+1)^(3/2)*u0*D[2](u__1)(x,t__0,t__1)+D[2](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)) = 0, 2/(u0^2-1)^2*u0^2*D[1](u__1)(x,t__0,t__1)*P0+2/(u0^
+2-1)^2*u0^2*D[1](u__1)(x,t__0,t__1)*P0*d+D[1](u__1)(x,t__0,t__1)*P0/(-u0^2+1)+2/(u0^2-1)^2*u0*D[2](u__1)(x,t__0,t__1)*P0+D[1](P__1)(x,t__0,t__1)*u0/(
+-u0^2+1)+D[1](u__1)(x,t__0,t__1)*P0*d/(-u0^2+1)+D[1](P__1)(x,t__0,t__1)*d*u0/(-u0^2+1)+2/(u0^2-1)^2*u0*D[2](u__1)(x,t__0,t__1)*P0*d+D[2](P__1)(x,t__0
+,t__1)*d/(-u0^2+1)+D[2](P__1)(x,t__0,t__1)/(-u0^2+1)-D[2](P__1)(x,t__0,t__1)+AA*(D[1](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1](
+u__1)(x,t__0,t__1))*n0/(-u0^2+1)^(1/2)*u0 = 0, 1/(-u0^2+1)^(1/2)*(1/(-u0^2+1)*D[2](u__1)(x,t__0,t__1)*P0+u0*D[2](P__1)(x,t__0,t__1)+1/(-u0^2+1)*D[2](
+u__1)(x,t__0,t__1)*P0*d+1/(-u0^2+1)*u0*D[1](u__1)(x,t__0,t__1)*P0*d+1/(-u0^2+1)*u0*D[1](u__1)(x,t__0,t__1)*P0+D[1](P__1)(x,t__0,t__1))-1/(-u0^2+1)^(1
+/2)*(-AA*(D[1](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1](u__1)(x,t__0,t__1))*n0/(-u0^2+1)^(1/2)+AA*(D[1](n__1)(x,t__0,t__1)/(-u0^
+2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1](u__1)(x,t__0,t__1))*n0/(-u0^2+1)^(1/2)*u0^2) = 0]:
+
+# Use T=0 thermo relation
+eval(%, P__1 = ((x,t0,t1) -> P0*(d+1)/d/n0*n__1(x,t0,t1))):
+
+PDEs1Simp := %:
+
+GGamma0 := 1/sqrt(1-u0^2):
+
+PDEs1Simp[1]*P0/n0*(d+1)/d*(d+u0^2)*GGamma0^2-PDEs1Simp[2]:
+lhs(%)-rhs(%):
 
 expand(%):
 radnormal(%):
 simplify(%):
 
-CodeTools:-Test(%,0):
+verify(%, 0):
+CodeTools:-Test(%, false):
 
-## Check charge eqn and energy eqn are equivalent for first-order correction equations for u0=0
+## Show charge eqn and energy eqn are *inequivalent* for first-order correction equations for u0=0
 PDEs2 :=
 [(-u0^2+1)^(1/2)*(-1/ee^2*u0/(-u0^2+1)^(1/2)*AA*(D[1,2](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1,2](u__1)(x,t__0,t__1))*sigma_Q-2
 /ee^2*T0*u0/(-u0^2+1)*(mu0*(D[1,2](n__1)(x,t__0,t__1)/n0-D[1,2](P__1)(x,t__0,t__1)/P0*(d-1)/(d+1))/T0-mu0/T0*(D[1,2](n__1)(x,t__0,t__1)/n0-D[1,2](
@@ -306,24 +706,27 @@ u0*D[1](u__1)(x,t__0,t__1))*n__1(x,t__0,t__1)+AA*(D[1](n__1)(x,t__0,t__1)/(-u0^2
 u0^2+1)^(3/2))*u0)*D[1](u__1)(x,t__0,t__1)+1/3*d1*d2*(D[1,1,1](n__1)(x,t__0,t__1)/(-u0^2+1)^(1/2)+n0/(-u0^2+1)^(3/2)*u0*D[1,1,1](u__1)(x,t__0,t__1)))
 *n0)/(-u0^2+1)^(1/2))*u0^2) = 0]:
 
-eval(%, u__1 = ((x,t0,t1) -> -v0*n__1(x,t0,t1)/n0)):
-
+# Use T=0 thermo relation
 eval(%, P__1 = ((x,t0,t1) -> P0*(d+1)/d/n0*n__1(x,t0,t1))):
-eval(%, P__2 = ((x,t0,t1) -> P0*(d+1)/d/n0*(n__2(x,t0,t1)+1/d/2*n__1(x,t0,t1)^2/n0))):
-eval(%, n__1 = ((x,t0,t1) -> n__1Trav(x+v0*t0,t1))):
-eval(%, n__2 = ((x,t0,t1) -> n__2Trav(x+v0*t0,t1))):
 
-PDEs2Simp := eval(%,sigma_Q=0):
+# Remove higher-order terms
+eval(%, P__2 = ((x,t0,t1) -> P0*(d+1)/d/n0*(n__2(x,t0,t1)+1/d/2*n__1(x,t0,t1)^2/n0))):
+eval(%, n__2 = ((x,t0,t1) -> n__2Trav(x+v0*t0,t1))):
 
 P0*(d+1)/n0*%[1]-%[2]:
 lhs(%)-rhs(%):
 
-eval(%, v0 = u0*(d-1)/(u0^2-d)+sqrt(d)/GGamma0^2/(u0^2-d)*sqrt(1+AA*GGamma0^2*n0^2/P0/(d+1)*(d-u0^2))):
 eval(%,u0=0):
 expand(%):
+radnormal(%):
 simplify(%):
 
-CodeTools:-Test(%,0):
+verify(%, 0):
+CodeTools:-Test(%,false):
+
+#############
+
+### Compare my results to Svintsovs's
 
 ## Check cleaner form of Svintsov's (linearized) solution to charge conservation eqn
 SvintsovChargeDensity := n0*sqrt((1-uTrav(x+v0*t__0,t__1)^2)/(1-u0^2))^b*(u0+v)/(uTrav(x+v0*t__0,t__1)+v):
@@ -375,9 +778,10 @@ eval(%, u__1 = ((x,t0,t1) -> u1Trav(x+v0*t0,t__1))):
 MomEqInU := %/D[1](u1Trav)(x+v0*t__0,t__1):
 
 # Apply my dispersion relation
-eval(%, v0 = u0*(d-1)/(u0^2-d)+sqrt(d)/GGamma0^2/(u0^2-d)*sqrt(1+AA*GGamma0^2*n0^2/P0/(d+1)*(d-u0^2))):
+eval(%, v0 = (u0*(K0-(d+1))+1/GGamma0*sqrt(K0*(d+1)/GGamma0^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)):
 
 eval(%, b=1): # My equations use b=1
+eval(%, K0=(d+1)/d): # Svintsov's solutions are valid in Fermi regime
 eval(%, d=2): # Svintsov's thermo only valid for $d=2$
 eval(%, Xi=3/4): # Our equations only overlap for $T=0$
 
@@ -416,7 +820,7 @@ CodeTools:-Test(%,true):
 ## Equivalently, check Svintsov's solution, Svintsov's dispersion, and my thermo satisfy my energy eqn
 
 # Apply my thermo relation
-eval(PDEs1[2], P__1 = ((x,t0,t1) -> (P0*(d+1)*(u0+v0)^2/(1+u0*v0)^2 - AA*n0^2/(1+u0*v0)^2/GGamma0^2)/n0*n__1(x,t0,t1))):
+eval(PDEs1[2], P__1 = ((x,t0,t1) -> P0*(d+1)/d*n__1(x,t0,t1)/n0)):
 
 # Apply Svintsov's solution
 eval(%, n__1 = unapply((SvintsovChargeDensityLin-n0)/eps,x,t__0,t__1)):
@@ -463,7 +867,7 @@ CodeTools:-Test(%,0):
 ## Check Svintsov's solution, my dispersion, and Svintsov's thermo satisfy Svintsov's mom eqn
 
 # My dispersion relation: change v0 -> -v0 to match right-moving waves x-v0*t
-v0LinCurrentMe := -U0*(d-1)/(U0^2-d)-sqrt(d)/GGamma0^2/(U0^2-d)*sqrt(1+AA*GGamma0^2*(N0*GGamma0^(-b))^2/(P0*GGamma0^(-2*b*Xi))/(d+1)*(d-U0^2)):
+v0LinCurrentMe := -(U0*(K0-(d+1))+1/GGamma0*sqrt(K0*(d+1)/GGamma0^2+AA*(N0*GGamma0^(-b))^2/(P0*GGamma0^(-2*b*Xi))*(d+1-K0*U0^2)))/(d+1-U0^2*K0):
 
 # Apply to Svintsov' solution with Svintsov's thermo in Svintsov's mom eqn
 eval(linUNot0,v=v0LinCurrentMe):
@@ -473,6 +877,7 @@ eval(%, u0=U0): # To account for GGamma0=1/sqrt(1-u0^2) rather than GGamma0=1/sq
 eval(%, Gamma0 = U0^2/(1-U0^2)*(a-2*b*Xi)):
 eval(%, {a=2,b=1}): # My equations use a=2, b=1
 eval(%, Xi=3/4): # Our equations only overlap for $T=0$
+eval(%, K0=(d+1)/d): # Svintsov's solutions are valid in Fermi regime
 eval(%, d=2): # Svintsov's thermo only valid for $d=2$
 
 expand(%):
@@ -555,7 +960,7 @@ CodeTools:-Test(%,0):
 
 #############
 
-## Re-do Svintsov's analysis
+### Re-do Svintsov's analysis
 assume(d::integer,d>0):
 Gamma := 1/sqrt(1-u(x,t)^2):
 
@@ -748,6 +1153,17 @@ expand(%):
 
 CodeTools:-Test(%,0):
 
+# Double check cleaner form of U0=0 KdV equation
+S0Lin^2-BBeta0^2+eps*NuTrav(x-v*t)*(1-Xi)*(2*S0Lin^2-4/3*Xi+4*BBeta0^2):
+% - FLin:
+
+eval(%, {d=2,a=5,b=3}):
+eval(%, U0=0):
+
+expand(%):
+
+CodeTools:-Test(%,0):
+
 # Simplify form of KdV
 A := (S0Lin^2-BBeta0^2)/eps:
 B := N0^2*2*(1-Xi)*AA/3/P0 +BBeta0^2*(1+(2*d+a)/(d+1)-2*Xi*(d+1+b)/(d+1)):
@@ -896,7 +1312,7 @@ CodeTools:-Test(%,0):
 #############
 
 restart:
-## Re-do Akbari's Bernoulli Pseudo-potential method
+### Re-do Akbari's Bernoulli Pseudo-potential method
 # u(x,t) = u(x+vt)
 u := (x) -> -v*(1-1/n(x)):
 P := (x) -> Pcoeff*n(x)^((d+1)/d):
@@ -958,30 +1374,3 @@ eval(%,N=1):
 solve(%=0,v):
 
 print(%):
-
-quit:
-
-## Clean-up $\mathcal{B}$ expression
-B := (u0+v0)*Gamma/(1+u0*v0)^3/n0^2*(-AA*(1+u0*v0)*n0^2*(d^2*(u0+v0)^2+d*(u0*v0*(1-3*u0^2)+(1+v0^2)*(1-2*u0^2))-(1+u0*v0)^2)+Gamma*(u0+v0)*(d+1)*P0*(3*u0*(1+u0*v0)^3+d^2*(u0+v0)^3-d*(u0+v0)*(3*(1+u0*v0)^2+(u0+v0)*(u0*(1+3*u0*v0)-2*v0)))):
-eval(%, v0 = -u0*(d-1)/(d-u0^2) +AA*n0^2*u0/(2*Gamma*P0*(d+1)*(1-u0^2/d)) + 1/(1-u0^2/d)/Gamma^2/sqrt(d)*sqrt(1+AA*d*Gamma*n0^2/P0/(d+1) + AA^2*d*Gamma^2*n0^4*u0^2/4/P0^2/(d+1)^2)):
-eval(%,Gamma=1/sqrt(1-u0^2)):
-B := eval(%,u0=0):
-
-Bclean := -(2/3*(d-1)*(d+1)^2*P0^2+d*(d-4/3)*(d+1)*AA*n0^2*P0-1/3*AA^2*d^2*n0^4)/P0/(d+1)/n0^2/d*3*v0:
-
-# Check that cleaner expression is good
-B - eval(%,v0 = 1/sqrt(d)*sqrt(1+AA*d*n0^2/P0/(d+1))):
-simplify(%):
-CodeTools:-Test(%,0):
-
-# Plot B
-eval(Bclean, P0=P*abs(n0)^((d+1)/d)):
-eval(%,{d=2,P=2*Pi/3/sqrt(4*Pi)}):
-
-eval(%/v0,n0=1):
-
-plot(%,AA=0..5):
-
-print(%):
-
-quit:

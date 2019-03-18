@@ -12,6 +12,7 @@ MultipleScales := module()
 description "Solves a system of nonlinear pdes using the Method of Multiple Scales":
 option package:
 local
+  pdsolve,
   AppendSols,
   BothSides,
   ComplementarySols,
@@ -85,6 +86,81 @@ local xpr, j, econst, op1, op2;
       return xpr
 end proc:
 
+`pdsolve` := proc(eqn_sys)
+local
+  dep_vars,
+  diff_ind_vars,
+  doesnt_depend_on_diff_ind_vars,
+  sols:
+description "Overloads pdsolve to freeze all unknown functions that don't depend on the differentiated variables. This helps pdsolve solve equations it otherwise couldn't.":
+
+  # Determine dependent variables to solve for
+  if numelems({_rest}) >= 1 and type(_rest[1][1], {set,list}) then
+    dep_vars := _rest[1][1]:
+  else
+    dep_vars := {}:
+  end if:
+
+  # Determine independent variables being differentiated
+  convert(eqn_sys, Diff):
+  indets(%, specop(`Diff`)):
+  diff_ind_vars := map2(op,2,%):
+
+  if diff_ind_vars = {} then
+    # This isn't a differential equation; don't freeze variables
+
+    sols := {solve(eqn_sys, dep_vars)}:
+
+    # Check to make sure we found a solution
+    if sols = {} then
+      if _SolutionsMayBeLost=true then
+        # Solve was just unable to solve system
+        print("Warning: Unable to solve system; some solutions may be lost"):
+        return NULL:
+      else
+        # System was inconsistent
+        return NULL:
+      end if:
+    end if:
+
+    return op(sols):
+  end if:
+
+  # Define type for unknown functions that don't depend on any of the
+  # variables in diff_ind_vars
+  doesnt_depend_on_diff_ind_vars :=
+  And(
+    unknown,
+    function,
+    satisfies(f -> {op(f)} intersect diff_ind_vars = {})
+  ):
+
+  # Check that system is consistent
+  if numelems(eqn_sys) > 1 then
+    frontend(PDEtools:-ConsistencyTest,[eqn_sys],
+      [{`+`,`*`,`=`,`<>`,`<`,`<=`, Not(doesnt_depend_on_diff_ind_vars)}],
+      dep_vars):
+    if not % then:
+      return NULL:
+    end if:
+  end if:
+
+  # Only freeze those variables that don't depend on diff_ind_vars
+  sols := {frontend(':-pdsolve', [eqn_sys],
+    [{`+`,`*`,`=`,`<>`,`<`,`<=`, Not(doesnt_depend_on_diff_ind_vars)}],
+    _rest)}:
+
+  # Check to make sure we found a solution
+  if sols = {} then
+    # Solve was just unable to solve system
+    print("Unable to solve system: solutions may be lost"):
+    return NULL:
+  end if:
+
+  return op(sols):
+
+end proc:
+
 AppendSols := proc(
   existing_sols::Or(set,list)({name,function}=algebraic),
   new_sols::Or(set,list)({name,function}=algebraic),
@@ -150,42 +226,8 @@ description "Compute the coefficients of a basis function (or constant) `basis_f
     end if:
   end if:
 
-  # Incase our integration "variable" is in fact a function (it could be
-  # dx or d(2*y) or d(f(z))), replace it with a new symbol, dummy_var
-  new_basis_func := algsubs(new_int_var = dummy_var, basis_func):
-
-  # This is sort of hack-y: convert to D notation so that we don't
-  # substitute into derivatives (since substituting diff(f(x),x) to
-  # diff(dummy_var,x) would be identically zero.
-  convert(expr, D):
-  new_expr := algsubs(new_int_var = dummy_var, %):
-
-  # Calculate normalization of basis_func_repl
-  new_basis_func*new_basis_func*exp(-regulator*dummy_var^2):
-  if not regulate then
-    # Remove regulator
-    eval(%,regulator=0):
-  end if:
-  normaliz := int(%,dummy_var=-limits..limits):
-
-  # Apply Gaussian regulator
-  new_expr*new_basis_func*exp(-regulator*dummy_var^2):
-  if not regulate then
-    # Remove regulator
-    eval(%,regulator=0):
-  end if:
-
-  # Calculate inner product
-  int(%,dummy_var=-limits..limits):
-
-  # Normalize
-  %/normaliz:
-
-  # Take limit of regulator
-  limit(%,regulator=0, right):
-
-  # Undo replacement
-  normaliz := algsubs(dummy_var = new_int_var, %):
+  # Use HermitianInnerProduct to calculate dot product
+  HermitianInnerProduct(Vector([expr]),Vector([basis_func]),new_int_var,':-limits'=limits):
 
   return %:
 
@@ -587,6 +629,7 @@ HermitianInnerProduct := proc(
    op_list::Or(set,list)(name=name):={}},
   $)
 local
+  additional_op_list,
   identical_diffop,
   contains_diffop,
   assumptions,
@@ -594,14 +637,10 @@ local
 
 description "Given a two Vectors `bra` (possibly containing differential operators) and `ket` (not containing differential operators), calculate the hermitian inner product by integrating over variable `int_var`. If algebraic `limits` is provided, then the integral has limits of -limits..limits. If a set/list `op_list` of differentiation variables `diff_vars` of the form Dname=name, replaces each instance of Dname with diff( ,name).":
 
-  # Generate type containing diffops
-  identical_diffop := Or(op((map(identical, map(lhs,op_list))))):
-  contains_diffop := satisfies(x -> hastype(x, identical_diffop)):
-
-  # Get list of all independent variables (so we can assume real) except
-  # derivatives
-  `union`(IndependentVars(convert(bra,list)),
-    IndependentVars(convert(ket,list))):
+  # Get list of all dependent and independent variables (so we can
+  # assume real) except derivatives
+  `union`(indets(convert(bra,list),assignable),
+    indets(convert(ket,list),assignable)):
   % minus convert(map(lhs,op_list),set):
 
   # Assume real
@@ -610,37 +649,58 @@ description "Given a two Vectors `bra` (possibly containing differential operato
   # Assume derivatives are anti-Hermitian
   assumptions := % union map(x -> x::imaginary, map(lhs,op_list)):
 
-  # Take conjugate of bra to convert vector to 1-form
-  new_bra := conjugate(bra) assuming op(assumptions):
+  ## We want to ensure all derivatives are conjugated correctly.
+  # Convert derivatives to additional_op_list
+  new_bra, additional_op_list := Diff2Diffop(convert(bra,list)):
 
-  # Freeze all non-diffop terms
-  expand(new_bra):
-  new_bra := map2(map, evalindets, %, And(Not(contains_diffop),
-    function), x->freeze(x)):
+  # Add new additional_op_list to assumptions
+  assumptions union map(x -> x::imaginary, map(lhs,additional_op_list)):
+
+  # Take conjugate of bra to convert vector to 1-form
+  conjugate(new_bra) assuming op(%):
+
+  # Convert back to derivatives
+  new_bra := Vector(Diffop2Diff(%, additional_op_list)):
 
   # Element-wise multiply each element of conjugate(ket) and bra
   # without taking the conjugate (we already did that)
   LinearAlgebra:-DotProduct(new_bra,ket, conjugate=false):
 
-  # Convert back to diff-form
-  Diffop2Diff({%}, op_list)[1]:
+  # Check if there are diff_ops
+  if numelems(op_list) <> 0 then
+    # Generate type containing diffops
+    identical_diffop := Or(op((map(identical, map(lhs,op_list))))):
+    contains_diffop := satisfies(x -> hastype(x, identical_diffop)):
 
-  # Expand
-  expand(%):
+    # Freeze all non-diffop terms
+    expand(new_bra):
+    new_bra := map2(map, evalindets, %, And(Not(contains_diffop),
+      function), x->freeze(x)):
 
-  # Thaw
-  thaw(%):
-  do
-    # Loop because it's possible frozen terms contain other frozen terms
+    # Element-wise multiply each element of conjugate(ket) and bra
+    # without taking the conjugate (we already did that)
+    LinearAlgebra:-DotProduct(new_bra,ket, conjugate=false):
+
+    # Convert back to diff-form
+    Diffop2Diff({%}, op_list)[1]:
+
+    # Expand
+    expand(%):
+
+    # Thaw
     thaw(%):
-    if % = %% then
-      break:
-    end if:
-  end do:
+    do
+      # Loop because it's possible frozen terms contain other frozen terms
+      thaw(%):
+      if % = %% then
+        break:
+      end if:
+    end do:
+  end if:
 
   # Convert trig to exp to help integration
   evalindets(%, And(function,satisfies(f -> has(f,int_var))), convert,
-    exp);
+    exp) assuming op(assumptions);
   expand(%):
 
   # Replace and Dirac with Dirac*lim so that they don't vanish when
@@ -754,29 +814,6 @@ local
   GenAndSolveSys:
 
 description "Solve a set\list of partial differential equations `PDEs` using a set\list of previous solutions `prev_sols` of the form `function(args) = expression`. `solving_order` denotes which order in the perturbative parameter `PDEs` satisfies. `mult_scales` is a list of names of independent variables; secular terms in these variables will be avoided (in order) unless the term becoming secular appears in `secular_allowed`. `const` is a set of constants that should not be solved for (arbitrary constants of the problem).  `exclude_vars` are functions/variables whose values should not be substituted into the answer (though derivative of these quantities will still be evaluated).  Additionally, `constraints` are any additional equation/inequalities of the form 'function/symbol =/</>/<=/>=/<> constant'. `extract_type` is passed to ExtractCoeffs; see ExtractCoeffs for a description. If `ind_vars` is supplied, only functions of these variables will be considered. If a set/list of lists `complementary_scales` of the form [{name,function},[names]] is supplied, then any function appearing in the first element (either a name or function) will only have homogenous terms depending on the variables `names`. This is useful for restricting higher-order terms from having too many free parameters.":
-
-  # Insert previous solutions
-  EvalSolutions(PDEs, prev_sols, exclude_vars):
-
-  # Convert to list (order will matter)
-  eval_pdes := convert(%, list):
-
-  # Get a list of functions differentiated wrt mult_scales[1]
-  DerivFuncs(%, mult_scales[1]):
-
-  # Combine functions from each equation
-  `union`(op(%)):
-
-  # Remove `allowed_secular` terms
-  diff_funcs := % minus secular_allowed:
-
-  # Convert to list because ordering will be important
-  diff_funcs := convert(diff_funcs, list):
-
-  # Check that we don't have more functions than equations
-  if numelems(%) > numelems(eval_pdes) then
-    error cat("Warning: underdetermined system at order ", solving_order):
-  end if:
 
 HomInhomTerms := proc(
   eqns::Or(set,list)(equation),
@@ -963,6 +1000,9 @@ description "Given a set/list of homogenous differential equations and a set/lis
     indets(%, assignable) minus convert(const,set) minus
       convert(ind_vars,set):
 
+    # Only consider functions that are being differentiated
+    % intersect convert(trans_funcs,set):
+
     # Add to ranking
     ranking := [%, op(ranking)]:
   end do:
@@ -982,6 +1022,12 @@ description "Given a set/list of homogenous differential equations and a set/lis
 
   # Only keep solutions that are fully solved
   trans_sols := remove(has, %, int):
+
+  # Check that we generated null vectors
+  if % = {} then
+    print("Warning: Couldn't compute null space; some solutions may be lost."):
+    return {}, op_list:
+  end if:
 
   # Get null vectors for each solution set
   all_null_vectors := {}:
@@ -1048,6 +1094,33 @@ description "Given a set/list of homogenous differential equations and a set/lis
 
 end proc:
 
+
+
+
+
+  # Insert previous solutions
+  EvalSolutions(PDEs, prev_sols, exclude_vars):
+
+  # Convert to list (order will matter)
+  eval_pdes := convert(%, list):
+
+  # Get a list of functions differentiated wrt mult_scales[1]
+  DerivFuncs(%, mult_scales[1]):
+
+  # Combine functions from each equation
+  `union`(op(%)):
+
+  # Remove `allowed_secular` terms
+  diff_funcs := % minus secular_allowed:
+
+  # Convert to list because ordering will be important
+  diff_funcs := convert(diff_funcs, list):
+
+  # Check that we don't have more functions than equations
+  if numelems(%) > numelems(eval_pdes) then
+    error cat("Warning: underdetermined system at order ", solving_order):
+  end if:
+
   # Define a new set of ind_vars
   new_ind_vars := ind_vars:
 
@@ -1072,6 +1145,9 @@ if convert(inhom_terms,set) <> {0} then
   null_space_vectors, op_list := NullSpaceVecs(hom_eqns, diff_funcs,
     mult_scales[1], ':-const'=const, ':-ind_vars'=new_ind_vars):
 
+  # Check that we generated null vectors
+  if null_space_vectors = {} then return {} end if:
+
   # Add dummy variable (possibly created by NullSpaceVecs) to set of
   # ind_vars
   new_ind_vars := {op(ind_vars), cat(mult_scales[1],`__dummy`)}:
@@ -1084,9 +1160,9 @@ if convert(inhom_terms,set) <> {0} then
     HermitianInnerProduct(Vector(zero_eigenvector),Vector(inhom_terms),
       mult_scales[1], ':-limits'=infinity, ':-op_list'=op_list):
 
-    # If HermitianInnerProduct couldn't evaluate integral, return NULL
-    # to drop this solution
-    if % = false then return NULL end if:
+    # If HermitianInnerProduct couldn't evaluate integral, return an
+    # empty set to drop this solution
+    if % = false then return {} end if:
 
     # Add to compatibility set
     compatibility := compatibility union {%=0}:
@@ -1332,7 +1408,12 @@ local
   pde_equations,
   constraints,
   solving_system,
+  other_funcs,
   X,
+  _A,
+  _phi,
+  new_eq,
+  denom_eq,
   sols,
   new_sols,
   sol,
@@ -1343,7 +1424,28 @@ local
 
 description "Solve a set of equation/inequations by determining the depenendent variables (excluding those in `consts`) and using Solve.  `ranking` is a list of sets\lists that gives the solving_vars of solving variables. If `ind_vars` is supplied, only functions of these variables will be considered.":
 
+CheckConstraints := proc(
+  sols::Or(set,list)({name,function}=algebraic),
+  constraints::Or(set,list)({equation,`<>`}),
+  $)
+description "Given a set/list of solutions, check if they can satisfy a given set/list of constraints. If they can, return the solutions; otherwise, return NULL.":
+
+  # Apply to constraints
+  eval(constraints, sols):
+
+  # See if constraints could be satisfied
+  `and`(op(map(coulditbe, %))):
+
+  # If true, return sols; else, return NULL
+  if % then
+    return sols:
+  else
+    return:
+  end if:
+end proc:
+
   new_eqn_sys := {}:
+  sols := {}:
 
   # Determine all functions/names
   existing_names := indets({op(eqn_sys), op(ranking), op(const),
@@ -1405,6 +1507,10 @@ if numelems(new_eqn_sys) = 2 # Do we have two equations?
   orig_vars := convert(new_ranking,list):
   params := op(orig_vars[1]):
 
+  # Define new variables
+  _A := UniqueName():
+  _phi := UniqueName():
+
   # Replace variables with new variables
   eval(pde_equations,
     {op(0,orig_vars[1]) = unapply(_A(params)*cos(_phi(params)),params),
@@ -1412,11 +1518,31 @@ if numelems(new_eqn_sys) = 2 # Do we have two equations?
 
   # Add equations together
   %[1] + I*%[2]:
+  new_eq := lhs(%)-rhs(%):
+
+  # Determine if denominator could ever be zero
+  factor(%):
+  denom_eq := denom(%) = 0:
+  # Check that the denom equation is possible (and not, for instance
+  # 1=0), and run a consistency check
+  coulditbe(%) and PDEtools:-ConsistencyTest({%} union constraints):
+  # If so, take this as a possible solution
+  if % then
+    # Solve equation
+    {solve(denom_eq, {_A(params),_phi(params)})}:
+
+    # Undo replacement
+    sols := map(x -> {orig_vars[1] = eval(_A(params)*cos(_phi(params)),x),
+      orig_vars[2] = eval(_A(params)*sin(_phi(params)),x)},%):
+  end if:
+
+  # Consider case with denominator non-zero
+  new_eq*lhs(denom_eq):
+  expand(%):
 
   # Convert to complex exponentials
   convert(%,exp):
   convert(%,diff):
-  lhs(%) - rhs(%):
 
   # Expand so that exp(-I*phi) becomes exp(I*phi)^{-1}
   expand(%):
@@ -1425,7 +1551,7 @@ unassign('X'):
   # Replace exp with X
   eval(%, {exp(I*_phi(params))=X}):
   # Divide out lowest common power of exp
-  %/X^(ldegree(%,X));
+  %/X^(eval(ldegree(%,X),FAIL=0));
   radsimp(%):
   # Undo replacement
   eval(%, {X=exp(I*_phi(params))}):
@@ -1436,10 +1562,10 @@ unassign('X'):
 new_sols := {}:
 
   # Create list of variables for which to solve
-  {_A(params),_phi(params)}:
+  eval({_A(params),_phi(params)}):
 
   # Solve system
-  sols := {pdsolve(solving_system, %, 'ivars'=ind_vars)}:
+  sols := sols union {pdsolve(solving_system, %, 'ivars'=ind_vars)}:
 
   # Replace constant of integration for phi with arctan (so that the
   # constant doesn't appear inside a trig function)
@@ -1487,28 +1613,24 @@ temp_sol:=sol:
   sols := map(x -> {orig_vars[1] = eval(_A(params)*cos(_phi(params)),x),
     orig_vars[2] = eval(_A(params)*sin(_phi(params)),x)},%):
 
-CheckConstraints := proc(
-  sols::Or(set,list)({name,function}=algebraic),
-  constrains::Or(set,list)({equation,inequation}),
-  $)
-description "Given a set/list of solutions, check if they can satisfy a given set/list of constraints. If they can, return the solutions; otherwise, return NULL.":
-
-  # Apply to constraints
-  eval(constraints, sols):
-
-  # See if constraints could be satisfied
-  `and`(op(map(coulditbe, %))):
-
-  # If true, return sols; else, return NULL
-  if % then
-    return sols:
-  else
-    return:
-  end if:
-end proc:
+  # Expand (to get rid of arctan)
+  sols := expand(sols):
 
   # Only keep those constraints that could be satisifed
-  sols := map(CheckConstraints, sols):
+  sols := map(CheckConstraints, sols, constraints):
+
+  if sols = {} then
+    # Try solving like regular. Note: we didn't do this first as Maple
+    # will often hang on a nonlinear equation like this. Therefore, we
+    # try the faster polar method first
+    {pdsolve(pde_equations, new_ranking, ivars=ind_vars)}:
+
+    # Only keep those constraints that could be satisifed
+    # Note: we didn't include constraints in pdsolve as they could be
+    # non-polynomial in the solving variables (eg sin(f(t)) <> 0)
+    sols := map(CheckConstraints, %, constraints):
+
+  end if:
 
 elif ranking = [] then
 
@@ -1524,13 +1646,24 @@ elif ranking = [] then
 else
 
   # Solve equations
+
   {pdsolve(eqn_sys, ranking, ':-ivars'=ind_vars)}:
 
 end if:
 
+
+  # Remove partially solved solutions
+  remove(type, %, list):
+
   # Convert RootOf to radical
   convert(%, radical):
   convert(%, expsincos):
+
+  # Occassionally pdsolve will generate arctan(sin(...)/cos(...)) in the solution; try
+  # converting the argument of arctan to tangent and cancelling inverses
+  evalindets(%, specfunc(arctan), convert,tan):
+  SolveTools:-CancelInverses(%);
+  simplify(%):
 
 #  remove(has, %, I):
   remove(has, %, int):
@@ -2313,7 +2446,7 @@ CodeTools:-Test(BasisCoeff(F*sin(x), sin(x), 'limits'=Pi), F,
   label="BasisCoeff Test 3"):
 CodeTools:-Test(BasisCoeff(G*cos(z), cos(z), z, 'limits'=Pi), G,
   label="BasisCoeff Test 4"):
-CodeTools:-Test(BasisCoeff(H*cos(z)+7, 1, z, 'limits'=Pi), 7,
+CodeTools:-Test(BasisCoeff(H*cos(z)+7, 1, z, 'limits'=Pi), 14,
   label="BasisCoeff Test 5"):
 
 # Test bug fixes
@@ -2350,10 +2483,10 @@ assumptions := {nu::positive}:
 complementary_scales := {[y__0(t__0,t__1), [t__0, t__1]],
   [y__1(t__0,t__1), [t__0]]}:
 
-CodeTools:-Test(SolveSystem(pdes, mult_scales,
+CodeTools:-Test(expand(SolveSystem(pdes, mult_scales,
   'const'=const, 'constraints'=constraints, 'ind_vars'=ind_vars,
   'ICs'=ICs, 'complementary_scales'=complementary_scales,
-  'assumptions'=assumptions),
+  'assumptions'=assumptions)),
 {{y__0(t__0,t__1)=-sin(3/8*nu*t__1)*sin(t__0)+cos(3/8*nu*t__1)*cos(t__0),
 y__1(t__0,t__1)=-1/32*cos(t__0)*nu+1/8*nu*cos(9/8*nu*t__1)*cos(t__0)^3
 -3/32*nu*cos(t__0)*cos(9/8*nu*t__1)-1/8*nu*sin(9/8*nu*t__1)*sin(t__0)*cos(t__0)^2
@@ -2397,9 +2530,9 @@ complementary_scales := {[eta__k1C__1(t__0), [t__0]],
   [eta__k1S__1(t__0), [t__0]], [phi__k0__1( t__0), [t__0]],
   [phi__k1C__1(t__0), [t__0]], [phi__k1S__1(t__0), [t__0]]}:
 
-CodeTools:-Test(SolveSystem(pdes, mult_scales,
+CodeTools:-Test(expand(SolveSystem(pdes, mult_scales,
   'constraints' = constraints, 'ICs' = ICs, 'ind_vars' = ind_vars,
-  'complementary_scales' = complementary_scales),
+  'complementary_scales' = complementary_scales)),
   {{eta__k1C__1(t__0) = sin(t__0), eta__k1S__1(t__0) = sin(t__0),
   phi__k0__1(t__0) = 0, phi__k1C__1(t__0) = cos(t__0), phi__k1S__1(t__0)
   = cos(t__0)}}, label="SolveSystem 1st-Order StokesWaves Test"):
@@ -2459,22 +2592,20 @@ complementary_scales := {[eta__k0__1(t__0,t__1), [t__0, t__1]],
   [phi__k1S__2(t__0,t__1), [t__0]], [phi__k2C__2(t__0,t__1), [t__0]],
   [phi__k2S__2(t__0,t__1), [t__0]]}:
 
-CodeTools:-Test(SolveSystem(pdes, mult_scales, 'constraints' =
+CodeTools:-Test(expand(SolveSystem(pdes, mult_scales, 'constraints' =
   constraints, 'ICs' = ICs, 'ind_vars' = ind_vars,
-  'complementary_scales' = complementary_scales),
+  'complementary_scales' = complementary_scales)),
   {{eta__k0__1(t__0,t__1) = 0, eta__k0__2(t__0,t__1) = 0,
   eta__k1C__1(t__0,t__1) = sin(t__0), eta__k1C__2(t__0,t__1) = 0,
-  eta__k1S__1(
-  t__0,t__1) = cos(t__0), eta__k1S__2(t__0,t__1) = 0,
-  eta__k2C__2(t__0,t__1) = 1/2*cos(2^(1/2)*t__0)-1/2*cos(2*t__0),
-  eta__k2S__2(t__0,t__1) = -1/2*2^(1/2)*sin(2^(1/2)*t__0)+1/2*sin(2*t__0),
+  eta__k1S__1(t__0,t__1) = cos(t__0), eta__k1S__2(t__0,t__1) = 0,
+  eta__k2C__2(t__0,t__1) = 1/2*cos(2^(1/2)*t__0)-cos(t__0)^2+1/2,
+  eta__k2S__2(t__0,t__1) =
+  -1/2*2^(1/2)*sin(2^(1/2)*t__0)+sin(t__0)*cos(t__0),
   phi__k0__1(t__0,t__1) = 0, phi__k0__2(t__0,t__1) = 0,
   phi__k1C__1(t__0,t__1) = cos(t__0), phi__k1C__2(t__0,t__1) = 0,
   phi__k1S__1(t__0,t__1) = -sin(t__0), phi__k1S__2(t__0,t__1) = 0,
-  phi__k2C__2(t__0,t__1) =
-  -1/4*2^(1/2)*sin(2^(1/2)*t__0)-sin(t__0)*cos(t__0)+1/2*sin(2*t__0),
-  phi__k2S__2(t__0,t__1) =
-  -1/2*cos(2^(1/2)*t__0)-1/2*cos(t__0)^2+1/2*sin(t__0)^2+1/2*cos(2*t__0)}},
+  phi__k2C__2(t__0,t__1) = -1/4*2^(1/2)*sin(2^(1/2)*t__0),
+  phi__k2S__2(t__0,t__1) = -1/2*cos(2^(1/2)*t__0)}},
   label="SolveSystem 2nd-Order StokesWaves Test"):
 
 end proc:
@@ -2526,11 +2657,12 @@ VerifySolution := proc(
   pdes::{set,list}(Or(`=`, `<>`)),
   solving_order::integer,
   solutions::list(assignable=algebraic),
-  {expansion_var::name:=epsilon},
+  {expansion_var::name:=epsilon,
+   assumptions::Or(set,list)(Or(`<`,`<=`,`<>`,property,name::property,And(relation,anyop(name,algebraic)))):={}},
   $)
 local
   simplified_pdes:
-description "Check if the provided `solutions` satisfy the pdes up to order `solving_order` in the perturbative variable `expansion_var` (default `e`).":
+description "Check if the provided `solutions` satisfy the pdes up to order `solving_order` in the perturbative variable `expansion_var` (default `e`). Any `assumptions` are applied while evaluating.":
 
   # Evaluate pdes using solutions
   simplified_pdes := EvalSolutions(pdes, solutions):
