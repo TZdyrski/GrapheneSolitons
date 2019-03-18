@@ -173,11 +173,11 @@ including the effects of dissipation.
 This allows us to propose new experiments to measure the viscosity of
 the electron fluid.
 The derivation presented here is applicable to either the Dirac ($\mu
-\ll k_B T$) or Fermi ($k_B T \ll \mu$) regimes, though it is unable to
+\ll k_B T$) or Fermi ($k_B T \ll \mu$) regime, though it is unable to
 interpolate between the two.
 Nevertheless, our proposal offers an advantage over transport
 measurements since its results are directly observable, rather than
-relying on theory to extract it from another signal.
+relying on theory to extract one signal from another.
 
 In \cref{sec:derivation} we will derive the governing equations.
 \Cref{sec:normalization} will be devoted to the subtle aspects of
@@ -337,9 +337,9 @@ In general, we could include terms representing heat gain/loss.
 Instead, we could consider the opposite limit involving rapid heat
 transfer with the environment resulting in isothermal conditions.
 Under this assumption, the energy conservation equation is no longer
-needed; rather, the thermodynamic relations of \cref{sec:thermo} can be
-used to relate our dynamic variables $P$ and $n$, since $T$ is no longer
-dynamical.
+needed; rather, the thermodynamic relations of \cref{sec:thermo} could
+be used to relate our dynamic variables $P$ and $n$, since $T$ would no
+longer be dynamical.
 Therefore, it is important to determine whether adiabatic or isothermal
 conditions are more applicable.
 
@@ -375,9 +375,9 @@ system.
 While this calculation showed that graphene loses heat to adjacent
 substrates extremely quickly, such arguments are no longer applicable
 for suspended graphene.
-As we will outline in \cref{sec:electrodynamics}, this setup requires
-the presence of dielectrics with dielectric constant $\kappa$ on both
-sides of the graphene sheet.
+As we will outline in \cref{sec:electrodynamics}, our proposed setup
+requires the presence of dielectrics with dielectric constant $\kappa$
+on both sides of the graphene sheet.
 Nevertheless, for the Fermi regime calculation outlined in
 \cref{sec:param_choice}, it is possible to choose experimental
 parameters such that the dielectric constant $\kappa$ takes its vacuum
@@ -1321,7 +1321,7 @@ discussed earlier, acting on $n_1$:
 see \cref{sec:kdv_burgers} for the functional form of the coefficients.
 
 The solution to the KdV-Burgers equation was already derived in
-\cref{sec:dissipation} and is simply re-iterated here for convenience:
+\cref{sec:dissipation} and is simply reiterated here for convenience:
 \begin{align}
   &n_1\qty(\chi_0^{(+)},t_1) = c_1\qty(t_1)
     \sgn(\mathcal{B'C'}) \sech^2
@@ -1577,9 +1577,9 @@ Referring to \cref{eq:soliton}, we have $\sgn(n_1) =
 \sgn\qty(\mathcal{B}'\mathcal{C}')$.
 Here, we will consider the Dirac ($m>0$) and Fermi ($m<0$) cases
 separately.
-The Dirac regime, with $K_0 = 0$, it is readily apparent that $\mathcal{B}'
-\mathcal{C}'$ (\cf \cref{sec:kdv_burgers}) is positive, yielding bright
-solitons.
+For the Dirac regime, with $K_0 = 0$, it is readily apparent that
+$\mathcal{B}' \mathcal{C}'$ (\cf \cref{sec:kdv_burgers}) is positive,
+yielding bright solitons.
 
 Showing that the same holds true in the Fermi regime, with $K_0 =
 (d+1)/d$, is more involved.
@@ -1613,7 +1613,7 @@ solitons are permitted.
 Note that the adiabatic $\mathcal{B}'$ and $\mathcal{C}'$ coefficients
 in \cref{sec:kdv_burgers_adi} are identical to their isothermal Fermi
 counterparts: therefore the same reasoning shows the adiabatic system
-only has bright solutions too.
+only has bright solutions, too.
 
 Thus, it appears that a number of our findings are directly opposed to
 those of \citet{akbari2013universal}.
@@ -1758,8 +1758,8 @@ $\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow-up.
 Therefore, the $\eta$ and $\zeta$ terms are positive.
 
 As in the Dirac regime, we also have a $\sigma_Q/(1+u_0 v_0)$ term.
-Though $v_0$ is different from the Fermi regime, the same reasoning also
-shows that this quantity is similarly positive for $\abs{u_0} \to
+Though $v_0$ is different in the Fermi regime, the same reasoning also
+shows that this quantity is similarly positive for $\abs{u_0} <
 1/\sqrt{1+\lambda}$.
 Thus, as long as $\abs{u_0} < 1/\sqrt{1+\lambda}$, we see that
 our theory is well-defined, $\mathcal{A}'\mathcal{G}' \ge 0$, and
@@ -1984,17 +1984,17 @@ Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
 \sim 0.01$ smaller, or $\SI{1.8}{\micro\volt}$.
 
 \subsection{Experimental Considerations}
-In this discussion, neglected processes where phonons are created; this
-can be justified since, at low temperature, electron-phonon coupling is
-weak~\citep{lucas2018hydrodynamics}.
+In this discussion, we have neglected processes where phonons are
+created; this can be justified since, at low temperature,
+electron-phonon coupling is weak~\citep{lucas2018hydrodynamics}.
 For instance, below approximately $T = \SI{100}{\kelvin}$,
 phonon-induced resistivity is less than
 \SI{30}{\ohm}~\citep{morozov2008giant}.
 Similarly, \citet{efetov2010controlling} finds the phonon-induced
 resistivity above the Bloch-Gr\"{u}neisen temperature (applicable for
 our parameter choice) to be parameterized as
-$\SI{0.14}{\ohm\per\kelvin}$, or $\SI{4.2}{\ohm} for our
-$T=\SI{30}{\kelvin} system.
+$\SI{0.14}{\ohm\per\kelvin}$, or \SI{4.2}{\ohm} for our
+$T=\SI{30}{\kelvin}$ system.
 This is much smaller than the intrinsic resistivity $1/\sigma_Q \approx
 \SI{16}{\kilo\ohm}$.
 Therefore, the dissipative processes we considered will dominate
@@ -2014,16 +2014,15 @@ From the first law of thermodynamics, we have
   \dd{U} = \delta Q + \delta W \,,
 \end{equation}
 with $U$ the internal energy of the graphene system, $Q$ the heat added,
-$W$ the work done on the system by Joule heating, and $\delta$ inexact
-differentials.
-Dividing by $\dd{t}$ and considering the steady-state $\dv*{U}{t}$, we
-are thus considering the scenario where heat loss balances Joule
-heating:
+$W$ the work done on the system by Joule heating, and $\delta$ an inexact
+differential.
+Dividing by $\dd{t}$ and considering the steady-state $\dv*{U}{t}=0$, we
+thus find the scenario where heat loss balances Joule heating:
 \begin{equation}
   -\frac{\delta Q}{\dd{t}} = \frac{\delta W}{\dd{t}} \,.
 \end{equation}
 
-The power produced, per unit area, by Joule heating to be
+The power produced, per unit area, by Joule heating is
 \begin{equation}
   \frac{\delta W}{\dd{t}} = K_0^2 \rho \,,
 \end{equation}
@@ -2500,8 +2499,9 @@ terms $\sigma_Q$: if
 $q=0$, the conductive terms enter our first-order correction equations,
 while $q>0$ are higher order.
 
-The KdV-Burgers coefficients specified in \cref{sec:kdv_burgers} and
-throughout the paper assume $p=q=0$.
+The KdV-Burgers coefficients specified in
+\cref{sec:kdv_burgers,sec:kdv_burgers_adi} and throughout the paper
+assume $p=q=0$.
 When using other choices of $p$ and $q$, it is important to replace
 $\eta \to \eta \Kronecker_{p,0}$, $\zeta \to \zeta \Kronecker_{p,0}$,
 and $\sigma_Q \to \sigma \Kronecker_{q,0}$.
@@ -2529,7 +2529,7 @@ The alternate derivation for small $\epsilon$ mentioned in
 \cref{sec:experimental} would correspond to $m=p=1$ and $q=0$ with
 $\order{\eta'} = \order{\sigma'_Q} = 1$.
 
-It is worth highlighting that differing choices of $\order{\sigma_Q}$
+It is worth highlighting that different choices of $\order{\sigma_Q}$
 and $\order{\eta}$ do not affect the calculated results or observables
 (\cf \cref{sec:diss_order}).
 Likewise, the parameters $m$, $p$, and $q$ have minimal, straightforward
@@ -2741,8 +2741,8 @@ beginning of \cref{sec:nondim}.
 \section{\label{sec:adiabatic} Adiabatic System}
 Here, we can utilize the same nondimensionalization laid out in
 \cref{sec:nondim} for the isothermal system.
-This follows because the derivation in \cref{sec:dom_bal} required the
-leading order equations still be satisfied when $u_0 = 0$.
+This follows because the derivation in \cref{sec:dom_bal} required that
+the leading order equations still be satisfied when $u_0 = 0$.
 However, it is easy to show that the leading order energy conservation
 equation \cref{eq:MMS_energy_1_adi} is equivalent to the leading order
 charge conservation equation \cref{eq:MMS_charge_1_adi}
@@ -2751,7 +2751,7 @@ Thus, the leading order, $u_0=0$ adiabatic system is equivalent to the
 leading order, $u_0=0$ isothermal system, and the previous
 nondimensionalization carries over.
 
-Here, we will redo the multiple scales derivation using an adiabatic
+Here, we will redo the multiple scales derivation using the adiabatic
 assumption.
 Therefore, we will now include the energy conservation equation
 \cref{eq:energy_cons} and allow $T$ to vary dynamically.
