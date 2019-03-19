@@ -2848,7 +2848,7 @@ that $T_0(x,t) = T_0$ is independent of $x$ and $t$:
 \begin{equation}
   \frac{P_1}{P_0} = \frac{n_1}{n_0}\frac{d+1}{d} +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{1}{d}
-    \qty(\frac{T_0}{\mu_0})^2 \,.
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1} \,.
 \end{equation}
 This requirement will be utilized later.
 
@@ -2976,10 +2976,9 @@ independent of $(x,t)$ restricts the relationship between $P_1$ and
 $n_1$.
 Hence, we will write $F_3$ as
 \begin{equation}
-  F_3(t_1) = \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \,,
+  F_3(t_1) = \Kronecker_{m,-1} \frac{1}{d}
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,.
 \end{equation}
-with $\Theta(-m) = 0$ for Dirac and $\Theta(-m) = 1$ for Fermi.
 
 \subsection{\label{sec:MMS_first_order_adi} First-Order Corrections}
 Now considering the first-order corrections, preventing
@@ -2993,7 +2992,7 @@ We can manipulate the system to obtain
     \mbox{(\ref{eq:MMS_energy_2_adi})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \\
-  & +\Theta \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+  & +\Kronecker_{m,-1} \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
     \frac{\sigma_Q (d+1)}{n_0} \frac{\mu_0^3}{T_0^2}
     \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ \\
   &\qquad -\qty(\pdv{x}+u_0\pdv{t_0}) \mbox{(\ref{eq:MMS_energy_2_adi})} \\
@@ -3008,7 +3007,7 @@ to obtain
   \begin{aligned}
     &\gamma^4 P_0 (d+1) (d-u_0^2) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
       \\
-    &\qquad - \Theta \gamma \frac{1}{2}
+    &\qquad - \Kronecker_{m,1} \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)}{n_0}
       \frac{\mu_0^3}{T_0^2}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
     &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
@@ -3028,7 +3027,7 @@ Then, the equation becomes
     &\qquad \times \Biggl\{
      \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}] \\
-    &\qquad - \Theta \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
+    &\qquad - \Kronecker_{m,-1} \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
       \frac{\mu_0^3}{T_0^2}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
     &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
@@ -3059,8 +3058,9 @@ unbounded in $t_0$ or $x$.
 Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
-  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) - \Theta
-    \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1} \nonumber \\
+  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) -
+    \Kronecker_{m,-1} \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    \nonumber \\
   &\quad \times \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{n_0}
     \frac{\mu_0^3}{T_0^2} \nonumber \\
   &\qquad \times \pdv[3]{{\chi_0^{(+)}}}
@@ -3091,14 +3091,14 @@ isothermal Fermi ($m=-1$) coefficients.
 The $(1+u_0 v_0) \mathcal{C}_1 /\mathcal{C}_0$ term in $\mathcal{F}'$
 differs slightly between the adiabatic Fermi case (coefficient
 $(d+1)/d^2$) and isothermal Fermi case (coefficient $(d-1)/d^2$); the
-adiabatic Dirac case is completely missing ($\Theta(-m)$) compared to
+adiabatic Dirac case is completely absent ($\Kronecker_{m,-1}$) compared to
 the isothermal Dirac case.
 Interestingly, the adiabatic $\eta$ and $\zeta$ terms in $\mathcal{G}'$
 matches the isothermal Fermi terms, while the adiabatic $\sigma_Q$ term
 matches the isothermal \emph{Dirac} one.
 
 \subsection{Solving the Compatibility Equation}
-In the Fermi regime ($\Theta = 1$), the compatibility equation
+In the Fermi regime ($m=-1$), the compatibility equation
 \cref{eq:MMS_compat_adi} no longer has the simple, decaying soliton
 solution derived in \cref{sec:dissipation}.
 This can certainly be solved numerically.
@@ -3182,7 +3182,7 @@ Now, our equation is
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)}
       + \partial_{\chi_0^{(+)}}^4 \mathcal{G}' n_1^{(0)}] \\
-    &\qquad - \Theta \gamma \frac{1}{2}
+    &\qquad - \Kronecker_{m,-1} \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
       v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \\
     &\qquad \times \partial{\chi_0^{(+)}}^3
@@ -3430,7 +3430,8 @@ with
   \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1)}{n_0}
     \frac{u_0+v_0}{1+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1) (u_0+v_0)
     (1+u_0 v_0) \\
-  &\qquad + \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  &\qquad + \Kronecker_{m,-1} \frac{1}{d}
+    \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \qty[d (u_0+v_0)^2 - (1+u_0 v_0)^2] \Bigr)
     \,,
   \end{aligned}\\
@@ -3453,7 +3454,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{B}' = -\frac{P_0 (d+1)}{n_0^2} \frac{d-1}{d} v_0 \qty(3d
     v_0^2-1) \,, \\
   \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \Theta(-m) A n_0 v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  \mathcal{F}' = \Kronecker_{m,-1} A n_0 v_0
+    \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{n_0} \qty( \frac{A^2 n_0^2}{1+u_0 v_0}
     \sigma_Q+ v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
