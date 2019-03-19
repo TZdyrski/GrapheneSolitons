@@ -415,6 +415,11 @@ the entropy density $s = \pdv*{P}{T} \ge 0$.
 Additionally, since our system is charge conjugation symmetric with $\mu
 \to -\mu$, $F$ must be an even function.
 
+{
+\makeatletter
+\renewcommand\theequation{Dirac: \@arabic\c@equation}
+\makeatother
+
 In the Dirac regime ($\mu \ll k_B T$), $P$ can be expanded as
 \begin{align}
   P(\mu, T) &= \frac{(k_B T)^{d+1}}{(\hbar v_F)^d} \Bigl(\mathcal{C}_0^D
@@ -428,6 +433,12 @@ Similarly, the carrier density can be expressed as
   &\qquad + 4 \mathcal{C}_2^d \qty(\frac{\mu}{k_B T})^2 + \ldots \Bigr)
       \,.
 \end{align}
+}
+
+{
+\makeatletter
+\renewcommand\theequation{Fermi: \@arabic\c@equation}
+\makeatother
 
 Instead, in the Fermi regime ($\mu \gg k_B T$), we can write $P$ as
 \begin{align}
@@ -444,6 +455,7 @@ Likewise, the carrier density is given by
   &\qquad + \frac{d-3}{d-1} \mathcal{C}_2^F \qty(\frac{k_B T}{\mu})^4 +
     \ldots \Bigr) \,.
 \end{align}
+}
 
 Throughout the remainder of this paper, we will generically write
 $\mathcal{C}_0$, $\mathcal{C}_1$, \etc; the current regime of interest
@@ -683,6 +695,11 @@ It is useful to define $m$ as the order of $(\mu_0/T_0)^2$; that is,
 For the nondimensionalization specified in \cref{sec:normalization}, $m
 = 1$.
 
+{
+\makeatletter
+\renewcommand\theequation{Dirac: \@arabic\c@equation}
+\makeatother
+
 Expanding the thermodynamic variables and collecting powers of
 $\epsilon$ yields the following relations for the Dirac regime:
 \begin{gather}
@@ -714,6 +731,12 @@ $\epsilon$ yields the following relations for the Dirac regime:
   \end{aligned}
 \end{gather}
 with $\Kronecker_{a,b}$ the Kronecker delta function.
+}
+{
+\makeatletter
+\renewcommand\theequation{Fermi: \@arabic\c@equation}
+\makeatother
+
 Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
@@ -747,6 +770,7 @@ Similarly, for the Fermi regime, we find
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,.
   \end{aligned}
 \end{gather}
+}
 
 Using these equations, we can now write $\mu$ and $P$ in terms of $n$ at
 each order.
@@ -2727,6 +2751,11 @@ We will be using the thermodynamic relationships of \cref{sec:thermo} to
 write $\mu$ and $T$ in terms of $n$ and $P$.
 Expanding the thermodynamic variables and collecting powers of
 $\epsilon$ yields the following relations for the Dirac regime:
+{
+\makeatletter
+\renewcommand\theequation{Dirac: \@arabic\c@equation}
+\makeatother
+
 \begin{gather}
   P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
   n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \\
@@ -2760,6 +2789,12 @@ $\epsilon$ yields the following relations for the Dirac regime:
     \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr)
   \end{aligned}
 \end{gather}
+}
+{
+\makeatletter
+\renewcommand\theequation{Fermi: \@arabic\c@equation}
+\makeatother
+
 Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
@@ -2805,6 +2840,7 @@ $P_0$ and $n_0$:
   P_0 = \frac{\abs{n_0}^{(d+1)/d}}{\abs{\mathcal{C}_0}^{1/d}
     (d+1)^{(d+1)/d}} \sgn{C_0} \,.
 \end{equation}
+}
 Similarly, the $P_1(x,t)$ and $n_1(x,t)$ equations only depend on a single
 dynamical variable $\mu_1(x,t)$ (but not $T_1(x,t)$);
 therefore, these also give a restriction on $P_1$ and $n_1$ to ensure
