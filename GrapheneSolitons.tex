@@ -1370,6 +1370,62 @@ with
 \end{equation}
 with $c_1(0)$ the initial amplitude of the soliton.
 
+\section{\label{sec:results} Results}
+The KdV-Burger equation we've derived, \cref{eq:kdv_burgers}, contains a
+coefficient $\mathcal{F}'$ that depends on the correction to the
+background current, $U_1$, and the correction to the pressure,
+proportional to $\Theta(-m) (T_0/\mu_0)^2$ (\cf \cref{sec:kdv_burgers}).
+It is straightforward to verify that this term can be eliminated by
+rewriting the background velocity in terms of
+\begin{widetext}
+\begin{align}
+  &u_0' = u_0 + \epsilon U1 + \epsilon 2
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty( \frac{\mu_0}{T_0})^{2m}
+    \nonumber \\
+  &\qquad \times \frac{u_0}{\gamma^2 (d+1)}
+    \qty(-\frac{1}{(d-1)(d+u_0^2)} \Kronecker_{m,-1} + \Kronecker_{m,1}) \,,
+\end{align}
+and the pressure in terms of
+\begin{align}
+  &P_0' = P0 - \epsilon P_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
+    \qty(\frac{\mu_0}{T_0})^{2 m} \frac{1}{d+1} \nonumber \\
+  &\qquad \times \frac{1}{d \qty(d+u_0^2) \qty[d (u_0+v_0)^2-(1+u_0
+    v_0)^2] \Kronecker_{m,-1} + (u_0+v_0)^2 \Kronecker_{m,1}} \nonumber
+    \\
+  &\qquad \times \Biggl[(d+1) (u_0+v_0)^2\qty(d^2 \Kronecker_{m,-1} +
+    \Kronecker_{m,1}) + \qty(1+u_0 v_0)^2 \qty(\qty[u_0^2(1-d) - 2d]
+    \Kronecker_{m,-1}+2\Kronecker_{m,1}) \\
+  &\qquad - \frac{2}{\gamma^2} \qty(d (d-1) u_0 (u_0 +
+    v_0)\Kronecker_{m,-1} + 2(1+u_0 v_0) \Kronecker_{m,1}) -
+    \frac{d(d-3)}{\gamma^4} \Kronecker_{m,-1} \Biggr] \,,
+\end{align}
+\end{widetext}
+That is, making these substitutions yields the KdV-Burgers equation
+\begin{equation}
+  \begin{aligned}
+    &\mathcal{A}'' \pdv{n_1}{t_1}
+      + \mathcal{B}'' n_1 \pdv{n_1}{\chi^{(+)}_0} \\
+    &\qquad + \mathcal{C}'' \pdv[3]{n_1}{{\chi^{(+)}_0}} -
+      \mathcal{G}'' \pdv[2]{n_1}{{\chi^{(+)}_0}} n_1  = 0 \,,
+  \end{aligned}
+\end{equation}
+with the double-primed coefficients identical to those of
+\cref{sec:kdv_burgers}, but with the above-mentioned substitution and
+retaining terms to order $\order{\epsilon}$.
+Under this substitution, the solution simplifies to
+\begin{align}
+  &n_1\qty(\chi_0^{(+)},t_1) = c_1 \sgn(\mathcal{B''C''}) \sech^2
+    \Biggl( \sqrt{\frac{c_1 \abs{\mathcal{B}''}}{12 \abs{\mathcal{C}''}}}
+      \nonumber \\
+  &\qquad \times \biggl[\chi_0^{(+)} - \frac{c_1 \abs{\mathcal{B}''}}{3
+    \abs{\mathcal{A}''}} \sgn(\mathcal{A''C''}) t_1 \biggr] \Biggr)
+    \,,
+\end{align}
+for arbitrary, order-$1$ constant $c_1>0$.
+Thus, while we included $U_1$ and $\Theta(-m) (T_0/\mu_0)^2$ explicitly for
+conceptual and mathematical simplicity, it is straightforward to see the
+origin of the $\mathcal{F}$ term.
+
 \section{\label{sec:analysis} Analysis}
 \subsection{Relation to Previous Results}
 As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
