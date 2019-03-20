@@ -2625,6 +2625,8 @@ $\mathcal{F}'$~
 }.
 Otherwise, the results are independent of the choice of $m$, $p$, and
 $q$.
+To wit, these choices do not even affect the $\epsilon$-order of
+observable quantities; see \cref{sec:kdv_burgers,sec:kdv_burgers_adi}.
 
 \subsection{Entropy Divergence}
 In \cref{sec:entropy}, we found that the entropy divergence only
@@ -3438,9 +3440,9 @@ First-Order Corrections:
 \end{minipage}
 
 \section{\label{sec:kdv_burgers} Isothermal KdV-Burgers}
-All quantities are expressed in normalized, nondimensional form
-according to the procedures laid out in \cref{sec:normalization} and
-\cref{sec:nondim}.
+All quantities are expressed in dimensional form; to get the
+dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
+1$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and $\mathcal{C}_1$.
 \begin{equation}
   0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
@@ -3449,67 +3451,77 @@ See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and $\mathcal{C}_
 \end{equation}
 with
 \begin{gather}
-  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
-    d}{n_0} \qty(v_0 \qty(d+1-u_0^2 K_0)+u_0 (d+1-K_0)) \,, \\
-  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0}{n_0^2 d}
-    \qty(d^2(u_0+v_0)^2 [4(d+1)-K_0(d+3)] +
-    (1+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2]) \,, \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 \frac{u_0+v_0}{1+u_0 v_0}
+  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
+    l_{ee} d}{n_0 \hbar v_F^4} \qty(v_0 \qty(v_F^2 (d+1)-u_0^2 K_0)+u_0
+    v_F^2 (d+1-K_0)) \,, \\
+  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+    \frac{P_0 l_{ee}}{n_0^2 d \hbar v_F^4} \qty(d^2 v_F^2 (u_0+v_0)^2
+    [4(d+1)-K_0(d+3)] + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2])
     \,, \\
+  \mathcal{C}' = -\frac{l_{ee}^{d-1}}{\epsilon \hbar} A d \frac{d_1
+    d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0} \,, \\
   \begin{aligned}
-  \mathcal{F}' &= \gamma^2 \frac{P_0 d}{n_0}
-    \frac{u_0+v_0}{1+u_0 v_0} \Biggl(2 U_1 \gamma^2 (d+1-K_0) (u_0+v_0)
-    (1+u_0 v_0) \\
+  \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
+    \frac{u_0+v_0}{v_F^2+u_0 v_0} \Biggl(2 U_1 \gamma^2 (d+1-K_0) (u_0+v_0)
+    (v_F^2+u_0 v_0) \\
   &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{\mu_0}{T_0})^{2m}
-    \qty[(u_0+v_0)^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
-    \Kronecker_{m,1}) - (1 + u_0 v_0)^2 \qty(\frac{d-1}{d^2}
+    \qty(\frac{\mu_0}{k_B T_0})^{2m}
+    \qty[v_F^2 (u_0+v_0)^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
+    \Kronecker_{m,1}) - (v_F^2 + u_0 v_0)^2 \qty(\frac{d-1}{d^2}
     \Kronecker_{m,-1} +2 \Kronecker_{m,1})] \Biggr) \,,
   \end{aligned}\\
   \begin{aligned}
-    \mathcal{G}' &= \frac{\gamma^3 (1+u_0 v_0)}{n_0} \Biggl(
-      \sigma_Q \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0) (1+u_0 v_0) (d+1)
-      \qty[v_0 \qty(d+1-u_0^2 K_0) + u_0 (d+1-K_0)] \\
-    &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(1+ u_0 v_0)^2} +
+    \mathcal{G}' &= \frac{\gamma^3 (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
+      v_F^{10}} \Biggl( \frac{\sigma_Q l_{ee}^{3-d}}{e^2}
+      \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0)
+      (v_F^2+u_0 v_0) (d+1) \qty[v_0 \qty(v_F^2(d+1)-u_0^2 K_0) + u_0
+      v_F^2 (d+1-K_0)] \\
+    &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(v_F^2 + u_0 v_0)^2} +
       \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
-      + d (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
+      + l_{ee} v_F^6 d (u_0+v_0)^2 \qty[\zeta+2 \eta
+      \qty(1-\frac{1}{d})] \Biggr) \,,
   \end{aligned}
 \end{gather}
 and
 \begin{equation}
-  v_0^{(\pm)} = \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
-    \sqrt{\frac{K_0 (d+1)}{\gamma^2} + \frac{A n_0^2}{P_0}
-    \qty(d+1-u_0^2 K_0)}}{d+1-u_0^2 K_0} \,.
+  v_0^{(\pm)} = v_F^2 \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
+    \sqrt{\frac{K_0 (d+1) v_F^2}{\gamma^2} + \frac{A n_0^2 l_{ee}^{d-2}}
+    {P_0} \qty(v_F^2(d+1)-u_0^2 K_0)}}{v_F^2(d+1)-u_0^2 K_0} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
-  \mathcal{B}' = -v_0 \frac{P_0}{n_0^2 d}
-    \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + (d+1)\Theta(-m) - K_0 d^2) \,, \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \frac{P_0 d}{n_0}
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 v_F^4} \,, \\
+  \mathcal{B}' = -v_0 \frac{P_0 l_{ee}}{n_0^2 d \hbar v_F^4}
+    \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
+    d^2]) \,, \\
+  \mathcal{C}' = -\frac{l_{ee}^{d-1}}{\epsilon \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} n_0 v_0 \,, \\
+  \mathcal{F}' = \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
     v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{\mu_0}{T_0})^{2m}
+    \qty(\frac{\mu_0}{k_B T_0})^{2m}
     \qty[v_0^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
-    \Kronecker_{m,1}) - \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
+    \Kronecker_{m,1}) - v_F^2 \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
     +2 \Kronecker_{m,1})] \,, \\
-    \mathcal{G}' = \frac{1}{n_0} \Biggl(
-      \sigma_Q \qty(\frac{P_0}{n_0})^2 v_0^2 (d+1)^2 \qty[d v_0^2 +
-      \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
-      + d v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
+  \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl(
+    \frac{\sigma_Q l_{ee}^{3-d}}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
+    (d+1)^2 \qty[\frac{v_0^2 d}{v_F^2} +
+    \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
+    + l_{ee} v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
+  \Biggr) \,,
 \end{gather}
 with
 \begin{equation}
-  v_0 = \pm \sqrt{\frac{1}{d+1}} \sqrt{K_0 + \frac{A n_0^2}{P_0}} \,.
+  v_0 = \pm \frac{v_F}{\sqrt{d+1}} \sqrt{K_0 + \frac{A n_0^2
+    l_{ee}^{d-2}}{P_0}} \,.
 \end{equation}
 
 \section{\label{sec:kdv_burgers_adi} Adiabatic KdV-Burgers}
-All quantities are expressed in normalized, nondimensional form
-according to the procedures laid out in \cref{sec:normalization} and
-\cref{sec:nondim}.
+All quantities are expressed in dimensional form; to get the
+dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
+1$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and $\mathcal{C}_1$.
 \begin{equation}
   0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
@@ -3518,52 +3530,62 @@ See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and $\mathcal{C}_
 \end{equation}
 with
 \begin{gather}
-  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
-    (d+1)}{n_0} \qty(v_0 \qty(d-u_0^2)+u_0 (d-1)) \,, \\
-  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
-    (d+1)}{n_0^2} \frac{d-1}{d} \qty(3d(u_0+v_0)^2 - (1+u_0 v_0)^2) \,,
-    \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 \frac{u_0+v_0}{1+u_0 v_0}
-    \,, \\
+  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
+    (d+1) l_{ee}}{n_0 \hbar v_F^4} \qty(v_0 \qty(v_F^2 d-u_0^2)+u_0
+    v_F^2 (d-1)) \,, \\
+  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
+    (d+1) l_{ee}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \qty(3d v_F^2
+    (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2) \,, \\
+    \mathcal{C}' = -\frac{l_{ee}^{d-1}}{\epsilon \hbar} A d \frac{d_1
+    d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0} \,, \\
   \begin{aligned}
-  \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1)}{n_0}
-    \frac{u_0+v_0}{1+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1) (u_0+v_0)
-    (1+u_0 v_0) \\
+  \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ee}}{\epsilon n_0 \hbar
+    v_F^4} \frac{u_0+v_0}{v_F^2+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1)
+    (u_0+v_0) (v_F^2+u_0 v_0) \\
   &\qquad + \Kronecker_{m,-1} \frac{1}{d}
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \qty[d (u_0+v_0)^2 - (1+u_0 v_0)^2] \Bigr)
-    \,,
+    \qty(\frac{k_B T_0}{\mu_0})^2 \qty[d v_F^2 (u_0+v_0)^2 - (v_F^2+u_0
+    v_0)^2] \Bigr) \,,
   \end{aligned}\\
-  \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(\sigma_Q
-    \qty[\frac{A^2 n_0^2}{1+u_0 v_0}
-    +\gamma^2 \frac{\mu_0 n_0 A}{d} (1+u_0 v_0) \Theta(-m-1.5) ]
-    +\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
+  \begin{aligned}
+    \mathcal{G}' &= \frac{d \gamma (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
+      v_F^4} \Biggl(\frac{\sigma_Q}{e^2} \qty[l_{ee}^{d-1} \frac{A^2
+      n_0^2 v_F^2}{v_F^2+u_0 v_0} +\gamma^2 \frac{\mu_0 n_0 A l_{ee}}{d
+      v_F^2} (v_F^2+u_0 v_0) \Theta(-m-1.5) ] \\
+    &\qquad + \gamma^2 l_{ee} (u_0+v_0)^2 \qty[\zeta+2 \eta
+      \qty(1-\frac{1}{d})] \Biggr) \,,
+  \end{aligned}
 \end{gather}
 and
 \begin{equation}
-  v_0^{(\pm)} = -\frac{u_0 (d-1)}{d-u_0^2} \pm
-    \frac{\sqrt{d}}{(d-u_0^2) \gamma^2} \sqrt{1 + \frac{A n_0^2 \gamma^2
-    (d-u_0^2)}{P_0 (d+1)}} \,.
+  v_0^{(\pm)} = -\frac{u_0 v_F^2 (d-1)}{v_F^2 d-u_0^2} \pm
+    \frac{v_F^2 \sqrt{d}}{(v_F^2 d-u_0^2) \gamma^2} \sqrt{v_F^2 +
+    \frac{A n_0^2 \gamma^2 (v_F^2 d-u_0^2) l_{ee}^{d-2}}{P_0 (d+1)}} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
-  \mathcal{B}' = -\frac{P_0 (d+1)}{n_0^2} \frac{d-1}{d} v_0 \qty(3d
-    v_0^2-1) \,, \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \Kronecker_{m,-1} A n_0 v_0
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 \hbar v_F^4} \,,
+    \\
+  \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}}{n_0^2 \hbar v_F^4}
+    \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \,, \\
+  \mathcal{C}' = - \frac{l_{ee}^{d-1}}{\epsilon \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} n_0 v_0 \,, \\
+  \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0
+    l_{ee}^{d-1}}{\epsilon \hbar v_F^2}
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \,, \\
-  \mathcal{G}' = \frac{d}{n_0} \qty(\sigma_Q
-    \qty[A^2 n_0^2 + \frac{\mu_0 n_0 A}{d} \Theta(-m-1.5)]
+    \qty(\frac{k_B T_0}{\mu_0})^2 \,, \\
+  \mathcal{G}' = \frac{l_{ee} d}{\epsilon n_0 \hbar v_F^2}
+    \qty(\frac{\sigma_Q}{e^2}
+    \qty[A^2 n_0^2 l_{ee}^{d-2} + \frac{\mu_0 n_0 A}{d} \Theta(-m-1.5)]
     + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
 \end{gather}
 with
 \begin{equation}
-  v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
+  v_0 = \pm \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2
+    l_{ee}^{d-2}}{(d+1) P_0}} \,.
 \end{equation}
 
 \end{widetext}
