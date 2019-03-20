@@ -938,14 +938,16 @@ with
   \begin{aligned}
     \mathcal{G} &= \frac{\gamma^3}{n_0} \Biggl(
       \sigma_Q \gamma^2 \qty(\frac{P_0}{n_0})^2 u_0^2 (d+1) (d+1-K_0) \\
-    &\qquad \times \qty[d u_0^2 + \Theta(-m)
-      - K_0 \frac{d}{d+1}] \\
+    &\qquad \times \qty[d u_0^2 + \underbrace{\Theta(-m)
+      - K_0 \frac{d}{d+1}}_{=0}] \\
     &\qquad + d u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
   \end{aligned}
 \end{gather}
 \label{eq:stationary_coeffs}
 \end{subequations}
 This is known as the KdV-Burgers (KdVB) equation.
+Note the underbraced term in $\mathcal{G}$ vanishes in both the Dirac
+and Fermi regimes.
 
 \subsection{\label{sec:strained} Ideal Fluid}
 Before tackling the full KdVB equation, it is beneficial to consider the
@@ -3372,8 +3374,8 @@ with
     \mathcal{G}' &= \frac{\gamma^3 (1+u_0 v_0)}{n_0} \Biggl(
       \sigma_Q \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0) (1+u_0 v_0) (d+1)
       \qty[v_0 \qty(d+1-u_0^2 K_0) + u_0 (d+1-K_0)] \\
-    &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(1+ u_0 v_0)^2} + \Theta(-m)
-      - K_0 \frac{d}{d+1}]
+    &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(1+ u_0 v_0)^2} +
+      \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
       + d (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
   \end{aligned}
 \end{gather}
@@ -3400,7 +3402,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     +2 \Kronecker_{m,1})] \,, \\
     \mathcal{G}' = \frac{1}{n_0} \Biggl(
       \sigma_Q \qty(\frac{P_0}{n_0})^2 v_0^2 (d+1)^2 \qty[d v_0^2 +
-      \Theta(-m) - K_0 \frac{d}{d+1}]
+      \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
       + d v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
 \end{gather}
 with
