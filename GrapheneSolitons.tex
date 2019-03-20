@@ -46,8 +46,8 @@
   equation.
   Viscous dissipation and ohmic heating are included, causing the
   solitons to decay.
-  Finally, experimental setups are proposed to measure this decay and
-  thereby quantify the shear viscosity in graphene.
+  Experiments are proposed to measure this decay and thereby quantify
+  the shear viscosity in graphene.
 \end{abstract}
 
 \pacs{72.80.Vp, 47.35.Fg}
@@ -92,7 +92,7 @@ mean-free path as well ($l_{ee} \ll l_{imp}$).
 
 In the opposite limit---\ie when $\mu \ll k_B T$---graphene enters a
 strongly coupled state known as a Dirac fluid (also known as a ``quantum
-critical'').
+critical regime'').
 In the Fermi liquid regime, the presence of a Fermi surface imposes
 strong kinematic constraints on the possible scattering pathways;
 this prevents electrons far from the Fermi surface from interacting
@@ -112,7 +112,7 @@ hydrodynamic analysis.
 A hydrodynamic analysis of electron motion in graphene is governed by a
 number of phenomenological parameters.
 A derivative expansion can be utilized to derive the hydrodynamic
-equation~\citep{lucas2018hydrodynamics};
+equation~\citep{lucas2018hydrodynamics}.
 The first-order corrections contain three such parameters: the shear
 viscosity $\eta$, the bulk viscosity $\zeta$, and the ``intrinsic''
 conductivity $\sigma_Q$.
@@ -136,8 +136,8 @@ Therefore, different hydrodynamic predictions are necessary in order to
 measure $\eta$ for Dirac fluids.
 
 Solitons---disturbances that propagate without changing shape, even
-after interacting with each other---serve as prototypical phenomena
-amenable to analytic tools.
+after interacting with each other---serve as prototypical hydrodynamics
+phenomena amenable to analytic tools.
 Solitons are made possible when dispersion balances
 focusing-nonlinearities.
 \Citet{akbari2013universal} analyzed solitons and periodic waves in
@@ -161,12 +161,14 @@ nonlinearities.
 Instead, the graphene was placed on a gated substrate; this provided a
 weak dispersive force that permitted the formation of solitons.
 
-While the method of \citet{svintsov2013hydrodynamic} provided a more
-concrete result, it was limited to inviscid Fermi liquids.
+While the analysis of solitons by \citet{svintsov2013hydrodynamic}
+provided a more concrete result, it was limited to inviscid Fermi
+liquids.
 The present study will extend the results to include the Dirac regime as
 well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
-theory, we will instead treat the system using a hydrodynamic expansion.
+theory, we will instead treat the system using a systematic hydrodynamic
+expansion.
 Additionally, this paper will extend the results of both
 \citet{svintsov2013hydrodynamic} and \citet{akbari2013universal} by
 including the effects of dissipation.
@@ -176,8 +178,7 @@ The derivation presented here is applicable to either the Dirac ($\mu
 \ll k_B T$) or Fermi ($k_B T \ll \mu$) regime, though it is unable to
 interpolate between the two.
 Nevertheless, our proposal offers an advantage over transport
-measurements since its results are directly observable, rather than
-relying on theory to extract one signal from another.
+measurements in that its interpretation is less theory-laden.
 
 In \cref{sec:derivation} we will derive the governing equations.
 \Cref{sec:normalization} will be devoted to the subtle aspects of
@@ -243,8 +244,8 @@ Since $\delta \sim \partial$ (with the partial derivative acting on slow
 observables) this is called the derivative expansion: see
 \citet{lucas2018hydrodynamics} for more details.
 
-The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
-at higher orders; however, truncating at order $l_{ee} \delta$ we
+The expansions for $T^{\mu \nu}$ and $J^{\mu}$ become unwieldy at
+higher orders, but truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
 \begin{gather}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e l_{ee}^{d-2}} \proj^{\mu
@@ -550,7 +551,7 @@ dispersion.
 \section{\label{sec:normalization} Dimensions, Units, and Regime of
 Interest}
 It will be helpful in the following sections to be rather precise
-regarding the nondimensionalization scheme chosen.
+in specifying a nondimensionalization scheme.
 For convenience, we will choose units where $k_B = \hbar = v_F = e = 1$.
 Additionally, we will normalize the electron-electron mean free path
 $l_{ee} = 1$.
@@ -562,7 +563,7 @@ There, we will use expansions of the form $f = f_0 + \epsilon f_1 + f_2
 representing the size of perturbations.
 
 Choosing the order of the problem's variables is very important.
-When collecting terms in perturbation theory, it is assumed that all
+When collecting terms in perturbation theory, we assume that all
 variables and constants are order $\order{1}$; the relative magnitude of
 terms is given solely by powers of $\epsilon$.
 Let us emphasize that, unlike the choice of parameters to normalize
@@ -965,7 +966,7 @@ Before tackling the full KdVB equation, it is beneficial to consider the
 simpler inviscid problem with $\sigma_Q = \eta = \zeta = 0$.
 In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
 reduces to the KdV equation.
-The KdV equation has solutions of the form
+The KdV equation has soliton solutions of the form
 \begin{equation}
   \begin{aligned}
     &n_1(x,t_1) = c_1 \sgn(\mathcal{BC}) \sech^2 \Biggl( \sqrt{\frac{c_1
@@ -994,10 +995,10 @@ and
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
 \end{equation}
 
-However, in this section, we seek a soliton which is stationary in the
-lab frame; we have already accomplished $\partial_{t_0} n_1 = 0$ by a
-choice of $u_0$; we can similarly set $\partial_{t_1} = 0$ by an
-appropriate choice of $U_1$.
+Let us seek a soliton which is stationary in the lab frame; we have
+already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
+can similarly set $\partial_{t_1} = 0$ by an appropriate choice of
+$U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn \mathcal{BC}$, then the soliton is stationary:
 \begin{equation}
@@ -1131,12 +1132,10 @@ That is, the soliton slowly decays as it progresses.
 \end{figure*}
 
 \section{\label{sec:multiple_scales} Multiple Scales Expansion}
-Now, we wish to rederive the previous solitonic solution in more
+Now, we wish to study the previous solitonic solution in more
 generality.
 Here, we will allow for an arbitrary uniform, time-independent
 background current $u_0$.
-In order to tackle this problem, we will need to make use of the method
-of multiple scales.
 
 As we have seen previously, the nonlinearities affect the propagation
 velocity $v$ (\cf \cref{eq:ideal_v}).
@@ -1754,7 +1753,7 @@ It is easy to show%
 }
 that $(u_0 + v_0) \qty[v_0 (d-u_0^2)+u_0 (d-1)] > 0$
 for $d > 1$ and $\abs{u_0} < 1$; recall that we already required
-$\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow-up.
+$\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow up.
 Therefore, the $\eta$ and $\zeta$ terms are positive.
 
 As in the Dirac regime, we also have a $\sigma_Q/(1+u_0 v_0)$ term.
@@ -1990,7 +1989,7 @@ electron-phonon coupling is weak~\citep{lucas2018hydrodynamics}.
 For instance, below approximately $T = \SI{100}{\kelvin}$,
 phonon-induced resistivity is less than
 \SI{30}{\ohm}~\citep{morozov2008giant}.
-Similarly, \citet{efetov2010controlling} finds the phonon-induced
+Similarly, \citet{efetov2010controlling} find the phonon-induced
 resistivity above the Bloch-Gr\"{u}neisen temperature (applicable for
 our parameter choice) to be parameterized as
 $\SI{0.14}{\ohm\per\kelvin}$, or \SI{4.2}{\ohm} for our
@@ -2004,18 +2003,15 @@ For the non-propagating case ($v_0 = 0$), a large uniform background
 current $u_0$ flows through the graphene; this will cause Joule heating
 of the sample due to graphene's resistance.
 However, it is straightforward to show that, when sandwiched between
-dielectrics, graphene will dissipate this heat before it can appreciably
-heat.
+dielectrics, graphene will dissipate this heat before it can warm
+appreciably.
 Here, we will calculate the worst-case scenario by determining how much
 the graphene heats up after it has reached steady-state.
 
-From the first law of thermodynamics, we have
-\begin{equation}
-  \dd{U} = \delta Q + \delta W \,,
-\end{equation}
-with $U$ the internal energy of the graphene system, $Q$ the heat added,
-$W$ the work done on the system by Joule heating, and $\delta$ an inexact
-differential.
+From the first law of thermodynamics, we have $ \dd{U} = \delta Q +
+\delta W$, with $U$ the internal energy of the graphene system, $Q$ the
+heat added, $W$ the work done on the system by Joule heating, and
+$\delta$ an inexact differential.
 Dividing by $\dd{t}$ and considering the steady-state $\dv*{U}{t}=0$, we
 thus find the scenario where heat loss balances Joule heating:
 \begin{equation}
@@ -2048,7 +2044,7 @@ Thus, we find Joule heating generates
 \SI{41}{\milli\watt\per\centi\meter\squared}.
 However, graphene has an extremely high thermal conductance $G$.
 For $T = \SI{50}{\kelvin}$,
-experiments~\citep{chen2009thermal,koh2010heat} of graphene on silicon
+experiments~\citep{chen2009thermal,koh2010heat} with graphene on silicon
 dioxide have estimated $G =
 \SI{4}{\kilo\watt\per\centi\meter\squared\per\kelvin}$; $h$ decreases
 slightly for $T = \SI{30}{\kelvin}$, and can be
@@ -2193,7 +2189,7 @@ Conversely, a no-stress boundary permits our one-dimensional soliton
 solution.
 There is some experimental evidence that no-stress boundaries
 are the correct boundary type~\citep{lucas2018hydrodynamics}, and theory
-predicts that weakly disorder edges at low temperature ($T \lesssim
+predicts that weakly disordered edges at low temperature ($T \lesssim
 \SI{40}{\kelvin}$) have a slip-length on the order of
 \SI{50}{\micro\meter}.
 Therefore, it is plausible that, for graphene samples of width at most
@@ -2229,10 +2225,10 @@ graphene's boundary conditions.
 Graphene offers a fantastic environment for studying strong-coupling
 phenomena.
 Hydrodynamic analysis presents a useful set of tools for analyzing the
-long-wavelength physics in such a system.
-The Fermi liquid regime is related to ordinary metals and has been the
-focus of many experiments in graphene; meanwhile, the Dirac fluid regime
-hosts a number of intriguing phenomena.
+long-wavelength physics in such a clean, strongly-coupled system.
+The Fermi liquid regime has much in common with ordinary metals and has
+been the focus of many experiments in graphene; meanwhile, the Dirac
+fluid regime hosts a number of intriguing phenomena.
 When graphene is placed in a hydrodynamic regime, the electrons obey
 relativistic Navier-Stokes equations and can form solitonic solutions.
 An ordinary perturbation expansion was used to derive the special case
@@ -2269,7 +2265,7 @@ intrinsic conductivity and shear viscosity.
 \appendix
 
 \section{\label{sec:thermo_coeffs} Thermodynamic Coefficients}
-Following the method of \citet{lucas2018hydrodynamics}, we can derive
+Following \citet{lucas2018hydrodynamics}, we can derive
 the pressure for weak coupling, starting from the grand canonical
 ensemble for a free Fermi gas in $d$ dimensions
 \begin{align}
