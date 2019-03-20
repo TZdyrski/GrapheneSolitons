@@ -345,6 +345,10 @@ conditions are more applicable.
 
 We can determine the correct heat-assumption by calculating how quickly
 the system loses heat.
+As the perturbation passes a fixed point in space, the electron fluid
+will heat and cool adiabatically; if heat is lost to the environment
+quicker than this adiabatic cooling, the system should be treated as
+isothermal.
 Here, we will use sample values derived later in this paper.
 The thermal conduction, per unit area, of graphene on substrates such as
 silicon dioxide is $G \approx
@@ -362,9 +366,10 @@ the soliton's temperature will change at a rate of $G T_1/ c_s =
 \SI{3.0e12}{\kelvin\per\second}$.
 Therefore, it would take \SI{1e-4}{\nano\second} for the soliton to
 thermalize with the environment.
-As we will show in \cref{sec:source_signal}, the characteristic decay
-time is $t_d = \SI{20}{\nano\second}$, so the system thermalizes
-with the environment much more quickly than it decays.
+As we will show in \cref{sec:source_signal}, the time it takes the
+perturbation to pass a fixed point in space is approximately
+\SI{0.3}{\nano\second}, so the system thermalizes with the environment
+much faster than it heats or cools adiabatically.
 Thus, isothermal boundaries are the appropriate conditions for this
 system because heat exchange with the environment is much faster than
 the relevant timescales.
