@@ -28,10 +28,10 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 # A/G*C/B = decay time
 # G/sqrt(B*C) = travel time/decay time
 
-A=3.5
-B=-2.4
-C=-0.2
-G=4.1
+A=14
+B=-17
+C=-1.3
+G=84
 F=-0.1
 
 ## Relevant timescales

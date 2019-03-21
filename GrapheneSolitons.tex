@@ -1111,8 +1111,8 @@ That is, the soliton slowly decays as it progresses.
   \centering
   \inputpgf{Figures}{Snapshots.pgf}
   \caption{Solitonic solution to KdV-Burgers.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.
     This choice of parameters gives a soliton propagating in the $+x$
     direction and a counter-current $u_0$ in the $-x$ direction
@@ -1126,8 +1126,8 @@ That is, the soliton slowly decays as it progresses.
   \inputpgf{Figures}{Decay.pgf}
   \caption{Solitonic solution to KdV-Burgers showing decay as a
     function of time.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.}
   \label{fig:soliton3d}
 \end{figure*}
@@ -1845,8 +1845,8 @@ time (\cref{fig:entropy_prod}).
   \inputpgf{Figures}{Entropy.pgf}
   \caption{The entropy production $\partial_{\mu} s^{\mu}$ (a) and
     soliton charge density $n_1$ (b) at select times.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.}
   \label{fig:entropy}
 \end{figure*}
@@ -1856,8 +1856,8 @@ time (\cref{fig:entropy_prod}).
   \inputpgf{Figures}{Int-Entropy.pgf}
   \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
     as a function of time.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.}
   \label{fig:entropy_prod}
 \end{figure*}
@@ -1877,7 +1877,7 @@ experiment.
       \SI{e8}{\per\centi\meter\squared}\\
     $d_i$ & $\epsilon^{-5/4} d_i'$ \SI{e2}{\nano\meter} & 0.95 &
       \SI{30}{\micro\meter} \\
-    $\kappa$ & & 65 & \\
+    $\kappa$ & & 16 & \\
     $A$ & $\epsilon^{-5/4} A'$
       \SI{1.1e-35}{\joule\meter\squared} & 0.87 &
       \SI{2.9e-33}{\joule\meter\squared} \\
@@ -1927,7 +1927,16 @@ We require a slightly larger gate distance of $d_i =
 The static dielectric constant $\kappa$ must be chosen relative to $d_1$
 and $d_2$.
 In order for the remaining normalizations to be consistent, we require
-$\kappa \approx 67$.
+$\kappa \approx 16$.
+This is achievable with dielectrics such as \ch{HfO2}
+\citep{fallahazad2010dielectric} ($\kappa = 16$) or
+\ch{ZrO2} on plasma-treated graphene \citep{shin2018atomic} ($\kappa =
+17$).
+Using higher-$\kappa$ dielectrics such as a
+\ch{HfO2}:\ch{TiO2} stack \citep{deen2013multilayer} ($\kappa = 37$)
+or even glycerol~\citep{ponomarenko2009effect} ($\kappa = 45$) could
+further increase the decay time $t_d$ ($\kappa \approx 40$ would double
+$t_d$).
 
 It is important to reiterate the way we nondimensionalized the
 intrinsic conductivity.
@@ -1958,8 +1967,8 @@ $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$).
 For instance, consider the case with $v_0 = 0$, $u_0>0$, and $U_1=0$.
 Using the above values and the bare thermodynamic coefficients
 $\mathcal{C}_0$ and $\mathcal{C}_1$ (\cf \cref{sec:thermo_coeffs}), we
-find $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$, $\mathcal{C}=-0.2$,
-$\mathcal{F}=-0.1$, and $\mathcal{G}=4.1$ (\cf \cref{fig:soliton}).
+find $\mathcal{A}=14$, $\mathcal{B}=-17$, $\mathcal{C}=-1.3$,
+$\mathcal{F}=-0.1$, and $\mathcal{G}=84$ (\cf \cref{fig:soliton}).
 Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
 dissipation are equally important.
