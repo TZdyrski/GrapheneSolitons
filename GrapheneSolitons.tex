@@ -1820,7 +1820,11 @@ Finally, note that the adiabatic $\mathcal{G}'$ in
 \cref{sec:kdv_burgers_adi} differs slightly from this isothermal Fermi
 $\mathcal{G}'$; nevertheless, it shares the same questionable terms.
 Thus, the same exact reasoning shows $\mathcal{G}'/\mathcal{A}' \ge 0$
-for the adiabatic regime.
+for the adiabatic regime.%
+\footnote{
+  The $\mu_0 n_0$ term is non-negative because $\sgn \mu_0 = \sgn n_0$;
+  \cf \cref{eq:dirac_n0_adi}.
+}
 
 In order to further investigate the soliton's decay, it is
 helpful to analyze entropy generation.
@@ -2845,7 +2849,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
 
 \begin{gather}
   P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
-  n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \\
+  n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \label{eq:dirac_n0_adi} \\
   P_1 = P_0 \qty(\frac{T_1}{T_0} (d+1) +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^2
     \Kronecker_{m,1}) \,, \\
@@ -3526,9 +3530,10 @@ with
     \qty(\frac{T_0}{\mu_0})^2 \qty[d (u_0+v_0)^2 - (1+u_0 v_0)^2] \Bigr)
     \,,
   \end{aligned}\\
-  \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(\frac{A^2
-    n_0^2}{1+u_0 v_0} \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
-    \qty(1-\frac{1}{d})]) \,,
+  \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(\sigma_Q
+    \qty[\frac{A^2 n_0^2}{1+u_0 v_0}
+    +\gamma^2 \frac{\mu_0 n_0 A}{d} (1+u_0 v_0) \Theta(-m-1.5) ]
+    +\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
 \end{gather}
 and
 \begin{equation}
@@ -3548,8 +3553,9 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{F}' = \Kronecker_{m,-1} A n_0 v_0
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{T_0}{\mu_0})^2 \,, \\
-  \mathcal{G}' = \frac{d}{n_0} \qty(A^2 n_0^2
-    \sigma_Q+ v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
+  \mathcal{G}' = \frac{d}{n_0} \qty(\sigma_Q
+    \qty[A^2 n_0^2 + \frac{\mu_0 n_0 A}{d} \Theta(-m-1.5)]
+    + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
 \end{gather}
 with
 \begin{equation}
