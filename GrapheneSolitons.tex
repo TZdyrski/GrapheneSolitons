@@ -575,6 +575,35 @@ Nondimensionalization sets the relative size of different terms and
 corresponds to a specification of our location in parameter space.
 Indeed, this choice dictates which terms and processes are relevant and
 which are negligible.
+Equivalently, this process can be viewed through the lens of
+dimensional analysis.
+Our system has seventeen variables (six dynamic $n$, $u$, $\energy$,
+$P$, $\mu$, and $k_B T$; nine static: $x$, $t$, $d_i$,
+$\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and $l_{ee}$;
+and the previously defined perturbation scale $\epsilon$).
+In total, there are three independent physical units (mass, length, and
+time).
+Therefore, the Buckingham Pi theorem implies there are fourteen
+dimensionless parameters.
+
+However, these fourteen dimensionless parameters aren't all independent.
+Our three thermodynamic equations ($\energy = Pd$, as well as the
+definitions of $P$ and $n$) reduce this number to eleven.
+Furthermore, we haven't yet specialized to solitons:
+in \cref{sec:nondim}, we will use dominant balance to impose four
+additional restrictions arising from our conservation equations,
+\crefrange{eq:charge_cons}{eq:mom_cons}.
+This leaves a total of seven independent nondimensional parameters:
+$\epsilon$, $m$, $p$, $q$, $\order{\sigma_Q \hbar}$,
+$\order{\eta l_{ee}^d/\hbar}$, and $\order{\zeta l_{ee}^d/\hbar}$, as
+defined in \cref{sec:nondim}.%
+\footnote{
+  As discussed in \cref{sec:diss_order}, we could introduce three
+  additional microscopic equations and eliminate $\eta$, $\zeta$, and
+  $\sigma_Q/e^2$ as independent quantities.
+  However, we will refrain from doing so.
+}
+
 Naturally, investigations of the Fermi and Dirac regimes entail
 different nondimensionalizations.
 Additionally, even without a set regime, there are different
@@ -592,6 +621,7 @@ regimes.
 The nondimensionalization utilized in the Fermi regime is laid out in
 \cref{sec:param_choice}.
 
+\subsection{Dirac Nondimensionalization}
 We will denote nondimensional variables with a prime.
 Restricting to the Dirac regime and using a bit of foresight, we will
 choose to nondimensionalize the dynamical variables as follows:
@@ -2728,8 +2758,8 @@ Likewise, the charge density can be nondimensionalized as $\order{n} =
 \epsilon^{\absm/2}\order{P}/\order{T} =
 \epsilon^{(d+1)m/4+(-d+1)\absm/4}\order{T}^d$.
 
-Now, we begin imposing restrictions based on our desire that certain
-terms appear at certain orders.
+Now, we begin using dominant balance to impose restrictions based on our
+desire that certain terms appear at certain orders.
 Here, we must use some foresight about which terms the equations will
 contain.
 To ensure that we have wavelike solutions, we want the terms appearing
@@ -2740,19 +2770,20 @@ nondispersive electromagnetic term $\partial_x n$ must appear at leading
 order.
 Thus, the two electromagnetic terms must differ by one factor of
 $\epsilon$: this imposes $\order{d_i} =
-\epsilon^{1/2}/\order{\partial_x}$.
+\epsilon^{1/2}/\order{\partial_x}$; this is our first assumption.
 Requiring the nondispersive electromagnetic term to enter at leading
 order enforces $\order{\partial_x P} = \order{A n \partial_x n}$
-yielding $\order{A} =
+yielding our second assumption: $\order{A} =
 \epsilon^{(-d-1)m/4+(d-3)\absm/4}\order{T}^{-d+1}$.
 
 Next, we wish the leading order equations to be satisfied even if $u_0 =
 0$.
 Setting $u_0 = 0$ and performing a dominant balance on the leading charge
 conservation equation \cref{eq:MMS_charge_1} gives $\order{\partial_t} =
-\order{u} \order{\partial_x}$.
-A second dominant balance on the leading momentum conservation equation
-\cref{eq:MMS_mom_1} yields $\order{u} = 1$.
+\order{u} \order{\partial_x}$, our third requirement.
+Another dominant balance on the leading momentum conservation equation
+\cref{eq:MMS_mom_1} yields $\order{u} = 1$, our fourth and final
+requirement.
 
 Moving onto the shear- and bulk-viscosity terms, we introduce a second
 parameter $p \in \mathbb{N} \ge 0$.
