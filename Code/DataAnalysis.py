@@ -34,15 +34,20 @@ C=-0.2
 G=4.1
 F=-0.1
 
+## Relevant timescales
+decay_time = abs(A/G*C/B)
+travel_time = abs(A/B)*sp.sqrt(abs(C/B))
+char_time = min(decay_time,travel_time)
+
 ## Code parameters
-xMax = 60.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
+xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
 xNum = 128 # Number of space points
-tMax = 14*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B)) # Length of time domain
+tMax = 14*char_time # Length of time domain
 tNum = 1001 # Number of time points
 
 ## Plotting parameters
-snapshot_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot snapshots
-entropy_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot entropy
+snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
+entropy_ts = sp.array([0,3,6,9,12])*char_time # Times to plot entropy
 
 # Mathcal_B values
 mathcal_B_d = 2 # spatial dimension
@@ -53,9 +58,13 @@ mathcal_B_A = sp.linspace(0,2,100) # Range of electrostatic $A$ to print
 snapshot_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 entropy_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 
+# Make parameters cleaner
+snapshot_ts = sp.around(snapshot_ts,2)
+entropy_ts = sp.around(entropy_ts,2)
+
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
-x = np.linspace(-0.25*xMax, (0.25-1.0/xNum)*xMax, xNum)
+x = np.linspace(-0.5*xMax, (0.5-1.0/xNum)*xMax, xNum)
 t = np.linspace(0, tMax, tNum)
 
 # Define functions
