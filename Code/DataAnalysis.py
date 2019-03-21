@@ -88,7 +88,7 @@ def kdv_solution(u0, t, xMax):
     periodic domain."""
 
     sol = sp.integrate.solve_ivp(lambda t,y: kdv(y,t,xMax), (0,tMax),
-            u0, t_eval=t)['y']
+            u0, t_eval=t, method='Radau')['y']
     return sol
 
 
