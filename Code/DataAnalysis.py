@@ -147,6 +147,7 @@ if(plot_decay):
     ax.plot_surface(T,X,sol)
     ax.set_xlabel('Time $t$')
     ax.set_ylabel('Distance $x$')
+    ax.set_zlabel('Charge Density $n$')
     ax.set_title('Decay of KdV-Burgers Soliton')
 
     ax.ticklabel_format(axis='x',style='sci',scilimits=(-2,-2))

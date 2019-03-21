@@ -538,6 +538,12 @@
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
+\definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
+\pgfsetstrokecolor{textcolor}%
+\pgfsetfillcolor{textcolor}%
+\pgftext[x=5.327230in,y=1.364593in,left,base,rotate=86.493103]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont Charge Density \(\displaystyle n\)}%
+\end{pgfscope}%
+\begin{pgfscope}%
 \pgfsetbuttcap%
 \pgfsetroundjoin%
 \pgfsetlinewidth{0.803000pt}%
