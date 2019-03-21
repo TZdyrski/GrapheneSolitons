@@ -149,6 +149,11 @@ if(plot_decay):
     ax.set_ylabel('Distance $x$')
     ax.set_title('Decay of KdV-Burgers Soliton')
 
+    ax.ticklabel_format(axis='x',style='sci',scilimits=(-2,-2))
+
+    # Zoom out slightly so labels aren't cut off
+    ax.dist = 11
+
     texplot.savefig(fig,'../Figures/Decay')
 
 
