@@ -3075,7 +3075,8 @@ requires imposing a compatibility condition on the lower-order terms
 We can manipulate the system to obtain
 \begin{align*}
   & \qty(\pdv{t_0}+u_0\pdv{x})\Biggl\{A d n_0 \gamma^2 \pdv{x}
-    \mbox{(\ref{eq:MMS_charge_2_adi})} + \qty[u_0 \pdv{t_0} + \pdv{x} ]
+    \mbox{(\ref{eq:MMS_charge_2_adi})} \\
+  &\qquad + \qty[u_0 \pdv{t_0} + \pdv{x} ]
     \mbox{(\ref{eq:MMS_energy_2_adi})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \\
@@ -3145,11 +3146,10 @@ unbounded in $t_0$ or $x$.
 Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
-  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) -
-    \Kronecker_{m,-1} \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
-    \nonumber \\
-  &\quad \times \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{n_0}
-    \frac{\mu_0^3}{T_0^2} \nonumber \\
+  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) \nonumber \\
+  &\qquad- \Kronecker_{m,-1} \gamma \frac{1}{2}
+    \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
+    v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \nonumber \\
   &\qquad \times \pdv[3]{{\chi_0^{(+)}}}
     \eval{(\text{KdVB}[n_1])}_{\sigma_Q=0} \,.
   \label{eq:MMS_compat_adi}
