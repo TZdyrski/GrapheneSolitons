@@ -1067,9 +1067,9 @@ on $n_1^{(1)}$.
 For certain inhomogeneous terms in \cref{eq:decay_second_order}, it is
 possible to generate secular (\ie unbounded) growth; since this is
 clearly no longer a localized solution, we wish to avoid this.
-Here, we have to use a slightly different approach than our previous
-multiple scale method since the homogeneous operator $\mathcal{L}_0$ is
-nonlinear.
+Here, we will utilize a multiple scales approach, though it will differ
+slightly from the method used in \cref{sec:multiple_scales}
+since the homogeneous operator $\mathcal{L}_0$ is nonlinear.
 Following the example of \citet{mei2005theory}, we note that
 $\mathcal{L}_0$ and $-\mathcal{L}_1$ are adjoints:
 \begin{equation}
@@ -1195,6 +1195,15 @@ First-Order Correction:
 Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
 d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
+
+Notice that, as is often the case for multiple scales analyses, the
+linear operator acting on $n_1$, $u_1$, \etc in
+\cref{eq:MMS_charge_1,eq:MMS_mom_1} is identical to the linear operator
+acting on $n_2$, $u_2$, \etc in \cref{eq:MMS_charge_2,eq:MMS_mom_2}.
+Furthermore, since this operator is linear, we do not need to employ the
+operator formalism of \cref{sec:dissipation}, but can instead use a
+linear algebraic approach similar to \cref{sec:stationary} (with the
+addition of another timescale, $t_1$).
 
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like
