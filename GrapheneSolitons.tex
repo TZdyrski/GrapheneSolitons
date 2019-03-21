@@ -622,16 +622,18 @@ The nondimensionalization utilized in the Fermi regime is laid out in
 \cref{sec:param_choice}.
 
 \subsection{Dirac Nondimensionalization}
-We will denote nondimensional variables with a prime.
+We will denote nondimensional variables with a hat.
 Restricting to the Dirac regime and using a bit of foresight, we will
 choose to nondimensionalize the dynamical variables as follows:
 \begin{equation}
   \begin{aligned}
-    n &= \epsilon^{(d+2)/4} n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
-    \energy &= \epsilon^{(d+1)/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
-      & P &= \epsilon^{(d+1)/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
-    \mu &= \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1} \,, \qq{and}
-      & T &= \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
+    n &= \epsilon^{(d+2)/4} \hat{n} l_{ee}^{-d} \,, &  u &= \hat{u} v_F
+      \,, \\
+    \energy &= \epsilon^{(d+1)/4} \hat{\energy} \hbar v_F l_{ee}^{-d-1}
+      \,,
+    & P &= \epsilon^{(d+1)/4} \hat{P} \hbar v_F l_{ee}^{-d-1} \,, \\
+    \mu &= \epsilon^{3/4} \hat{\mu} \hbar v_F l_{ee}^{-1} \,, \qq{and}
+    & T &= \epsilon^{1/4} \hat{T} \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
   \end{aligned}
 \end{equation}
 Here, we made use of the fact that we are in the Dirac regime
@@ -650,11 +652,11 @@ Note that we took $\mu$ to be small but finite; as we will see later,
 taking $\mu$ to be identically zero causes disturbances to be ``frozen''
 in place.
 
-The gating distance will be normalized as $d_i = l_{ee} d'_i
+The gating distance will be normalized as $d_i = l_{ee} \hat{d}_i
 \epsilon^{-(d+3)/4}$.
-The static permittivity is given by $\kappa = \kappa'$.
+The static permittivity is given by $\kappa = \hat{\kappa}$.
 For convenience, we define the combination  $A \coloneqq 4\pi e^2 d_1
-d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = A'
+d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = \hat{A}
 \epsilon^{-(d+3)/4} \hbar l_{ee} v_F$.
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
@@ -673,8 +675,8 @@ $\epsilon$).
 To make progress with our perturbation expansion we need to fix the
 magnitude of $\sigma_Q \hbar/e^2$ relative to $\epsilon$.
 Since we will later choose $\epsilon \sim 0.01$, we see that
-$\sigma_Q' = 0.26 \approx \sqrt{0.01}$.
-Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \sigma_Q'
+$\hat{\sigma}_Q = 0.26 \approx \sqrt{0.01}$.
+Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \hat{\sigma}_Q
 \epsilon^{1/2} e^2/\hbar$.
 
 According to \citet{lucas2018hydrodynamics}, near the charge neutrality
@@ -685,27 +687,28 @@ point, the shear viscosity is given by
 \end{equation}
 For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta l_{ee}^d / \hbar
 = 1.0$.
-Therefore, we will choose $\eta = \epsilon^0 \eta' \hbar l_{ee}^{-d}$.
+Therefore, we will choose $\eta = \epsilon^0 \hat{\eta} \hbar
+l_{ee}^{-d}$.
 Though the bulk viscosity $\zeta$ is expected to be much smaller than
 $\eta$ (due to approximate scale invariance), our setup is only
 sensitive to $\zeta + 2\eta(1-1/d)$; therefore, we will simply choose
-$\zeta = \epsilon^0 \zeta' \hbar l_{ee}^{-d}$ as well.
-We can safely take $\zeta' \to 0$ without affecting the derivation.
+$\zeta = \epsilon^0 \hat{\zeta} \hbar l_{ee}^{-d}$ as well.
+We can safely take $\hat{\zeta} \to 0$ without affecting the derivation.
 
 In performing a derivative expansion, it is assumed that the relevant
 variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
 l_{ee}$.
-If we normalize the length scales by $\xi$ as $x = x' \xi$, then the
-derivatives are normalized according to \cref{sec:nondim} as
+If we normalize the length scales by $\xi$ as $x = \hat{x} \xi$, then
+the derivatives are normalized according to \cref{sec:nondim} as
 \begin{equation}
-  \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}} \pdv{x'}
-  \,.
+  \pdv{x} = \frac{1}{\xi} \pdv{\hat{x}} = \frac{l_{ee}}{\xi}
+  \frac{1}{l_{ee}} \pdv{\hat{x}} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}}
+  \pdv{\hat{x}} \,.
 \end{equation}
 This is precisely why the derivative expansion works: each derivative
 carries a factor of $\epsilon^{(d+5)/4}$ with it, making higher-derivative
 terms smaller.
-For the remainder of this paper, primes denoting normalized variables
+For the remainder of this paper, hats denoting normalized variables
 will be dropped for convenience.
 
 Note that, in addition to our perturbation expansion in terms of
@@ -846,8 +849,8 @@ interesting.
 To accomplish this, we will only permit variations on long timescales
 (this will be important when including dissipation).
 Mathematically, we accomplish this by normalizing the time variable as
-$t = \epsilon t_1' \xi/v_F$ such that $\partial_{t_1} = \epsilon
-\order{\partial_{x'}}$.
+$t = \epsilon \hat{t}_1 \xi/v_F$ such that $\partial_{t_1} = \epsilon
+\order{\partial_{\hat{x}}}$.
 
 Expanding the governing equation, we find
 \begin{widetext}
@@ -1921,22 +1924,23 @@ experiment.
     & $\epsilon$-dependence & \shortstack[c]{Sample \\ Nondim. \\ Value} &
       \shortstack[c]{Sample \\ Dim.\ Value} \\
     \hline
-    $n_0$ & $\epsilon n_0'$ \SI{e10}{\per\centi\meter\squared} & 1.0 &
-      \SI{e8}{\per\centi\meter\squared}\\
-    $d_i$ & $\epsilon^{-5/4} d_i'$ \SI{e2}{\nano\meter} & 0.95 &
+    $n_0$ & $\epsilon \hat{n}_0$ \SI{e10}{\per\centi\meter\squared} &
+      1.0 & \SI{e8}{\per\centi\meter\squared}\\
+    $d_i$ & $\epsilon^{-5/4} \hat{d}_i$ \SI{e2}{\nano\meter} & 0.95 &
       \SI{30}{\micro\meter} \\
     $\kappa$ & & 16 & \\
-    $A$ & $\epsilon^{-5/4} A'$
+    $A$ & $\epsilon^{-5/4} \hat{A}$
       \SI{1.1e-35}{\joule\meter\squared} & 0.87 &
       \SI{2.9e-33}{\joule\meter\squared} \\
-    $T_0$ & $\epsilon^{1/4} T_0'$ \SI{76}{\kelvin} & 1.2 &
+    $T_0$ & $\epsilon^{1/4} \hat{T}_0$ \SI{76}{\kelvin} & 1.2 &
       \SI{30}{\kelvin} \\
-    $P_0$ & $\epsilon^{3/4} T_0'^3$ \SI{1.2e-7}{\newton\per\meter} &
-      $1.2 T_0'^3$ & \SI{7.3e-9}{\newton\per\meter} \\
-    $\mu_0$ & $\epsilon^{3/4} \frac{n_0'}{T_0'}$ \SI{1.2e-21}{\joule} &
-      $1.1 \frac{n_0'}{T_0'}$ & \SI{3.0e-23}{\joule} \\
-    $\sigma_Q$ & $\epsilon^{1/2} \sigma_Q'$ \SI{0.24}{\per\kilo\ohm} &
-      2.6 & \SI{0.062}{\per\kilo\ohm} \\
+    $P_0$ & $\epsilon^{3/4} \hat{T}_0^3$ \SI{1.2e-7}{\newton\per\meter} &
+      $1.2 \hat{T}_0^3$ & \SI{7.3e-9}{\newton\per\meter} \\
+    $\mu_0$ & $\epsilon^{3/4} \frac{\hat{n}_0}{\hat{T}_0}$
+      \SI{1.2e-21}{\joule} &
+      $1.1 \frac{\hat{n}_0}{\hat{T}_0}$ & \SI{3.0e-23}{\joule} \\
+    $\sigma_Q$ & $\epsilon^{1/2} \hat{\sigma}_Q$
+      \SI{0.24}{\per\kilo\ohm} & 2.6 & \SI{0.062}{\per\kilo\ohm} \\
   \end{tabular}
   \caption{Values of the various parameters in terms of the small
     parameter $\epsilon$.
@@ -1971,7 +1975,7 @@ In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\citep{dmitriev2001plasma}.
 We require a slightly larger gate distance of $d_i =
-\SI{30}{\micro\meter}$ corresponding to $d'_i = 0.95$.
+\SI{30}{\micro\meter}$ corresponding to $\hat{d}_i = 0.95$.
 The static dielectric constant $\kappa$ must be chosen relative to $d_1$
 and $d_2$.
 In order for the remaining normalizations to be consistent, we require
@@ -1994,16 +1998,16 @@ We needed to relate the relative sizes of nondimensional parameters
 $\epsilon$ and $\sigma_Q \hbar/e^2$ to solve the problem.
 Our derivation assumed $\epsilon \sim 0.01$, so that $\epsilon^{1/2} \sim
 \sigma_Q \hbar/e^2$.
-This fixes the value of $\sigma_Q'$ as $\sigma_Q' = 0.26
+This fixes the value of $\hat{\sigma}_Q$ as $\hat{\sigma}_Q = 0.26
 \epsilon^{-1/2}$.
 
 Notice that if $\epsilon$ is increased, then the numerical value of
-$\sigma_Q'$ decreases; hence, the intrinsic conductivity becomes a
+$\hat{\sigma}_Q$ decreases; hence, the intrinsic conductivity becomes a
 higher-order correction and drops out of our first-order solutions.
-Conversely, if $\epsilon$ is decreased, $\sigma_Q'$ could grow large and
-require a different nondimensionalization for $\sigma_Q$.
+Conversely, if $\epsilon$ is decreased, $\hat{\sigma}_Q$ could grow
+large and require a different nondimensionalization for $\sigma_Q$.
 For $\epsilon$ small enough, it would be more appropriate to take
-$\sigma_Q = \epsilon^{0} \sigma_Q' e^2/\hbar$.
+$\sigma_Q = \epsilon^{0} \hat{\sigma}_Q e^2/\hbar$.
 This alternative would require different nondimensionalizations for all
 variables (\cf \cref{sec:nondim}); nevertheless, similar solutions would
 result (though the viscosity would no longer appear in the first-order
@@ -2049,7 +2053,7 @@ $t_d \approx \SI{20}{\nano\second}$.
 
 In order to estimate the magnitude of the signal, we first calculate the
 background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
-l_{ee}^{-1} \mu_0' = \SI{3.0e-23}{\joule}$.
+l_{ee}^{-1} \hat{\mu}_0 = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
@@ -2596,16 +2600,16 @@ Finally, note that we have assumed $\order{\eta} \ge \order{\zeta}$.
 \subsection{\label{sec:param_choice} Parameter Choice}
 For concreteness, the main paper utilizes a Dirac regime
 nondimensionalization of $m=1$ and $p=q=0$ with
-$\order{\eta'} = 1$ and $\order{\sigma'_Q} = \epsilon^{1/2}$.
+$\order{\hat{\eta}} = 1$ and $\order{\hat{\sigma}_Q} = \epsilon^{1/2}$.
 
 We also highlight additional terms in the multiple scales expansion
 arising from the Fermi regime.
 These come about from a nondimensionalization with $m=-1$ and $p=q=0$
-with $\order{\eta'} = \order{\sigma'_Q} = 1$.
+with $\order{\hat{\eta}} = \order{\hat{\sigma}_Q} = 1$.
 
 The alternate derivation for small $\epsilon$ mentioned in
 \cref{sec:experimental} would correspond to $m=p=1$ and $q=0$ with
-$\order{\eta'} = \order{\sigma'_Q} = 1$.
+$\order{\hat{\eta}} = \order{\hat{\sigma}_Q} = 1$.
 
 It is worth highlighting that different choices of $\order{\sigma_Q}$
 and $\order{\eta}$ do not affect the calculated results or observables
@@ -2666,8 +2670,8 @@ $\order{\eta} \le \order{\zeta}$, so $\order{\zeta}/\order{\eta}$ in
 \cref{eq:entropy_div_order} can be, at most, unity.
 
 \subsection{\label{sec:diss_order} Order of Dissipative Coefficients}
-Notice that we have left $\order{\sigma'_Q}$ and $\order{\eta'}$
-undetermined.
+Notice that we have left $\order{\hat{\sigma}_Q}$ and
+$\order{\hat{\eta}}$ undetermined.
 There is some subtlety in choosing these parameters.
 This most obvious manner to proceed involves using existing theoretical
 predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
@@ -2677,7 +2681,7 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
   expression for the (screened) Fermi case.
 }
 \begin{equation}
-  \eta' \approx
+  \hat{\eta} \approx
   \begin{cases}
     \frac{0.45 T^2}{\alpha^2} & \text{Dirac} \,. \\
     \frac{3 \mu^2 \abs{n}}{64 \pi \alpha^2 \ln(\alpha^{-1})
@@ -2686,7 +2690,7 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
 \end{equation}
 and
 \begin{equation}
-  \sigma'_Q =
+  \hat{\sigma}_Q =
   \begin{cases}
     \frac{0.12}{\alpha^2} & \text{Dirac} \,, \\
     \hfil 1 & \text{Fermi} \,,
@@ -2702,13 +2706,13 @@ If $\epsilon$ is large enough that, for instance, $3/64 \pi \approx
 \epsilon$, then this assumption breaks down.
 
 Alternatively, one could instead calculate the numerical values for
-$\sigma'_Q$ and $\eta'$ from the existing theories.
-For instance, in \cref{sec:normalization}, we calculated $\sigma'_Q =
-0.26$ for our choices of parameters.
+$\hat{\sigma}_Q$ and $\hat{\eta}$ from the existing theories.
+For instance, in \cref{sec:normalization}, we calculated $\hat{\sigma}_Q
+= 0.26$ for our choices of parameters.
 This value can then be compared to the expected value of $\epsilon$ to
 determine the correct scaling.
 Continuing our example, assuming $\epsilon \approx 0.01$, we found
-$\sigma'_Q \approx \epsilon^{1/2}$.
+$\hat{\sigma}_Q \approx \epsilon^{1/2}$.
 While this method is somewhat more \adhoc than the previously described
 one, it has the benefit that it is now valid in a neighborhood of the
 desired $\epsilon$ rather than for solely infinitesimal $\epsilon$.
