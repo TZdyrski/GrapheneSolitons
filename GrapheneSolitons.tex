@@ -3445,20 +3445,20 @@ dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
 1$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and $\mathcal{C}_1$.
 \begin{equation}
-  0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
-    \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
-    \mathcal{G}' \pdv[2]{n_1}{x} \,,
+  0 = \frac{\mathcal{A}'}{v_F} \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
+    \mathcal{B}' l_{ee}^d n_1 \pdv{n_1}{x} + \mathcal{C}' l_{ee}^2
+    \pdv[3]{n_1}{x} = \mathcal{G}' l_{ee} \pdv[2]{n_1}{x} \,,
 \end{equation}
 with
 \begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    l_{ee} d}{n_0 \hbar v_F^4} \qty(v_0 \qty(v_F^2 (d+1)-u_0^2 K_0)+u_0
+    l_{ee} d}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 (d+1)-u_0^2 K_0)+u_0
     v_F^2 (d+1-K_0)) \,, \\
   \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
-    \frac{P_0 l_{ee}}{n_0^2 d \hbar v_F^4} \qty(d^2 v_F^2 (u_0+v_0)^2
-    [4(d+1)-K_0(d+3)] + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2])
-    \,, \\
-  \mathcal{C}' = -\frac{l_{ee}^{d-1}}{\epsilon \hbar} A d \frac{d_1
+    \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \qty(d^2 v_F^2
+    (u_0+v_0)^2 [4(d+1)-K_0(d+3)] + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) -
+    K_0 d^2]) \,, \\
+  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
     d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0} \,, \\
   \begin{aligned}
   \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
@@ -3472,13 +3472,13 @@ with
   \end{aligned}\\
   \begin{aligned}
     \mathcal{G}' &= \frac{\gamma^3 (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
-      v_F^{10}} \Biggl( \frac{\sigma_Q l_{ee}^{3-d}}{e^2}
+      v_F^{10}} \Biggl( \frac{\sigma_Q l_{ee}^{2-d}}{e^2}
       \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0)
       (v_F^2+u_0 v_0) (d+1) \qty[v_0 \qty(v_F^2(d+1)-u_0^2 K_0) + u_0
       v_F^2 (d+1-K_0)] \\
     &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(v_F^2 + u_0 v_0)^2} +
       \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
-      + l_{ee} v_F^6 d (u_0+v_0)^2 \qty[\zeta+2 \eta
+      + v_F^6 d (u_0+v_0)^2 \qty[\zeta+2 \eta
       \qty(1-\frac{1}{d})] \Biggr) \,,
   \end{aligned}
 \end{gather}
@@ -3493,11 +3493,11 @@ If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 v_F^4} \,, \\
-  \mathcal{B}' = -v_0 \frac{P_0 l_{ee}}{n_0^2 d \hbar v_F^4}
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 v_F^3} \,, \\
+  \mathcal{B}' = -v_0 \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4}
     \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
     d^2]) \,, \\
-  \mathcal{C}' = -\frac{l_{ee}^{d-1}}{\epsilon \hbar v_F^2} A d
+  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
     \frac{d_1 d_2}{3} n_0 v_0 \,, \\
   \mathcal{F}' = \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
     v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
@@ -3505,11 +3505,11 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \qty[v_0^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
     \Kronecker_{m,1}) - v_F^2 \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
     +2 \Kronecker_{m,1})] \,, \\
-  \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl(
-    \frac{\sigma_Q l_{ee}^{3-d}}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
+    \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl(
+    \frac{\sigma_Q l_{ee}^{2-d}}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
     (d+1)^2 \qty[\frac{v_0^2 d}{v_F^2} +
     \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
-    + l_{ee} v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
+    + v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
   \Biggr) \,,
 \end{gather}
 with
@@ -3524,19 +3524,19 @@ dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
 1$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and $\mathcal{C}_1$.
 \begin{equation}
-  0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
-    \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
-    \mathcal{G}' \pdv[2]{n_1}{x} \,,
+  0 = \frac{\mathcal{A}'}{v_F} \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
+  \mathcal{B}' l_{ee}^d n_1 \pdv{n_1}{x} + \mathcal{C}' l_{ee}^2
+  \pdv[3]{n_1}{x} = \mathcal{G}' l_{ee} \pdv[2]{n_1}{x} \,,
 \end{equation}
 with
 \begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    (d+1) l_{ee}}{n_0 \hbar v_F^4} \qty(v_0 \qty(v_F^2 d-u_0^2)+u_0
+    (d+1) l_{ee}}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 d-u_0^2)+u_0
     v_F^2 (d-1)) \,, \\
   \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    (d+1) l_{ee}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \qty(3d v_F^2
+    (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \qty(3d v_F^2
     (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2) \,, \\
-    \mathcal{C}' = -\frac{l_{ee}^{d-1}}{\epsilon \hbar} A d \frac{d_1
+  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
     d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0} \,, \\
   \begin{aligned}
   \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ee}}{\epsilon n_0 \hbar
@@ -3548,8 +3548,8 @@ with
     v_0)^2] \Bigr) \,,
   \end{aligned}\\
   \mathcal{G}' = \frac{d \gamma (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
-      v_F^4} \Biggl(\frac{\sigma_Q}{e^2} l_{ee}^{d-1} \frac{A^2
-      n_0^2 v_F^2}{v_F^2+u_0 v_0} + \gamma^2 l_{ee} (u_0+v_0)^2
+      v_F^4} \Biggl(\frac{\sigma_Q}{e^2} l_{ee}^{d-2} \frac{A^2
+      n_0^2 v_F^2}{v_F^2+u_0 v_0} + \gamma^2 (u_0+v_0)^2
       \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
 \end{gather}
 and
@@ -3563,17 +3563,17 @@ If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 \hbar v_F^4} \,,
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 \hbar v_F^3} \,,
     \\
-  \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}}{n_0^2 \hbar v_F^4}
+  \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4}
     \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \,, \\
-  \mathcal{C}' = - \frac{l_{ee}^{d-1}}{\epsilon \hbar v_F^2} A d
+  \mathcal{C}' = - \frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
     \frac{d_1 d_2}{3} n_0 v_0 \,, \\
   \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0
     l_{ee}^{d-1}}{\epsilon \hbar v_F^2}
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{k_B T_0}{\mu_0})^2 \,, \\
-  \mathcal{G}' = \frac{l_{ee} d}{\epsilon n_0 \hbar v_F^2}
+  \mathcal{G}' = \frac{d}{\epsilon n_0 \hbar v_F^2}
     \qty(\frac{\sigma_Q}{e^2} A^2 n_0^2 l_{ee}^{d-2}
     + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
 \end{gather}
