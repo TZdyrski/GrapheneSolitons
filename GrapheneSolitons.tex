@@ -1049,7 +1049,7 @@ However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
 then an approximate solution is given by \cref{eq:ideal_solution} but
 with time-dependent $c_1$, as described in~\citet{mei2005theory}.
 For clarity, we can factor out this smallness as $\mathcal{G} = \delta
-\hat{\mathcal{G}}$ so that $\delta \ll 1$ and $\hat{\mathcal{G}}$ is the same
+\tilde{\mathcal{G}}$ so that $\delta \ll 1$ and $\tilde{\mathcal{G}}$ is the same
 order as $\mathcal{A}$.
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
@@ -1091,7 +1091,7 @@ Then, our equation is
     \mathcal{F} \partial_{x} n_1^{(1)}+\mathcal{B}
     \partial_{x} \qty(n_1^{(0)} n_1^{(1)} ) \nonumber \\
   &\qquad + \mathcal{C} \partial_{x}^3 n_1^{(1)} \nonumber \\
-  & = -\mathcal{A} \partial_{\tau_1} n_1^{(0)} + \hat{\mathcal{G}}
+  & = -\mathcal{A} \partial_{\tau_1} n_1^{(0)} + \tilde{\mathcal{G}}
     \partial_{x}^2 n_1^{(0)} \,,
   \label{eq:decay_second_order}
 \end{align}
@@ -1115,13 +1115,13 @@ Then, substituting the right-hand sides of
 compatibility condition
 \begin{equation}
   \int n_1^{(0)} \qty(\mathcal{A}\partial_{\tau_1}n_1^{(0)} -
-    \hat{\mathcal{G}}\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,.
+    \tilde{\mathcal{G}}\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,.
 \end{equation}
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau_1)$:
 \begin{equation}
   \dot{c}_1 = -\frac{c_1^2
-    \abs{\mathcal{B}}\hat{\mathcal{G}}}{\abs{\mathcal{C}}\mathcal{A}}
+    \abs{\mathcal{B}}\tilde{\mathcal{G}}}{\abs{\mathcal{C}}\mathcal{A}}
     \frac{4}{45} \,.
 \end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
@@ -2264,8 +2264,8 @@ propagation; depending on graphene's boundary conditions, this might not
 be justified.
 Graphene most likely satisfies one of two possible boundary
 conditions~\citep{kiselev2018boundary}: either a no-slip boundary
-($\vec{u} = 0$) or no-stress ($[\hat{n} \vdot \grad] \vec{u} = 0$,
-\ie no normal velocity gradient).
+($\vec{u} = 0$) or no-stress (no normal velocity gradient, \ie $[\hat{n}
+\vdot \grad] \vec{u} = 0$ with $\hat{n}$ the boundary unit normal).
 If the actual boundary is no-slip, our 1-dimensional propagation
 assumption is violated; in this case, the sample must be sufficiently
 wide to ignore edge effects, or a different experimental setup (\cf the
@@ -3205,8 +3205,8 @@ $\order{\sigma_Q} \ll 1$,
 our perturbation expansion) and use the same trick as we did in
 \cref{sec:dissipation}.
 Namely, we factor out a small parameter $\delta \sim
-\order{\sigma_Q}$ from $\sigma_Q = \delta \hat{\sigma}_Q$.
-Then, $\order{\hat{\sigma}_Q} = 1$, and we can expand in factors of
+\order{\sigma_Q}$ from $\sigma_Q = \delta \tilde{\sigma}_Q$.
+Then, $\order{\tilde{\sigma}_Q} = 1$, and we can expand in factors of
 $\delta$.
 
 Then, another short multiple scales expansion for $n_1$ can be done in
@@ -3218,7 +3218,7 @@ $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
 Then, to leading order, we have
 \begin{equation}
   (u_0 + v_0) \partial_{\chi_0^{(+)}}^2
-    \eval{(\text{KdVB}[n_1^{(0)}])}_{\hat{\sigma}_Q=0} = 0 \,.
+    \eval{(\text{KdVB}[n_1^{(0)}])}_{\tilde{\sigma}_Q=0} = 0 \,.
 \end{equation}
 This is satisfied by the KdVB equation,
 \begin{equation}
@@ -3229,7 +3229,7 @@ This is satisfied by the KdVB equation,
       \partial_{\chi_0^{(+)}} \qty( n_1^{(0)} )^2 \\
     &\quad + \mathcal{C}'
       \partial_{\chi_0^{(+)}}^3 n_1^{(0)}  -
-      \eval{\mathcal{G}'}_{\hat{\sigma}_Q=0} \partial_{\chi_0^{(+)}}^2
+      \eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0} \partial_{\chi_0^{(+)}}^2
       n_1^{(0)} \\
     &= 0 \,.
   \end{aligned}
@@ -3238,7 +3238,7 @@ Now, we further assume that $\eta$ and $\zeta$ are small; specifically,
 we assume $1 \gg \order{\eta}, \order{\zeta} \gg \order{\delta} \gg
 \epsilon$.
 Then, the solution was found in \cref{sec:dissipation} upon replacing
-$\mathcal{G}'$ with $\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}$:
+$\mathcal{G}'$ with $\eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0}$:
 \begin{align}
   &n_1^{(0)}\qty(\chi_0^{(+)},\tau_0) = c_1\qty(\tau_0)
     \sgn(\mathcal{B'C'}) \sech^2
@@ -3257,11 +3257,11 @@ where
 with
 \begin{equation}
   \tau^{(0)}_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 c_1(0)
-    \abs{\mathcal{B}'} \eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}} \,.
+    \abs{\mathcal{B}'} \eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0}} \,.
   \label{eq:MMS_tau_d_adi}
 \end{equation}
 As mentioned above, we have assumed $1 \gg
-\order{\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}/\mathcal{A}'} \gg
+\order{\eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0}/\mathcal{A}'} \gg
 \order{\delta}$, so $1 \gg 1/\tau^{(0)}_d$.
 
 At next order in $\delta$, we must allow the constant $c_1(0)$ to become
@@ -3283,14 +3283,14 @@ Now, our equation is
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
       v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \\
     &\qquad \times \partial{\chi_0^{(+)}}^3
-      \eval{(\text{KdVB}[n_1^{(0)}])}_{\hat{\sigma}_Q=0} \\
+      \eval{(\text{KdVB}[n_1^{(0)}])}_{\tilde{\sigma}_Q=0} \\
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \mathcal{G}'
       n_1^{(0)}] \,.
   \end{aligned}
 \end{equation}
 In the last line, we used the fact that $n_1^{(0)}$ satisfies the
-$\eval{\text{KdVB}}_{\hat{\sigma}_Q=0}$ equation to simplify the
+$\eval{\text{KdVB}}_{\tilde{\sigma}_Q=0}$ equation to simplify the
 right-hand side.
 Integrating twice and dropping constants of integration (we want
 $n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
@@ -3321,7 +3321,7 @@ Thus, we get the compatibility condition
 which yields the equation
 \begin{equation}
   \partial_{\tau_1} c_1(0,\tau_1) = -\frac{c_1(0,\tau_1)^2
-    \abs{\mathcal{B}'}\hat{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
+    \abs{\mathcal{B}'}\tilde{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
     \frac{4}{45} \,.
 \end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
