@@ -23,27 +23,31 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 ### Set global parameters
 ## Physical parameters
 
-# G/sqrt(B*C) = decay/width
 # sqrt(C/B) = width
-# A/B*sqrt(C/B) time/width
-
+# A/B*sqrt(C/B) width/speed=travel time
 # A/G*C/B = decay time
+# G/sqrt(B*C) = travel time/decay time
 
-A=3.5
-B=-2.4
-C=-0.2
-G=4.1
+A=14
+B=-17
+C=-1.3
+G=84
 F=-0.1
 
+## Relevant timescales
+decay_time = abs(A/G*C/B)
+travel_time = abs(A/B)*sp.sqrt(abs(C/B))
+char_time = min(decay_time,travel_time)
+
 ## Code parameters
-xMax = 60.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
-xNum = 128 # Number of space points
-tMax = 14*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B)) # Length of time domain
-tNum = 1001 # Number of time points
+xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
+xNum = 4*128 # Number of space points
+tMax = 14*char_time # Length of time domain
+tNum = 501 # Number of time points
 
 ## Plotting parameters
-snapshot_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot snapshots
-entropy_ts = (sp.array([0,3,6,9,12])*abs(A)/abs(B)*sp.sqrt(abs(C)/abs(B))).astype(int) # Times to plot entropy
+snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
+entropy_ts = sp.array([0,3,6,9,12])*char_time # Times to plot entropy
 
 # Mathcal_B values
 mathcal_B_d = 2 # spatial dimension
@@ -54,9 +58,13 @@ mathcal_B_A = sp.linspace(0,2,100) # Range of electrostatic $A$ to print
 snapshot_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 entropy_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 
+# Make parameters cleaner
+snapshot_ts = sp.around(snapshot_ts,2)
+entropy_ts = sp.around(entropy_ts,2)
+
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
-x = np.linspace(-0.25*xMax, (0.25-1.0/xNum)*xMax, xNum)
+x = np.linspace(-0.5*xMax, (0.5-1.0/xNum)*xMax, xNum)
 t = np.linspace(0, tMax, tNum)
 
 # Define functions
@@ -80,7 +88,7 @@ def kdv_solution(u0, t, xMax):
     periodic domain."""
 
     sol = sp.integrate.solve_ivp(lambda t,y: kdv(y,t,xMax), (0,tMax),
-            u0, t_eval=t)['y']
+            u0, t_eval=t, method='Radau')['y']
     return sol
 
 
@@ -136,10 +144,16 @@ if(plot_decay):
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(T,X,sol)
+    ax.plot_surface(T,X,sol,rstride=5,cstride=30)
     ax.set_xlabel('Time $t$')
     ax.set_ylabel('Distance $x$')
+    ax.set_zlabel('Charge Density $n$')
     ax.set_title('Decay of KdV-Burgers Soliton')
+
+    ax.ticklabel_format(axis='x',style='sci',scilimits=(-2,-2))
+
+    # Zoom out slightly so labels aren't cut off
+    ax.dist = 11
 
     texplot.savefig(fig,'../Figures/Decay')
 

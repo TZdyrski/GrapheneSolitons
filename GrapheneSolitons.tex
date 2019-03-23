@@ -28,7 +28,7 @@
 
 \begin{document}
 
-\title{Solitons in the Hydrodynamic Regime of Graphene}
+\title{Effects of Dissipation on  Solitons in the Hydrodynamic Regime of Graphene}
 
 \author{Thomas J Zdyrski}
 \author{John McGreevy}
@@ -46,8 +46,8 @@
   equation.
   Viscous dissipation and ohmic heating are included, causing the
   solitons to decay.
-  Finally, experimental setups are proposed to measure this decay and
-  thereby quantify the shear viscosity in graphene.
+  Experiments are proposed to measure this decay and thereby quantify
+  the shear viscosity in graphene.
 \end{abstract}
 
 \pacs{72.80.Vp, 47.35.Fg}
@@ -67,7 +67,7 @@ interacting systems not amenable to ordinary perturbation methods.
 Hydrodynamics is applicable when systems rapidly thermalize and when
 both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are
 short compared to relevant length scales of the
-problem~\citep{lucas2018hydrodynamics}.
+problem~\citep{landau1959fluid}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
 
@@ -92,7 +92,7 @@ mean-free path as well ($l_{ee} \ll l_{imp}$).
 
 In the opposite limit---\ie when $\mu \ll k_B T$---graphene enters a
 strongly coupled state known as a Dirac fluid (also known as a ``quantum
-critical'').
+critical regime'').
 In the Fermi liquid regime, the presence of a Fermi surface imposes
 strong kinematic constraints on the possible scattering pathways;
 this prevents electrons far from the Fermi surface from interacting
@@ -112,7 +112,7 @@ hydrodynamic analysis.
 A hydrodynamic analysis of electron motion in graphene is governed by a
 number of phenomenological parameters.
 A derivative expansion can be utilized to derive the hydrodynamic
-equation~\citep{lucas2018hydrodynamics};
+equation~\citep{lucas2018hydrodynamics}.
 The first-order corrections contain three such parameters: the shear
 viscosity $\eta$, the bulk viscosity $\zeta$, and the ``intrinsic''
 conductivity $\sigma_Q$.
@@ -121,23 +121,20 @@ measured or calculated microscopically.
 
 A number of experiments have measured the value of intrinsic
 conductivity~\citep{novoselov2005two,crossno2016observation}.
-Similarly, there have been a few experimental
+Similarly, there have been a number experimental
 proposals~\citep{torre2015nonlocal,tomadin2014corbino,levitov2016electron,dyakonov1993shallow}
-and measurements~\citep{bandurin2016negative,kumar2017superballistic} of
-$\eta$ in the Fermi liquid regime.
-However, theoretical, microscopic
-calculations~\citep{muller2009graphene,principi2016bulk} predict that
-these dissipative coefficients depend on $\mu/k_B T$; thus, these
-measurements are not immediately applicable to the Dirac fluid regime.
-Many of these proposals---such as negative nonlocal resistance
-measurements~\citep{levitov2016electron}---do not apply in the Dirac
-regime~\citep{lucas2018hydrodynamics}.
-Therefore, different hydrodynamic predictions are necessary in order to
-measure $\eta$ for Dirac fluids.
+for measuring $\eta$.
+While there have been a few
+measurements~\citep{bandurin2016negative,kumar2017superballistic} of
+$\eta$ in the Dirac regime, many of the proposals---such as negative
+nonlocal resistance measurements~\citep{levitov2016electron}---only
+apply to the Fermi regime~\citep{lucas2018hydrodynamics}.
+Therefore, different hydrodynamic predictions would be useful for
+investigating $\eta$ in Dirac fluids.
 
 Solitons---disturbances that propagate without changing shape, even
-after interacting with each other---serve as prototypical phenomena
-amenable to analytic tools.
+after interacting with each other---serve as prototypical hydrodynamics
+phenomena amenable to analytic tools.
 Solitons are made possible when dispersion balances
 focusing-nonlinearities.
 \Citet{akbari2013universal} analyzed solitons and periodic waves in
@@ -161,12 +158,14 @@ nonlinearities.
 Instead, the graphene was placed on a gated substrate; this provided a
 weak dispersive force that permitted the formation of solitons.
 
-While the method of \citet{svintsov2013hydrodynamic} provided a more
-concrete result, it was limited to inviscid Fermi liquids.
+While the analysis of solitons by \citet{svintsov2013hydrodynamic}
+provided a more concrete result, it was limited to inviscid Fermi
+liquids.
 The present study will extend the results to include the Dirac regime as
 well.
 Whereas \citet{svintsov2013hydrodynamic} used kinetic
-theory, we will instead treat the system using a hydrodynamic expansion.
+theory, we will instead treat the system using a systematic hydrodynamic
+expansion.
 Additionally, this paper will extend the results of both
 \citet{svintsov2013hydrodynamic} and \citet{akbari2013universal} by
 including the effects of dissipation.
@@ -176,8 +175,7 @@ The derivation presented here is applicable to either the Dirac ($\mu
 \ll k_B T$) or Fermi ($k_B T \ll \mu$) regime, though it is unable to
 interpolate between the two.
 Nevertheless, our proposal offers an advantage over transport
-measurements since its results are directly observable, rather than
-relying on theory to extract one signal from another.
+measurements in that its interpretation is less theory-laden.
 
 In \cref{sec:derivation} we will derive the governing equations.
 \Cref{sec:normalization} will be devoted to the subtle aspects of
@@ -243,8 +241,8 @@ Since $\delta \sim \partial$ (with the partial derivative acting on slow
 observables) this is called the derivative expansion: see
 \citet{lucas2018hydrodynamics} for more details.
 
-The expansions for $T^{\mu \nu}$ and $J^{\mu}$ quickly become unwieldy
-at higher orders; however, truncating at order $l_{ee} \delta$ we
+The expansions for $T^{\mu \nu}$ and $J^{\mu}$ become unwieldy at
+higher orders, but truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
 \begin{gather}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e l_{ee}^{d-2}} \proj^{\mu
@@ -340,11 +338,16 @@ Under this assumption, the energy conservation equation is no longer
 needed; rather, the thermodynamic relations of \cref{sec:thermo} could
 be used to relate our dynamic variables $P$ and $n$, since $T$ would no
 longer be dynamical.
-Therefore, it is important to determine whether adiabatic or isothermal
+Therefore, (as in the case of Newton's calculation of sound-speed in
+air) it is important to determine whether adiabatic or isothermal
 conditions are more applicable.
 
 We can determine the correct heat-assumption by calculating how quickly
 the system loses heat.
+As the perturbation passes a fixed point in space, the electron fluid
+will heat and cool adiabatically; if heat is lost to the environment
+faster than this adiabatic cooling, the system should be treated as
+isothermal.
 Here, we will use sample values derived later in this paper.
 The thermal conduction, per unit area, of graphene on substrates such as
 silicon dioxide is $G \approx
@@ -356,15 +359,22 @@ from the temperature disturbance $T_1 \approx 0.01 T_0 =
 \SI{0.3}{\kelvin}$.
 Thus, heat is transfered at $G T_1 =
 \SI{1}{\kilo\watt\per\centi\meter\squared}$.
-In \cref{sec:source_signal}, we find that graphene has a specific heat
-of $c_s = \SI{3.0e-9}{\joule\per\centi\meter\squared\per\kelvin}$, so
-the soliton's temperature will change at a rate of $G T_1/ c_s =
-\SI{3.0e12}{\kelvin\per\second}$.
+
+The specific heat of graphene~\citep{pop2012thermal} at \SI{30}{\kelvin}
+is approximately \SI{40}{\milli\joule\per\gram\per\kelvin}.
+Given an atomic mass of \SI{12.01}{\gram\per\mole} for carbon and an
+atomic number density of \SI{6.3}{\mole\per\centi\meter\squared} for
+carbon atoms in graphene~\citep{bong2015graphene}, we find a specific
+heat of $c_s = \SI{3.0e-9}{\joule\per\centi\meter\squared\per\kelvin}$.
+
+Therefore, the soliton's temperature will change at a rate of $G T_1/
+c_s = \SI{3.0e12}{\kelvin\per\second}$.
 Therefore, it would take \SI{1e-4}{\nano\second} for the soliton to
 thermalize with the environment.
-As we will show in \cref{sec:source_signal}, the characteristic decay
-time is $t_d = \SI{20}{\nano\second}$, so the system thermalizes
-with the environment much more quickly than it decays.
+As we will show in \cref{sec:source_signal}, the time it takes the
+perturbation to pass a fixed point in space is approximately
+\SI{0.3}{\nano\second}, so the system thermalizes with the environment
+much faster than it heats or cools adiabatically.
 Thus, isothermal boundaries are the appropriate conditions for this
 system because heat exchange with the environment is much faster than
 the relevant timescales.
@@ -415,6 +425,11 @@ the entropy density $s = \pdv*{P}{T} \ge 0$.
 Additionally, since our system is charge conjugation symmetric with $\mu
 \to -\mu$, $F$ must be an even function.
 
+{
+\makeatletter
+\renewcommand\theequation{Dirac: \@arabic\c@equation}
+\makeatother
+
 In the Dirac regime ($\mu \ll k_B T$), $P$ can be expanded as
 \begin{align}
   P(\mu, T) &= \frac{(k_B T)^{d+1}}{(\hbar v_F)^d} \Bigl(\mathcal{C}_0^D
@@ -428,6 +443,12 @@ Similarly, the carrier density can be expressed as
   &\qquad + 4 \mathcal{C}_2^d \qty(\frac{\mu}{k_B T})^2 + \ldots \Bigr)
       \,.
 \end{align}
+}
+
+{
+\makeatletter
+\renewcommand\theequation{Fermi: \@arabic\c@equation}
+\makeatother
 
 Instead, in the Fermi regime ($\mu \gg k_B T$), we can write $P$ as
 \begin{align}
@@ -444,6 +465,7 @@ Likewise, the carrier density is given by
   &\qquad + \frac{d-3}{d-1} \mathcal{C}_2^F \qty(\frac{k_B T}{\mu})^4 +
     \ldots \Bigr) \,.
 \end{align}
+}
 
 Throughout the remainder of this paper, we will generically write
 $\mathcal{C}_0$, $\mathcal{C}_1$, \etc; the current regime of interest
@@ -527,7 +549,7 @@ dispersion.
 \section{\label{sec:normalization} Dimensions, Units, and Regime of
 Interest}
 It will be helpful in the following sections to be rather precise
-regarding the nondimensionalization scheme chosen.
+in specifying a nondimensionalization scheme.
 For convenience, we will choose units where $k_B = \hbar = v_F = e = 1$.
 Additionally, we will normalize the electron-electron mean free path
 $l_{ee} = 1$.
@@ -535,11 +557,11 @@ $l_{ee} = 1$.
 In later sections, we will be performing a perturbation expansion to
 solve the nonlinear system of equations.
 There, we will use expansions of the form $f = f_0 + \epsilon f_1 + f_2
-\epsilon^2 + \ldots$ with $\epsilon \ll 1$ a small parameter and
+\epsilon^2 + \ldots$ with $\epsilon \ll 1$ a small parameter
 representing the size of perturbations.
 
 Choosing the order of the problem's variables is very important.
-When collecting terms in perturbation theory, it is assumed that all
+When collecting terms in perturbation theory, we assume that all
 variables and constants are order $\order{1}$; the relative magnitude of
 terms is given solely by powers of $\epsilon$.
 Let us emphasize that, unlike the choice of parameters to normalize
@@ -550,6 +572,36 @@ Nondimensionalization sets the relative size of different terms and
 corresponds to a specification of our location in parameter space.
 Indeed, this choice dictates which terms and processes are relevant and
 which are negligible.
+Equivalently, this process can be viewed through the lens of
+dimensional analysis.
+Our system has seventeen variables (six dynamic $n$, $u$, $\energy$,
+$P$, $\mu$, and $k_B T$; nine static: $x$, $t$, $d_i$,
+$\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and $l_{ee}$;
+and the previously defined perturbation scale $\epsilon$).
+In total, there are three independent physical units (mass, length, and
+time).
+Therefore, the Buckingham Pi theorem implies there are fourteen
+dimensionless parameters.
+
+However, these fourteen dimensionless parameters are not all
+independent.
+Our three thermodynamic equations ($\energy = Pd$, as well as the
+definitions of $P$ and $n$) reduce this number to eleven.
+Furthermore, we haven't yet specialized to solitons:
+in \cref{sec:nondim}, we will use dominant balance to impose four
+additional restrictions arising from our conservation equations,
+\crefrange{eq:charge_cons}{eq:mom_cons}.
+This leaves a total of seven independent nondimensional parameters:
+$\epsilon$, $m$, $p$, $q$, $\order{\sigma_Q \hbar}$,
+$\order{\eta l_{ee}^d/\hbar}$, and $\order{\zeta l_{ee}^d/\hbar}$, as
+defined in \cref{sec:nondim}.%
+\footnote{
+  As discussed in \cref{sec:diss_order}, we could introduce three
+  additional microscopic equations and eliminate $\eta$, $\zeta$, and
+  $\sigma_Q/e^2$ as independent quantities.
+  However, we will refrain from doing so.
+}
+
 Naturally, investigations of the Fermi and Dirac regimes entail
 different nondimensionalizations.
 Additionally, even without a set regime, there are different
@@ -567,16 +619,19 @@ regimes.
 The nondimensionalization utilized in the Fermi regime is laid out in
 \cref{sec:param_choice}.
 
-We will denote nondimensional variables with a prime.
+\subsection{Dirac Nondimensionalization}
+We will denote nondimensional variables with a hat.
 Restricting to the Dirac regime and using a bit of foresight, we will
 choose to nondimensionalize the dynamical variables as follows:
 \begin{equation}
   \begin{aligned}
-    n &= \epsilon^{(d+2)/4} n' l_{ee}^{-d} \,, &  u &= u' v_F \,, \\
-    \energy &= \epsilon^{(d+1)/4} \energy' \hbar v_F l_{ee}^{-d-1} \,,
-      & P &= \epsilon^{(d+1)/4} P' \hbar v_F l_{ee}^{-d-1} \,, \\
-    \mu &= \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-1} \,, \qq{and}
-      & T &= \epsilon^{1/4} T' \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
+    n &= \epsilon^{(d+2)/4} \hat{n} l_{ee}^{-d} \,, &  u &= \hat{u} v_F
+      \,, \\
+    \energy &= \epsilon^{(d+1)/4} \hat{\energy} \hbar v_F l_{ee}^{-d-1}
+      \,,
+    & P &= \epsilon^{(d+1)/4} \hat{P} \hbar v_F l_{ee}^{-d-1} \,, \\
+    \mu &= \epsilon^{3/4} \hat{\mu} \hbar v_F l_{ee}^{-1} \,, \qq{and}
+    & T &= \epsilon^{1/4} \hat{T} \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
   \end{aligned}
 \end{equation}
 Here, we made use of the fact that we are in the Dirac regime
@@ -595,11 +650,11 @@ Note that we took $\mu$ to be small but finite; as we will see later,
 taking $\mu$ to be identically zero causes disturbances to be ``frozen''
 in place.
 
-The gating distance will be normalized as $d_i = l_{ee} d'_i
+The gating distance will be normalized as $d_i = l_{ee} \hat{d}_i
 \epsilon^{-(d+3)/4}$.
-The static permittivity is given by $\kappa = \kappa'$.
+The static permittivity is given by $\kappa = \hat{\kappa}$.
 For convenience, we define the combination  $A \coloneqq 4\pi e^2 d_1
-d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = A'
+d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = \hat{A}
 \epsilon^{-(d+3)/4} \hbar l_{ee} v_F$.
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
@@ -618,8 +673,8 @@ $\epsilon$).
 To make progress with our perturbation expansion we need to fix the
 magnitude of $\sigma_Q \hbar/e^2$ relative to $\epsilon$.
 Since we will later choose $\epsilon \sim 0.01$, we see that
-$\sigma_Q' = 0.26 \approx \sqrt{0.01}$.
-Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \sigma_Q'
+$\hat{\sigma}_Q = 0.26 \approx \sqrt{0.01}$.
+Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \hat{\sigma}_Q
 \epsilon^{1/2} e^2/\hbar$.
 
 According to \citet{lucas2018hydrodynamics}, near the charge neutrality
@@ -630,27 +685,28 @@ point, the shear viscosity is given by
 \end{equation}
 For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta l_{ee}^d / \hbar
 = 1.0$.
-Therefore, we will choose $\eta = \epsilon^0 \eta' \hbar l_{ee}^{-d}$.
+Therefore, we will choose $\eta = \epsilon^0 \hat{\eta} \hbar
+l_{ee}^{-d}$.
 Though the bulk viscosity $\zeta$ is expected to be much smaller than
 $\eta$ (due to approximate scale invariance), our setup is only
 sensitive to $\zeta + 2\eta(1-1/d)$; therefore, we will simply choose
-$\zeta = \epsilon^0 \zeta' \hbar l_{ee}^{-d}$ as well.
-We can safely take $\zeta' \to 0$ without affecting the derivation.
+$\zeta = \epsilon^0 \hat{\zeta} \hbar l_{ee}^{-d}$ as well.
+We can safely take $\hat{\zeta} \to 0$ without affecting the derivation.
 
 In performing a derivative expansion, it is assumed that the relevant
 variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
 l_{ee}$.
-If we normalize the length scales by $\xi$ as $x = x' \xi$, then the
-derivatives are normalized according to \cref{sec:nondim} as
+If we normalize the length scales by $\xi$ as $x = \hat{x} \xi$, then
+the derivatives are normalized according to \cref{sec:nondim} as
 \begin{equation}
-  \pdv{x} = \frac{1}{\xi} \pdv{x'} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{x'} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}} \pdv{x'}
-  \,.
+  \pdv{x} = \frac{1}{\xi} \pdv{\hat{x}} = \frac{l_{ee}}{\xi}
+  \frac{1}{l_{ee}} \pdv{\hat{x}} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}}
+  \pdv{\hat{x}} \,.
 \end{equation}
 This is precisely why the derivative expansion works: each derivative
 carries a factor of $\epsilon^{(d+5)/4}$ with it, making higher-derivative
 terms smaller.
-For the remainder of this paper, primes denoting normalized variables
+For the remainder of this paper, hats denoting normalized variables
 will be dropped for convenience.
 
 Note that, in addition to our perturbation expansion in terms of
@@ -683,6 +739,11 @@ It is useful to define $m$ as the order of $(\mu_0/T_0)^2$; that is,
 For the nondimensionalization specified in \cref{sec:normalization}, $m
 = 1$.
 
+{
+\makeatletter
+\renewcommand\theequation{Dirac: \@arabic\c@equation}
+\makeatother
+
 Expanding the thermodynamic variables and collecting powers of
 $\epsilon$ yields the following relations for the Dirac regime:
 \begin{gather}
@@ -693,7 +754,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
     \Kronecker_{m,1}) \,, \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + 2
     \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker{m,1}) \,, \\
+    \Kronecker{m,1}) \,, \displaybreak[0] \\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{T_2}{T_0} (d+1) \frac{(d+1) d}{2} \\
     &\qquad + 2 \frac{\mathcal{C}_1}{\mathcal{C}_0}
@@ -702,7 +763,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
       \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) \\
    &\qquad + 6 \frac{\mathcal{C}_2}{\mathcal{C}_1} \frac{\mu_1}{\mu_0}
@@ -714,6 +775,12 @@ $\epsilon$ yields the following relations for the Dirac regime:
   \end{aligned}
 \end{gather}
 with $\Kronecker_{a,b}$ the Kronecker delta function.
+}
+{
+\makeatletter
+\renewcommand\theequation{Fermi: \@arabic\c@equation}
+\makeatother
+
 Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
@@ -723,7 +790,7 @@ Similarly, for the Fermi regime, we find
     \Kronecker_{m,-1}) \,, \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \displaybreak[0] \\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{\mu_2}{\mu_0} (d+1) +
       \frac{\mu_1^2}{\mu_0^2} \frac{(d+1) d}{2} \\
@@ -733,7 +800,7 @@ Similarly, for the Fermi regime, we find
     &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
       \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
       \frac{d (d-1)}{2} \\
@@ -747,6 +814,7 @@ Similarly, for the Fermi regime, we find
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,.
   \end{aligned}
 \end{gather}
+}
 
 Using these equations, we can now write $\mu$ and $P$ in terms of $n$ at
 each order.
@@ -770,7 +838,7 @@ As a side note, it is straightforward to show with thermodynamic
 identities that $K_0$ is the leading order term in the ratio of bulk
 modulus $B$ to pressure $P$; that is, $K_0 = B_0 / P_0$.
 
-\subsection{Governing Equations}
+\subsection{Conservation Equations}
 First, let us investigate a scenario with a constant, uniform background
 flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
 the lab frame.
@@ -779,12 +847,11 @@ interesting.
 To accomplish this, we will only permit variations on long timescales
 (this will be important when including dissipation).
 Mathematically, we accomplish this by normalizing the time variable as
-$t = \epsilon t_1' \xi/v_F$ such that $\partial_{t_1} = \epsilon
-\order{\partial_{x'}}$.
+$t = \epsilon \hat{t}_1 \xi/v_F$ such that $\partial_{t_1} = \epsilon
+\order{\partial_{\hat{x}}}$.
 
 Expanding the governing equation, we find
 \begin{widetext}
-\begin{minipage}{\linewidth}
 Leading Order:
 \begin{subequations}
 \begin{align}
@@ -821,7 +888,6 @@ First-Order Correction:
   \end{aligned} \label{eq:pert_mom_2}
 \end{align}
 \end{subequations}
-\end{minipage}
 \end{widetext}
 Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ (with $v_F=1$) and $A
 \coloneqq \alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
@@ -914,21 +980,23 @@ with
   \begin{aligned}
     \mathcal{G} &= \frac{\gamma^3}{n_0} \Biggl(
       \sigma_Q \gamma^2 \qty(\frac{P_0}{n_0})^2 u_0^2 (d+1) (d+1-K_0) \\
-    &\qquad \times \qty[d u_0^2 + \Theta(-m)
-      - K_0 \frac{d}{d+1}] \\
+    &\qquad \times \qty[d u_0^2 + \underbrace{\Theta(-m)
+      - K_0 \frac{d}{d+1}}_{=0}] \\
     &\qquad + d u_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
   \end{aligned}
 \end{gather}
 \label{eq:stationary_coeffs}
 \end{subequations}
 This is known as the KdV-Burgers (KdVB) equation.
+Note the underbraced term in $\mathcal{G}$ vanishes in both the Dirac
+and Fermi regimes.
 
 \subsection{\label{sec:strained} Ideal Fluid}
 Before tackling the full KdVB equation, it is beneficial to consider the
 simpler inviscid problem with $\sigma_Q = \eta = \zeta = 0$.
 In this case, we find $\mathcal{G} = 0$ and the KdV-Burgers equation
 reduces to the KdV equation.
-The KdV equation has solutions of the form
+The KdV equation has soliton solutions of the form
 \begin{equation}
   \begin{aligned}
     &n_1(x,t_1) = c_1 \sgn(\mathcal{BC}) \sech^2 \Biggl( \sqrt{\frac{c_1
@@ -957,10 +1025,10 @@ and
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
 \end{equation}
 
-However, in this section, we seek a soliton which is stationary in the
-lab frame; we have already accomplished $\partial_{t_0} n_1 = 0$ by a
-choice of $u_0$; we can similarly set $\partial_{t_1} = 0$ by an
-appropriate choice of $U_1$.
+Let us seek a soliton which is stationary in the lab frame; we have
+already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
+can similarly set $\partial_{t_1} = 0$ by an appropriate choice of
+$U_1$.
 If we choose $U_1$ so that $\mathcal{F} = - c_1 \mathcal{B}/3
 \sgn \mathcal{BC}$, then the soliton is stationary:
 \begin{equation}
@@ -977,7 +1045,7 @@ However, if $\mathcal{G} \ll (\mathcal{A}, \mathcal{B}, \mathcal{C})$,
 then an approximate solution is given by \cref{eq:ideal_solution} but
 with time-dependent $c_1$, as described in~\citet{mei2005theory}.
 For clarity, we can factor out this smallness as $\mathcal{G} = \delta
-\hat{\mathcal{G}}$ so that $\delta \ll 1$ and $\hat{\mathcal{G}}$ is the same
+\tilde{\mathcal{G}}$ so that $\delta \ll 1$ and $\tilde{\mathcal{G}}$ is the same
 order as $\mathcal{A}$.
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
@@ -991,9 +1059,8 @@ Then, to leading order, the equation
   \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A} \partial_{\tau_0}
     n_1^{(0)} + \mathcal{F} \partial_x
     n_1^{(0)} + \frac{\mathcal{B}}{2}
-    \partial_{x} \qty( n_1^{(0)} )^2 + \mathcal{C}
-    \partial_{x}^3 n_1^{(0)} \nonumber \\
-  &= 0 \,,
+    \partial_{x} \qty( n_1^{(0)} )^2 \\
+  &\qquad + \mathcal{C} \partial_{x}^3 n_1^{(0)} = 0 \,,
   \label{eq:decay_first_order}
 \end{align}
 where we have again defined the linear operator $\mathcal{L}_1$ acting
@@ -1019,7 +1086,7 @@ Then, our equation is
     \mathcal{F} \partial_{x} n_1^{(1)}+\mathcal{B}
     \partial_{x} \qty(n_1^{(0)} n_1^{(1)} ) \nonumber \\
   &\qquad + \mathcal{C} \partial_{x}^3 n_1^{(1)} \nonumber \\
-  & = -\mathcal{A} \partial_{\tau_1} n_1^{(0)} + \hat{\mathcal{G}}
+  & = -\mathcal{A} \partial_{\tau_1} n_1^{(0)} + \tilde{\mathcal{G}}
     \partial_{x}^2 n_1^{(0)} \,,
   \label{eq:decay_second_order}
 \end{align}
@@ -1029,9 +1096,9 @@ on $n_1^{(1)}$.
 For certain inhomogeneous terms in \cref{eq:decay_second_order}, it is
 possible to generate secular (\ie unbounded) growth; since this is
 clearly no longer a localized solution, we wish to avoid this.
-Here, we have to use a slightly different approach than our previous
-multiple scale method since the homogeneous operator $\mathcal{L}_0$ is
-nonlinear.
+Here, we will utilize a multiple scales approach, though it will differ
+slightly from the method used in \cref{sec:multiple_scales}
+since the homogeneous operator $\mathcal{L}_0$ is nonlinear.
 Following the example of \citet{mei2005theory}, we note that
 $\mathcal{L}_0$ and $-\mathcal{L}_1$ are adjoints:
 \begin{equation}
@@ -1043,13 +1110,13 @@ Then, substituting the right-hand sides of
 compatibility condition
 \begin{equation}
   \int n_1^{(0)} \qty(\mathcal{A}\partial_{\tau_1}n_1^{(0)} -
-    \hat{\mathcal{G}}\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,.
+    \tilde{\mathcal{G}}\partial_{x}^2 n_1^{(0)}) \dd{x} = 0 \,.
 \end{equation}
 Inserting the soliton solution for $n_1^{(0)}$, we get an equation for
 $c_1(\tau_1)$:
 \begin{equation}
   \dot{c}_1 = -\frac{c_1^2
-    \abs{\mathcal{B}}\hat{\mathcal{G}}}{\abs{\mathcal{C}}\mathcal{A}}
+    \abs{\mathcal{B}}\tilde{\mathcal{G}}}{\abs{\mathcal{C}}\mathcal{A}}
     \frac{4}{45} \,.
 \end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
@@ -1072,9 +1139,11 @@ That is, the soliton slowly decays as it progresses.
   \centering
   \inputpgf{Figures}{Snapshots.pgf}
   \caption{Solitonic solution to KdV-Burgers.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.
+    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$ and
+    the charge density in units of $l_{ee}^{-2} \epsilon$.
     This choice of parameters gives a soliton propagating in the $+x$
     direction and a counter-current $u_0$ in the $-x$ direction
     (indicated by the arrow).
@@ -1087,19 +1156,21 @@ That is, the soliton slowly decays as it progresses.
   \inputpgf{Figures}{Decay.pgf}
   \caption{Solitonic solution to KdV-Burgers showing decay as a
     function of time.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
-    the height normalized to unity.}
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
+    the height normalized to unity.
+    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, the
+    time in units of $l_{ee}/v_F \epsilon^{7/4}$, and the charge density
+    in units of $l_{ee}^{-2} \epsilon$.
+    }
   \label{fig:soliton3d}
 \end{figure*}
 
 \section{\label{sec:multiple_scales} Multiple Scales Expansion}
-Now, we wish to rederive the previous solitonic solution in more
+Now, we wish to study the previous solitonic solution in more
 generality.
 Here, we will allow for an arbitrary uniform, time-independent
 background current $u_0$.
-In order to tackle this problem, we will need to make use of the method
-of multiple scales.
 
 As we have seen previously, the nonlinearities affect the propagation
 velocity $v$ (\cf \cref{eq:ideal_v}).
@@ -1159,6 +1230,15 @@ First-Order Correction:
 Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
 d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
+
+Notice that, as is often the case for multiple scales analyses, the
+linear operator acting on $n_1$, $u_1$, \etc{} in
+\cref{eq:MMS_charge_1,eq:MMS_mom_1} is identical to the linear operator
+acting on $n_2$, $u_2$, \etc{} in \cref{eq:MMS_charge_2,eq:MMS_mom_2}.
+Furthermore, since this operator is linear, we do not need to employ the
+operator formalism of \cref{sec:dissipation}, but can instead use a
+linear algebraic approach similar to \cref{sec:stationary} (with the
+addition of another timescale, $t_1$).
 
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like
@@ -1347,6 +1427,83 @@ with
 with $c_1(0)$ the initial amplitude of the soliton.
 
 \section{\label{sec:analysis} Analysis}
+Nondimensionalizing helped ensure that all quantities were order
+$\order{1}$ and any information about their magnitude was solely
+contained in $\epsilon$ prefactors.
+However, having ordinary, dimensional expressions is more useful for
+comparing with experiments or existing literature.
+Therefore, the KdV-Burgers coefficients are written in terms of
+ordinary, dimensional variables in
+\cref{sec:kdv_burgers,sec:kdv_burgers_adi}.%
+\footnote{
+  A few terms were simplified using Kronecker deltas in
+  \cref{sec:kdv_burgers,sec:kdv_burgers_adi}.
+  For instance, substituting the dimensional expressions into
+  $\mathcal{G}'$ generates an $\epsilon^{-q}$ term multiplying
+  $\sigma_Q$ and an $\epsilon^{-p}$ term multiplying $\eta$ and $\zeta$.
+  However, these can be neglected: as mentioned at the end of
+  \cref{sec:nondim}, $\sigma_Q$ carries an implicit $\Kronecker_{q,0}$
+  while $\eta$ and $\zeta$ have implicit $\Kronecker_{q,0}$ and
+  $\Kronecker_{q,0} \order{\zeta}/\order{\eta}$, respectively.
+  Similarly, the thermodynamic contribution of $\mathcal{F}'$ has a
+  factor of $\epsilon^{-m^2}$; however, given the presence of the
+  Kronecker deltas, this is equivalent to $\epsilon^{-1}$.
+}
+Note that the coefficients are still dimensionless and order unity.
+
+The observables that characterize the system, to this order, are
+the amplitude, width, speed, and decay period of the soliton.
+The amplitude is simply given by
+\begin{equation}
+  \norm{n_1} = l_{ee}^{-d} \epsilon^{(d+2)/4} \epsilon c_1(t)
+    \sgn(\mathcal{B'C'})
+  \coloneqq n_{\text{max}} \,.
+\end{equation}
+We can use $n_{\text{max}}$ to eliminate $c_1$ in the following
+expressions.
+Furthermore, we will factor out the explicit factors of $\epsilon$ from
+the KdV-Burgers coefficients; we will denote the original, order
+unity, coefficients with a hat.
+Then, we can write the speed as
+\begin{align}
+  v &\coloneqq v_0 - \epsilon v_F \qty( \frac{c_1
+    \hat{\mathcal{B}}'}{3 \hat{\mathcal{A}}'} \sgn(\mathcal{B' C'}) +
+    \frac{\hat{\mathcal{F}}'}{\hat{\mathcal{A}}'}) \nonumber \\
+  &= v_0 - \frac{n_{\text{max}} l_{ee}^d \mathcal{B}'}{3 \mathcal{A}'}
+    - v_F \frac{\mathcal{F}'}{\mathcal{A}'} \,.
+\end{align}
+Similarly, the width is given by
+\begin{equation}
+  W \coloneqq \xi \sqrt{\frac{12 \abs{\hat{\mathcal{C}}'}}{c_1
+    \abs{\hat{\mathcal{B}}'}}}
+  = l_{ee} \sqrt{\frac{12 \mathcal{C}'}{n_{\text{max}} \mathcal{B}'
+    l_{ee}^d}} \,.
+\end{equation}
+Finally, the soliton decays with
+\begin{equation}
+  n_{\text{max}}(t) \coloneqq l_{ee}^{-d} \epsilon^{(d+6)/4} c_1(t)
+    \sgn(\mathcal{B'C'})
+  = \frac{n_{\text{max}}(0)}{1 + \frac{t}{t_d}} \,,
+\end{equation}
+and decay period
+\begin{equation}
+  t_d \coloneqq \frac{1}{\epsilon} \frac{45 \hat{\mathcal{A}}'
+    \abs{\hat{\mathcal{C}}'} \xi}{4 c_1(0) \hat{\mathcal{G}}'
+    \hat{\abs{\mathcal{B}}'} v_F}
+  = \frac{45 \mathcal{A' C'} l_{ee}}{4 n_{\text{max}}(0) l_{ee}^d
+    v_F \mathcal{G' B'}} \,.
+\end{equation}
+Here, $n_{\text{max}}(0)$ is the initial value of $n_{\text{max}}$.
+The factor of $\epsilon$ in the first equality came from converting
+our $\hat{t}_1/\hat{t}_d$ to $t \epsilon \xi / \hat{t}_d v_F \coloneqq
+t/t_d$.
+
+We see that, upon re-dimensionalizing, $c_1$ and $\epsilon$ never appear
+alone.
+Therefore, simply defining $n_{\text{max}}$ as their combination causes
+all $\epsilon$ and $c_1$ to drop out, showing that this is a
+one-parameter family of solutions.
+
 \subsection{Relation to Previous Results}
 As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
 performed a similar perturbative analysis of solitons, though that
@@ -1508,7 +1665,7 @@ However, there appears to be small error in his manipulations (his
 \eqname{} (7) for $\phi$ involves a term $n^{-2/3}$ which should be
 $n^{-3/2}$); repeating his derivation with this change shows that the
 critical propagation velocity is actually $v_c = 1/\sqrt{d}$.
-Our ($u_0=0$) solutions have velocity
+Our ($u_0=0$, Fermi regime) solutions have velocity
 \begin{equation}
   v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A n_0^2 d}{P_0 (d+1)}} +
   \epsilon v_1 \ge \frac{1}{\sqrt{d}} = v_c \,,
@@ -1520,12 +1677,18 @@ speeds should be bounded \emph{above} by the critical speed.
 
 Another difference involves the relation between the soliton height and
 speed.
-Using our expression for $v_1$, we found that the total speed is
+Using our expression for $v_1$, we found that the total speed with
+$u_0=0$ is
 \begin{equation}
   v = v_0 \qty( 1 + \epsilon \frac{c_1
-  \abs{\mathcal{B}}}{3\abs{\mathcal{A}}})
+  \abs{\mathcal{B}}}{3\abs{v_0 \mathcal{A}}})
 \end{equation}
-while the soliton height is $\epsilon c_1$, with a free parameter $c_1>0$.
+while the soliton height is $\epsilon c_1$, with a free parameter
+$c_1>0$%
+\footnote{
+  Here we used the fact that $\sgn(\mathcal{A}'\mathcal{C}') =
+  \sgn(v_0)$ for $u_0=0$
+}.
 Thus, increasing the height corresponds to increasing the speed, and
 \viceversa.
 However, \citet{akbari2013universal} found that increasing the height
@@ -1717,7 +1880,7 @@ It is easy to show%
 }
 that $(u_0 + v_0) \qty[v_0 (d-u_0^2)+u_0 (d-1)] > 0$
 for $d > 1$ and $\abs{u_0} < 1$; recall that we already required
-$\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow-up.
+$\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow up.
 Therefore, the $\eta$ and $\zeta$ terms are positive.
 
 As in the Dirac regime, we also have a $\sigma_Q/(1+u_0 v_0)$ term.
@@ -1732,7 +1895,11 @@ Finally, note that the adiabatic $\mathcal{G}'$ in
 \cref{sec:kdv_burgers_adi} differs slightly from this isothermal Fermi
 $\mathcal{G}'$; nevertheless, it shares the same questionable terms.
 Thus, the same exact reasoning shows $\mathcal{G}'/\mathcal{A}' \ge 0$
-for the adiabatic regime.
+for the adiabatic regime.%
+\footnote{
+  The $\mu_0 n_0$ term is non-negative because $\sgn \mu_0 = \sgn n_0$;
+  \cf \cref{eq:dirac_n0_adi}.
+}
 
 In order to further investigate the soliton's decay, it is
 helpful to analyze entropy generation.
@@ -1793,9 +1960,13 @@ time (\cref{fig:entropy_prod}).
   \inputpgf{Figures}{Entropy.pgf}
   \caption{The entropy production $\partial_{\mu} s^{\mu}$ (a) and
     soliton charge density $n_1$ (b) at select times.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
-    the height normalized to unity.}
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
+    the height normalized to unity.
+    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, the
+    charge density in units of $l_{ee}^{-2} \epsilon$, and the entropy
+    divergence in units of $k_B l_{ee}^{-2} \epsilon^{21/4}$.
+    }
   \label{fig:entropy}
 \end{figure*}
 
@@ -1804,9 +1975,13 @@ time (\cref{fig:entropy_prod}).
   \inputpgf{Figures}{Int-Entropy.pgf}
   \caption{The instantaneous entropy production $\partial_{\mu} s^{\mu}$
     as a function of time.
-    Values used were $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$,
-    $\mathcal{C}=-0.2$, $\mathcal{F}=0.1$, and $\mathcal{G}=4.1$ with
-    the height normalized to unity.}
+    Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
+    $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
+    the soliton height normalized to unity.
+    The time is measured in units of $l_{ee}/v_F \epsilon^{7/4}$ and
+    the integrated entropy divergence
+    in units of $k_B l_{ee}^{-1} \epsilon^{7/2}$.
+    }
   \label{fig:entropy_prod}
 \end{figure*}
 
@@ -1821,22 +1996,23 @@ experiment.
     & $\epsilon$-dependence & \shortstack[c]{Sample \\ Nondim. \\ Value} &
       \shortstack[c]{Sample \\ Dim.\ Value} \\
     \hline
-    $n_0$ & $\epsilon n_0'$ \SI{e10}{\per\centi\meter\squared} & 1.0 &
-      \SI{e8}{\per\centi\meter\squared}\\
-    $d_i$ & $\epsilon^{-5/4} d_i'$ \SI{e2}{\nano\meter} & 0.95 &
+    $n_0$ & $\epsilon \hat{n}_0$ \SI{e10}{\per\centi\meter\squared} &
+      1.0 & \SI{e8}{\per\centi\meter\squared}\\
+    $d_i$ & $\epsilon^{-5/4} \hat{d}_i$ \SI{e2}{\nano\meter} & 0.95 &
       \SI{30}{\micro\meter} \\
-    $\kappa$ & & 65 & \\
-    $A$ & $\epsilon^{-5/4} A'$
+    $\kappa$ & & 16 & \\
+    $A$ & $\epsilon^{-5/4} \hat{A}$
       \SI{1.1e-35}{\joule\meter\squared} & 0.87 &
       \SI{2.9e-33}{\joule\meter\squared} \\
-    $T_0$ & $\epsilon^{1/4} T_0'$ \SI{76}{\kelvin} & 1.2 &
+    $T_0$ & $\epsilon^{1/4} \hat{T}_0$ \SI{76}{\kelvin} & 1.2 &
       \SI{30}{\kelvin} \\
-    $P_0$ & $\epsilon^{3/4} T_0'^3$ \SI{1.2e-7}{\newton\per\meter} &
-      $1.2 T_0'^3$ & \SI{7.3e-9}{\newton\per\meter} \\
-    $\mu_0$ & $\epsilon^{3/4} \frac{n_0'}{T_0'}$ \SI{1.2e-21}{\joule} &
-      $1.1 \frac{n_0'}{T_0'}$ & \SI{3.0e-23}{\joule} \\
-    $\sigma_Q$ & $\epsilon^{1/2} \sigma_Q'$ \SI{0.24}{\per\kilo\ohm} &
-      2.6 & \SI{0.062}{\per\kilo\ohm} \\
+    $P_0$ & $\epsilon^{3/4} \hat{T}_0^3$ \SI{1.2e-7}{\newton\per\meter} &
+      $1.2 \hat{T}_0^3$ & \SI{7.3e-9}{\newton\per\meter} \\
+    $\mu_0$ & $\epsilon^{3/4} \frac{\hat{n}_0}{\hat{T}_0}$
+      \SI{1.2e-21}{\joule} &
+      $1.1 \frac{\hat{n}_0}{\hat{T}_0}$ & \SI{3.0e-23}{\joule} \\
+    $\sigma_Q$ & $\epsilon^{1/2} \hat{\sigma}_Q$
+      \SI{0.24}{\per\kilo\ohm} & 2.6 & \SI{0.062}{\per\kilo\ohm} \\
   \end{tabular}
   \caption{Values of the various parameters in terms of the small
     parameter $\epsilon$.
@@ -1871,11 +2047,20 @@ In previous experiments, the distance between the graphene and the gates
 $d_i$ ($i = 1,2$) was usually on the order of
 \SI{300}{\nano\meter}~\citep{dmitriev2001plasma}.
 We require a slightly larger gate distance of $d_i =
-\SI{30}{\micro\meter}$ corresponding to $d'_i = 0.95$.
+\SI{30}{\micro\meter}$ corresponding to $\hat{d}_i = 0.95$.
 The static dielectric constant $\kappa$ must be chosen relative to $d_1$
 and $d_2$.
 In order for the remaining normalizations to be consistent, we require
-$\kappa \approx 67$.
+$\kappa \approx 16$.
+This is achievable with dielectrics such as \ch{HfO2}
+($\kappa = 16$)\citep{fallahazad2010dielectric} or
+\ch{ZrO2} on plasma-treated graphene ($\kappa =
+17$)\citep{shin2018atomic}.
+Using higher-$\kappa$ dielectrics such as a
+\ch{HfO2}:\ch{TiO2} stack ($\kappa = 37$)\citep{deen2013multilayer},
+or even glycerol ($\kappa = 45$)\citep{ponomarenko2009effect}, could
+further increase the decay time $t_d$ ($\kappa \approx 40$ would double
+$t_d$).
 
 It is important to reiterate the way we nondimensionalized the
 intrinsic conductivity.
@@ -1885,16 +2070,16 @@ We needed to relate the relative sizes of nondimensional parameters
 $\epsilon$ and $\sigma_Q \hbar/e^2$ to solve the problem.
 Our derivation assumed $\epsilon \sim 0.01$, so that $\epsilon^{1/2} \sim
 \sigma_Q \hbar/e^2$.
-This fixes the value of $\sigma_Q'$ as $\sigma_Q' = 0.26
+This fixes the value of $\hat{\sigma}_Q$ as $\hat{\sigma}_Q = 0.26
 \epsilon^{-1/2}$.
 
 Notice that if $\epsilon$ is increased, then the numerical value of
-$\sigma_Q'$ decreases; hence, the intrinsic conductivity becomes a
+$\hat{\sigma}_Q$ decreases; hence, the intrinsic conductivity becomes a
 higher-order correction and drops out of our first-order solutions.
-Conversely, if $\epsilon$ is decreased, $\sigma_Q'$ could grow large and
-require a different nondimensionalization for $\sigma_Q$.
+Conversely, if $\epsilon$ is decreased, $\hat{\sigma}_Q$ could grow
+large and require a different nondimensionalization for $\sigma_Q$.
 For $\epsilon$ small enough, it would be more appropriate to take
-$\sigma_Q = \epsilon^{0} \sigma_Q' e^2/\hbar$.
+$\sigma_Q = \epsilon^{0} \hat{\sigma}_Q e^2/\hbar$.
 This alternative would require different nondimensionalizations for all
 variables (\cf \cref{sec:nondim}); nevertheless, similar solutions would
 result (though the viscosity would no longer appear in the first-order
@@ -1906,8 +2091,8 @@ $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$).
 For instance, consider the case with $v_0 = 0$, $u_0>0$, and $U_1=0$.
 Using the above values and the bare thermodynamic coefficients
 $\mathcal{C}_0$ and $\mathcal{C}_1$ (\cf \cref{sec:thermo_coeffs}), we
-find $\mathcal{A}=3.5$, $\mathcal{B}=-2.4$, $\mathcal{C}=-0.2$,
-$\mathcal{F}=-0.1$, and $\mathcal{G}=4.1$ (\cf \cref{fig:soliton}).
+find $\mathcal{A}=14$, $\mathcal{B}=-17$, $\mathcal{C}=-1.3$,
+$\mathcal{F}=-0.1$, and $\mathcal{G}=84$ (\cf \cref{fig:soliton}).
 Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
 dissipation are equally important.
@@ -1940,7 +2125,7 @@ $t_d \approx \SI{20}{\nano\second}$.
 
 In order to estimate the magnitude of the signal, we first calculate the
 background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
-l_{ee}^{-1} \mu_0' = \SI{3.0e-23}{\joule}$.
+l_{ee}^{-1} \hat{\mu}_0 = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
@@ -1953,7 +2138,7 @@ electron-phonon coupling is weak~\citep{lucas2018hydrodynamics}.
 For instance, below approximately $T = \SI{100}{\kelvin}$,
 phonon-induced resistivity is less than
 \SI{30}{\ohm}~\citep{morozov2008giant}.
-Similarly, \citet{efetov2010controlling} finds the phonon-induced
+Similarly, \citet{efetov2010controlling} find the phonon-induced
 resistivity above the Bloch-Gr\"{u}neisen temperature (applicable for
 our parameter choice) to be parameterized as
 $\SI{0.14}{\ohm\per\kelvin}$, or \SI{4.2}{\ohm} for our
@@ -1967,18 +2152,15 @@ For the non-propagating case ($v_0 = 0$), a large uniform background
 current $u_0$ flows through the graphene; this will cause Joule heating
 of the sample due to graphene's resistance.
 However, it is straightforward to show that, when sandwiched between
-dielectrics, graphene will dissipate this heat before it can appreciably
-heat.
+dielectrics, graphene will dissipate this heat before it can warm
+appreciably.
 Here, we will calculate the worst-case scenario by determining how much
 the graphene heats up after it has reached steady-state.
 
-From the first law of thermodynamics, we have
-\begin{equation}
-  \dd{U} = \delta Q + \delta W \,,
-\end{equation}
-with $U$ the internal energy of the graphene system, $Q$ the heat added,
-$W$ the work done on the system by Joule heating, and $\delta$ an inexact
-differential.
+From the first law of thermodynamics, we have $ \dd{U} = \delta Q +
+\delta W$, with $U$ the internal energy of the graphene system, $Q$ the
+heat added, $W$ the work done on the system by Joule heating, and
+$\delta$ an inexact differential.
 Dividing by $\dd{t}$ and considering the steady-state $\dv*{U}{t}=0$, we
 thus find the scenario where heat loss balances Joule heating:
 \begin{equation}
@@ -2011,15 +2193,19 @@ Thus, we find Joule heating generates
 \SI{41}{\milli\watt\per\centi\meter\squared}.
 However, graphene has an extremely high thermal conductance $G$.
 For $T = \SI{50}{\kelvin}$,
-experiments~\citep{chen2009thermal,koh2010heat} of graphene on silicon
+experiments~\citep{chen2009thermal,koh2010heat} with graphene on silicon
 dioxide have estimated $G =
 \SI{4}{\kilo\watt\per\centi\meter\squared\per\kelvin}$; $h$ decreases
 slightly for $T = \SI{30}{\kelvin}$, and can be
 estimated~\citep{chen2009thermal} to be at least
 $\SI{2.5}{\kilo\watt\per\centi\meter\squared\per\kelvin}$.
 Therefore, we see that the temperature increment at steady-state is at
-most $\Delta T = \SI{16}{\micro\kelvin}$, which is much less than the
-temperature perturbation $T_1 = \epsilon T_0 = \SI{0.3}{\kelvin}$.
+most $\Delta T = \SI{16}{\micro\kelvin}$.
+This is negligible compared to the system's background temperature $T_0
+= \SI{30}{\kelvin}$.
+Furthermore, it is also much smaller than the temperature perturbation
+$T_1 = \epsilon T_0 = \SI{0.3}{\kelvin}$ produced in the adiabatic setup
+in \cref{sec:adiabatic}.
 Therefore, Joule heating is completely negligible.
 
 \subsection{Experimental Setup}
@@ -2113,6 +2299,10 @@ solitons~\citep{ablowitz1974inverse} sorted by height.
 After the disturbance is allowed to propagate a sufficient distance, the
 individual solitons should have separated enough to be separately
 distinguished.
+The actual population of solitons generated by the pulse will be
+dependent on the contact's shape and voltage profile: the distribution
+of soliton heights and widths can be determined by the inverse
+scattering transform~\citep{gardner1967method}.
 
 Given that the solitons represent a localized change in the charge
 density, it should be possible to detect them with a voltmeter; a
@@ -2146,8 +2336,8 @@ propagation; depending on graphene's boundary conditions, this might not
 be justified.
 Graphene most likely satisfies one of two possible boundary
 conditions~\citep{kiselev2018boundary}: either a no-slip boundary
-($\vec{u} = 0$) or no-stress ($[\hat{n} \vdot \grad] \vec{u} = 0$,
-\ie no normal velocity gradient).
+($\vec{u} = 0$) or no-stress (no normal velocity gradient, \ie $[\hat{n}
+\vdot \grad] \vec{u} = 0$ with $\hat{n}$ the boundary unit normal).
 If the actual boundary is no-slip, our 1-dimensional propagation
 assumption is violated; in this case, the sample must be sufficiently
 wide to ignore edge effects, or a different experimental setup (\cf the
@@ -2156,7 +2346,7 @@ Conversely, a no-stress boundary permits our one-dimensional soliton
 solution.
 There is some experimental evidence that no-stress boundaries
 are the correct boundary type~\citep{lucas2018hydrodynamics}, and theory
-predicts that weakly disorder edges at low temperature ($T \lesssim
+predicts that weakly disordered edges at low temperature ($T \lesssim
 \SI{40}{\kelvin}$) have a slip-length on the order of
 \SI{50}{\micro\meter}.
 Therefore, it is plausible that, for graphene samples of width at most
@@ -2192,10 +2382,10 @@ graphene's boundary conditions.
 Graphene offers a fantastic environment for studying strong-coupling
 phenomena.
 Hydrodynamic analysis presents a useful set of tools for analyzing the
-long-wavelength physics in such a system.
-The Fermi liquid regime is related to ordinary metals and has been the
-focus of many experiments in graphene; meanwhile, the Dirac fluid regime
-hosts a number of intriguing phenomena.
+long-wavelength physics in such a clean, strongly-coupled system.
+The Fermi liquid regime has much in common with ordinary metals and has
+been the focus of many experiments in graphene; meanwhile, the Dirac
+fluid regime hosts a number of intriguing phenomena.
 When graphene is placed in a hydrodynamic regime, the electrons obey
 relativistic Navier-Stokes equations and can form solitonic solutions.
 An ordinary perturbation expansion was used to derive the special case
@@ -2232,7 +2422,7 @@ intrinsic conductivity and shear viscosity.
 \appendix
 
 \section{\label{sec:thermo_coeffs} Thermodynamic Coefficients}
-Following the method of \citet{lucas2018hydrodynamics}, we can derive
+Following \citet{lucas2018hydrodynamics}, we can derive
 the pressure for weak coupling, starting from the grand canonical
 ensemble for a free Fermi gas in $d$ dimensions
 \begin{align}
@@ -2264,8 +2454,9 @@ More specifically, $\sum_A \ln(\mathcal{Z}_A) = 4
 Likewise, the carrier density is given by
 \begin{align}
 	n(\mu, T) &= \pdv{P}{\mu} = \frac{4(k_B T)^d \Omega_{d-1} (d-1)!}{(2 \pi
-	  \hbar v_F)^d} \bigl[-\Li_{d}(-e^{\mu/k_B T}) \nonumber \\
-  &\qquad + \Li_{d}(-e^{-\mu/k_B T}) \bigr] \,.
+	  \hbar v_F)^d} \nonumber \\
+  &\qquad \times \bigl[-\Li_{d}(-e^{\mu/k_B T}) + \Li_{d}(-e^{-\mu/k_B
+    T}) \bigr] \,.
 \end{align}
 We can develop series/asymptotic expansions in Dirac/Fermi regimes,
 respectively.
@@ -2380,7 +2571,7 @@ and
 \end{gather}
 
 When screening is not negligible, these coefficients get renormalized.
-For instance, the Dirac coefficients for $d=2$ as $T \to 0$
+For instance, the Dirac coefficients for $d=2$ and $T \to 0$
 become~\citep{lucas2016transport}
 \begin{gather}
   \mathcal{C}_0^D = 8 \frac{(k_B T)^{3} \Omega_{1}}{(2 \pi
@@ -2432,6 +2623,7 @@ For convenience, the main results are collected here:
 \end{equation}
 Here, we have defined four parameters%
 \footnote{
+  \label{foot:disallowed_params}
   Note that one combination of parameters is not allowed in this
   derivation: $m < -1$ and $q=0$.
   Owing to the thermodynamic relations, $m < -1$ implies that $T_1$ will
@@ -2443,7 +2635,6 @@ Here, we have defined four parameters%
   If $q > 0$, then $\mu_1$ and $T_1$ do not appear in our first-order
   corrections, so this is acceptable; if $q = 0$, we would have these
   $n_{1+\abs{m}}$ and $P_{1+\abs{m}}$ terms which can't be eliminated.
-  \label{foot:disallowed_params}
 }:
 $d$ the spatial dimension, $m \in \mathbb{Z} \setminus \{0\}$, $p \in
 \mathbb{N} \ge 0$, and $q \in \mathbb{N} \ge 0$.
@@ -2467,8 +2658,8 @@ The KdV-Burgers coefficients specified in
 \cref{sec:kdv_burgers,sec:kdv_burgers_adi} and throughout the paper
 assume $p=q=0$.
 When using other choices of $p$ and $q$, it is important to replace
-$\eta \to \eta \Kronecker_{p,0}$, $\zeta \to \zeta \Kronecker_{p,0}$,
-and $\sigma_Q \to \sigma \Kronecker_{q,0}$.
+$\eta \to \eta \Kronecker_{p,0}$, $\zeta \to \zeta \Kronecker_{p,0}
+\order{\zeta}/\order{\eta}$, and $\sigma_Q \to \sigma \Kronecker_{q,0}$.
 This ensures that only the relevant dissipative coefficients appear.
 
 Note that we have specified $\order{u}=1$ to allow for large background
@@ -2482,16 +2673,16 @@ Finally, note that we have assumed $\order{\eta} \ge \order{\zeta}$.
 \subsection{\label{sec:param_choice} Parameter Choice}
 For concreteness, the main paper utilizes a Dirac regime
 nondimensionalization of $m=1$ and $p=q=0$ with
-$\order{\eta'} = 1$ and $\order{\sigma'_Q} = \epsilon^{1/2}$.
+$\order{\hat{\eta}} = 1$ and $\order{\hat{\sigma}_Q} = \epsilon^{1/2}$.
 
 We also highlight additional terms in the multiple scales expansion
 arising from the Fermi regime.
 These come about from a nondimensionalization with $m=-1$ and $p=q=0$
-with $\order{\eta'} = \order{\sigma'_Q} = 1$.
+with $\order{\hat{\eta}} = \order{\hat{\sigma}_Q} = 1$.
 
 The alternate derivation for small $\epsilon$ mentioned in
 \cref{sec:experimental} would correspond to $m=p=1$ and $q=0$ with
-$\order{\eta'} = \order{\sigma'_Q} = 1$.
+$\order{\hat{\eta}} = \order{\hat{\sigma}_Q} = 1$.
 
 It is worth highlighting that different choices of $\order{\sigma_Q}$
 and $\order{\eta}$ do not affect the calculated results or observables
@@ -2507,6 +2698,8 @@ $\mathcal{F}'$~
 }.
 Otherwise, the results are independent of the choice of $m$, $p$, and
 $q$.
+To wit, these choices do not even affect the $\epsilon$-order of
+observable quantities; see \cref{sec:kdv_burgers,sec:kdv_burgers_adi}.
 
 \subsection{Entropy Divergence}
 In \cref{sec:entropy}, we found that the entropy divergence only
@@ -2552,8 +2745,8 @@ $\order{\eta} \le \order{\zeta}$, so $\order{\zeta}/\order{\eta}$ in
 \cref{eq:entropy_div_order} can be, at most, unity.
 
 \subsection{\label{sec:diss_order} Order of Dissipative Coefficients}
-Notice that we have left $\order{\sigma'_Q}$ and $\order{\eta'}$
-undetermined.
+Notice that we have left $\order{\hat{\sigma}_Q}$ and
+$\order{\hat{\eta}}$ undetermined.
 There is some subtlety in choosing these parameters.
 This most obvious manner to proceed involves using existing theoretical
 predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
@@ -2563,7 +2756,7 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
   expression for the (screened) Fermi case.
 }
 \begin{equation}
-  \eta' \approx
+  \hat{\eta} \approx
   \begin{cases}
     \frac{0.45 T^2}{\alpha^2} & \text{Dirac} \,. \\
     \frac{3 \mu^2 \abs{n}}{64 \pi \alpha^2 \ln(\alpha^{-1})
@@ -2572,7 +2765,7 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude:%
 \end{equation}
 and
 \begin{equation}
-  \sigma'_Q =
+  \hat{\sigma}_Q =
   \begin{cases}
     \frac{0.12}{\alpha^2} & \text{Dirac} \,, \\
     \hfil 1 & \text{Fermi} \,,
@@ -2588,13 +2781,13 @@ If $\epsilon$ is large enough that, for instance, $3/64 \pi \approx
 \epsilon$, then this assumption breaks down.
 
 Alternatively, one could instead calculate the numerical values for
-$\sigma'_Q$ and $\eta'$ from the existing theories.
-For instance, in \cref{sec:normalization}, we calculated $\sigma'_Q =
-0.26$ for our choices of parameters.
+$\hat{\sigma}_Q$ and $\hat{\eta}$ from the existing theories.
+For instance, in \cref{sec:normalization}, we calculated $\hat{\sigma}_Q
+= 0.26$ for our choices of parameters.
 This value can then be compared to the expected value of $\epsilon$ to
 determine the correct scaling.
 Continuing our example, assuming $\epsilon \approx 0.01$, we found
-$\sigma'_Q \approx \epsilon^{1/2}$.
+$\hat{\sigma}_Q \approx \epsilon^{1/2}$.
 While this method is somewhat more \adhoc than the previously described
 one, it has the benefit that it is now valid in a neighborhood of the
 desired $\epsilon$ rather than for solely infinitesimal $\epsilon$.
@@ -2648,8 +2841,8 @@ Likewise, the charge density can be nondimensionalized as $\order{n} =
 \epsilon^{\absm/2}\order{P}/\order{T} =
 \epsilon^{(d+1)m/4+(-d+1)\absm/4}\order{T}^d$.
 
-Now, we begin imposing restrictions based on our desire that certain
-terms appear at certain orders.
+Now, we begin using dominant balance to impose restrictions based on our
+desire that certain terms appear at certain orders.
 Here, we must use some foresight about which terms the equations will
 contain.
 To ensure that we have wavelike solutions, we want the terms appearing
@@ -2660,19 +2853,20 @@ nondispersive electromagnetic term $\partial_x n$ must appear at leading
 order.
 Thus, the two electromagnetic terms must differ by one factor of
 $\epsilon$: this imposes $\order{d_i} =
-\epsilon^{1/2}/\order{\partial_x}$.
+\epsilon^{1/2}/\order{\partial_x}$; this is our first assumption.
 Requiring the nondispersive electromagnetic term to enter at leading
 order enforces $\order{\partial_x P} = \order{A n \partial_x n}$
-yielding $\order{A} =
+yielding our second assumption: $\order{A} =
 \epsilon^{(-d-1)m/4+(d-3)\absm/4}\order{T}^{-d+1}$.
 
 Next, we wish the leading order equations to be satisfied even if $u_0 =
 0$.
 Setting $u_0 = 0$ and performing a dominant balance on the leading charge
 conservation equation \cref{eq:MMS_charge_1} gives $\order{\partial_t} =
-\order{u} \order{\partial_x}$.
-A second dominant balance on the leading momentum conservation equation
-\cref{eq:MMS_mom_1} yields $\order{u} = 1$.
+\order{u} \order{\partial_x}$, our third requirement.
+Another dominant balance on the leading momentum conservation equation
+\cref{eq:MMS_mom_1} yields $\order{u} = 1$, our fourth and final
+requirement.
 
 Moving onto the shear- and bulk-viscosity terms, we introduce a second
 parameter $p \in \mathbb{N} \ge 0$.
@@ -2727,15 +2921,20 @@ We will be using the thermodynamic relationships of \cref{sec:thermo} to
 write $\mu$ and $T$ in terms of $n$ and $P$.
 Expanding the thermodynamic variables and collecting powers of
 $\epsilon$ yields the following relations for the Dirac regime:
+{
+\makeatletter
+\renewcommand\theequation{Dirac: \@arabic\c@equation}
+\makeatother
+
 \begin{gather}
   P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
-  n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \\
+  n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \label{eq:dirac_n0_adi} \\
   P_1 = P_0 \qty(\frac{T_1}{T_0} (d+1) +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \\
+    \Kronecker_{m,1}) \,, \displaybreak[0] \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + \frac{T_1}{T_0} (d-1) + 2
     \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \\
+    \Kronecker_{m,1}) \,, \displaybreak[0] \\\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{T_2}{T_0} (d+1) + \frac{T_1^2}{T_0^2}
       \frac{(d+1) d}{2} \\
@@ -2745,8 +2944,8 @@ $\epsilon$ yields the following relations for the Dirac regime:
     &\qquad +
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
       \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2}) \,,
-  \end{aligned} \\
+      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) +
     \frac{T_1^2}{T_0^2} \frac{(d-1) (d-2)}{2} \\
@@ -2760,15 +2959,22 @@ $\epsilon$ yields the following relations for the Dirac regime:
     \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr)
   \end{aligned}
 \end{gather}
+}
+{
+\makeatletter
+\renewcommand\theequation{Fermi: \@arabic\c@equation}
+\makeatother
+
 Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
   n_0 = \abs{\mu_0}^d \sgn(\mu_0) \mathcal{C}_0 (d+1) \,, \\
   P_1 = P_0 \qty(\frac{\mu_1}{\mu_0} (d+1) +
-    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2
+    \Kronecker_{m,-1}) \,, \displaybreak[0] \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \displaybreak[0] \\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{\mu_2}{\mu_0} (d+1) + \frac{\mu_1^2}{\mu_0^2}
       \frac{(d+1) d}{2} \\
@@ -2778,7 +2984,7 @@ Similarly, for the Fermi regime, we find
     &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
       \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
       \frac{d (d-1)}{2} \\
@@ -2805,6 +3011,7 @@ $P_0$ and $n_0$:
   P_0 = \frac{\abs{n_0}^{(d+1)/d}}{\abs{\mathcal{C}_0}^{1/d}
     (d+1)^{(d+1)/d}} \sgn{C_0} \,.
 \end{equation}
+}
 Similarly, the $P_1(x,t)$ and $n_1(x,t)$ equations only depend on a single
 dynamical variable $\mu_1(x,t)$ (but not $T_1(x,t)$);
 therefore, these also give a restriction on $P_1$ and $n_1$ to ensure
@@ -2812,15 +3019,14 @@ that $T_0(x,t) = T_0$ is independent of $x$ and $t$:
 \begin{equation}
   \frac{P_1}{P_0} = \frac{n_1}{n_0}\frac{d+1}{d} +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{1}{d}
-    \qty(\frac{T_0}{\mu_0})^2 \,.
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1} \,.
 \end{equation}
 This requirement will be utilized later.
 
-\subsection{Governing Equations}
+\subsection{Conservation Equations}
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
 \begin{widetext}
-\begin{minipage}{\linewidth}
 Leading Order:
 \begin{subequations}
 \begin{align}
@@ -2857,7 +3063,6 @@ First-Order Correction:
     \label{eq:MMS_mom_2_adi}
 \end{align}
 \end{subequations}
-\end{minipage}
 \end{widetext}
 Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
 d_2)]$.
@@ -2940,10 +3145,9 @@ independent of $(x,t)$ restricts the relationship between $P_1$ and
 $n_1$.
 Hence, we will write $F_3$ as
 \begin{equation}
-  F_3(t_1) = \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \,,
+  F_3(t_1) = \Kronecker_{m,-1} \frac{1}{d}
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \,.
 \end{equation}
-with $\Theta(-m) = 0$ for Dirac and $\Theta(-m) = 1$ for Fermi.
 
 \subsection{\label{sec:MMS_first_order_adi} First-Order Corrections}
 Now considering the first-order corrections, preventing
@@ -2953,11 +3157,12 @@ requires imposing a compatibility condition on the lower-order terms
 We can manipulate the system to obtain
 \begin{align*}
   & \qty(\pdv{t_0}+u_0\pdv{x})\Biggl\{A d n_0 \gamma^2 \pdv{x}
-    \mbox{(\ref{eq:MMS_charge_2_adi})} + \qty[u_0 \pdv{t_0} + \pdv{x} ]
+    \mbox{(\ref{eq:MMS_charge_2_adi})} \\
+  &\qquad + \qty[u_0 \pdv{t_0} + \pdv{x} ]
     \mbox{(\ref{eq:MMS_energy_2_adi})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
-    \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \\
-  & +\Theta \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
+    \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \displaybreak[0] \\
+  & +\Kronecker_{m,-1} \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
     \frac{\sigma_Q (d+1)}{n_0} \frac{\mu_0^3}{T_0^2}
     \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ \\
   &\qquad -\qty(\pdv{x}+u_0\pdv{t_0}) \mbox{(\ref{eq:MMS_energy_2_adi})} \\
@@ -2972,7 +3177,7 @@ to obtain
   \begin{aligned}
     &\gamma^4 P_0 (d+1) (d-u_0^2) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
       \\
-    &\qquad - \Theta \gamma \frac{1}{2}
+    &\qquad - \Kronecker_{m,1} \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)}{n_0}
       \frac{\mu_0^3}{T_0^2}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
     &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
@@ -2992,7 +3197,7 @@ Then, the equation becomes
     &\qquad \times \Biggl\{
      \qty[\sum_{\pm} \qty(u_0 + v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}] \\
-    &\qquad - \Theta \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
+    &\qquad - \Kronecker_{m,-1} \gamma \frac{3\sigma_Q}{\pi^2 n_0 d}
       \frac{\mu_0^3}{T_0^2}\qty[\sum_{\pm} \qty(1+u_0 v_0^{(\pm)})
       \pdv{\chi_0^{(\pm)}}]^2 \Biggr\} \\
     &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
@@ -3023,10 +3228,10 @@ unbounded in $t_0$ or $x$.
 Hence, we require the right-hand side to vanish and we are left with the
 desired compatibility equation:
 \begin{align}
-  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) - \Theta
-    \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1} \nonumber \\
-  &\quad \times \frac{\sigma_Q (d+1)(1+u_0 v_0)^2}{n_0}
-    \frac{\mu_0^3}{T_0^2} \nonumber \\
+  0 &= (u_0 + v_0) \pdv[2]{{\chi_0^{(+)}}} (\text{KdVB}[n_1]) \nonumber \\
+  &\qquad- \Kronecker_{m,-1} \gamma \frac{1}{2}
+    \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
+    v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \nonumber \\
   &\qquad \times \pdv[3]{{\chi_0^{(+)}}}
     \eval{(\text{KdVB}[n_1])}_{\sigma_Q=0} \,.
   \label{eq:MMS_compat_adi}
@@ -3053,14 +3258,16 @@ For most of the coefficients ($\mathcal{A}'$, $\mathcal{B}'$, and
 $\mathcal{C}'$), the adiabatic coefficients are identical to the
 isothermal Fermi ($m=-1$) coefficients.
 The $(1+u_0 v_0) \mathcal{C}_1 /\mathcal{C}_0$ term in $\mathcal{F}'$
-differs slightly between the adiabatic case (coefficient $(d+1)/d^2$)
-and isothermal Fermi case (coefficient $(d-1)/d^2$).
+differs slightly between the adiabatic Fermi case (coefficient
+$(d+1)/d^2$) and isothermal Fermi case (coefficient $(d-1)/d^2$); the
+adiabatic Dirac case is completely absent ($\Kronecker_{m,-1}$) compared to
+the isothermal Dirac case.
 Interestingly, the adiabatic $\eta$ and $\zeta$ terms in $\mathcal{G}'$
 matches the isothermal Fermi terms, while the adiabatic $\sigma_Q$ term
 matches the isothermal \emph{Dirac} one.
 
 \subsection{Solving the Compatibility Equation}
-In the Fermi regime ($\Theta = 1$), the compatibility equation
+In the Fermi regime ($m=-1$), the compatibility equation
 \cref{eq:MMS_compat_adi} no longer has the simple, decaying soliton
 solution derived in \cref{sec:dissipation}.
 This can certainly be solved numerically.
@@ -3070,8 +3277,8 @@ $\order{\sigma_Q} \ll 1$,
 our perturbation expansion) and use the same trick as we did in
 \cref{sec:dissipation}.
 Namely, we factor out a small parameter $\delta \sim
-\order{\sigma_Q}$ from $\sigma_Q = \delta \hat{\sigma}_Q$.
-Then, $\order{\hat{\sigma}_Q} = 1$, and we can expand in factors of
+\order{\sigma_Q}$ from $\sigma_Q = \delta \tilde{\sigma}_Q$.
+Then, $\order{\tilde{\sigma}_Q} = 1$, and we can expand in factors of
 $\delta$.
 
 Then, another short multiple scales expansion for $n_1$ can be done in
@@ -3083,7 +3290,7 @@ $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
 Then, to leading order, we have
 \begin{equation}
   (u_0 + v_0) \partial_{\chi_0^{(+)}}^2
-    \eval{(\text{KdVB}[n_1^{(0)}])}_{\hat{\sigma}_Q=0} = 0 \,.
+    \eval{(\text{KdVB}[n_1^{(0)}])}_{\tilde{\sigma}_Q=0} = 0 \,.
 \end{equation}
 This is satisfied by the KdVB equation,
 \begin{equation}
@@ -3094,7 +3301,7 @@ This is satisfied by the KdVB equation,
       \partial_{\chi_0^{(+)}} \qty( n_1^{(0)} )^2 \\
     &\quad + \mathcal{C}'
       \partial_{\chi_0^{(+)}}^3 n_1^{(0)}  -
-      \eval{\mathcal{G}'}_{\hat{\sigma}_Q=0} \partial_{\chi_0^{(+)}}^2
+      \eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0} \partial_{\chi_0^{(+)}}^2
       n_1^{(0)} \\
     &= 0 \,.
   \end{aligned}
@@ -3103,7 +3310,7 @@ Now, we further assume that $\eta$ and $\zeta$ are small; specifically,
 we assume $1 \gg \order{\eta}, \order{\zeta} \gg \order{\delta} \gg
 \epsilon$.
 Then, the solution was found in \cref{sec:dissipation} upon replacing
-$\mathcal{G}'$ with $\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}$:
+$\mathcal{G}'$ with $\eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0}$:
 \begin{align}
   &n_1^{(0)}\qty(\chi_0^{(+)},\tau_0) = c_1\qty(\tau_0)
     \sgn(\mathcal{B'C'}) \sech^2
@@ -3122,11 +3329,11 @@ where
 with
 \begin{equation}
   \tau^{(0)}_d = \frac{45 \mathcal{A}' \abs{\mathcal{C}'}}{4 c_1(0)
-    \abs{\mathcal{B}'} \eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}} \,.
+    \abs{\mathcal{B}'} \eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0}} \,.
   \label{eq:MMS_tau_d_adi}
 \end{equation}
 As mentioned above, we have assumed $1 \gg
-\order{\eval{\mathcal{G}'}_{\hat{\sigma}_Q=0}/\mathcal{A}'} \gg
+\order{\eval{\mathcal{G}'}_{\tilde{\sigma}_Q=0}/\mathcal{A}'} \gg
 \order{\delta}$, so $1 \gg 1/\tau^{(0)}_d$.
 
 At next order in $\delta$, we must allow the constant $c_1(0)$ to become
@@ -3144,18 +3351,18 @@ Now, our equation is
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)}
       + \partial_{\chi_0^{(+)}}^4 \mathcal{G}' n_1^{(0)}] \\
-    &\qquad - \Theta \gamma \frac{1}{2}
+    &\qquad - \Kronecker_{m,-1} \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
       v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \\
     &\qquad \times \partial{\chi_0^{(+)}}^3
-      \eval{(\text{KdVB}[n_1^{(0)}])}_{\hat{\sigma}_Q=0} \\
+      \eval{(\text{KdVB}[n_1^{(0)}])}_{\tilde{\sigma}_Q=0} \\
     &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
       \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \mathcal{G}'
       n_1^{(0)}] \,.
   \end{aligned}
 \end{equation}
 In the last line, we used the fact that $n_1^{(0)}$ satisfies the
-$\eval{\text{KdVB}}_{\hat{\sigma}_Q=0}$ equation to simplify the
+$\eval{\text{KdVB}}_{\tilde{\sigma}_Q=0}$ equation to simplify the
 right-hand side.
 Integrating twice and dropping constants of integration (we want
 $n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
@@ -3186,7 +3393,7 @@ Thus, we get the compatibility condition
 which yields the equation
 \begin{equation}
   \partial_{\tau_1} c_1(0,\tau_1) = -\frac{c_1(0,\tau_1)^2
-    \abs{\mathcal{B}'}\hat{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
+    \abs{\mathcal{B}'}\tilde{\mathcal{G}}'}{\abs{\mathcal{C}'}\mathcal{A}'}
     \frac{4}{45} \,.
 \end{equation}
 Then, solving this equation and converting back to time $t_1$ gives
@@ -3218,6 +3425,8 @@ we now have a complete solution.
 All quantities are expressed in normalized, nondimensional form
 according to the procedures laid out in \cref{sec:normalization} and
 \cref{sec:nondim}.
+The energy conservation equations (\cref{eq:energy_eq_1,eq:energy_eq_2})
+are only used for the adiabatic setup.
 
 Leading Order:
 \begin{subequations}
@@ -3229,7 +3438,7 @@ Leading Order:
     P_0) \gamma^4 \pdv{u_1}{x} + u_0 \gamma^2 \pdv{x}(\energy_1 +
     P_1) \nonumber \\
   &\qquad + A n_0 u_0 \gamma^2 \pdv{n_1}{x} + A n_0^2 u_0^2 \gamma^4
-    \pdv{u_1}{x} = 0 \,,\\
+    \pdv{u_1}{x} = 0 \label{eq:energy_eq_1} \,,\\
   &\gamma^3 (\energy_0 + P_0) \pdv{u_1}{t_0} + \gamma u_0
     \pdv{P_1}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_1}{x} +
     \gamma \pdv{P_1}{x} + A n_0 \gamma \pdv{n_1}{x} + A n_0^2 u_0
@@ -3251,9 +3460,9 @@ First-Order Corrections:
     \pdv{n_1}{t_0}{x} + \gamma A \sigma_Q \pdv[2]{n_1}{x} + \gamma^3
     u_0 A \sigma_Q n_0 \qty(\pdv[2]{u_1}{x} + u_0 \pdv{u_1}{t_0}{x}) \\
   &\qquad + \Theta(-m) \gamma \sigma_Q
-    \qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
-    - \Theta(-m) \gamma \sigma_Q \frac{\mu_0}{T_0}
-    \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})
+    \qty[\qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
+    - \frac{\mu_0}{T_0}
+    \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})]
     \,,
   \end{aligned} \\
   &\begin{aligned}
@@ -3280,7 +3489,7 @@ First-Order Corrections:
   &\qquad - 2 A n_0 u_0^2 n_1 \gamma^4 \pdv{u_1}{x} - A n_0^2 u_0^2
     \gamma^4 \frac{d_1 d_2}{3} \pdv[3]{u_1}{x} -A n_0 u_0^2 u_1 \gamma^4
     \pdv{n_1}{x} \,,
-  \end{aligned} \\
+  \end{aligned} \label{eq:energy_eq_2} \\
   &\begin{aligned}
   &\gamma^3 (\energy_0 + P_0) \pdv{u_2}{t_0} + \gamma u_0
     \pdv{P_2}{t_0} + u_0 \gamma^3 (\energy_0 + P_0) \pdv{u_2}{x} +
@@ -3303,126 +3512,164 @@ First-Order Corrections:
 \end{minipage}
 
 \section{\label{sec:kdv_burgers} Isothermal KdV-Burgers}
-All quantities are expressed in normalized, nondimensional form
-according to the procedures laid out in \cref{sec:normalization} and
-\cref{sec:nondim}.
+All quantities are expressed in dimensional form; to get the
+dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
+1$ and remove all factors of $\epsilon$.
+See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and
+$\mathcal{C}_1$ and \cref{sec:nondim} for the $\ordersymbol$
+expressions.
 \begin{equation}
-  0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
-    \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
-    \mathcal{G}' \pdv[2]{n_1}{x} \,,
+  0 = \frac{\mathcal{A}'}{v_F} \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
+    \mathcal{B}' \frac{l_{ee}^d}{\order{n}} n_1 \pdv{n_1}{x} +
+    \mathcal{C}' \frac{l_{ee}^2}{\order{\partial_x}^2}
+    \pdv[3]{n_1}{x} = \mathcal{G}' \frac{l_{ee}}{\order{\partial_x}}
+    \pdv[2]{n_1}{x} \,,
 \end{equation}
 with
 \begin{gather}
-  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
-    d}{n_0} \qty(v_0 \qty(d+1-u_0^2 K_0)+u_0 (d+1-K_0)) \,, \\
-  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0}{n_0^2 d}
-    \qty(d^2(u_0+v_0)^2 [4(d+1)-K_0(d+3)] +
-    (1+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2]) \,, \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 \frac{u_0+v_0}{1+u_0 v_0}
-    \,, \\
+  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
+    l_{ee} d}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 (d+1)-u_0^2 K_0)+u_0
+    v_F^2 (d+1-K_0)) \,, \\
   \begin{aligned}
-  \mathcal{F}' &= \gamma^2 \frac{P_0 d}{n_0}
-    \frac{u_0+v_0}{1+u_0 v_0} \Biggl(2 U_1 \gamma^2 (d+1-K_0) (u_0+v_0)
-    (1+u_0 v_0) \\
+    \mathcal{B}' &= -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+      \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \bigl(d^2 v_F^2
+      (u_0+v_0)^2 [4(d+1)-K_0(d+3)] \\
+    &\qquad + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2] \bigr)
+      \order{n} \,,
+  \end{aligned} \\
+  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
+    d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+    \order{\partial_x}^2 \,, \\
+  \begin{aligned}
+  \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
+    \frac{u_0+v_0}{v_F^2+u_0 v_0} \Biggl(2 U_1 \gamma^2 (d+1-K_0) (u_0+v_0)
+    (v_F^2+u_0 v_0) \\
   &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{\mu_0}{T_0})^{2m}
-    \qty[(u_0+v_0)^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
-    \Kronecker_{m,1}) - (1 + u_0 v_0)^2 \qty(\frac{d-1}{d^2}
+    \qty(\frac{\mu_0}{k_B T_0})^{2m}
+    \qty[v_F^2 (u_0+v_0)^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
+    \Kronecker_{m,1}) - (v_F^2 + u_0 v_0)^2 \qty(\frac{d-1}{d^2}
     \Kronecker_{m,-1} +2 \Kronecker_{m,1})] \Biggr) \,,
   \end{aligned}\\
   \begin{aligned}
-    \mathcal{G}' &= \frac{\gamma^3 (1+u_0 v_0)}{n_0} \Biggl(
-      \sigma_Q \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0) (1+u_0 v_0) (d+1)
-      \qty[v_0 \qty(d+1-u_0^2 K_0) + u_0 (d+1-K_0)] \\
-    &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(1+ u_0 v_0)^2} + \Theta(-m)
-      - K_0 \frac{d}{d+1}]
-      + d (u_0+v_0)^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
+    \mathcal{G}' &= \frac{\gamma^3 (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
+      v_F^{10}} \Biggl( \frac{\sigma_Q l_{ee}^{2-d}}{e^2}
+      \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0)
+      (v_F^2+u_0 v_0) (d+1) \qty[v_0 \qty(v_F^2(d+1)-u_0^2 K_0) + u_0
+      v_F^2 (d+1-K_0)] \\
+    &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(v_F^2 + u_0 v_0)^2} +
+      \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
+      + v_F^6 d (u_0+v_0)^2 \qty[\zeta+2 \eta
+      \qty(1-\frac{1}{d})] \Biggr) \order{\partial_x} \,,
   \end{aligned}
 \end{gather}
 and
 \begin{equation}
-  v_0^{(\pm)} = \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
-    \sqrt{\frac{K_0 (d+1)}{\gamma^2} + \frac{A n_0^2}{P_0}
-    \qty(d+1-u_0^2 K_0)}}{d+1-u_0^2 K_0} \,.
+  v_0^{(\pm)} = v_F^2 \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
+    \sqrt{\frac{K_0 (d+1) v_F^2}{\gamma^2} + \frac{A n_0^2 l_{ee}^{d-2}}
+    {P_0} \qty(v_F^2(d+1)-u_0^2 K_0)}}{v_F^2(d+1)-u_0^2 K_0} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
-  \mathcal{B}' = -v_0 \frac{P_0}{n_0^2 d}
-    \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + (d+1)\Theta(-m) - K_0 d^2) \,, \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \frac{P_0 d}{n_0}
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 v_F^3} \,, \\
+  \mathcal{B}' = -v_0 \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4}
+    \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
+    d^2]) \order{n} \,, \\
+  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \displaybreak[0]
+    \\
+  \mathcal{F}' = \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
     v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{\mu_0}{T_0})^{2m}
+    \qty(\frac{\mu_0}{k_B T_0})^{2m}
     \qty[v_0^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
-    \Kronecker_{m,1}) - \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
+    \Kronecker_{m,1}) - v_F^2 \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
     +2 \Kronecker_{m,1})] \,, \\
-    \mathcal{G}' = \frac{1}{n_0} \Biggl(
-      \sigma_Q \qty(\frac{P_0}{n_0})^2 v_0^2 (d+1)^2 \qty[d v_0^2 +
-      \Theta(-m) - K_0 \frac{d}{d+1}]
-      + d v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr) \,,
+  \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl(
+    \frac{\sigma_Q l_{ee}^{2-d}}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
+    (d+1)^2 \qty[\frac{v_0^2 d}{v_F^2} +
+    \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
+    + v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
+    \Biggr) \order{\partial_x} \,,
 \end{gather}
 with
 \begin{equation}
-  v_0 = \pm \sqrt{\frac{1}{d+1}} \sqrt{K_0 + \frac{A n_0^2}{P_0}} \,.
+  v_0 = \pm \frac{v_F}{\sqrt{d+1}} \sqrt{K_0 + \frac{A n_0^2
+    l_{ee}^{d-2}}{P_0}} \,.
 \end{equation}
 
 \section{\label{sec:kdv_burgers_adi} Adiabatic KdV-Burgers}
-All quantities are expressed in normalized, nondimensional form
-according to the procedures laid out in \cref{sec:normalization} and
-\cref{sec:nondim}.
+All quantities are expressed in dimensional form; to get the
+dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
+1$ and remove all factors of $\epsilon$.
+See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and
+$\mathcal{C}_1$ and \cref{sec:nondim} for the $\ordersymbol$
+expressions.
 \begin{equation}
-  0 = \mathcal{A}' \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
-    \mathcal{B}' n_1 \pdv{n_1}{x} + \mathcal{C}' \pdv[3]{n_1}{x} =
-    \mathcal{G}' \pdv[2]{n_1}{x} \,,
+  0 = \frac{\mathcal{A}'}{v_F} \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
+    \mathcal{B}' \frac{l_{ee}^d}{\order{n}} n_1 \pdv{n_1}{x} +
+    \mathcal{C}' \frac{l_{ee}^2}{\order{\partial_x}^2}
+    \pdv[3]{n_1}{x} = \mathcal{G}' \frac{l_{ee}}{\order{\partial_x}}
+    \pdv[2]{n_1}{x} \,,
 \end{equation}
 with
 \begin{gather}
-  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
-    (d+1)}{n_0} \qty(v_0 \qty(d-u_0^2)+u_0 (d-1)) \,, \\
-  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{1+u_0 v_0} \frac{P_0
-    (d+1)}{n_0^2} \frac{d-1}{d} \qty(3d(u_0+v_0)^2 - (1+u_0 v_0)^2) \,,
-    \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 \frac{u_0+v_0}{1+u_0 v_0}
-    \,, \\
+  \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
+    (d+1) l_{ee}}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 d-u_0^2)+u_0
+    v_F^2 (d-1)) \,, \\
+  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
+    (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \qty(3d v_F^2
+    (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2)  \order{n} \,, \\
+  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
+    d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+    \order{\partial_x}^2 \,, \\
   \begin{aligned}
-  \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1)}{n_0}
-    \frac{u_0+v_0}{1+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1) (u_0+v_0)
-    (1+u_0 v_0) \\
-  &\qquad + \Theta(-m) \frac{1}{d} \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \qty[d (u_0+v_0)^2 - (1+u_0 v_0)^2] \Bigr)
-    \,,
+  \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ee}}{\epsilon n_0 \hbar
+    v_F^4} \frac{u_0+v_0}{v_F^2+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1)
+    (u_0+v_0) (v_F^2+u_0 v_0) \\
+  &\qquad + \Kronecker_{m,-1} \frac{1}{d}
+    \frac{\mathcal{C}_1}{\mathcal{C}_0}
+    \qty(\frac{k_B T_0}{\mu_0})^2 \qty[d v_F^2 (u_0+v_0)^2 - (v_F^2+u_0
+    v_0)^2] \Bigr) \,,
   \end{aligned}\\
-  \mathcal{G}' = \frac{d \gamma (1+u_0 v_0)}{n_0} \qty(\frac{A^2
-    n_0^2}{1+u_0 v_0} \sigma_Q+\gamma^2 (u_0+v_0)^2 \qty[\zeta+2 \eta
-    \qty(1-\frac{1}{d})]) \,,
+  \mathcal{G}' = \frac{d \gamma (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
+      v_F^4} \Biggl(\frac{\sigma_Q}{e^2} l_{ee}^{d-2} \frac{A^2
+      n_0^2 v_F^2}{v_F^2+u_0 v_0} + \gamma^2 (u_0+v_0)^2
+      \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr)
+      \order{\partial_x} \,,
 \end{gather}
 and
 \begin{equation}
-  v_0^{(\pm)} = -\frac{u_0 (d-1)}{d-u_0^2} \pm
-    \frac{\sqrt{d}}{(d-u_0^2) \gamma^2} \sqrt{1 + \frac{A n_0^2 \gamma^2
-    (d-u_0^2)}{P_0 (d+1)}} \,.
+  v_0^{(\pm)} = -\frac{u_0 v_F^2 (d-1)}{v_F^2 d-u_0^2} \pm
+    \frac{v_F^2 \sqrt{d}}{(v_F^2 d-u_0^2) \gamma^2} \sqrt{v_F^2 +
+    \frac{A n_0^2 \gamma^2 (v_F^2 d-u_0^2) l_{ee}^{d-2}}{P_0 (d+1)}} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 d}{n_0} \,, \\
-  \mathcal{B}' = -\frac{P_0 (d+1)}{n_0^2} \frac{d-1}{d} v_0 \qty(3d
-    v_0^2-1) \,, \\
-  \mathcal{C}' = -A d \frac{d_1 d_2}{3} n_0 v_0 \,, \\
-  \mathcal{F}' = \Theta(-m) A n_0 v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
-    \qty(\frac{T_0}{\mu_0})^2 \,, \\
-  \mathcal{G}' = \frac{d}{n_0} \qty( \frac{A^2 n_0^2}{1+u_0 v_0}
-    \sigma_Q+ v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]) \,,
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 \hbar v_F^3} \,,
+    \\
+  \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4}
+    \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \order{n} \,, \\
+  \mathcal{C}' = - \frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \displaybreak[0]
+    \\
+  \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0
+    l_{ee}^{d-1}}{\epsilon \hbar v_F^2}
+    \frac{\mathcal{C}_1}{\mathcal{C}_0}
+    \qty(\frac{k_B T_0}{\mu_0})^2 \,, \\
+  \mathcal{G}' = \frac{d}{\epsilon n_0 \hbar v_F^2}
+    \qty(\frac{\sigma_Q}{e^2} A^2 n_0^2 l_{ee}^{d-2}
+    + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
+    \order{\partial_x} \,,
 \end{gather}
 with
 \begin{equation}
-  v_0 = \pm \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}} \,.
+  v_0 = \pm \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2
+    l_{ee}^{d-2}}{(d+1) P_0}} \,.
 \end{equation}
 
 \end{widetext}
