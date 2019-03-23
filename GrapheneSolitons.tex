@@ -349,7 +349,7 @@ We can determine the correct heat-assumption by calculating how quickly
 the system loses heat.
 As the perturbation passes a fixed point in space, the electron fluid
 will heat and cool adiabatically; if heat is lost to the environment
-quicker than this adiabatic cooling, the system should be treated as
+faster than this adiabatic cooling, the system should be treated as
 isothermal.
 Here, we will use sample values derived later in this paper.
 The thermal conduction, per unit area, of graphene on substrates such as
@@ -366,9 +366,9 @@ Thus, heat is transfered at $G T_1 =
 The specific heat of graphene~\citep{pop2012thermal} at \SI{30}{\kelvin}
 is approximately \SI{40}{\milli\joule\per\gram\per\kelvin}.
 Given an atomic mass of \SI{12.01}{\gram\per\mole} for carbon and an
-atomic density of \SI{6.3}{\mole\per\centi\meter\squared} for carbon
-atoms in graphene~\citep{bong2015graphene}, we find a specific heat of
-$c_s = \SI{3.0e-9}{\joule\per\centi\meter\squared\per\kelvin}$.
+atomic number density of \SI{6.3}{\mole\per\centi\meter\squared} for
+carbon atoms in graphene~\citep{bong2015graphene}, we find a specific
+heat of $c_s = \SI{3.0e-9}{\joule\per\centi\meter\squared\per\kelvin}$.
 
 Therefore, the soliton's temperature will change at a rate of $G T_1/
 c_s = \SI{3.0e12}{\kelvin\per\second}$.
@@ -560,7 +560,7 @@ $l_{ee} = 1$.
 In later sections, we will be performing a perturbation expansion to
 solve the nonlinear system of equations.
 There, we will use expansions of the form $f = f_0 + \epsilon f_1 + f_2
-\epsilon^2 + \ldots$ with $\epsilon \ll 1$ a small parameter and
+\epsilon^2 + \ldots$ with $\epsilon \ll 1$ a small parameter
 representing the size of perturbations.
 
 Choosing the order of the problem's variables is very important.
@@ -586,7 +586,8 @@ time).
 Therefore, the Buckingham Pi theorem implies there are fourteen
 dimensionless parameters.
 
-However, these fourteen dimensionless parameters aren't all independent.
+However, these fourteen dimensionless parameters are not all
+independent.
 Our three thermodynamic equations ($\energy = Pd$, as well as the
 definitions of $P$ and $n$) reduce this number to eleven.
 Furthermore, we haven't yet specialized to solitons:
@@ -1144,8 +1145,8 @@ That is, the soliton slowly decays as it progresses.
     Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
     $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.
-    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, and
-    charge density in units of $l_{ee}^{-2} \epsilon$.
+    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$ and
+    the charge density in units of $l_{ee}^{-2} \epsilon$.
     This choice of parameters gives a soliton propagating in the $+x$
     direction and a counter-current $u_0$ in the $-x$ direction
     (indicated by the arrow).
@@ -1161,9 +1162,9 @@ That is, the soliton slowly decays as it progresses.
     Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
     $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.
-    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, time
-    in units of $l_{ee}/v_F \epsilon^{7/4}$, and charge density in units
-    of $l_{ee}^{-2} \epsilon$.
+    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, the
+    time in units of $l_{ee}/v_F \epsilon^{7/4}$, and the charge density
+    in units of $l_{ee}^{-2} \epsilon$.
     }
   \label{fig:soliton3d}
 \end{figure*}
@@ -1234,9 +1235,9 @@ d_2)]$.
 See \cref{sec:full_equations} for the terms on the right-hand side.
 
 Notice that, as is often the case for multiple scales analyses, the
-linear operator acting on $n_1$, $u_1$, \etc in
+linear operator acting on $n_1$, $u_1$, \etc{} in
 \cref{eq:MMS_charge_1,eq:MMS_mom_1} is identical to the linear operator
-acting on $n_2$, $u_2$, \etc in \cref{eq:MMS_charge_2,eq:MMS_mom_2}.
+acting on $n_2$, $u_2$, \etc{} in \cref{eq:MMS_charge_2,eq:MMS_mom_2}.
 Furthermore, since this operator is linear, we do not need to employ the
 operator formalism of \cref{sec:dissipation}, but can instead use a
 linear algebraic approach similar to \cref{sec:stationary} (with the
@@ -1442,22 +1443,20 @@ ordinary, dimensional variables in
   \cref{sec:kdv_burgers,sec:kdv_burgers_adi}.
   For instance, substituting the dimensional expressions into
   $\mathcal{G}'$ generates an $\epsilon^{-q}$ term multiplying
-  $\sigma_Q$ and $\epsilon^{-p}$ multiplying $\eta$ and $\zeta$.
+  $\sigma_Q$ and an $\epsilon^{-p}$ term multiplying $\eta$ and $\zeta$.
   However, these can be neglected: as mentioned at the end of
   \cref{sec:nondim}, $\sigma_Q$ carries an implicit $\Kronecker_{q,0}$
   while $\eta$ and $\zeta$ have implicit $\Kronecker_{q,0}$ and
   $\Kronecker_{q,0} \order{\zeta}/\order{\eta}$, respectively.
   Similarly, the thermodynamic contribution of $\mathcal{F}'$ has a
-  factor of $\epsilon^{-m^2}$; however, given the presence of Kronecker
-  deltas, this is equivalent to $\epsilon^{-1}$.
-  Further, $\epsilon$ factors from $\mathcal{A}'$ were divided out from
-  each coefficient for clarity.
+  factor of $\epsilon^{-m^2}$; however, given the presence of the
+  Kronecker deltas, this is equivalent to $\epsilon^{-1}$.
 }
 Note that the coefficients are still dimensionless and order unity.
 
 The observables that characterize the system, to this order, are
 the amplitude, width, speed, and decay period of the soliton.
-Then, we find that the amplitude is simply given by
+The amplitude is simply given by
 \begin{equation}
   \norm{n_1} = l_{ee}^{-d} \epsilon^{(d+2)/4} \epsilon c_1(t)
     \sgn(\mathcal{B'C'})
@@ -1497,15 +1496,15 @@ and decay period
   = \frac{45 \mathcal{A' C'} l_{ee}}{4 n_{\text{max}}(0) l_{ee}^d
     v_F \mathcal{G' B'}} \,.
 \end{equation}
-Here, $n_{\text{max}}(0)$ is the value initial value of $n_{\text{max}}$.
-The factor of $\epsilon$ in the first equality coming from converting
+Here, $n_{\text{max}}(0)$ is the initial value of $n_{\text{max}}$.
+The factor of $\epsilon$ in the first equality came from converting
 our $\hat{t}_1/\hat{t}_d$ to $t \epsilon \xi / \hat{t}_d v_F \coloneqq
 t/t_d$.
 
 We see that, upon re-dimensionalizing, $c_1$ and $\epsilon$ never appear
 alone.
 Therefore, simply defining $n_{\text{max}}$ as their combination causes
-all $\epsilon$ and $c_1$ to drop out, showing that this is only a
+all $\epsilon$ and $c_1$ to drop out, showing that this is a
 one-parameter family of solutions.
 
 \subsection{Relation to Previous Results}
@@ -1669,7 +1668,7 @@ However, there appears to be small error in his manipulations (his
 \eqname{} (7) for $\phi$ involves a term $n^{-2/3}$ which should be
 $n^{-3/2}$); repeating his derivation with this change shows that the
 critical propagation velocity is actually $v_c = 1/\sqrt{d}$.
-Our ($u_0=0$ Fermi-regime) solutions have velocity
+Our ($u_0=0$, Fermi regime) solutions have velocity
 \begin{equation}
   v = \frac{1}{\sqrt{d}} \sqrt{1 + \frac{A n_0^2 d}{P_0 (d+1)}} +
   \epsilon v_1 \ge \frac{1}{\sqrt{d}} = v_c \,,
@@ -1967,9 +1966,9 @@ time (\cref{fig:entropy_prod}).
     Values used were $\mathcal{A}=14$, $\mathcal{B}=-17$,
     $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the height normalized to unity.
-    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, charge
-    density in units of $l_{ee}^{-2} \epsilon$, and entropy divergence
-    in units of $k_B l_{ee}^{-2} \epsilon^{21/4}$.
+    The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, the
+    charge density in units of $l_{ee}^{-2} \epsilon$, and the entropy
+    divergence in units of $k_B l_{ee}^{-2} \epsilon^{21/4}$.
     }
   \label{fig:entropy}
 \end{figure*}
@@ -1983,7 +1982,7 @@ time (\cref{fig:entropy_prod}).
     $\mathcal{C}=-1.3$, $\mathcal{F}=0.1$, and $\mathcal{G}=84$ with
     the soliton height normalized to unity.
     The time is measured in units of $l_{ee}/v_F \epsilon^{7/4}$ and
-    integrated entropy divergence
+    the integrated entropy divergence
     in units of $k_B l_{ee}^{-1} \epsilon^{7/2}$.
     }
   \label{fig:entropy_prod}
@@ -2057,12 +2056,12 @@ and $d_2$.
 In order for the remaining normalizations to be consistent, we require
 $\kappa \approx 16$.
 This is achievable with dielectrics such as \ch{HfO2}
-\citep{fallahazad2010dielectric} ($\kappa = 16$) or
-\ch{ZrO2} on plasma-treated graphene \citep{shin2018atomic} ($\kappa =
-17$).
+($\kappa = 16$)\citep{fallahazad2010dielectric} or
+\ch{ZrO2} on plasma-treated graphene ($\kappa =
+17$)\citep{shin2018atomic}.
 Using higher-$\kappa$ dielectrics such as a
-\ch{HfO2}:\ch{TiO2} stack \citep{deen2013multilayer} ($\kappa = 37$)
-or even glycerol~\citep{ponomarenko2009effect} ($\kappa = 45$) could
+\ch{HfO2}:\ch{TiO2} stack ($\kappa = 37$)\citep{deen2013multilayer},
+or even glycerol ($\kappa = 45$)\citep{ponomarenko2009effect}, could
 further increase the decay time $t_d$ ($\kappa \approx 40$ would double
 $t_d$).
 
@@ -2575,7 +2574,7 @@ and
 \end{gather}
 
 When screening is not negligible, these coefficients get renormalized.
-For instance, the Dirac coefficients for $d=2$ as $T \to 0$
+For instance, the Dirac coefficients for $d=2$ and $T \to 0$
 become~\citep{lucas2016transport}
 \begin{gather}
   \mathcal{C}_0^D = 8 \frac{(k_B T)^{3} \Omega_{1}}{(2 \pi
@@ -3518,7 +3517,7 @@ First-Order Corrections:
 \section{\label{sec:kdv_burgers} Isothermal KdV-Burgers}
 All quantities are expressed in dimensional form; to get the
 dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
-1$.
+1$ and remove all factors of $\epsilon$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and
 $\mathcal{C}_1$ and \cref{sec:nondim} for the $\ordersymbol$
 expressions.
@@ -3606,7 +3605,7 @@ with
 \section{\label{sec:kdv_burgers_adi} Adiabatic KdV-Burgers}
 All quantities are expressed in dimensional form; to get the
 dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
-1$.
+1$ and remove all factors of $\epsilon$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and
 $\mathcal{C}_1$ and \cref{sec:nondim} for the $\ordersymbol$
 expressions.
