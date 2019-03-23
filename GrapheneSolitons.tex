@@ -756,7 +756,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
     \Kronecker_{m,1}) \,, \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + 2
     \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker{m,1}) \,, \\
+    \Kronecker{m,1}) \,, \displaybreak[0] \\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{T_2}{T_0} (d+1) \frac{(d+1) d}{2} \\
     &\qquad + 2 \frac{\mathcal{C}_1}{\mathcal{C}_0}
@@ -765,7 +765,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
       \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) \\
    &\qquad + 6 \frac{\mathcal{C}_2}{\mathcal{C}_1} \frac{\mu_1}{\mu_0}
@@ -792,7 +792,7 @@ Similarly, for the Fermi regime, we find
     \Kronecker_{m,-1}) \,, \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \displaybreak[0] \\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{\mu_2}{\mu_0} (d+1) +
       \frac{\mu_1^2}{\mu_0^2} \frac{(d+1) d}{2} \\
@@ -802,7 +802,7 @@ Similarly, for the Fermi regime, we find
     &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
       \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
       \frac{d (d-1)}{2} \\
@@ -854,7 +854,6 @@ $t = \epsilon \hat{t}_1 \xi/v_F$ such that $\partial_{t_1} = \epsilon
 
 Expanding the governing equation, we find
 \begin{widetext}
-\begin{minipage}{\linewidth}
 Leading Order:
 \begin{subequations}
 \begin{align}
@@ -891,7 +890,6 @@ First-Order Correction:
   \end{aligned} \label{eq:pert_mom_2}
 \end{align}
 \end{subequations}
-\end{minipage}
 \end{widetext}
 Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ (with $v_F=1$) and $A
 \coloneqq \alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
@@ -1063,9 +1061,8 @@ Then, to leading order, the equation
   \mathcal{L}_0 n_1^{(0)} &\coloneqq \mathcal{A} \partial_{\tau_0}
     n_1^{(0)} + \mathcal{F} \partial_x
     n_1^{(0)} + \frac{\mathcal{B}}{2}
-    \partial_{x} \qty( n_1^{(0)} )^2 + \mathcal{C}
-    \partial_{x}^3 n_1^{(0)} \nonumber \\
-  &= 0 \,,
+    \partial_{x} \qty( n_1^{(0)} )^2 \\
+  &\qquad + \mathcal{C} \partial_{x}^3 n_1^{(0)} = 0 \,,
   \label{eq:decay_first_order}
 \end{align}
 where we have again defined the linear operator $\mathcal{L}_1$ acting
@@ -1432,6 +1429,85 @@ with
 with $c_1(0)$ the initial amplitude of the soliton.
 
 \section{\label{sec:analysis} Analysis}
+Nondimensionalizing helped ensure that all quantities were order
+$\order{1}$ and any information about their magnitude was solely
+contained in $\epsilon$ prefactors.
+However, having ordinary, dimensional expressions is more useful for
+comparing with experiments or existing literature.
+Therefore, the KdV-Burgers coefficients are written in terms of
+ordinary, dimensional variables in
+\cref{sec:kdv_burgers,sec:kdv_burgers_adi}.%
+\footnote{
+  A few terms were simplified using Kronecker deltas in
+  \cref{sec:kdv_burgers,sec:kdv_burgers_adi}.
+  For instance, substituting the dimensional expressions into
+  $\mathcal{G}'$ generates an $\epsilon^{-q}$ term multiplying
+  $\sigma_Q$ and $\epsilon^{-p}$ multiplying $\eta$ and $\zeta$.
+  However, these can be neglected: as mentioned at the end of
+  \cref{sec:nondim}, $\sigma_Q$ carries an implicit $\Kronecker_{q,0}$
+  while $\eta$ and $\zeta$ have implicit $\Kronecker_{q,0}$ and
+  $\Kronecker_{q,0} \order{\zeta}/\order{\eta}$, respectively.
+  Similarly, the thermodynamic contribution of $\mathcal{F}'$ has a
+  factor of $\epsilon^{-m^2}$; however, given the presence of Kronecker
+  deltas, this is equivalent to $\epsilon^{-1}$.
+  Further, $\epsilon$ factors from $\mathcal{A}'$ were divided out from
+  each coefficient for clarity.
+}
+Note that the coefficients are still dimensionless and order unity.
+
+The observables that characterize the system, to this order, are
+the amplitude, width, speed, and decay period of the soliton.
+Then, we find that the amplitude is simply given by
+\begin{equation}
+  \norm{n_1} = l_{ee}^{-d} \epsilon^{(d+2)/4} \epsilon c_1(t)
+    \sgn(\mathcal{B'C'})
+  \coloneqq n_{\text{max}} \,.
+\end{equation}
+We can use $n_{\text{max}}$ to eliminate $c_1$ in the following
+expressions.
+Furthermore, we will factor out the explicit factors of $\epsilon$ from
+the KdV-Burgers coefficients; we will denote the original, order
+unity, coefficients with a hat.
+Then, we can write the speed as
+\begin{align}
+  v &\coloneqq v_0 - \epsilon v_F \qty( \frac{c_1
+    \hat{\mathcal{B}}'}{3 \hat{\mathcal{A}}'} \sgn(\mathcal{B' C'}) +
+    \frac{\hat{\mathcal{F}}'}{\hat{\mathcal{A}}'}) \nonumber \\
+  &= v_0 - \frac{n_{\text{max}} l_{ee}^d \mathcal{B}'}{3 \mathcal{A}'}
+    - v_F \frac{\mathcal{F}'}{\mathcal{A}'} \,.
+\end{align}
+Similarly, the width is given by
+\begin{equation}
+  W \coloneqq \xi \sqrt{\frac{12 \abs{\hat{\mathcal{C}}'}}{c_1
+    \abs{\hat{\mathcal{B}}'}}}
+  = l_{ee} \sqrt{\frac{12 \mathcal{C}'}{n_{\text{max}} \mathcal{B}'
+    l_{ee}^d}} \,.
+\end{equation}
+Finally, the soliton decays with
+\begin{equation}
+  n_{\text{max}}(t) \coloneqq l_{ee}^{-d} \epsilon^{(d+6)/4} c_1(t)
+    \sgn(\mathcal{B'C'})
+  = \frac{n_{\text{max}}(0)}{1 + \frac{t}{t_d}} \,,
+\end{equation}
+and decay period
+\begin{equation}
+  t_d \coloneqq \frac{1}{\epsilon} \frac{45 \hat{\mathcal{A}}'
+    \abs{\hat{\mathcal{C}}'} \xi}{4 c_1(0) \hat{\mathcal{G}}'
+    \hat{\abs{\mathcal{B}}'} v_F}
+  = \frac{45 \mathcal{A' C'} l_{ee}}{4 n_{\text{max}}(0) l_{ee}^d
+    v_F \mathcal{G' B'}} \,.
+\end{equation}
+Here, $n_{\text{max}}(0)$ is the value initial value of $n_{\text{max}}$.
+The factor of $\epsilon$ in the first equality coming from converting
+our $\hat{t}_1/\hat{t}_d$ to $t \epsilon \xi / \hat{t}_d v_F \coloneqq
+t/t_d$.
+
+We see that, upon re-dimensionalizing, $c_1$ and $\epsilon$ never appear
+alone.
+Therefore, simply defining $n_{\text{max}}$ as their combination causes
+all $\epsilon$ and $c_1$ to drop out, showing that this is only a
+one-parameter family of solutions.
+
 \subsection{Relation to Previous Results}
 As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
 performed a similar perturbative analysis of solitons, though that
@@ -2859,10 +2935,10 @@ $\epsilon$ yields the following relations for the Dirac regime:
   n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \label{eq:dirac_n0_adi} \\
   P_1 = P_0 \qty(\frac{T_1}{T_0} (d+1) +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \\
+    \Kronecker_{m,1}) \,, \displaybreak[0] \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + \frac{T_1}{T_0} (d-1) + 2
     \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \\
+    \Kronecker_{m,1}) \,, \displaybreak[0] \\\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{T_2}{T_0} (d+1) + \frac{T_1^2}{T_0^2}
       \frac{(d+1) d}{2} \\
@@ -2873,7 +2949,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
       \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) +
     \frac{T_1^2}{T_0^2} \frac{(d-1) (d-2)}{2} \\
@@ -2898,10 +2974,11 @@ Similarly, for the Fermi regime, we find
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
   n_0 = \abs{\mu_0}^d \sgn(\mu_0) \mathcal{C}_0 (d+1) \,, \\
   P_1 = P_0 \qty(\frac{\mu_1}{\mu_0} (d+1) +
-    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+    \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2
+    \Kronecker_{m,-1}) \,, \displaybreak[0] \\
   n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \\
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \displaybreak[0] \\
   \begin{aligned}
     &P_2 = P_0 \Biggl(\frac{\mu_2}{\mu_0} (d+1) + \frac{\mu_1^2}{\mu_0^2}
       \frac{(d+1) d}{2} \\
@@ -2911,7 +2988,7 @@ Similarly, for the Fermi regime, we find
     &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
       \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,,
-  \end{aligned} \\
+  \end{aligned} \displaybreak[0] \\
   \begin{aligned}
     &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
       \frac{d (d-1)}{2} \\
@@ -2954,7 +3031,6 @@ This requirement will be utilized later.
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
 \begin{widetext}
-\begin{minipage}{\linewidth}
 Leading Order:
 \begin{subequations}
 \begin{align}
@@ -2991,7 +3067,6 @@ First-Order Correction:
     \label{eq:MMS_mom_2_adi}
 \end{align}
 \end{subequations}
-\end{minipage}
 \end{widetext}
 Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
 d_2)]$.
@@ -3090,7 +3165,7 @@ We can manipulate the system to obtain
   &\qquad + \qty[u_0 \pdv{t_0} + \pdv{x} ]
     \mbox{(\ref{eq:MMS_energy_2_adi})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
-    \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \\
+    \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \displaybreak[0] \\
   & +\Kronecker_{m,-1} \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
     \frac{\sigma_Q (d+1)}{n_0} \frac{\mu_0^3}{T_0^2}
     \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ \\
@@ -3389,9 +3464,9 @@ First-Order Corrections:
     \pdv{n_1}{t_0}{x} + \gamma A \sigma_Q \pdv[2]{n_1}{x} + \gamma^3
     u_0 A \sigma_Q n_0 \qty(\pdv[2]{u_1}{x} + u_0 \pdv{u_1}{t_0}{x}) \\
   &\qquad + \Theta(-m) \gamma \sigma_Q
-    \qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
-    - \Theta(-m) \gamma \sigma_Q \frac{\mu_0}{T_0}
-    \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})
+    \qty[\qty(u_0^2\pdv[2]{\mu_1}{t_0}+2u_0\pdv{\mu_1}{t_0}{x}+\pdv[2]{\mu_1}{x})
+    - \frac{\mu_0}{T_0}
+    \qty(u_0^2\pdv[2]{T_1}{t_0}+2u_0\pdv{T_1}{t_0}{x}+\pdv[2]{T_1}{x})]
     \,,
   \end{aligned} \\
   &\begin{aligned}
@@ -3459,10 +3534,13 @@ with
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
     l_{ee} d}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 (d+1)-u_0^2 K_0)+u_0
     v_F^2 (d+1-K_0)) \,, \\
-  \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
-    \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \qty(d^2 v_F^2
-    (u_0+v_0)^2 [4(d+1)-K_0(d+3)] + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) -
-    K_0 d^2]) \order{n} \,, \\
+  \begin{aligned}
+    \mathcal{B}' &= -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+      \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \bigl(d^2 v_F^2
+      (u_0+v_0)^2 [4(d+1)-K_0(d+3)] \\
+    &\qquad + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2] \bigr)
+      \order{n} \,,
+  \end{aligned} \\
   \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
     d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0}
     \order{\partial_x}^2 \,, \\
@@ -3504,7 +3582,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
     d^2]) \order{n} \,, \\
   \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
-    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \\
+    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \displaybreak[0]
+    \\
   \mathcal{F}' = \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
     v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{\mu_0}{k_B T_0})^{2m}
@@ -3580,7 +3659,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4}
     \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \order{n} \,, \\
   \mathcal{C}' = - \frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
-    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \\
+    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \displaybreak[0]
+    \\
   \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0
     l_{ee}^{d-1}}{\epsilon \hbar v_F^2}
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
