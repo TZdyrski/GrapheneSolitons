@@ -41,9 +41,9 @@ char_time = min(decay_time,travel_time)
 
 ## Code parameters
 xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
-xNum = 128 # Number of space points
+xNum = 4*128 # Number of space points
 tMax = 14*char_time # Length of time domain
-tNum = 1001 # Number of time points
+tNum = 501 # Number of time points
 
 ## Plotting parameters
 snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
@@ -144,7 +144,7 @@ if(plot_decay):
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(T,X,sol)
+    ax.plot_surface(T,X,sol,rstride=5,cstride=30)
     ax.set_xlabel('Time $t$')
     ax.set_ylabel('Distance $x$')
     ax.set_zlabel('Charge Density $n$')
