@@ -148,30 +148,55 @@
 ## Re-combine into PDE system
 #PDEs := [op([1..2],PDEs),%,PDEs[4]]:
 #
-## Put in factors of epsilon (see writeup for meaning of m, p, q, etc)
+## Nondimensionalize (LHS dimensional, RHS dimensionless*dimensional_quantity)
 #PDEs := eval(convert(PDEs,diff), {
-#  n(X) = epsilon^(q*d/2-p*d/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*d/2-sigma_Q_order*d/2)*n(X),
-#  u(X) = u(X), # Note: u_0(X) = u_0 ~ 1, but u_1(X) ~ epsilon as expected
-#  e(X) = epsilon^(q*(d+1)/2-p*(d+1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d+1)/2-sigma_Q_order*(d+1)/2)*e(X),
-#  P(X) = epsilon^(q*(d+1)/2-p*(d+1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d+1)/2-sigma_Q_order*(d+1)/2)*P(X),
-#  chempot_on_temp(X) = epsilon^(m/2)*chempot_on_temp(X),
-#  temp(X) = epsilon^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2)*temp(X),
-#  AA = epsilon^(q*(-d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d-1)/2)*AA, # O(AA) = O(d_i)*O(AA=4\pi/\kappa from notes); this notation matches write-up
-#  phi(X) = epsilon^(q/2-p/2+eta_order/2-sigma_Q_order/2)*phi(X), # O(phi) = O(n)*O(AA) = O(n)*O(d_i)*O(AA=4\pi/\kappa from notes)
-#  ':-diff' = ((f,dt) -> epsilon^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2)*':-diff'(f,dt)),
-#  s(X) = epsilon^(eta_order+1+q*d/2+p*(-d+2)/2+m*(d+1)/4+abs(m)*(d-1)/4+eta_order*(d-2)/2-sigma_Q_order*d/2-1+2-p+min(p,p+zeta_order-eta_order,q,q+m/2+abs(m)/2,q+m+abs(m)))*s(X), # order(s) = order(eta*diff/T*epsilon^(-1+2-p+min(p,p+zeta_order-eta_order,q,q+m/2+abs(m)/2,q+m+abs(m)); see writeup, and note that the -1 comes from the fact that order(partial_x s) = epsilon*order(partial)*order(s), with order(partial_x s) given in the writeup
-#  sigma_Q = epsilon^(sigma_Q_order)*sigma_Q,
-#  eta = epsilon^(eta_order)*eta,
-#  zeta = epsilon^(zeta_order)*zeta
+#  n(X) = N__dim*n(X),
+#  u(X) = U__dim*u(X),
+#  e(X) = E__dim*e(X),
+#  P(X) = P__dim*P(X),
+#  chempot_on_temp(X) = Mu__dim/T__dim*chempot_on_temp(X),
+#  temp(X) = T__dim*temp(X),
+#  AA = AA__dim*AA, # O(AA) = O(d_i)*O(A=4\pi/\kappa from notes); this notation matches write-up
+#  phi(X) = Phi__dim*phi(X),
+#  ':-diff' = ((f,dt) -> Diff__dim*':-diff'(f,dt)),
+#  s(X) = S__dim*s(X),
+#  sigma_Q = Sigma_Q__dim*sigma_Q,
+#  eta = Eta__dim*eta,
+#  zeta = Zeta__dim*zeta
 #}):
 #
-## Remove common factors of epsilon
+## Remove common factors
 #PDEs := expand([
-#  PDEs[1]/epsilon^(1+q*(2*d+1)/2-p*(d*2-1)/2+m*(d+1)/2+abs(m)*(d+1)/2+eta_order*(2*d-1)/2-sigma_Q_order*(2*d+1)/2), # divide by order(partial_x) order(n) order(u)
-#  PDEs[2]/epsilon^(1+q*(d+1)-p*d+m*(d+1)/2+abs(m)*(d+1)/2+eta_order*d-sigma_Q_order*(d+1)), # divide by order(partial_x) order(P) order(u)
-#  PDEs[3]/epsilon^(1+q*(d+1)-p*d+m*(d+1)/2+abs(m)*(d+1)/2+eta_order*d-sigma_Q_order*(d+1)), # divide by order(partial_x) order(P) order(u)
-#  PDEs[4]/epsilon^(eta_order+1+q*(2*d+1)/2+p*(-2*d+3)/2+m*(d+1)/2+abs(m)*d/2+eta_order*(2*d-3)/2-sigma_Q_order*(2*d+1)/2-1+2-p+min(p,p+zeta_order-eta_order,q,q+m/2+abs(m)/2,q+m+abs(m))) # divide by order(s)*order(partial_x)/eps ; Note: we want an extra factor of eps multiplying partial_x (s) since order(partial_x s) = eps order(partial_x) order(s), but all the other terms are quadratic, so for eg. order( (partial_x n)^2 ) = eps^2 order(partial_x)^2 order(n)^2
+#  PDEs[1]/(Diff__dim*N__dim*U__dim), # divide by order(partial_x) order(n) order(u)
+#  PDEs[2]/(Diff__dim*P__dim*U__dim), # divide by order(partial_x) order(P) order(u)
+#  PDEs[3]/(Diff__dim*P__dim*U__dim), # divide by order(partial_x) order(P) order(u)
+#  PDEs[4]/(Diff__dim*S__dim/epsilon) # divide by order(s)*order(partial_x)/epsilon ; Note: we want an extra factor of epsilon multiplying partial_x (s) since order(partial_x s) = epsilon order(partial_x) order(s), but all the other terms are quadratic, so for eg. order( (partial_x n)^2 ) = epsilon^2 order(partial_x)^2 order(n)^2
 #  ]):
+#
+### Define new parameters for convience
+## epsilon = delta n / n (aka perturbation order)
+## epsilon^m = (Mu__dim/T__dim)^2
+##  => epsilon^(abs(m)) = max((Mu__dim/T__dim)^2,(T__dim,Mu__dim)^2)
+## epsilon^p = Diff__dim*Eta__dim/P__dim/epsilon
+## epsilon^q = T__dim*epsilon^p*epsilon^(abs(m))*Sigma_Q__dim/Eta__dim
+#
+## Make choices (with hbar=v__F=l__ee=1)
+#PDEs := eval['recurse'](%, {
+#  Mu__dim = epsilon^(m/2)*T__dim, # definition of epsilon^m
+#  Phi__dim = N__dim*AA__dim, # Electrostatic calculation: O(phi) = O(n)*O(AA) = O(n)*O(d_i)*O(A=4\pi/\kappa from notes)
+#  E__dim = P__dim, # scale-invariant requirement
+#  P__dim = (T__dim*Mu__dim)^((d+1)/2)*epsilon^(-abs(m)*((d+1)/4)), # Thermo requirement #1
+#  N__dim = T__dim^((d-1)/2)*Mu__dim^((d+1)/2)*epsilon^(-abs(m)*((d-1)/4)), # Thermo requirement #2
+#  D__dim = epsilon^(1/2)/Diff__dim, # diff(n,x) and d1*d2*diff(n,x$3) must differ by epsilon
+#  AA__dim = P__dim/N__dim^2, # nondipersive electromagnetic term must enter at leading order
+#  U__dim = 1, # 1st order u0=0 equations
+#  Diff__dim = P__dim/Eta__dim*epsilon^(p+1), # Definition of epsilon^p
+#  T__dim = epsilon^(q/2-p/2+abs(m)/2)*sqrt(Eta__dim/Sigma_Q__dim), # Definition of epsilon^q
+#  Sigma_Q__dim = epsilon^(sigma_Q_order), # Definition of sigma_Q_order
+#  Eta__dim = epsilon^(eta_order), # Definition of eta_order
+#  Zeta__dim = epsilon^(zeta_order), # Definition of zeta_order
+#  S__dim = epsilon^(eta_order+1+q*d/2+p*(-d+2)/2+m*(d+1)/4+abs(m)*(d-1)/4+eta_order*(d-2)/2-sigma_Q_order*d/2-1+2-p+min(p,p+zeta_order-eta_order,q,q+m/2+abs(m)/2,q+m+abs(m))) # order(s) = order(eta*diff/T*epsilon^(-1+2-p+min(p,p+zeta_order-eta_order,q,q+m/2+abs(m)/2,q+m+abs(m)); see writeup, and note that the -1 comes from the fact that order(partial_x s) = epsilon*order(partial)*order(s), with order(partial_x s) given in the writeup
+#}):
 #
 #alias('X'=X):
 #
@@ -192,6 +217,8 @@
 #PDEs :=
 #subs({GGamma=Gamma,uu=u,nn=n,PP=P,EE=e,Phi=phi,Chempot_on_temp=chempot_on_temp,Temp=temp,ss=s},%):
 #
+## Simplify using assumptions
+#PDEs := simplify(PDEs) assuming d>0,epsilon>0,m::real,q>=0,p>=0,eta_order>=0,zeta_order>=0,sigma_Q_order>=0:
 #print(PDEs):
 #lprint(PDEs):
 #quit:
@@ -300,2962 +327,62 @@ interface(ansi=true, errorbreak=2):
 
 # Define our system of equations
 PDEs :=
-[1/ee*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)
-/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)*u(x,t)*epsilon^(-1/2*p)*epsilon^(1/2
-*eta_order)*diff(phi(x,t),x)*epsilon^sigma_Q_order*sigma_Q+1/ee*epsilon/(
-epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*
-m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-diff(u(x,t),t)*Gamma(x,t)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(phi(x,t
-),x)*epsilon^sigma_Q_order*sigma_Q-2/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2
-*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d
-))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-diff(u(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x,t)*diff(
-chempot_on_temp(x,t),x)*u(x,t)*Gamma(x,t)^2*epsilon^sigma_Q_order*sigma_Q-2/ee^
-2*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1
-/2*eta_order)*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^(
--1/2*p)*epsilon^(1/2*eta_order)*temp(x,t)*diff(chempot_on_temp(x,t),x)*u(x,t)^2
-*Gamma(x,t)*epsilon^sigma_Q_order*sigma_Q-2/ee^2*epsilon/(epsilon^(q*d))*(
-epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/2*
-eta_order)*temp(x,t)*u(x,t)*Gamma(x,t)*diff(chempot_on_temp(x,t),t)*epsilon^
-sigma_Q_order*sigma_Q-2/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-diff(Gamma(x,t),t)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x,t)*diff(
-chempot_on_temp(x,t),x)*u(x,t)*Gamma(x,t)*epsilon^sigma_Q_order*sigma_Q+1/ee*
-epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d
-)*(epsilon^(-1/2*sigma_Q_order))^2*u(x,t)*Gamma(x,t)*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(diff(phi(
-x,t),t),x)*epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(epsilon^(q*d))*(
-epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*Gamma(x,t)^2*(epsilon^(1/2*q*
-d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon
-^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),t)*epsilon^(-1/2*p)
-*epsilon^(1/2*eta_order)*diff(temp(x,t),t)*epsilon^sigma_Q_order*sigma_Q-1/ee^2
-*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1
-/2*eta_order)*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x,t)*Gamma(x,t)^2*(epsilon^(1/2*q
-*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(
-epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^
-2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(diff(chempot_on_temp(x,t),t),t)*
-epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^
-2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x
-,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon
-^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(diff(chempot_on_temp(x,
-t),x),x)*epsilon^sigma_Q_order*sigma_Q+1/ee^2*epsilon/(epsilon^(q*d))*(epsilon^
-(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(
-m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*
-d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^
-2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon
-^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))
-^2*diff(chempot_on_temp(x,t),t)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(
-temp(x,t),t)*epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(epsilon^(q*d))*(
-epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),x)*epsilon^(-1/2*p)*epsilon^(
-1/2*eta_order)*diff(temp(x,t),x)*epsilon^sigma_Q_order*sigma_Q+1/ee^2*epsilon/(
-epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*
-m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)
-*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*
-epsilon^(1/2*eta_order)*temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(
-1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*diff(diff(chempot_on_temp(x,t),t),t)*epsilon^sigma_Q_order*sigma_Q+1/(epsilon^
-(q*d))*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)
-*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)*n(
-x,t)+1/(epsilon^(q*d))*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*
-d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*
-Gamma(x,t)*n(x,t)+1/(epsilon^(q*d))*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*u(x,t)*Gamma(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-\
-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(n(x,t),x)-1/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2
-*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d
-))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*u(x,t)*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),t)*epsilon^(-1/2*p)*epsilon^(
-1/2*eta_order)*diff(temp(x,t),x)*epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(
-epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*
-m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)
-*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),x)*u(x,t)*Gamma(x,t)^2*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(temp(x,t),t)*epsilon^
-sigma_Q_order*sigma_Q-1/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-diff(u(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x,t)*Gamma(x,t)^2*
-diff(chempot_on_temp(x,t),t)*epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(
-epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*
-m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)
-*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^(-1/2*p)*epsilon^(1/2*
-eta_order)*temp(x,t)*diff(chempot_on_temp(x,t),x)*Gamma(x,t)^2*epsilon^
-sigma_Q_order*sigma_Q-2/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-diff(Gamma(x,t),t)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x,t)*Gamma(x,t
-)*diff(chempot_on_temp(x,t),t)*epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(
-epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*
-m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)
-*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),x)*u(x,t)^2*Gamma(x,t)^2*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(temp(x,t),x)*epsilon^
-sigma_Q_order*sigma_Q+1/ee*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*
-epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*(epsilon^(1/2*q*d))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/
-4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^
-(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/2*
-eta_order)*diff(phi(x,t),x)*epsilon^sigma_Q_order*sigma_Q-1/ee^2*epsilon/(
-epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*
-m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)
-*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*
-epsilon^(1/2*eta_order)*temp(x,t)*u(x,t)^2*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(diff(chempot_on_temp(x,t),x),x)*epsilon^
-sigma_Q_order*sigma_Q-2/ee^2*epsilon/(epsilon^(q*d))*(epsilon^(1/2*q))^2*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*temp(x
-,t)*u(x,t)*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(
-1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)
-))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(diff
-(chempot_on_temp(x,t),t),x)*epsilon^sigma_Q_order*sigma_Q+1/ee*epsilon/(epsilon
-^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(-1/2*eta_order)*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2
-*sigma_Q_order))^2*Gamma(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(diff(phi(x,t),x),x)*epsilon^
-sigma_Q_order*sigma_Q+1/(epsilon^(q*d))*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*Gamma(x,t)*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(n(x,t),t)+1/(epsilon^(q*d))*epsilon^(p*d)/(epsilon
-^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^(1/2*q*d))^2*(epsilon
-^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d
-))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),t)*n(x,t) = 0, 2/d*epsilon/(epsilon^(q*d))/
-(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*u(x,t)^2*Gamma(x,t)^5*
-epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),t),t)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta+6/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*u(x,t)^2*Gamma(x,t)^5*
-epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^4*epsilon^eta_order*eta+4/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^
-2*epsilon^eta_order*eta+16/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/
-(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^2*epsilon^eta_order*eta+4/d*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),x),x)*u(x
-,t)*Gamma(x,t)^3*epsilon^eta_order*eta-4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)*Gamma(x,t)^4*epsilon^
-eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(
-Gamma(x,t),x),x)*u(x,t)^2*Gamma(x,t)^2*epsilon^eta_order*eta+8/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)^2*u(x,t)^4*Gamma(x,t)^3*
-epsilon^eta_order*eta+8/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),t),x)*u(x,t)*Gamma(x,t)^2*epsilon^eta_order*eta-12/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^
-4*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),x),x)*u(x,t)^4*Gamma(x,t)^4*epsilon^eta_order*eta+2/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),x),x)*u(x,t)^3*Gamma(x,t)^5*
-epsilon^eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),t),x)*u(x,t)^3*Gamma(x,t)^4*epsilon^eta_order*eta-10*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)*
-Gamma(x,t)*epsilon^eta_order*eta-5*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^
-(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)*Gamma(x,t)^2*epsilon^zeta_order*
-zeta-4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(
-Gamma(x,t),t)*u(x,t)*Gamma(x,t)*epsilon^zeta_order*zeta+8/d*epsilon/(epsilon^(q
-*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*u(x,t)^2*Gamma(x,t)^3*
-epsilon^eta_order*eta-8/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)^3*epsilon^eta_order*eta+8/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)*
-epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),x),x)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta-2/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),x),x)*u(x,t)*Gamma(x,t)^5*
-epsilon^eta_order*eta-16*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)^3*Gamma(x,t)^3*epsilon^eta_order*eta-16
-*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon
-^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d
-))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(
-x,t),t)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta-16*epsilon/(epsilon^(q*d))/
-(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*u(x,t)^2*
-Gamma(x,t)^4*epsilon^eta_order*eta-8*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),x)*diff(u(x,t),t)*u(x,t)*Gamma(x,t)^5*epsilon^
-eta_order*eta+3*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x
-,t),x)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^2*epsilon^eta_order*eta+3*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*u(x,t)^2*
-Gamma(x,t)^2*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),x)*diff(u(x,t),t)*u(x,t)*Gamma(x,t)^3*epsilon^
-eta_order*eta-12*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/
-2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x
-,t),x)*diff(u(x,t),x)*u(x,t)*Gamma(x,t)^2*epsilon^eta_order*eta+4*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)*
-Gamma(x,t)^4*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)^3*Gamma(x,t)*
-epsilon^eta_order*eta+16*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)*Gamma(x,t)^3*epsilon^eta_order*eta-14*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)*diff(u(
-x,t),t)*u(x,t)*Gamma(x,t)^4*epsilon^eta_order*eta+10*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)*diff(u(x,t),t)*u(x,t)*
-Gamma(x,t)^2*epsilon^eta_order*eta-18*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)^3*Gamma(x,t)^4*
-epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)*diff(u(x,t),t)*epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*epsilon^
-eta_order*eta+2/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m
-*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*
-(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)*epsilon
-^(-1/2*p)*epsilon^(1/2*eta_order)*e(x,t)*Gamma(x,t)+2/(epsilon^(q*d))/(epsilon^
-q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))
-/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*epsilon^(-\
-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(Gamma(x,t),t)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*P(x,t)*Gamma(x,
-t)-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*
-Gamma(x,t)^3*epsilon^zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)*Gamma(x,t)^2*epsilon^zeta_order*
-zeta+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(
-1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))
-*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon
-^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/
-2*eta_order)*e(x,t)*Gamma(x,t)^2+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon
-^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*P(x,t)*Gamma(x,t)^2+1/(epsilon^(q*d))/
-(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m)
-)^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order
-*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1
-/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(e(x,t),x)*u(
-x,t)*Gamma(x,t)^2+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d
-))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m
-*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*
-(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(
-1/2*eta_order)*diff(P(x,t),x)*u(x,t)*Gamma(x,t)^2-2/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)*epsilon^eta_order*
-eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(
-x,t),t)*epsilon^zeta_order*zeta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*
-d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2
-*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*epsilon^zeta_order*zeta-epsilon/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*Gamma(x,t)^3*epsilon^
-eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),x),x
-)*Gamma(x,t)^2*epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)*epsilon^eta_order*eta+8*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*Gamma
-(x,t)^3*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*
-d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2
-*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(u(x,t),t)^2*Gamma(x,t)^3*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d
-))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/
-2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)^2*Gamma(x,t)^5*epsilon^
-eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*
-Gamma(x,t)*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^
-(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(diff(Gamma(x,t),t),t)*Gamma(x,t)^4*epsilon^eta_order*eta-4*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)*Gamma(x,t)^2*
-epsilon^eta_order*eta-8*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),t)^2*Gamma(x,t)*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*Gamma(x,t)*epsilon^
-zeta_order*zeta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),
-x)^2*Gamma(x,t)^3*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)^2*Gamma(x,t)*epsilon^eta_order*eta-epsilon
-/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m)
-)/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^
-(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*Gamma(x,t)^3*epsilon^
-zeta_order*zeta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(
-Gamma(x,t),t),x)*u(x,t)*epsilon^zeta_order*zeta+epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*Gamma(x,t)*epsilon^
-zeta_order*zeta+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))
-/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m
-*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*
-(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(
-1/2*eta_order)*diff(e(x,t),t)*Gamma(x,t)^2+1/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)
-*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*
-eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(P(x,t),t)*Gamma(x,t)^2-epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),x),x)*epsilon^eta_order*
-eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)
-*epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),t),t)*epsilon^zeta_order*zeta-1/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)
-*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*
-eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*
-epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(P(x,t),t)+20/d*epsilon/(epsilon^(
-q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)*
-Gamma(x,t)^2*epsilon^eta_order*eta+16/d*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)*Gamma(x,t)*
-epsilon^eta_order*eta+6/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta+4/d*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(u(x,t)
-,t)*u(x,t)*Gamma(x,t)^5*epsilon^eta_order*eta+18/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)^3*
-Gamma(x,t)^4*epsilon^eta_order*eta+16/d*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)^3*Gamma(x,t)^3*
-epsilon^eta_order*eta+16/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)*diff(Gamma(x,t),t)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta-14/d*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(
-x,t),x)*u(x,t)*Gamma(x,t)^4*epsilon^eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)*diff(u(x,t),t)*u(x,t)*
-Gamma(x,t)^4*epsilon^eta_order*eta-16/d*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(Gamma(x,t),t)*u(x,t)*Gamma(x,t)^3*
-epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),t),x)*u(x,t)^2*Gamma(x,t)^3*epsilon^eta_order*eta-8*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*u(x,t)^2*Gamma(x,t)^3*
-epsilon^eta_order*eta+4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),t)^2*u(x,t)^2*Gamma(x,t)*epsilon^eta_order*eta-2*epsilon/(epsilon^(q
-*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)*
-epsilon^zeta_order*zeta-8*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)^2*u(x,t)^4*Gamma(x,t)^3*epsilon^eta_order*eta-6*epsilon/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*u(x,t)^2*Gamma(x,t)^5*
-epsilon^eta_order*eta+8*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)^3*epsilon^eta_order*eta-6*epsilon/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)*
-epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),x),x)*u(x,t)*Gamma(x,t)^3*epsilon^zeta_order*zeta-2*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)*Gamma(x,t)^
-2*epsilon^zeta_order*zeta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),x),x)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta+epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)^3*Gamma(x,t
-)^2*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),x),x)*u(x,t)^3*Gamma(x,t)^5*epsilon^eta_order*eta-4*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)^3*Gamma(x,t
-)^4*epsilon^eta_order*eta-4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),t),x)*u(x,t)^2*Gamma(x,t)^5*epsilon^eta_order*eta+4*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)*Gamma(x,t)^
-4*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),t),t)*u(x,t)*Gamma(x,t)^5*epsilon^eta_order*eta+2*epsilon/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)*u(x,t)^2*Gamma(x,t
-)^2*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),t),t)*u(x,t)*Gamma(x,t)^3*epsilon^eta_order*eta+2*epsilon/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^
-4*epsilon^eta_order*eta-3*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^2*epsilon^eta_order*eta-4*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^
-2*epsilon^zeta_order*zeta-3*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),x),x)*u(x,t)^2*Gamma(x,t)^2*epsilon^eta_order*eta-2/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*epsilon^
-eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),x),x
-)*u(x,t)^2*Gamma(x,t)^2*epsilon^zeta_order*zeta-2*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),x),x)*u(x,t)*Gamma(x,t)^3*
-epsilon^eta_order*eta-5*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),t),x)*u(x,t)*Gamma(x,t)^2*epsilon^eta_order*eta-2*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),x),x)*u(x,t)^4*Gamma(x,t
-)^4*epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)
-/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(diff(Gamma(x,t),t),t)*Gamma(x,t)^4*epsilon^eta_order*eta+4/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*Gamma(x,t)^3*epsilon^
-eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(
-Gamma(x,t),t),t)*Gamma(x,t)^2*epsilon^eta_order*eta-8/d*epsilon/(epsilon^(q*d))
-/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*Gamma(x,t)^3*epsilon^
-eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(
-Gamma(x,t),t),t)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*eta+2*epsilon/(epsilon
-^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1
-/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^
-4*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^2*epsilon^zeta_order*zeta-5*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^
-2*epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)^2*Gamma(x,t)^5*epsilon^eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*Gamma(x,t)^3*epsilon^
-eta_order*eta+2/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m
-*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*
-(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*epsilon
-^(-1/2*p)*epsilon^(1/2*eta_order)*e(x,t)*u(x,t)*Gamma(x,t)+2/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m)
-)^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order
-*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1
-/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order
-)*P(x,t)*u(x,t)*Gamma(x,t)-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d
-)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*epsilon^eta_order*eta-2/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)*epsilon^
-eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(
-x,t),t),x)*Gamma(x,t)*epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*Gamma(x,t)^5*epsilon^
-eta_order*eta+8/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x
-,t),t)^2*Gamma(x,t)*epsilon^eta_order*eta = -1/ee*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^
-(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^sigma_Q_order)^2*(epsilon^(1/
-2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^4*(epsilon^(-1
-/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x,t),x)*temp(x,t)*diff(
-chempot_on_temp(x,t),x)*u(x,t)^2*Gamma(x,t)^2*sigma_Q-1/ee*epsilon/(epsilon^(q*
-d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^sigma_Q_order)^2*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^4*(
-epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x,t),x)*sigma_Q*Gamma(
-x,t)^2*u(x,t)*temp(x,t)*diff(chempot_on_temp(x,t),t)+ee/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m)
-)^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order
-*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1
-/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(phi(x,t),x)*
-n(x,t)*Gamma(x,t)*u(x,t)+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^sigma_Q_order)
-^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon^(-1/2*p*d))^2*(epsilon^(1
-/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^4*(
-epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x,t),x)^2*sigma_Q*
-Gamma(x,t)-1/ee*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*
-d)*(epsilon^sigma_Q_order)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon
-^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(
-epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^
-2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/
-2*sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x
-,t),x)*sigma_Q*temp(x,t)*diff(chempot_on_temp(x,t),x), 2*epsilon/(epsilon^(q*d)
-)/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2
-*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)^2*
-Gamma(x,t)^4*epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),t)*Gamma(x,t)^5*diff(u(x,t),x)*epsilon^eta_order*
-eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)*Gamma(x,t)^
-4*diff(Gamma(x,t),t)*epsilon^eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(epsilon
-^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),t)*Gamma(x,t)^3*diff(u(x,t),x)*epsilon^eta_order*
-eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)*Gamma(x,t)^
-2*diff(Gamma(x,t),t)*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q
-)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),t)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^4*
-epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*epsilon^eta_order*eta+2/d*epsilon/(epsilon
-^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(
-1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*
-epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(diff(u(x,t),t),x)*Gamma(x,t)*epsilon^eta_order*eta-2/d*epsilon/(epsilon
-^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(
-1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*Gamma(x,t)^5*epsilon^
-eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)^2*Gamma(x,t)^3*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*u(x,t)^3*Gamma(x,t)^5*
-epsilon^eta_order*eta-4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^5*epsilon^eta_order*eta+2*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^
-(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma
-(x,t)^4*epsilon^eta_order*eta-7*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*
-d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2
-*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(
-1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^2*epsilon^
-eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x
-,t),x)*diff(Gamma(x,t),t)*u(x,t)^4*Gamma(x,t)*epsilon^eta_order*eta-3*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*u(x,t)^3*
-Gamma(x,t)^2*epsilon^eta_order*eta-3*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*u(x,t)^3*Gamma(x,t)^2*
-epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^3*epsilon^eta_order*eta+2*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^
-(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*Gamma
-(x,t)^4*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)
-/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(
-1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*Gamma(x,t)^2*epsilon^
-zeta_order*zeta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x
-,t),x)*diff(u(x,t),x)*u(x,t)^4*Gamma(x,t)^4*epsilon^eta_order*eta-2*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*u(x,t)^3*
-Gamma(x,t)^4*epsilon^eta_order*eta-12*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)^2*Gamma(x,t)^2*
-epsilon^eta_order*eta-4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-Gamma(x,t),t)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^2*epsilon^eta_order*eta-2*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(
-x,t),t)*u(x,t)^3*Gamma(x,t)^4*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma
-(x,t)^2*epsilon^zeta_order*zeta-7*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(
-p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1
-/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(
-1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^2*epsilon^
-eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u
-(x,t),x)*u(x,t)^2*Gamma(x,t)^2*epsilon^zeta_order*zeta+1/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2
-*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)*epsilon^(-1
-/2*p)*epsilon^(1/2*eta_order)*e(x,t)+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d
-)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(
--1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon
-^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*
-epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),t)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*P(x,t
-)+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)
-*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(diff(Gamma(x,t),t),t)*epsilon^zeta_order*zeta-epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),x),x)*epsilon^
-eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(
-x,t),x),x)*Gamma(x,t)*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)
-*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(Gamma(x,t),x),x)*u(x,t)*epsilon^zeta_order*zeta+2*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)*diff(Gamma(
-x,t),t)*epsilon^eta_order*eta-4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*
-d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2
-*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*epsilon^eta_order*eta-2*epsilon/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*epsilon^
-zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(
-x,t),x),x)*Gamma(x,t)*epsilon^zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^
-q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))
-/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(u(x,t),t),t)*Gamma(x,t)^3*epsilon^eta_order*eta+
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)
-*Gamma(x,t)^2*epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon
-^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^
-(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(diff(u(x,t),t),t)*Gamma(x,t)*epsilon^eta_order*eta-epsilon/(epsilon^(q
-*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*u(x,t)^2*epsilon^
-eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x
-)*u(x,t)^2*epsilon^zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^
-(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(
-1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)*epsilon^eta_order*eta-epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)*epsilon^eta_order*
-eta+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1
-/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2
-*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(
-1/2*eta_order)*diff(P(x,t),t)-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)
-/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*
-abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(diff(Gamma(x,t),t),x)*epsilon^zeta_order*zeta+1/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m)
-)^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order
-*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1
-/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(P(x,t),x)-2/
-d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(
-1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x
-,t),x)*diff(u(x,t),t)*Gamma(x,t)^4*epsilon^eta_order*eta-2/d*epsilon/(epsilon^(
-q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma
-(x,t)^4*epsilon^eta_order*eta-2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(
-p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1
-/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)^2*Gamma(x,t)^4*epsilon^eta_order*
-eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d
-))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(
-x,t),x)*u(x,t)^2*Gamma(x,t)^2*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))
-/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*u(x,t)^3*
-Gamma(x,t)^4*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*u(x,t)^4*Gamma(x,t)^4*
-epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)*diff(Gamma(x,t),t)*u(x,t)^3*Gamma(x,t)^4*epsilon^eta_order*eta+4/d*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*
-(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*
-d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(
-x,t),t)*Gamma(x,t)^2*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon
-^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(Gamma(x,t),t)*diff(u(x,t),t)*u(x,t)^2*Gamma(x,t)^4*
-epsilon^eta_order*eta+4/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*Gamma(x,t)^2*epsilon^eta_order*eta+2/d*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*diff(u(x,t)
-,t)*u(x,t)^2*Gamma(x,t)^5*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*Gamma(x,t)*epsilon
-^eta_order*eta-6*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/
-2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)^2*Gamma(x,t)^3*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon
-^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(u(x,t),x),x)*u(x,t)^2*Gamma(x,t)^3*epsilon^
-eta_order*eta-4*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),
-t)*Gamma(x,t)^3*diff(u(x,t),x)*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/
-(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),t)^2*u(x,t)^3*Gamma(x,t)*
-epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),x)^2*u(x,t)^3*Gamma(x,t)^5*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))
-/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)^2*u(x,t)^3*Gamma(x,t)*
-epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(Gamma(x,t),x)^2*Gamma(x,t)*epsilon^eta_order*eta-epsilon/(epsilon^(q*d)
-)/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2
-*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)^2*Gamma(x,t)^3*epsilon^
-zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2
-*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(u(x,t),t),x)*Gamma(x,t)*epsilon^eta_order*eta-2*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)^2*Gamma(x,t)^5*epsilon^
-eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t
-)*u(x,t)^3*Gamma(x,t)^2*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^
-q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))
-/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*
-epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(diff(u(x,t),t),t)*u(x,t)^2*Gamma(x,t)^3*epsilon^
-eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon
-^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(
-Gamma(x,t),t),t)*Gamma(x,t)^2*epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*Gamma(x,t)*
-epsilon^zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),t),x)*u(x,t)^4*Gamma(x,t)^2*epsilon^eta_order*eta-epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*u(x,t)^3*Gamma(x,t)^3*
-epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(
-diff(Gamma(x,t),x),x)*u(x,t)^3*Gamma(x,t)^2*epsilon^eta_order*eta-6*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)*Gamma(x,t)^2*diff(Gamma(x,t),t
-)*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*
-Gamma(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(
-m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(Gamma(x,t),x)*diff(Gamma(x,t),t)*epsilon^eta_order*eta-epsilon/(epsilon
-^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1
-/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),t)*Gamma(x,t)^3*diff(u(x,t),x)*
-epsilon^zeta_order*zeta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(
-epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p
-))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order)
-)^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(
-x,t),t)*Gamma(x,t)^2*diff(Gamma(x,t),t)*epsilon^zeta_order*zeta-epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^
-(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*
-epsilon^eta_order*eta-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*epsilon^eta_order*eta-3*epsilon/(epsilon^(
-q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(x,t),t),x)*Gamma(x,t)^3*
-epsilon^eta_order*eta+epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs
-(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*u
-(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon
-^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^
-2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))
-^2*diff(diff(Gamma(x,t),x),x)*Gamma(x,t)^2*epsilon^eta_order*eta-epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^
-(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),t)*
-epsilon^zeta_order*zeta+1/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*Gamma(x,
-t)^2*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*
-d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*
-eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*
-diff(u(x,t),x)*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*e(x,t)+1/(epsilon^(q*d)
-)/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2
-*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*Gamma(x,t)^2*u(x,t)*(epsilon^(1/2*q*d))^
-2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d)
-)^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(u(x,t),x)*epsilon^(-1
-/2*p)*epsilon^(1/2*eta_order)*P(x,t)-epsilon/(epsilon^(q*d))/(epsilon^q)*
-epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon
-^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^
-(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(
-epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^2*diff(u(x,t),x)*diff(Gamma(x,t),t)*epsilon^zeta_order*zeta+2*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*Gamma(x,t)^2*(epsilon^(1/2*q*
-d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(
-1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)
-))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(
-x,t),x)*epsilon^eta_order*eta+2*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*
-d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2
-*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(u(x,t),t)*Gamma(x,t)^4*diff(Gamma(x,t),t)*epsilon^eta_order*eta+2/d*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d)
-)*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(
-epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d
-))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),x)
-*u(x,t)^2*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon
-^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^
-(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^
-sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*
-(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs
-(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2
-*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order)
-)^2*diff(diff(Gamma(x,t),x),x)*u(x,t)*epsilon^eta_order*eta+4/d*epsilon/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(
-1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^2*diff(Gamma(x,t),x)*diff(u(x,t),x)*epsilon^
-eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1
-/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon
-^(1/2*q*d))^2*(epsilon^(1/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1
-/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(
-epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(u(
-x,t),x),x)*Gamma(x,t)*epsilon^eta_order*eta+2/d*epsilon/(epsilon^(q*d))/(
-epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*
-abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*u(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(1
-/2*q))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order
-*d))^2*(epsilon^(-1/2*sigma_Q_order))^2*diff(diff(Gamma(x,t),t),t)*epsilon^
-eta_order*eta = -1/ee*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^sigma_Q_order)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*
-q))^4*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon
-^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order)
-)^2*diff(phi(x,t),x)*sigma_Q*Gamma(x,t)^2*u(x,t)*temp(x,t)*diff(chempot_on_temp
-(x,t),x)-1/ee*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m
-*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)
-*(epsilon^sigma_Q_order)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon^(
--1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(
-epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^
-2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/
-2*sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x
-,t),x)*temp(x,t)*diff(chempot_on_temp(x,t),t)*Gamma(x,t)^2*sigma_Q+ee/(epsilon^
-(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^
-2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m)
-)^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order
-*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1
-/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(phi(x,t),x)*
-n(x,t)*Gamma(x,t)+1/ee*epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^sigma_Q_order)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*
-q))^4*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon
-^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2
-*(epsilon^(-1/2*sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order)
-)^2*diff(phi(x,t),x)*sigma_Q*temp(x,t)*diff(chempot_on_temp(x,t),t)+1/ee*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^
-sigma_Q_order)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon^(-1/2*p*d))
-^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x,t
-),x)*temp(x,t)*diff(chempot_on_temp(x,t),x)*u(x,t)^3*Gamma(x,t)^2*sigma_Q+1/ee*
-epsilon/(epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^
-sigma_Q_order)^2*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q))^4*(epsilon^(-1/2*p*d))
-^2*(epsilon^(1/2*p))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*eta_order))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(epsilon^(1/2*eta_order))^2*diff(phi(x,t
-),x)*sigma_Q*Gamma(x,t)^2*u(x,t)^2*temp(x,t)*diff(chempot_on_temp(x,t),t)-ee/(
-epsilon^(q*d))/(epsilon^q)*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/
-(epsilon^(1/2*abs(m)*d))/(epsilon^(1/2*abs(m)))/(epsilon^(eta_order*d))*epsilon
-^(sigma_Q_order*d)*epsilon^sigma_Q_order*(epsilon^(1/2*q*d))^2*(epsilon^(1/2*q)
-)^2*(epsilon^(-1/2*p*d))^2*epsilon^(1/2*p)*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*
-m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*epsilon^(-1/2*eta_order)*(epsilon^(-1/2*sigma_Q_order*d))^2*(
-epsilon^(-1/2*sigma_Q_order))^2*epsilon^(-1/2*p)*epsilon^(1/2*eta_order)*diff(
-phi(x,t),x)*n(x,t)*Gamma(x,t)*u(x,t)^2+1/ee*epsilon/(epsilon^(q*d))/(epsilon^q)
-*epsilon^(p*d)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order
-*d))*epsilon^(sigma_Q_order*d)*(epsilon^sigma_Q_order)^2*u(x,t)*(epsilon^(1/2*q
-*d))^2*(epsilon^(1/2*q))^4*(epsilon^(-1/2*p*d))^2*(epsilon^(1/2*p))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*eta_order))^2*(epsilon^(-1/2
-*sigma_Q_order*d))^2*(epsilon^(-1/2*sigma_Q_order))^4*(epsilon^(-1/2*p))^2*(
-epsilon^(1/2*eta_order))^2*diff(phi(x,t),x)*sigma_Q*temp(x,t)*diff(
-chempot_on_temp(x,t),x), epsilon*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(
-epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*epsilon^(1/
-4*abs(m))*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*
-epsilon^(-1/4*abs(m))*diff(s(x,t),x)/(epsilon^(q*d))*epsilon^(p*d)/(epsilon^(1/
-2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d) = 8*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*
-Gamma(x,t)^4*diff(Gamma(x,t),t)+8*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)/d*epsilon^eta_order*eta*Gamma(x,t)^
-2*diff(Gamma(x,t),t)*u(x,t)+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)/d*epsilon^eta_order*eta*Gamma(x,t)^
-3*u(x,t)*diff(u(x,t),x)-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d
-)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)/d*epsilon^eta_order*eta*Gamma(x,t)^
-5*u(x,t)*diff(u(x,t),x)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d
-)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^5*epsilon^eta_order*eta*
-Gamma(x,t)^5*diff(u(x,t),x)-8*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*
-Gamma(x,t)^3*diff(u(x,t),x)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^5*epsilon^eta_order*eta*
-diff(Gamma(x,t),t)*Gamma(x,t)^4-8*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*
-diff(Gamma(x,t),t)*Gamma(x,t)^2+6*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*
-Gamma(x,t)^5*diff(u(x,t),x)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^4*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^
-eta_order*eta*u(x,t)*diff(u(x,t),t)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^2*epsilon^eta_order*eta*
-Gamma(x,t)^3*diff(u(x,t),t)-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^6*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^
-eta_order*eta*u(x,t)^3*diff(u(x,t),t)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d)
-)*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(
-p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)*epsilon^eta_order*eta*
-Gamma(x,t)*diff(u(x,t),x)-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p
-*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*
-d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^5*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^
-eta_order*eta*u(x,t)^3*diff(Gamma(x,t),t)-4*epsilon^(-1/2*eta_order)/(epsilon^(
-q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x
-,t)^3*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon
-^eta_order*eta*diff(Gamma(x,t),t)*u(x,t)+2*epsilon^(-1/2*eta_order)/(epsilon^(q
-*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x
-,t)^6*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon
-^eta_order*eta*u(x,t)*diff(u(x,t),x)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))
-*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p
-,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)/d*epsilon^eta_order*eta*Gamma(x,t)^
-4*u(x,t)*diff(Gamma(x,t),t)+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^5*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^
-eta_order*eta*u(x,t)*diff(Gamma(x,t),t)+epsilon^(-1/2*eta_order)/(epsilon^(q*d)
-)*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))*epsilon
-^(1/2*m)/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))*epsilon^(-1/2*p)*epsilon^(1/2*abs(m)
-)*epsilon^(1/2*eta_order)*temp(x,t)/ee^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),t)^2*Gamma(x,t)^2*epsilon^
-sigma_Q_order*sigma_Q-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*(epsilon^(1/2*q)
-)^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(
-epsilon^(-1/2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs
-(m),q+1/2*m+1/2*abs(m)))*epsilon^(-1/2*p)/(epsilon^(1/2*abs(m)))*epsilon^(1/2*
-eta_order)/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4
-*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^
-2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(phi(x,t
-),x)^2*Gamma(x,t)^2*u(x,t)^2*epsilon^sigma_Q_order*sigma_Q-4*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)/d*Gamma(x,t)^5*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x
-,t),x)*epsilon^eta_order*eta*diff(Gamma(x,t),t)*u(x,t)^4-8*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)/d*Gamma(x,t)^3*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x
-,t),x)*epsilon^eta_order*eta*diff(Gamma(x,t),t)*u(x,t)^2+6*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)/d*Gamma(x,t)^5*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^
-(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m
-)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x
-,t),x)*epsilon^eta_order*eta*u(x,t)^2*diff(Gamma(x,t),t)-2*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)/d*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*
-(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t)
-,x)*u(x,t)^4*epsilon^eta_order*eta*Gamma(x,t)^5*diff(u(x,t),t)+2*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)/d*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*
-(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t)
-,x)*epsilon^eta_order*eta*Gamma(x,t)^5*u(x,t)^2*diff(u(x,t),t)+2*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u
-(x,t)^6*epsilon^eta_order*eta*Gamma(x,t)^4+2*epsilon^(-1/2*eta_order)/(epsilon^
-(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t
-)^6*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon
-^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^
-eta_order*eta*u(x,t)^4+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)
-*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))
-/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^4*(epsilon
-^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*
-(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^eta_order*eta*u(
-x,t)^2-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)
-/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^eta_order*eta-2*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2/d
-*epsilon^eta_order*eta*Gamma(x,t)^4-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u(x,t)^2*epsilon^eta_order*eta+
-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)*epsilon^eta_order*eta*diff(Gamma(x,t),t)+4*epsilon^
-(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*
-d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/
-2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u
-(x,t)^4*epsilon^eta_order*eta*Gamma(x,t)^2-4*epsilon^(-1/2*eta_order)/(epsilon^
-(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^
-(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(
-epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^
-2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u(x,t)^2*epsilon^
-eta_order*eta*Gamma(x,t)^4+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(
-p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)
-*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u(x,t)^4*epsilon^eta_order*eta*
-Gamma(x,t)^4+5*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(
-1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^
-(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-
-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(
-m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u(x,t)^2*epsilon^eta_order*eta*Gamma(x
-,t)^2-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p
-*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))*epsilon^
-(-1/2*p)*epsilon^(1/2*eta_order)/ee*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^
-2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon
-^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))
-^2*diff(chempot_on_temp(x,t),x)*epsilon^sigma_Q_order*sigma_Q*diff(phi(x,t),x)*
-Gamma(x,t)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/
-2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)^2*u(x,t)^4*epsilon^eta_order*eta*Gamma(x,t)^4-epsilon^(-1/
-2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/
-(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*
-epsilon^zeta_order*zeta*Gamma(x,t)^2*u(x,t)^2-2*epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^
-eta_order*eta*Gamma(x,t)^3*diff(u(x,t),t)-epsilon^(-1/2*eta_order)/(epsilon^(q*
-d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^
-(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(
-epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^
-2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)*epsilon^zeta_order*zeta
-*Gamma(x,t)^3*diff(u(x,t),x)+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon
-^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(
-m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^eta_order*eta*Gamma(x,t)*
-diff(u(x,t),t)+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon
-^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-
-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(
-m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^zeta_order*zeta*diff(Gamma(x,t),
-t)-5*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)^2*u(x,t)^2*epsilon^eta_order*eta*Gamma(x,t)^2+epsilon^(-1/
-2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/
-(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u
-(x,t)^4*epsilon^zeta_order*zeta*Gamma(x,t)^2+2*epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)*
-epsilon^zeta_order*zeta*diff(Gamma(x,t),t)+epsilon^(-1/2*eta_order)/(epsilon^(q
-*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t
-)^4*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon
-^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^
-zeta_order*zeta*u(x,t)^2+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*
-d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d
-))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2/d*epsilon^eta_order*eta*Gamma(x,t
-)^2+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^6*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),t)^2*epsilon^eta_order*eta*u(x,t)^2-epsilon^(-1
-/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))
-/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*Gamma(x,t)^4*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t
-),t)^2*epsilon^eta_order*eta*u(x,t)^2+epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u(x,t)^2*epsilon^zeta_order*zeta*
-Gamma(x,t)^2-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/
-2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)^2*u(x,t)^4*epsilon^eta_order*eta*Gamma(x,t)^2+2*epsilon^(-\
-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d)
-)/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*
-epsilon^eta_order*eta*Gamma(x,t)^4*u(x,t)^2+2*epsilon^(-1/2*eta_order)/(epsilon
-^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))*
-epsilon^(1/2*m)/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))*epsilon^(-1/2*p)*epsilon^(1/2*abs(m)
-)*epsilon^(1/2*eta_order)*temp(x,t)/ee^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),x)*epsilon^sigma_Q_order*sigma_Q*
-Gamma(x,t)^2*u(x,t)*diff(chempot_on_temp(x,t),t)+epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*
-Gamma(x,t)^4*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2
-*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)^
-2*epsilon^eta_order*eta-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*
-epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs
-(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)^2*epsilon^eta_order*eta-epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u
-(x,t)^2*epsilon^eta_order*eta+epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*epsilon^eta_order*eta*Gamma(x,t)^
-2-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)^2/d*epsilon^eta_order*eta+epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*
-Gamma(x,t)^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2
-*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^
-2*epsilon^zeta_order*zeta+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p
-*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*
-d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^2*(epsilon
-^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*
-(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^eta_order*eta+2*
-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon
-^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+
-1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*
-eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/
-4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))
-^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(
-x,t),x)^2*u(x,t)^2*epsilon^eta_order*eta+epsilon^(-1/2*eta_order)/(epsilon^(q*d
-))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min
-(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/
-(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/
-4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^
-(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u(x,t)^2*epsilon^zeta_order*zeta
--epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)^2*epsilon^zeta_order*zeta*Gamma(x,t)^2+2*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*
-epsilon^eta_order*eta*Gamma(x,t)^4-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*epsilon^eta_order*eta*Gamma(x,t)^
-2+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)^2*epsilon^eta_order*eta+epsilon^(-1/2*eta_order)/(epsilon^
-(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^
-(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(
-epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^
-2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*epsilon^zeta_order*
-zeta-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)^2*epsilon^eta_order*eta+epsilon^(-1/2*eta_order)/(epsilon^
-(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))*
-epsilon^(1/2*m)/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))*epsilon^(-1/2*p)*epsilon^(1/2*abs(m)
-)*epsilon^(1/2*eta_order)*temp(x,t)/ee^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),x)^2*u(x,t)^2*Gamma(x,t)^2*
-epsilon^sigma_Q_order*sigma_Q+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^4*epsilon^eta_order*eta*
-Gamma(x,t)^5*diff(u(x,t),t)+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)*epsilon^eta_order*eta*Gamma(
-x,t)*diff(u(x,t),x)+epsilon^(-1/2*eta_order)/(epsilon^(q*d))*(epsilon^(1/2*q))^
-2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^
-(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^(-1/
-2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+
-1/2*abs(m)))*epsilon^(-1/2*p)/(epsilon^(1/2*abs(m)))*epsilon^(1/2*eta_order)/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(phi(x,t),x)^2*
-Gamma(x,t)^2*epsilon^sigma_Q_order*sigma_Q+epsilon^(-1/2*eta_order)/(epsilon^(q
-*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))*
-epsilon^(1/2*m)/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))*epsilon^(-1/2*p)*epsilon^(1/2*abs(m)
-)*epsilon^(1/2*eta_order)*temp(x,t)/ee^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p
-*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(chempot_on_temp(x,t),x)^2*epsilon^sigma_Q_order*
-sigma_Q-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p
-*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))*epsilon^(1/2*m)/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)*(epsilon^(-1/2*
-sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/
-2*abs(m)))*epsilon^(-1/2*p)*epsilon^(1/2*abs(m))*epsilon^(1/2*eta_order)*temp(x
-,t)/ee^2*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(chempot_on_temp(x
-,t),t)^2*epsilon^sigma_Q_order*sigma_Q+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d
-))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon
-^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min
-(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/
-(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^
-2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/
-4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^
-(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)*epsilon^zeta_order*zeta*
-Gamma(x,t)*diff(u(x,t),x)+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p
-*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*
-d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^4*(epsilon
-^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*
-(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^eta_order*eta*u(x,
-t)*diff(u(x,t),t)+6*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*
-epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs
-(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^2*epsilon^eta_order*eta*Gamma(x,t
-)^3*diff(u(x,t),t)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*
-epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs
-(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^eta_order*eta*Gamma(x,t)^5*u(x,t
-)^2*diff(u(x,t),t)-6*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*
-epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs
-(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^eta_order*eta*Gamma(x,t)^2*diff(
-Gamma(x,t),t)*u(x,t)-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*
-epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs
-(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*
-p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^zeta_order*zeta*Gamma(x,t)^3*u(x
-,t)*diff(u(x,t),x)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*
-epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/
-(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs
-(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^3*(epsilon^(1/2*q*d))^2*(
-epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*
-abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-\
-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^eta_order*eta*u(x,t)*diff(Gamma(
-x,t),x)+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p
-)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^3*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^zeta_order*zeta*diff(Gamma(x,t),t)*u
-(x,t)^2+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p
-)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^6*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^eta_order*eta*u(x,t)^3*diff(u(x,t),t
-)+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^zeta_order*zeta*Gamma(x,t)^3*diff(u(x,t),
-x)+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^zeta_order*zeta*diff(Gamma(x,t),t)*Gamma(
-x,t)^2+8*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)
-/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*Gamma(x,t)^3*diff(u(x,t),x)
-+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^5*epsilon^eta_order*eta*diff(Gamma(x,t),t)*Gamma(x,
-t)^4+epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^4*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^zeta_order*zeta*u(x,t)*diff(u(x,t),x
-)+epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^3*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^zeta_order*zeta*u(x,t)*diff(Gamma(x,
-t),t)-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/
-(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)*u(x,t)^3*epsilon^eta_order*eta*Gamma(x,t)^3*diff(u(x,t),t)
-+epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^3*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^zeta_order*zeta*u(x,t)^2*diff(Gamma(
-x,t),x)-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p
-)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)*u(x,t)*epsilon^eta_order*eta*Gamma(x,t)*diff(u(x,t),t)-2*
-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon
-^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+
-1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*
-eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/
-4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))
-^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(
-x,t),x)*epsilon^zeta_order*zeta*Gamma(x,t)^2*u(x,t)*diff(Gamma(x,t),t)-2*
-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon
-^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+
-1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*
-eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(
-1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)
-))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(
-Gamma(x,t),x)^2*u(x,t)^6*epsilon^eta_order*eta*Gamma(x,t)^4-4*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(
-epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2
-*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)/d*Gamma(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1
-/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m))
-)^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t
-),x)*epsilon^eta_order*eta*diff(Gamma(x,t),t)+4*epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*epsilon^
-eta_order*eta*Gamma(x,t)^4*diff(Gamma(x,t),t)*u(x,t)+4*epsilon^(-1/2*eta_order)
-/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/
-2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d
-)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*
-(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/
-4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u(x,t)^
-4*epsilon^eta_order*eta*Gamma(x,t)^4+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))
-*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(
-1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p
-,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^5*(epsilon
-^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*
-(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^eta_order*eta*diff
-(Gamma(x,t),t)*u(x,t)^4+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d
-)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^3*(epsilon
-^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*
-(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^eta_order*eta*diff
-(Gamma(x,t),t)*u(x,t)^2-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d
-)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^5*(epsilon
-^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*
-(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))
-^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)*epsilon^eta_order*eta*u(x,
-t)^2*diff(Gamma(x,t),t)+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d
-)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d)
-)/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2
-*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4
-*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(
--1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)^5*epsilon^eta_order*eta*
-Gamma(x,t)^5*diff(u(x,t),x)-2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^
-(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m
-)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u(x,t)^4*epsilon^eta_order*eta*
-Gamma(x,t)^4-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(
-1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^
-(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-
-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(
-m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2
-*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),t)^2*u(x,t)^2*epsilon^eta_order*eta*Gamma(x
-,t)^2-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/
-(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*Gamma(x,t)^5*(epsilon^(1/2*q*d))^2*(epsilon^
-(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d)
-)^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(u(x,t),t)*epsilon^eta_order*eta*u(x,t)*diff(Gamma(x,t)
-,t)+6*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*diff(Gamma(x,t),t)*Gamma(x,
-t)^2-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*Gamma(x,t)^5*diff(u(x,t),x)
--8*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)*u(x,t)^3*epsilon^eta_order*eta*Gamma(x,t)^4*diff(Gamma(x,t
-),t)+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),x)^2/d*epsilon^eta_order*eta*Gamma(x,t)^2*u(x,t)^2-2*epsilon^
-(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*
-d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^
-(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/
-2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/
-temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2/d
-*epsilon^eta_order*eta*Gamma(x,t)^4*u(x,t)^2+4*epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*
-Gamma(x,t)^5*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2
-*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*
-epsilon^eta_order*eta*u(x,t)^3*diff(Gamma(x,t),t)+6*epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*
-Gamma(x,t)^3*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2
-*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),t)*
-epsilon^eta_order*eta*diff(Gamma(x,t),t)*u(x,t)-2*epsilon^(-1/2*eta_order)/(
-epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*
-m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/
-(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(
-epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),t)/d*epsilon
-^eta_order*eta*Gamma(x,t)^5*diff(u(x,t),x)-2*epsilon^(-1/2*eta_order)/(epsilon^
-(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(
-epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(
-epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon
-^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x
-,t)^6*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(
-epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon
-^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*
-epsilon^eta_order*eta*u(x,t)^4-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*
-epsilon^(p*d)*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1
-/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,
-q,p+zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^4*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^
-eta_order*eta*u(x,t)^2+2*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)
-*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))
-/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*Gamma(x,t)^6*(
-epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4
-*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*
-eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(u(x,t),x)^2*epsilon^
-eta_order*eta*u(x,t)^2-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)
-*epsilon^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))
-/(epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+
-zeta_order-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(
-epsilon^(1/2*abs(m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))
-^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1
-/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon
-^(-1/2*sigma_Q_order*d))^2*diff(Gamma(x,t),x)*u(x,t)*epsilon^eta_order*eta*diff
-(Gamma(x,t),t)-4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon
-^(1/2*p)/(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(
-epsilon^(eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-
-eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(
-m)))/(epsilon^(1/2*eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2
-*p*d))^2*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(
-epsilon^(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*
-sigma_Q_order*d))^2*diff(Gamma(x,t),x)^2*u(x,t)^4*epsilon^eta_order*eta*Gamma(x
-,t)^2+4*epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/
-(epsilon^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(
-eta_order*d))*epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order
-,q+m+abs(m),q+1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(
-epsilon^(1/2*eta_order))/temp(x,t)*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2
-*(epsilon^(1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^
-(1/4*abs(m)))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^
-2*diff(Gamma(x,t),t)/d*epsilon^eta_order*eta*Gamma(x,t)^3*diff(u(x,t),x)+4*
-epsilon^(-1/2*eta_order)/(epsilon^(q*d))*epsilon^(p*d)*epsilon^(1/2*p)/(epsilon
-^(1/2*m*d))/(epsilon^(1/2*m))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*
-epsilon^(sigma_Q_order*d)/(epsilon^min(p,q,p+zeta_order-eta_order,q+m+abs(m),q+
-1/2*m+1/2*abs(m)))/(epsilon^(-1/2*p))/(epsilon^(1/2*abs(m)))/(epsilon^(1/2*
-eta_order))/temp(x,t)/d*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(
-1/4*m*d))^2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)
-))^2*(epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(
-Gamma(x,t),t)^2*u(x,t)^2*epsilon^eta_order*eta*Gamma(x,t)^4-2*epsilon^(-1/2*
-eta_order)/(epsilon^(q*d))*(epsilon^(1/2*q))^2*epsilon^(p*d)*epsilon^(1/2*p)/(
-epsilon^(1/2*m*d))/(epsilon^(1/2*abs(m)*d))/(epsilon^(eta_order*d))*epsilon^(
-sigma_Q_order*d)*(epsilon^(-1/2*sigma_Q_order))^2/(epsilon^min(p,q,p+zeta_order
--eta_order,q+m+abs(m),q+1/2*m+1/2*abs(m)))*epsilon^(-1/2*p)*epsilon^(1/2*
-eta_order)/ee*(epsilon^(1/2*q*d))^2*(epsilon^(-1/2*p*d))^2*(epsilon^(1/4*m*d))^
-2*(epsilon^(1/4*m))^2*(epsilon^(1/4*abs(m)*d))^2*(epsilon^(1/4*abs(m)))^2*(
-epsilon^(1/2*eta_order*d))^2*(epsilon^(-1/2*sigma_Q_order*d))^2*diff(
-chempot_on_temp(x,t),t)*epsilon^sigma_Q_order*sigma_Q*diff(phi(x,t),x)*Gamma(x,
-t)*u(x,t)]:
+[(-((temp(x,t)*Gamma(x,t)^2-temp(x,t))*diff(diff(chempot_on_temp(x,t),t),t)+temp(x,t)*(u(x,t)^2*Gamma(x,t)^2+1)*diff(diff(chempot_on_temp(x,t),x),x)+
+2*u(x,t)*temp(x,t)*Gamma(x,t)^2*diff(diff(chempot_on_temp(x,t),t),x)+(2*u(x,t)*temp(x,t)*Gamma(x,t)*diff(Gamma(x,t),t)+2*u(x,t)^2*temp(x,t)*Gamma(x,t
+)*diff(Gamma(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(temp(x,t),t)+(u(x,t)^2*Gamma(x,t)^2+1)*diff(temp(x,t),x)+2*Gamma(x,t)^2*temp(x,t)*(u(x,t)*diff(u(x,t),x
+)+1/2*diff(u(x,t),t)))*diff(chempot_on_temp(x,t),x)+2*diff(chempot_on_temp(x,t),t)*(temp(x,t)*Gamma(x,t)*diff(Gamma(x,t),t)+u(x,t)*temp(x,t)*Gamma(x,
+t)*diff(Gamma(x,t),x)+(1/2*Gamma(x,t)^2-1/2)*diff(temp(x,t),t)+1/2*Gamma(x,t)^2*(u(x,t)*diff(temp(x,t),x)+temp(x,t)*diff(u(x,t),x))))*sigma_Q*epsilon
+^(q+1/2*m+1/2*abs(m)+1)+(u(x,t)*Gamma(x,t)*epsilon^(q+1)*diff(diff(phi(x,t),t),x)*sigma_Q+Gamma(x,t)*epsilon^(q+1)*sigma_Q*diff(diff(phi(x,t),x),x)+
+diff(phi(x,t),x)*sigma_Q*(u(x,t)*diff(Gamma(x,t),t)+Gamma(x,t)*diff(u(x,t),t)+diff(Gamma(x,t),x))*epsilon^(q+1)+(n(x,t)*diff(Gamma(x,t),t)+n(x,t)*
+diff(Gamma(x,t),x)*u(x,t)+Gamma(x,t)*(u(x,t)*diff(n(x,t),x)+n(x,t)*diff(u(x,t),x)+diff(n(x,t),t)))*ee)*ee)/ee^2 = 0, (-zeta*d*((Gamma(x,t)^2-1)*diff(
+diff(Gamma(x,t),t),t)+(2*u(x,t)*Gamma(x,t)^2-u(x,t))*diff(diff(Gamma(x,t),t),x)+(Gamma(x,t)^3-Gamma(x,t))*diff(diff(u(x,t),t),x)+diff(diff(Gamma(x,t)
+,x),x)*u(x,t)^2*Gamma(x,t)^2+diff(diff(u(x,t),x),x)*u(x,t)*Gamma(x,t)^3+2*diff(Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)+(4*u(x,t)*Gamma(x,t)*diff(Gamma(x,
+t),t)+5*u(x,t)*Gamma(x,t)^2*diff(u(x,t),x)+diff(u(x,t),t)*(Gamma(x,t)^2-1))*diff(Gamma(x,t),x)+2*diff(Gamma(x,t),t)^2*Gamma(x,t)+diff(u(x,t),x)*(4*
+Gamma(x,t)^2-1)*diff(Gamma(x,t),t)+diff(u(x,t),x)^2*Gamma(x,t)^3)*epsilon^(-eta_order+p+1+zeta_order)-2*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(-d*u(x,t)
+^2+2*d-2)*Gamma(x,t)^2-d+1)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),t)-4*u(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(-1/4*d*u(x,t)^2+5/4*d-2)*Gamma(
+x,t)^2-1/4*d+1/2)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),x)-4*Gamma(x,t)*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^4+(-1/4*d*u(x,t)^2+1/4*d-1)*Gamma(x,t)
+^2-1/4*d+1/2)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),x)-2*(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)*Gamma(x,t)^4+((3/2*d-2)*u(x,t)^2-1/2*d)*Gamma(x,t)^2+1
+/2*d)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),x),x)-2*((1+(d-1)*u(x,t)^2)*Gamma(x,t)^2+d-2)*u(x,t)*Gamma(x,t)^3*epsilon^(p+1)*eta*diff(diff(u(x,t),x),
+x)-2*d*u(x,t)*Gamma(x,t)^3*epsilon^(p+1)*eta*(Gamma(x,t)-1)*(Gamma(x,t)+1)*diff(diff(u(x,t),t),t)-8*(Gamma(x,t)*(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)
+*Gamma(x,t)^2+(-1+3/4*d)*u(x,t)^2-1/4*d)*diff(Gamma(x,t),x)^2+(2*u(x,t)*Gamma(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2-1/8*d*u(x,t)^2+5/8*d-1)*diff(
+Gamma(x,t),t)+9/4*u(x,t)*Gamma(x,t)^2*(((d-1)*u(x,t)^2-2/9*d+7/9)*Gamma(x,t)^2+2/3*d-10/9)*diff(u(x,t),x)+2*(((d-3/8)*u(x,t)^2-1/8*d+1/8)*Gamma(x,t)^
+4+(-3/16*d*u(x,t)^2+5/16*d-1/4)*Gamma(x,t)^2-1/16*d+1/8)*diff(u(x,t),t))*diff(Gamma(x,t),x)+Gamma(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2+d-1/2*d*u(x
+,t)^2-1)*diff(Gamma(x,t),t)^2+((((2*d-2)*u(x,t)^2+3/2-1/4*d)*Gamma(x,t)^4+(-2+3/8*d-3/8*d*u(x,t)^2)*Gamma(x,t)^2-1/8*d+1/4)*diff(u(x,t),x)+7/4*u(x,t)
+*Gamma(x,t)^2*diff(u(x,t),t)*((d-2/7)*Gamma(x,t)^2-5/7*d))*diff(Gamma(x,t),t)+3/4*Gamma(x,t)^3*(((1/3+(d-1)*u(x,t)^2)*Gamma(x,t)^2+1/3*d-2/3)*diff(u(
+x,t),x)^2+4/3*u(x,t)*diff(u(x,t),t)*((d-1/2)*Gamma(x,t)^2-1/4*d)*diff(u(x,t),x)+1/3*d*diff(u(x,t),t)^2*(Gamma(x,t)-1)*(Gamma(x,t)+1)))*eta*epsilon^(p
++1)+2*d*(u(x,t)*Gamma(x,t)*(e(x,t)+P(x,t))*diff(Gamma(x,t),x)+Gamma(x,t)*(e(x,t)+P(x,t))*diff(Gamma(x,t),t)+1/2*Gamma(x,t)^2*(e(x,t)+P(x,t))*diff(u(x
+,t),x)+(1/2*Gamma(x,t)^2-1/2)*diff(P(x,t),t)+1/2*Gamma(x,t)^2*(diff(P(x,t),x)*u(x,t)+diff(e(x,t),x)*u(x,t)+diff(e(x,t),t))))/d = -diff(phi(x,t),x)*((
+(u(x,t)^2*Gamma(x,t)^2+1)*diff(chempot_on_temp(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(chempot_on_temp(x,t),t))*temp(x,t)*sigma_Q*epsilon^(q+1/2*m+1/2*abs(m
+)+1)-Gamma(x,t)*ee*(u(x,t)*ee*n(x,t)+diff(phi(x,t),x)*sigma_Q*epsilon^(q+1)))/ee, (-zeta*d*((u(x,t)^2+1)*diff(diff(Gamma(x,t),t),x)+u(x,t)*diff(diff(
+Gamma(x,t),t),t)+u(x,t)*diff(diff(Gamma(x,t),x),x)+diff(diff(u(x,t),t),x)*u(x,t)*Gamma(x,t)+Gamma(x,t)*diff(diff(u(x,t),x),x)+u(x,t)*Gamma(x,t)^3*
+diff(u(x,t),x)^2+(Gamma(x,t)^3*diff(u(x,t),t)+(u(x,t)^2*Gamma(x,t)^2+2)*diff(Gamma(x,t),x)+u(x,t)*diff(Gamma(x,t),t)*(Gamma(x,t)^2+1))*diff(u(x,t),x)
++(u(x,t)*(Gamma(x,t)^2+1)*diff(Gamma(x,t),x)+Gamma(x,t)^2*diff(Gamma(x,t),t))*diff(u(x,t),t))*epsilon^(-eta_order+p+1+zeta_order)-((d*u(x,t)^2-d)*
+Gamma(x,t)^2+d-2)*(u(x,t)^2+1)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),x)-((d*u(x,t)^2-d)*Gamma(x,t)^2+d-2)*u(x,t)*epsilon^(p+1)*eta*diff(diff(
+Gamma(x,t),t),t)-((d*u(x,t)^2-d)*Gamma(x,t)^2+d-2)*u(x,t)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),x),x)-u(x,t)*Gamma(x,t)*(d*(u(x,t)^2+3)*Gamma(x,t)^2
++d-2)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),x)-2*Gamma(x,t)*epsilon^(p+1)*eta*(d*u(x,t)^2*Gamma(x,t)^2+d-1)*diff(diff(u(x,t),x),x)-(-1+(u(x,t)^2+1)*
+Gamma(x,t)^2)*d*Gamma(x,t)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),t)-2*(((1+(d-1)*u(x,t)^2)*Gamma(x,t)^2+3*d-2)*u(x,t)*Gamma(x,t)^3*diff(u(x,t),x)^2+(
+2*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^2+1/2*d*u(x,t)^2+d-1)*Gamma(x,t)^3*diff(u(x,t),t)+(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)*Gamma(x,t)^4+((6*d-2)*u(
+x,t)^2-d)*Gamma(x,t)^2+2*d-2)*diff(Gamma(x,t),x)+u(x,t)*diff(Gamma(x,t),t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(3/2*d*u(x,t)^2+7/2*d-2)*Gamma(x,t)^2+1
+/2*d-1))*diff(u(x,t),x)+d*u(x,t)*Gamma(x,t)^5*diff(u(x,t),t)^2+(u(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(3/2*d*u(x,t)^2+7/2*d-2)*Gamma(x,t)^2+1/2*d
+-1)*diff(Gamma(x,t),x)+(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(2*d*u(x,t)^2+3*d-2)*Gamma(x,t)^2-d)*diff(Gamma(x,t),t))*diff(u(x,t),t)+d*Gamma(x,t)*(u(x,t
+)-1)*(u(x,t)+1)*(u(x,t)*diff(Gamma(x,t),t)+diff(Gamma(x,t),x))*(u(x,t)*diff(Gamma(x,t),x)+diff(Gamma(x,t),t)))*eta*epsilon^(p+1)+d*(u(x,t)*Gamma(x,t)
+^2*(e(x,t)+P(x,t))*diff(u(x,t),x)+Gamma(x,t)^2*(e(x,t)+P(x,t))*diff(u(x,t),t)+u(x,t)*diff(P(x,t),t)+diff(P(x,t),x)))/d = ((1+(u(x,t)^2-1)*Gamma(x,t)^
+2)*(u(x,t)*diff(chempot_on_temp(x,t),x)+diff(chempot_on_temp(x,t),t))*temp(x,t)*sigma_Q*epsilon^(q+1/2*m+1/2*abs(m)+1)-Gamma(x,t)*n(x,t)*ee^2*(u(x,t)
+-1)*(u(x,t)+1))*diff(phi(x,t),x)/ee, diff(s(x,t),x)*epsilon = (-2*d*sigma_Q*temp(x,t)*Gamma(x,t)*diff(phi(x,t),x)*ee*(u(x,t)*diff(chempot_on_temp(x,t
+),t)+diff(chempot_on_temp(x,t),x))*epsilon^(-min(p,q,p+zeta_order-eta_order)+1/2*abs(m)+1/2*m+q)+zeta*d*(u(x,t)*diff(Gamma(x,t),x)+Gamma(x,t)*diff(u(
+x,t),x)+diff(Gamma(x,t),t))*((1+(u(x,t)^2-1)*Gamma(x,t)^2)*u(x,t)*diff(Gamma(x,t),x)+(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),t)+Gamma(x,t)*((u(
+x,t)^2*Gamma(x,t)^2+1)*diff(u(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(u(x,t),t)))*ee^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+p-eta_order+zeta_order)+((
+Gamma(x,t)^2-1)*diff(chempot_on_temp(x,t),t)^2+2*u(x,t)*Gamma(x,t)^2*diff(chempot_on_temp(x,t),t)*diff(chempot_on_temp(x,t),x)+diff(chempot_on_temp(x
+,t),x)^2*(u(x,t)^2*Gamma(x,t)^2+1))*d*sigma_Q*temp(x,t)^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+abs(m)+m+q)-(-2*eta*((u(x,t)^2*(u(x,t)-1)*(u(x,t)
++1)*(d-1)*Gamma(x,t)^2+(d-1)*u(x,t)^2-1/2*d)*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),x)^2+(2*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*(((d-1)*u(x,t)^2-d+1
+)*Gamma(x,t)^2+1/2*d-1)*u(x,t)*diff(Gamma(x,t),t)+2*Gamma(x,t)*(((u(x,t)+1)*(u(x,t)-1)*(1/2+(d-1)*u(x,t)^2)*Gamma(x,t)^4+2*(u(x,t)^2-1/2)*(d-1)*Gamma
+(x,t)^2+d-1)*u(x,t)*diff(u(x,t),x)+((u(x,t)+1)*(u(x,t)-1)*(d-1/2)*u(x,t)^2*Gamma(x,t)^4+((3/2*d-1)*u(x,t)^2-1/2*d)*Gamma(x,t)^2+1/2*d)*diff(u(x,t),t)
+))*diff(Gamma(x,t),x)+(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2+d-1/2*d*u(x,t)^2-1)*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),t)^2+2*Gamma(x,t)*((-1+(u(
+x,t)+1)*(u(x,t)-1)*(1/2+(d-1)*u(x,t)^2)*Gamma(x,t)^4+(1+(d-2)*u(x,t)^2)*Gamma(x,t)^2)*diff(u(x,t),x)+((u(x,t)+1)*(u(x,t)-1)*(d-1/2)*Gamma(x,t)^4+(-1/
+2*d*u(x,t)^2+3/2*d-1)*Gamma(x,t)^2-1/2*d)*diff(u(x,t),t)*u(x,t))*diff(Gamma(x,t),t)+Gamma(x,t)^2*(((1+(d-1)*u(x,t)^2)*u(x,t)^2*Gamma(x,t)^4+2*(d-1)*u
+(x,t)^2*Gamma(x,t)^2+d-1)*diff(u(x,t),x)^2+2*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^2+d-1)*Gamma(x,t)^2*diff(u(x,t),t)*u(x,t)*diff(u(x,t),x)+d*diff(u(x,t
+),t)^2*(-1/2+u(x,t)^2*Gamma(x,t)^4+(-1/2*u(x,t)^2+1/2)*Gamma(x,t)^2)))*epsilon^(-min(p,q,p+zeta_order-eta_order)+p)+d*sigma_Q*Gamma(x,t)^2*diff(phi(x
+,t),x)^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+q)*(u(x,t)-1)*(u(x,t)+1))*ee^2)/temp(x,t)/d/ee^2]:
 
 # Test that nondim_orders contains the correct definitions
 eval({abs(m),p,q,sigma_Q_order,eta_order,zeta_order}, nondim_orders):
@@ -3447,45 +574,23 @@ pdes := %:
 
 # Define a Kronecker delta function
 # Source: https://stackoverflow.com/questions/15389034/is-there-a-kronecker-symbol-in-maple
-delta := (m,n)-> `if`(evalb(m < n)::truefalse, # check if the two inputs can be compared
+delta__def := delta = ((m,n)-> `if`(evalb(m < n)::truefalse, # check if the two inputs can be compared
   `if`(m=n,1,0), # if they can be compared, check for equality
-  'procname'(m,n)): # otherwise, return delta(m,n)
+  'procname'(m,n))): # otherwise, return delta(m,n)
 
 # Define indicator function mapping true->1 and false->0
 indicator := x -> eval(x, [true=1,false=0]):
 
-# If in the Fermi-regime with m=-1, the thermodynamics requires P__1 depends on (T0/mu0)^2, which changes additional equations
-eval(m, nondim_orders):
-if % = -1 then
-  P1_corrections_delta := 1:
-else
-  P1_corrections_delta := 0:
-end if:
-
-# If in the Fermi-regime, the sigma_Q*chempot and sigma_Q*temp terms are the same order as the sigma_Q*AA term and must be included
-eval(m, nondim_orders):
-if % < 0 then
-  Thermo_sigma_Q_delta := 1:
-else
-  Thermo_sigma_Q_delta := 0:
-end if:
-
-# If in the adiabatic Fermi-regime with m=-1, the thermodynamics requires T__1 depends on P__2 and n__2, which changes the way equations are eliminated
-eval(m, nondim_orders):
-if % < 0 and adiabatic then
-  T1_corrections_delta := 1:
-else
-  T1_corrections_delta := 0:
-end if:
-
-# Define nondim_orders dependent dissipative parameters
-sigma_Q_delta := eval(sigma_Q*delta(q,0), nondim_orders):
-eta_delta := eval(eta*delta(p,0),nondim_orders):
-if eval(zeta_order > eta_order, nondim_orders) then
-  zeta_delta := 0:
-else
-  zeta_delta := eval(zeta*delta(p,0),nondim_orders):
-end if:
+# Define deltas as a list so they can be applied at will, while retaining the option to *not* apply them
+deltas :=
+eval['recurse']({
+  P1_corrections_delta = delta(m,-1), # If in the Fermi-regime with m=-1, the thermodynamics requires P__1 depends on (T0/mu0)^2, which changes additional equations
+  Thermo_sigma_Q_delta = Heaviside(-m), # If in the Fermi-regime, the sigma_Q*chempot and sigma_Q*temp terms are the same order as the sigma_Q*AA term and must be included
+  T1_corrections_delta = delta(m,-1), # If in the adiabatic Fermi-regime with m=-1, the thermodynamics requires T__1 depends on P__2 and n__2, which changes the way equations are eliminated
+  sigma_Q_delta = eval(sigma_Q*delta(q,0), nondim_orders), # Define nondim_orders dependent dissipative parameters
+  eta_delta = eval(eta*delta(p,0),nondim_orders),
+  zeta_delta = eval(zeta*delta(p,0),nondim_orders)
+}, nondim_orders union {delta__def}) union {delta__def}:
 
 # Remove extra factors of Gamma
 pdes := map(x -> [x[1]/Gamma,x[2],x[3]*Gamma,x[4]], pdes):
@@ -3520,6 +625,7 @@ Gamma^3*(e0+P0)*diff(u__2(x,t__0,t__1),t__0)+Gamma*u0*diff(P__2(x,t__0,t__1),t__
 
 [pdes[1,1..3],pdes[2,1..3]] - clean_pdes:
 
+eval['recurse'](%, deltas): # Apply deltas
 convert(%,diff):
 eval(%, Gamma=1/sqrt(1-u0^2)):
 map2(map, x->lhs(x)-rhs(x), %):
@@ -3551,6 +657,7 @@ D[1](s__1)(x,t__0,t__1) =
 %-calculated_entropy_div:
 
 eval(%, nondim_orders): # Apply nondim_orders
+eval(%, delta__def): # Apply definition of delta
 
 verify(lhs(%)-rhs(%),0,simplify):
 CodeTools:-Test(%, true, label="Check Entropy Divergence", quiet=true):
@@ -3678,6 +785,8 @@ else
   DiracEq:
 end if:
 
+eval['recurse'](%, deltas): # Apply deltas
+
 # Travelling wave solutions
 eval(%, {
   n__2 = ((x,t0,t1) -> n2(x+v0*t0,t1)),
@@ -3694,6 +803,7 @@ eval['recurse'](%, {
   P__1 = ((x,t__0,t__1) -> P0*(d+1)/d/n0*n1(x+v0*t__0,t__1)+P1_corrections_delta*P0*(C__1/C__0/d*(T0/mu0)^2)), # only applied for adiabatic since, for isothermal, P__1 substitution was already made
   u__1 = ((x,t__0,t__1) -> -1/n0/Gamma^2*(v0+u0)/(1+u0*v0)*n1(x+v0*t__0,t__1)+U1)}
 ):
+eval['recurse'](%, deltas): # Apply deltas
 result_assume := eval(%, nondim_orders): # Apply nondim_orders
 
 # Replace argument with left-moving coordinate
@@ -3714,9 +824,8 @@ if adiabatic then
   B = -Gamma^2*P0*(d+1)/n0^2*(u0+v0)/(1+u0*v0)*(d-1)/d*(3*d*(u0+v0)^2-(1+u0*v0)^2),
   C = -AA*n0*d*d1*d2/3*(u0+v0)/(1+u0*v0),
   F = Gamma^2*P0*(d+1)/n0*(u0+v0)/(1+u0*v0)*(2*U1*Gamma^2*(d-1)*(u0+v0)*(1+u0*v0) +P1_corrections_delta/d*C__1/C__0*(T0/mu0)^2*(d*(u0+v0)^2-(1+u0*v0)^2)),
-  G = -d*Gamma*(1+u0*v0)/n0*(n0^2*AA^2/(1+u0*v0)*sigma_Q_delta/ee^2+Gamma^2*(u0+v0)^2*(zeta_delta+2*eta_delta*(1-1/d)))
+  G = -d*Gamma*(1+u0*v0)/n0*((n0^2*AA^2/(1+u0*v0)+mu0*AA*n0/d*Gamma^2*(1+u0*v0)*Heaviside(-m-1.5))*sigma_Q_delta/ee^2+Gamma^2*(u0+v0)^2*(zeta_delta+2*eta_delta*(1-1/d)))
   }:
-  coefficients := eval(coefficients, nondim_orders): # Apply nondim_orders
 else
   coefficients:=
   {
@@ -3729,10 +838,6 @@ else
   G = -Gamma^3*(1+u0*v0)/n0*(Gamma^2*(u0+v0)*(1+u0*v0)*(d+1)*sigma_Q_delta/ee^2*P0^2/n0^2*((v0*(d+1-K0*u0^2)+u0*(d+1-K0))*(d*(u0+v0)^2/(1+u0*v0)^2+Thermo_sigma_Q_delta-K0*d/(d+1)))
     +d*(u0+v0)^2*(zeta_delta+2*eta_delta*(1-1/d)))
   }:
-  coefficients := eval(coefficients, nondim_orders): # Apply nondim_orders
-  if eval(m,nondim_orders)>0 then
-    coefficients := eval(coefficients, mu0 = n0/2/C__1/T0^(d-1)):
-  end if:
 end if:
 
 # Define KdV-Burgers eq
@@ -3747,7 +852,11 @@ else
   0=KdVB:
 end if:
 
-eval['recurse'](%, coefficients):
+eval(%, eval(coefficients, nondim_orders)):
+eval['recurse'](%, deltas): # Apply deltas
+if eval(m,nondim_orders)>0 then # Replace mu0 using thermo
+  eval(%, mu0 = n0/2/C__1/T0^(d-1)):
+end if:
 convert(%,D):
 value(%): # Now that we've applied the form of G, evaluate sigma_Q=0
 
@@ -3772,8 +881,6 @@ CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (assuming right-moving)
 
 ## Check relation between adiabatic and isothermal coefficients
 
-temp := P1_corrections_delta: # save P1_corrections value
-P1_corrections_delta := 1: # set it to unity
 coefficients_adi :=
 [
   A = 2*Gamma^2*(u0+v0)/(1+u0*v0)*P0*(d+1)/n0*(v0*(d-u0^2)+u0*(d-1)),
@@ -3782,9 +889,9 @@ coefficients_adi :=
   F = Gamma^2*P0*(d+1)/n0*(u0+v0)/(1+u0*v0)*(2*U1*Gamma^2*(d-1)*(u0+v0)*(1+u0*v0) +P1_corrections_delta/d*C__1/C__0*(T0/mu0)^2*(d*(u0+v0)^2-Correction*(1+u0*v0)^2)),
   G = -d*Gamma*(1+u0*v0)/n0*(n0^2*AA^2/(1+u0*v0)*sigma_Q_delta/ee^2+Gamma^2*(u0+v0)^2*(zeta_delta+2*eta_delta*(1-1/d)))
 ]:
+eval(%,{sigma_Q_delta=sigma_Q,eta_delta=eta,zeta_delta=zeta,P1_corrections_delta=delta(m,-1)}): # Apply fake deltas
 coefficients_adi := map(x->lhs(x)-rhs(x),%):
 coefficients_adi := eval(%, v0 = (-u0*(d-1)/(d-u0^2)+sqrt(d)/Gamma^2/(d-u0^2)*sqrt(1+AA*Gamma^2*n0^2/P0/(d+1)*(d-u0^2)))):
-P1_corrections_delta := temp: # restore P1_corrections value
 
 coefficients_iso :=
 [
@@ -3797,26 +904,30 @@ coefficients_iso :=
   G = -Gamma^3*(1+u0*v0)/n0*(Gamma^2*(u0+v0)*(1+u0*v0)*(d+1)*sigma_Q_delta/ee^2*P0^2/n0^2*((v0*(d+1-K0*u0^2)+u0*(d+1-K0))*(d*(u0+v0)^2/(1+u0*v0)^2+Thermo_sigma_Q_delta-K0*d/(d+1)))
     +d*(u0+v0)^2*(zeta_delta+2*eta_delta*(1-1/d)))
 ]:
+eval(%,{sigma_Q_delta=sigma_Q,eta_delta=eta,zeta_delta=zeta,Thermo_sigma_Q_delta=delta(m,-1)}): # Apply fake deltas
 coefficients_iso := map(x->lhs(x)-rhs(x),%):
 coefficients_iso := eval(%, v0 = (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)):
 coefficients_iso := eval(%, K0 = (d+1)/d*Heaviside(-m)):
 
 # Apply Dirac m=1 to G's sigma_Q terms
-eval(coefficients_iso[5], sigma_Q_delta=0):
+eval(coefficients_iso[5], sigma_Q=0):
 coefficients_iso[5]-%:
 temp := eval(%, m=1):
 
 # Apply Fermi m=-1 to G's eta/zeta (ie, all other) terms
-eval(coefficients_iso[5], sigma_Q_delta=0):
+eval(coefficients_iso[5], sigma_Q=0):
 eval(%, m=-1):
 % + temp:
 coefficients_iso := [op(1..4,coefficients_iso), %]:
 
 coefficients_iso := eval(coefficients_iso, m=-1): # Apply Fermi m=-1 to all other coefficients
 
+coefficients_adi := eval(coefficients_adi, m=-1): # Apply Fermi m=-1 (\mathcal{F} term doesn't match for m=1 Dirac)
+
 # Compare
 coefficients_adi - coefficients_iso:
 
+eval(%, delta__def): # Apply definition of delta
 eval(%, Correction = (d-1)/(d+1)):
 eval(%, Gamma=1/sqrt(1-u0^2)):
 radnormal(%):
@@ -3853,6 +964,7 @@ else
 
   DiracEq:
 end if:
+eval['recurse'](%, deltas): # Apply deltas
 
 # Insert first-order solutions
 eval['recurse'](%, {
@@ -3863,6 +975,7 @@ eval['recurse'](%, {
   P__1 = ((x,t__0,t__1) -> P0*(d+1)/d/n0*n1(x+v0*t__0,t__1)+P1_corrections_delta*P0*(C__1/C__0/d*(T0/mu0)^2)), # only applied for adiabatic since, for isothermal, P__1 substitution was already made
   u__1 = ((x,t__0,t__1) -> -1/n0/Gamma^2*(v0+u0)/(1+u0*v0)*n1(x+v0*t__0,t__1)+U1)}
 ):
+eval['recurse'](%, deltas): # Apply deltas
 result_gen := eval(%, nondim_orders): # Apply nondim_orders
 
 # Replace argument with left-moving coordinate
@@ -3892,7 +1005,11 @@ else
   HOT=KdVB__deriv:
 end if:
 
-eval['recurse'](%, coefficients):
+eval(%, eval(coefficients, nondim_orders)):
+eval['recurse'](%, deltas): # Apply deltas
+if eval(m,nondim_orders)>0 then # Replace mu0 using thermo
+  eval(%, mu0 = n0/2/C__1/T0^(d-1)):
+end if:
 convert(%,D):
 value(%): # Now that we've applied the form of G, evaluate sigma_Q=0
 
@@ -3933,6 +1050,7 @@ else
   HOT:
 end if:
 
+eval['recurse'](%, deltas): # Apply deltas
 result_HOT := %:
 
 if adiabatic then
@@ -3943,6 +1061,7 @@ else
   Gamma^4*P0*d*(d+1-u0^2*K0)*(v0p-v0m)^2*diff(u__2(chi0p,chi0m,t__1),chi0p,chi0m):
 end if:
 
+eval['recurse'](%, deltas): # Apply deltas
 PDEtools:-dchange({chi0p=x+v0p*t__0,chi0m=x+v0m*t__0}, % , [x,t__0], params={v0m,v0p}):
 cleaner_HOT := %:
 
@@ -3999,13 +1118,13 @@ sol := 3*G^2/25/B/C*(sech(-G/C/10*X+(F*G/10/C/A+3*G^3/125/A/C^2)*t__1)^2-2*tanh(
 #sol := 3*G^2/25/B/C*(sech(-G/C/10*X+(F*G/10/C/A-3*G^3/125/A/C^2)*t__1)^2-2*tanh(-G/C/10*X+(F*G/10/C/A-3*G^3/125/A/C^2)*t__1)-2):
 
 # Apply coefficients
-sol := eval['recurse'](sol, coefficients):
+sol := eval(sol, eval(coefficients, nondim_orders)):
 
 
 ## Specify numerical values of order-1, nondim variables (denoted by primes in paper); here, l__ee = hbar = v__F = k__B = 1
 
 # Define values of independent variables we can choose
-nondim_vars :=
+nondim_vals :=
 {
   d = 2,
   epsilon_var = 0.01,
@@ -4018,7 +1137,7 @@ nondim_vars :=
   u0 = sqrt((K0/(d+1)+AA*n0^2/P0/(d+1))/(1+AA*n0^2/P0/(d+1))), # This gives v0=0
   U1 = 0
 }:
-nondim_vars := eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
+nondim_vals := eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 
 # Define values of independent variable set by nature; note: T0__cutoff is dependent on
 # epsilon_var since T0__cutoff is a real, non-order-1, dimensionful quantity; to nondimensionalize, we use the same procedure as nondimensionalizting the temperature T0 (see paper)
@@ -4027,8 +1146,8 @@ nondim_vars := eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)
   cc = 300, # speed of light c = 300 v_F
   alpha0 = 1 # bare coupling constant for graphene
 }:
-eval(%, nondim_vars):
-nondim_vars := nondim_vars union %: # Append to list of nondim_vars
+eval(%, nondim_vals):
+nondim_vals := nondim_vals union %: # Append to list of nondim_vals
 
 # Calculate values of dependent variables; note: sigma_Q is a another
 # dimensionless parameter, so we needed to choose its relation to epsilon_var
@@ -4042,15 +1161,15 @@ nondim_vars := nondim_vars union %: # Append to list of nondim_vars
   zeta = 0, # Ignore these
   eta = 0 # Ignore these
 }:
-eval(%, nondim_vars):
-nondim_vars := nondim_vars union %: # Append to list of nondim_vars
+eval(%, nondim_vals):
+nondim_vals := nondim_vals union %: # Append to list of nondim_vals
 
 # Calculate variables of common groupings
 {
   AA=alpha*cc*d1*d2/kappa/(d1+d2)
 }:
-eval(%, nondim_vars):
-nondim_vars := nondim_vars union %: # Append to list of nondim_vars
+eval(%, nondim_vals):
+nondim_vals := nondim_vals union %: # Append to list of nondim_vals
 
 # Calculate speed (of soliton or background flow, depending on whether we chose v0=0 or u0=0)
 {
@@ -4058,15 +1177,15 @@ nondim_vars := nondim_vars union %: # Append to list of nondim_vars
           + (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(-u0^2*K0+d+1)*indicator(not adiabatic)
 }:
 eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
-eval(%, nondim_vars):
-nondim_vars := nondim_vars union %: # Append to list of nondim_vars
+eval(%, nondim_vals):
+nondim_vals := nondim_vals union %: # Append to list of nondim_vals
 
 ## Calculate values of coefficients and quantities of interest
 # Display -G to match notation in paper
 {A_ = A, B_ = B, C_ = C, F_ = F, G_ = -G, u0_=u0, v0_ = v0, AA_ = AA, d1_= d1, n0_=n0,
 T0_ = T0, P0_ = P0, mu0_ = mu0, sigma_Q_/ee_^2 = sigma_Q/ee^2, G_/sqrt(B_*C_) = G/sqrt(B*C), alpha_ = alpha, T0__cutoff_ = T0__cutoff}:
 
-eval(%, coefficients):
+eval(%, eval(coefficients, nondim_orders)):
 eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 
 eval['recurse'](%, {
@@ -4075,38 +1194,38 @@ eval['recurse'](%, {
   C__2 = 8*surfNsphere__dMinus1/(2*Pi)*(7*Pi^4/720),
   surfNsphere__dMinus1 = 2*Pi^(d/2)/GAMMA(d/2)
 }):
-eval['recurse'](%, nondim_vars): # give nondimensional, order-1 results
+eval['recurse'](%, nondim_vals): # give nondimensional, order-1 results
 
 #print(%):
 #print(evalf(%)):
 
 
 ## Specify values of dimesionful variables
-{
+dim_to_nondim := {
   d = d,
   epsilon_var = epsilon_var,
-  T0 = T0/k__B*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
-  n0 = n0/l__ee^d*epsilon_var^(q*d/2-p*d/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*d/2-sigma_Q_order*d/2),
-  d1 = d1*l__ee*epsilon_var^(-1/2-q*(d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d+1)/2),
-  d2 = d2*l__ee*epsilon_var^(-1/2-q*(d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d+1)/2),
+  T0__dim = T0/k__B*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
+  n0__dim = n0/l__ee^d*epsilon_var^(q*d/2-p*d/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*d/2-sigma_Q_order*d/2),
+  d1__dim = d1*l__ee*epsilon_var^(-1/2-q*(d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d+1)/2),
+  d2__dim = d2*l__ee*epsilon_var^(-1/2-q*(d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d+1)/2),
   kappa=kappa,
-  u0 = u0*v__F,
-  U1 = U1*v__F*epsilon_var,
-  T0__cutoff = T0__cutoff/k__B*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
-  cc = cc*v__F,
+  u0__dim = u0*v__F,
+  U1__dim = U1*v__F*epsilon_var,
+  T0__cutoff__dim = T0__cutoff/k__B*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
+  cc__dim = cc*v__F,
   alpha0 = alpha0,
   alpha = alpha,
-  P0 = P0*hbar*v__F/l__ee^(d+1)*epsilon_var^(q*(d+1)/2-p*(d+1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d+1)/2-sigma_Q_order*(d+1)/2),
-  mu0 = mu0*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+m/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
+  P0__dim = P0*hbar*v__F/l__ee^(d+1)*epsilon_var^(q*(d+1)/2-p*(d+1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d+1)/2-sigma_Q_order*(d+1)/2),
+  mu0__dim = mu0*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+m/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
   Gamma = Gamma,
-  sigma_Q = sigma_Q/hbar*epsilon_var^(sigma_Q_order),
-  zeta = zeta*hbar/l__ee^d*epsilon_var^(zeta_order),
-  eta = eta*hbar/l__ee^d*epsilon_var^(eta_order),
-  AA = AA*hbar*v__F*l__ee*epsilon_var^(q*(-d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d-1)/2),
-  v0 = v0*v__F,
-  xi = l__ee/epsilon_var^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2) # characteristic length, inverse of partial_x
+  sigma_Q__dim = sigma_Q/hbar*epsilon_var^(sigma_Q_order),
+  zeta__dim = zeta*hbar/l__ee^d*epsilon_var^(zeta_order),
+  eta__dim = eta*hbar/l__ee^d*epsilon_var^(eta_order),
+  AA__dim = AA*hbar*v__F*l__ee*epsilon_var^(q*(-d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d-1)/2),
+  v0__dim = v0*v__F,
+  xi__dim = l__ee/epsilon_var^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2) # characteristic length, inverse of partial_x
 }:
-dim_vars := map(x->lhs(x) = eval(rhs(x), nondim_vars), %):
+dim_to_nondim := eval['recurse'](%, nondim_vals):
 
 ## Display variables in units of (meters, seconds, kilograms, kelvin)
 physical_units := {
@@ -4116,7 +1235,8 @@ physical_units := {
   hbar = 1.05e-34 # Planck's constant 6.6e-30 cm^2 kg / s
 }:
 
-#eval(dim_vars, physical_units): # express answers in terms of (m, s, kg, K)
+eval(dim_to_nondim, physical_units): # express answers in terms of (m, s, kg, K)
+eval(%, nondim_orders): # Apply nondim_orders
 #print(%):
 #print(evalf(%)):
 
@@ -4138,46 +1258,67 @@ nondim_to_dim := {
   P0 = P0__dim/hbar/v__F*l__ee^(d+1)/epsilon_var^(q*(d+1)/2-p*(d+1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d+1)/2-sigma_Q_order*(d+1)/2),
   mu0 = mu0__dim/hbar/v__F*l__ee/epsilon_var^(q/2-p/2+m/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
   Gamma = Gamma,
-  sigma_Q = sigma_Q__dim*hbar/epsilon_var^(sigma_Q_order),
-  zeta = zeta__dim/hbar*l__ee^d/epsilon_var^(zeta_order),
-  eta = eta__dim/hbar*l__ee^d/epsilon_var^(eta_order),
+  sigma_Q_delta = sigma_Q__dim*hbar/epsilon_var^(sigma_Q_order)*delta(q,0),
+  zeta_delta = zeta__dim/hbar*l__ee^d/epsilon_var^(zeta_order)*delta(p,0),
+  eta_delta = eta__dim/hbar*l__ee^d/epsilon_var^(eta_order)*delta(p,0),
   AA=AA__dim/hbar/v__F/l__ee/epsilon_var^(q*(-d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d-1)/2),
-  v0 = v0__dim/v__F,
-  xi__dim = l__ee/epsilon_var^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2) # characteristic length, inverse of partial_x
+  v0 = v0__dim/v__F
 }:
-nondim_to_dim := eval(nondim_to_dim, nondim_orders): # Apply nondim_orders
+
+# Define characteristic dimensions with both units and factors of epsilon
+char_units :=
+{
+  xi__char = l__ee/epsilon_var^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2), # characteristic length, inverse of partial_x
+  n0__char = 1/l__ee^d*epsilon_var^(q*d/2-p*d/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*d/2-sigma_Q_order*d/2)
+}:
+
+## Calculate dimensional coefficients
+
+# Absorb dimensional factors and epsilon factors from KdV equation into coefficients
+common_factor := 1/epsilon_var^(p/2-q/2-eta_order/2+sigma_Q_order/2): # Factor out common epsilon term
+{A__dim = A/v__F*common_factor, B__dim = B/n0__char*common_factor, C__dim = C*xi__char^2*common_factor,
+  F__dim = F*common_factor, G__dim = -G*xi__char*common_factor, v0__dim_/v_F =
+(-u0*(d-1)/(d-u0^2)+sqrt(d)/Gamma^2/(d-u0^2)*sqrt(1+AA*Gamma^2*n0^2/P0/(d+1)*(d-u0^2)))*indicator(adiabatic)+
+(u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)*indicator(not adiabatic)}:
+
+eval(%, coefficients):
+#eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
+
+eval(%, nondim_to_dim):
+eval(%, char_units):
+simplify(%) assuming l__ee>0,d>0,v__F>0,hbar>0,k__b>0,p>0,q>0,m::real:
+
+#print(%):
 
 ## Calculate observables (there is still a free, order-1 parameter $c1$); use total $u_0' = u_0 + eps*U1$ and
 # $P_0' = P_0 + eps*Theta*(T0/mu)^2...$ (see writeup)
-{width = sqrt(12*C/B/c1)*xi__dim, speed = v0*v__F - epsilon_var*v__F*(c1*B/3/A),
+{width = sqrt(12*C/B/c1)*xi__char, speed = v0*v__F - epsilon_var*v__F*(c1*B/3/A+F/A),
 v0 = (-u0*(d-1)/(d-u0^2)+sqrt(d)/Gamma^2/(d-u0^2)*sqrt(1+AA*Gamma^2*n0^2/P0/(d+1)*(d-u0^2)))*indicator(adiabatic)
     + (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)*indicator(not adiabatic)
 }:
-eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
-eval(%, nondim_vars):
+#eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 
-# As long as p or q is 0, then decay G is non-zero and decay_time is finite
-if p = 0 or q = 0 then
-  % union {decay_time = 1/epsilon_var*45/4*A*C/G/B/c1*xi__dim/v__F}:
+# As long as p or q is 0, then decay G is non-zero and decay_rate is finite;
+# use decay_rate rather than decay_time since its easier for maple to simplify
+# and cancel factors of epsilon
+if eval(p,nondim_orders) = 0 or eval(q,nondim_orders) = 0 then
+  % union {decay_rate = 1/(1/epsilon_var*45/4*A*C/G/B/c1*xi__char/v__F)}:
 end if:
 
 # Write observables in terms of amplitude
-eval(%, c1 = amplitude/n0_*n0/epsilon_var):
+eval(%, c1 = amplitude__dim/n0__char/epsilon_var):
 
 eval(%, coefficients):
 eval(%, nondim_to_dim): # convert to dimensionful, non-order-1 results
-#eval(%, nondim_vars): # eval any remaining nondim quantities like $d$ or $kappa$
-#eval(%, physical_units): # express answers in terms of (m, s, kg, K)
-eval(%) assuming AA__dim>0,P0__dim>0,d1__dim>0,d2__dim>0,epsilon_var>0,d::integer,d>0:
-
-# Simplify the epsilon_var powers
-frontend(simplify, [%], [{`+`,`*`},{epsilon_var}]) assuming epsilon_var>0,d>0,d::integer:
+eval(%, char_units):
+simplify(%) assuming AA__dim>0,P0__dim>0,d1__dim>0,d2__dim>0,epsilon_var>0,d::integer,d>0,
+  m::real,p>=0,q>=0,sigma_Q_order>=0,eta_order>=0,zeta_order>=0:
 
 #print(%):
 
 # Verify solution
 eval(KdVB,n1 = unapply(sol,X,t__1)):
-eval(%, coefficients):
+eval(%, eval(coefficients, nondim_orders)):
 eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 eval(%, nondim_orders): # Apply nondim_orders
 verify(%,0,simplify):
