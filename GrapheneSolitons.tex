@@ -656,7 +656,6 @@ in place.
 
 The gating distance will be normalized as $d_i = l_{ee} \hat{d}_i
 \epsilon^{-(d+3)/4}$.
-The static permittivity is given by $\kappa = \hat{\kappa}$.
 For convenience, we define the combination  $A \coloneqq 4\pi e^2 d_1
 d_2/[\kappa(d_1 + d_2)$; it is nondimensionalized as $A = \hat{A}
 \epsilon^{-(d+3)/4} \hbar l_{ee} v_F$.
@@ -2006,7 +2005,6 @@ experiment.
       1.0 & \SI{e8}{\per\centi\meter\squared}\\
     $d_i$ & $\epsilon^{-5/4} \hat{d}_i$ \SI{e2}{\nano\meter} & 0.95 &
       \SI{30}{\micro\meter} \\
-    $\kappa$ & & 4 & \\
     $A$ & $\epsilon^{-5/4} \hat{A}$
       \SI{1.1e-35}{\joule\meter\squared} & 0.87 &
       \SI{2.9e-33}{\joule\meter\squared} \\
@@ -2704,6 +2702,14 @@ Otherwise, the results are independent of the choice of $m$, $p$, and
 $q$.
 To wit, these choices do not even affect the $\epsilon$-order of
 observable quantities; see \cref{sec:kdv_burgers,sec:kdv_burgers_adi}.
+
+Using the definition of $A$, it is easy to check that $\kappa \ge 1$
+satisfies $\order{\kappa} = \epsilon^{-1/2 -q}
+\order{\sigma_Q} \order{\alpha} \ge 1$; this provides a constraint on
+the allowed parameters.
+For $\epsilon=0.01$, $q=0$, and $\order{\sigma_Q}=\epsilon^{1/2}$ used
+throughout the main text, we find $\order{\kappa} = 1$, consistent with
+our choice of $\kappa = 4$.
 
 \subsection{\label{sec:adi_relevance} Adiabatic Relevant Regime}
 Nevertheless, these order parameters \emph{do} play a role in setting
