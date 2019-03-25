@@ -390,17 +390,30 @@ While this calculation showed that graphene loses heat to adjacent
 substrates extremely quickly, such arguments are no longer applicable
 for suspended graphene.
 As we will outline in \cref{sec:electrodynamics}, our proposed setup
-requires the presence of dielectrics with dielectric constant $\kappa$
-on both sides of the graphene sheet.
-Nevertheless, for sufficiently high temperature (\cf
-\cref{sec:adi_relevance}) and large perturbations, it is possible to
-choose experimental parameters such that the dielectric constant
-$\kappa$ takes its vacuum value, $\kappa=1$.
-That is, under a careful choice of parameters in the Dirac regime, the
-following derivation holds for the case of suspended graphene without
-adjacent dielectrics.
-In this case, there is virtually no thermal conduction, so adiabatic
-constraints are more applicable.
+involves the use of dielectrics with dielectric constant $\kappa$
+on both sides of the graphene sheet; taking the vacuum value $\kappa=1$
+is equivalent to removing the dielectrics.
+This would eliminate a great deal of the thermal conduction enforcing
+isothermality, with radiative cooling and heat conduction at the
+suspension points being the primary sources of heat loss.
+The soliton would propagate through the center of the sample and
+therefore be unaffected by heat loss through the contact edges.
+Similarly, radiative cooling would be minimal, as the Stefan-Boltzmann
+law would give a power loss rate of $\sigma \lunateepsilon
+\qty[(T_0+ T_1)^4-T_0^4] \approx 4 \sigma \lunateepsilon T_0^4
+T_1$, with $\sigma =
+\SI{5.67e-8}{\watt\per\meter\squared\per\kelvin\tothe{4}}$ and
+$\lunateepsilon \le 1$ the graphene's emissivity.
+Using $\lunateepsilon \approx
+\SI{1}{\percent}$~\citep{freitag2010thermal}, $T_0 = \SI{30}{\kelvin}$,
+and $T_1 = \epsilon T_0 = \SI{0.3}{\kelvin}$, we find a power loss
+density of \SI{1.84e-6}{\kilo\watt\per\centi\meter\squared}.
+Using the same argument as before, this gives a thermalization time of
+\SI{e4}{\nano\second}, much \emph{longer} than the
+\SI{0.3}{\nano\second} propagation time or \SI{20}{\nano\second}
+diffusion time.
+Therefore, the adiabatic regime would be relevant for suspended
+graphene.
 For the adiabatic derivation that makes use of the energy conservation
 equation, see \cref{sec:adiabatic}.
 
@@ -2710,79 +2723,6 @@ the allowed parameters.
 For $\epsilon=0.01$, $q=0$, and $\order{\sigma_Q}=\epsilon^{1/2}$ used
 throughout the main text, we find $\order{\kappa} = 1$, consistent with
 our choice of $\kappa = 4$.
-
-\subsection{\label{sec:adi_relevance} Adiabatic Relevant Regime}
-Nevertheless, these order parameters \emph{do} play a role in setting
-the size of the remaining variables.
-One particularly interesting implication relates to the size of
-$\kappa$.
-As mentioned at the end of \cref{sec:iso_vs_adi}, finding a particular
-regime that permits $\kappa=1$ would correspond to graphene without
-surrounding dielectrics (\ie, suspended graphene with nearby gates).
-This would eliminate a great deal of the thermal conduction enforcing
-isothermality, with radiative cooling and heat conduction at the
-suspension points being the primary sources of heat loss.
-The soliton would propagate through the center of the sample and
-therefore be unaffected by heat loss through the contact edges.
-Similarly, radiative cooling would be minimal, as the Stefan-Boltzmann
-law would give a power loss rate of $\sigma \lunateepsilon
-\qty[(T_0+ T_1)^4-T_0^4] \approx 4 \sigma \lunateepsilon T_0^4
-T_1$, with $\sigma =
-\SI{5.67e-8}{\watt\per\meter\squared\per\kelvin\tothe{4}}$ and
-$\lunateepsilon \le 1$ the graphene's emissivity.
-Using $\luateepsilon \approx
-\SI{1}{\percent}$~\citep{freitag2010thermal}, $T_0 = \SI{30}{\kelvin}$,
-and $T_1 = \epsilon T_0 = \SI{0.3}{\kelvin}$, we find a power loss
-density of \SI{1.84e-6}{\kilo\watt\per\centi\meter\squared}.
-Using the same argument as \cref{sec:iso_vs_adi}, this gives a
-thermalization time of \SI{e4}{\nano\second}, much \emph{longer} than
-the \SI{0.3}{\nano\second} propagation time or \SI{20}{\nano\second}
-diffusion time.
-Therefore, the adiabatic regime would be relevant for suspended
-graphene (\cf \cref{sec:adiabatic}).
-
-Given that $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 + d_2)]$, we see that
-$\order{\kappa} = \order{d_i}/\order{A}$.
-Substituting these values from \cref{sec:nondim} gives
-\begin{equation}
-  \order{\kappa} = \epsilon^{-\frac{1}{2} - q} \order{\sigma_Q}
-    \,.
-\end{equation}
-Therefore, we see that $\order{\kappa} \ge 1$ is smallest when $q \ge 0$
-and $\order{\sigma_Q}$ are small.
-Thus, having a small $\order{\sigma_Q} = \epsilon^{1/2}$ but requiring
-it to appear as only a first-order correction ($q=0$) would make
-$\order{\kappa}=1$ small.
-This is intuitively understood since $\sigma_Q$ multiplies $A$ (the
-$\sigma_Q \mu_1$ term is never larger than the $\sigma_Q A$ term).
-If $\sigma_Q$ is very small, but $\sigma_Q A$ is to appear in our
-first-order corrections, then $A$ must be large, giving $\kappa \sim
-1/A$ small.
-
-Now, we simply need to determine when $\order{\sigma_Q}$ is small.
-Referring to the calculation by \citet{fritz2008quantum}, we have
-\begin{equation}
-  \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
-    \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
-    \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2
-    \,.
-\end{equation}
-Therefore, increasing the temperature decreases $\sigma_Q$.
-Similarly, for a fixed value of $\sigma_Q$, \emph{increasing} $\epsilon$
-\emph{decreases} the order of $\order{\sigma_Q}$: for example, with
-$\sigma_Q = 0.26 e^2/\hbar$, a value of $\epsilon=0.01$ gives
-$\order{\sigma_Q \hbar/e^2} = \epsilon^{1/2}$, but increasing $\epsilon
-\to 0.1$ yields a \emph{smaller} order $\order{\sigma_Q \hbar/e^2} =
-\epsilon \ll \epsilon^{1/2}$.
-Thus, increasing the temperature or increasing the perturbation size
-$\epsilon$ will cause $\kappa$ to decrease.
-In particular, the alternate Dirac normalization ($m=1$, $p=q=0$,
-$\order{\sigma_Q} = \epsilon^{1/2}$, and $\order{\eta}=0$) mentioned in
-\cref{sec:param_choice}
-$T_0 = \SI{30}{\kelvin}$ and $\epsilon = 0.01$ corresponds to
-$\order{\kappa} = 1$.
-Thus, this nondimensionalization would have permitted choosing  $\kappa
-= 1$ and utilizing the adiabatic conditions.
 
 \subsection{Entropy Divergence}
 In \cref{sec:entropy}, we found that the entropy divergence only
