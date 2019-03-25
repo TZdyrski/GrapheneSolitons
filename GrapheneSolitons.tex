@@ -344,11 +344,12 @@ air) it is important to determine whether adiabatic or isothermal
 conditions are more applicable.
 
 We can determine the correct heat-assumption by calculating how quickly
-the system loses heat.
+the system cools.
 As the perturbation passes a fixed point in space, the electron fluid
-will heat and cool adiabatically; if heat is lost to the environment
-faster than this adiabatic cooling, the system should be treated as
-isothermal.
+will heat and cool adiabatically; heat will also diffuse to cooler
+regions of the fluid owing to dissipation.
+If heat is lost to the environment faster than either of these effects,
+the system should be treated as isothermal.
 Here, we will use sample values derived later in this paper.
 The thermal conduction, per unit area, of graphene on substrates such as
 silicon dioxide is $G \approx
@@ -374,12 +375,14 @@ Therefore, it would take \SI{1e-4}{\nano\second} for the soliton to
 thermalize with the environment.
 As we will show in \cref{sec:source_signal}, the time it takes the
 perturbation to pass a fixed point in space is approximately
-\SI{0.3}{\nano\second}, so the system thermalizes with the environment
-much faster than it heats or cools adiabatically.
+\SI{0.3}{\nano\second} and \SI{20}{\nano\second} for heat to diffuse
+owing to dissipation; therefore, the system thermalizes with the
+environment much faster than it cools adiabatically or diffuses heat
+dissipatively.
 Thus, isothermal boundaries are the appropriate conditions for this
 system because heat exchange with the environment is much faster than
 the relevant timescales.
-Therefore, we will drop the energy conservation equation from our
+Hence, we will drop the energy conservation equation from our
 consideration and instead use thermodynamic relations to close our
 system.
 
@@ -2728,7 +2731,8 @@ Using $T_0 = \SI{30}{\kelvin}$ and $T_1 = \epsilon T_0 =
 \SI{1.84e-6}{\kilo\watt\per\centi\meter\squared} at most.
 Using the same argument as \cref{sec:iso_vs_adi}, this gives a
 thermalization time of \SI{100}{\nano\second}, much \emph{longer} than
-the \SI{0.3}{\nano\second} propagation time.
+the \SI{0.3}{\nano\second} propagation time or \SI{20}{\nano\second}
+diffusion time.
 Therefore, the adiabatic regime would be relevant for suspended
 graphene (\cf \cref{sec:adiabatic}).
 
