@@ -9,7 +9,6 @@ from matplotlib.ticker import StrMethodFormatter
 import texplot
 
 ### Debug options
-plot_double_soliton = False
 plot_decay = False
 plot_snapshots = False
 plot_entropy = False
@@ -105,36 +104,6 @@ entropy = sp.gradient(sol,dx,axis=0)**2
 int_entropy = sp.integrate.trapz(entropy,dx=dx,axis=0)
 
 print("Plotting.")
-
-if(plot_double_soliton):
-    # Temporarily remove dissipation
-    G_temp = G
-    G = 0
-
-    # Generate soliton with half the required width/height
-    u0_double = 1/sp.cosh(sp.sqrt(B/C/12)*(x-0.3*xMax))**2*3
-
-    sol_double = kdv_solution(u0_double, t, xMax)
-
-    # Generate mesh
-    T,X = np.meshgrid(t,x)
-
-    # Initialize figure
-    fig, ax = texplot.newfig(0.9)
-
-    cax = ax.imshow(sol_double[::-1, :], extent=[0,tMax,-xMax/2,xMax/2])
-    clb = fig.colorbar(cax)
-    clb.set_label('Charge Density $n$')
-
-    ax.set_xlabel('Time $t$')
-    ax.set_ylabel('Distance $x$')
-    plt.axis('normal')
-    ax.set_title('Fission of Soliton')
-
-    texplot.savefig(fig,'../Figures/Double')
-
-    # Restore dissipation
-    G = G_temp
 
 if(plot_decay):
 
