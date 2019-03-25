@@ -34,7 +34,7 @@ G=84
 F=-0.8
 
 ## Relevant timescales
-decay_time = abs(A/G*C/B)
+decay_time = abs(sp.float64(A)/G*C/B)
 travel_time = abs(A/B)*sp.sqrt(abs(C/B))
 char_time = min(decay_time,travel_time)
 
