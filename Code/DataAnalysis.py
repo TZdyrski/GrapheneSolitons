@@ -39,7 +39,8 @@ travel_time = abs(A/B)*sp.sqrt(abs(C/B))
 char_time = min(decay_time,travel_time)
 
 ## Code parameters
-xMax = 30.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
+xMax = 40.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
+xOffset = -8*sp.sqrt(abs(C)/abs(B)) # Offset origin from display window
 xNum = 4*128 # Number of space points
 tMax = 14*char_time # Length of time domain
 tNum = 501 # Number of time points
@@ -63,7 +64,7 @@ entropy_ts = sp.around(entropy_ts,2)
 
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
-x = np.linspace(-0.5*xMax, (0.5-1.0/xNum)*xMax, xNum)
+x = np.linspace(-0.5*xMax+xOffset, (0.5-1.0/xNum)*xMax+xOffset, xNum)
 t = np.linspace(0, tMax, tNum)
 
 # Define functions
