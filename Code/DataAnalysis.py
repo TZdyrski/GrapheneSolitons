@@ -27,11 +27,11 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 # A/G*C/B = decay time
 # G/sqrt(B*C) = travel time/decay time
 
-A=14
-B=-17
-C=-1.3
-G=84
-F=-0.8
+A=1
+B=-0.4
+C=-0.8
+G=0.3
+F=-0.3
 
 ## Relevant timescales
 decay_time = abs(sp.float64(A)/G*C/B)
@@ -59,8 +59,8 @@ snapshot_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 entropy_ts_indxs = sp.floor(sp.array(snapshot_ts)*tNum/tMax).astype(int)
 
 # Make parameters cleaner
-snapshot_ts = sp.around(snapshot_ts,2)
-entropy_ts = sp.around(entropy_ts,2)
+snapshot_ts = sp.around(snapshot_ts,1)
+entropy_ts = sp.around(entropy_ts,1)
 
 ## Define independent variables
 dx = xMax / (xNum - 1.0)
