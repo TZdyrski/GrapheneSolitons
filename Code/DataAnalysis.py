@@ -31,7 +31,7 @@ A=14
 B=-17
 C=-1.3
 G=84
-F=-0.1
+F=-0.8
 
 ## Relevant timescales
 decay_time = abs(A/G*C/B)
