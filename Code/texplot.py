@@ -7,9 +7,9 @@ from mpl_toolkits.mplot3d.axes3d import Axes3D
 
 # return figure size [width,height] for a given scale
 def figsize(scale,golden=True,orientation='landscape',columnWidth=False):
-    text_width_pt = 469.75502             # Get this from LaTeX
+    text_width_pt = 510.0                 # Get this from LaTeX
                                                  #using \the\textwidth
-    text_height_pt = 211.3                # Get this from LaTeX
+    text_height_pt = 672.0                # Get this from LaTeX
                                                  #using \the\textheight
 
     column_width_pt = 225.8775                   # Get this from LaTeX
