@@ -132,6 +132,10 @@ if(plot_snapshots):
     # Initialize figure
     fig, ax = texplot.newfig(0.9)
 
+    # Decrease figure height
+    figsize = fig.get_size_inches()
+    fig.set_size_inches([figsize[0],figsize[1]*0.75])
+
     ax.plot(x,sol[:,snapshot_ts_indxs])
     ax.annotate('$u_0$', xy=(0.1,0.8), xycoords="axes fraction")
     ax.annotate('', xy=(0.2,0.7), xytext=(0.02,0.7),
@@ -176,6 +180,10 @@ if(plot_int_entropy):
 
     # Initialize figure
     fig, ax = texplot.newfig(0.9)
+
+    # Decrease figure height
+    figsize = fig.get_size_inches()
+    fig.set_size_inches([figsize[0],figsize[1]*0.75])
 
     ax.plot(t,int_entropy)
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
