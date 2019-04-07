@@ -329,12 +329,12 @@
 \begin{pgfscope}%
 \pgfpathrectangle{\pgfqpoint{0.638893in}{0.398088in}}{\pgfqpoint{5.307846in}{2.047727in}}%
 \pgfusepath{clip}%
-\pgfsetrectcap%
+\pgfsetbuttcap%
 \pgfsetroundjoin%
 \pgfsetlinewidth{1.505625pt}%
 \definecolor{currentstroke}{rgb}{0.143576,0.225236,0.590542}%
 \pgfsetstrokecolor{currentstroke}%
-\pgfsetdash{}{0pt}%
+\pgfsetdash{{4.500000pt}{0.000000pt}}{0.000000pt}%
 \pgfpathmoveto{\pgfqpoint{0.880158in}{2.352737in}}%
 \pgfpathlineto{\pgfqpoint{0.938062in}{2.258681in}}%
 \pgfpathlineto{\pgfqpoint{0.986315in}{2.185772in}}%

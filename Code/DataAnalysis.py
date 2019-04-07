@@ -74,7 +74,9 @@ new_colors = [plt.get_cmap('YlGnBu')(1. * (i+2)/(num_lines+2)) for i in
         reversed(range(num_lines))] # add 2 to numerator and denominator
                                     # so we don't go all the way to 0
                                     # (it's too light to see)
-plt.rc('axes', prop_cycle=(cycler('color', new_colors)))
+linestyles = [*((0,(3+i,i)) for i in range(num_lines))]
+plt.rc('axes', prop_cycle=(cycler('color', new_colors) +
+                           cycler('linestyle', linestyles)))
 
 # Define functions
 def kdv(u, t, xMax):
