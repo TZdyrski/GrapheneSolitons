@@ -2,6 +2,7 @@
 # DataAnalysis.py
 import scipy as sp
 import numpy as np
+from cycler import cycler
 from scipy.fftpack import diff as psdiff
 from scipy.integrate import trapz, solve_ivp
 import matplotlib.pyplot as plt
@@ -66,6 +67,14 @@ entropy_ts = sp.around(entropy_ts,1)
 dx = xMax / (xNum - 1.0)
 x = np.linspace(-0.5*xMax+xOffset, (0.5-1.0/xNum)*xMax+xOffset, xNum)
 t = np.linspace(0, tMax, tNum)
+
+## Color cycle
+num_lines = max(snapshot_ts.size,entropy_ts.size) # Number of lines
+new_colors = [plt.get_cmap('YlGnBu')(1. * (i+2)/(num_lines+2)) for i in
+        reversed(range(num_lines))] # add 2 to numerator and denominator
+                                    # so we don't go all the way to 0
+                                    # (it's too light to see)
+plt.rc('axes', prop_cycle=(cycler('color', new_colors)))
 
 # Define functions
 def kdv(u, t, xMax):
