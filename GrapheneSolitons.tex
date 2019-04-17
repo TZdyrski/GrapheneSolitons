@@ -935,8 +935,8 @@ in square brackets to vanish.
 We see that this gives an equation for $u_0$ required to make the
 leading order solutions time-independent:
 \begin{equation}
-  u_0 = \pm \sqrt{\frac{\frac{K_0}{d+1}+\frac{A n_0^2}{P_0
-  (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
+  u_0 = \pm \sqrt{\frac{[K_0/(d+1)]+[A n_0^2/P_0
+    (d+1)]}{1+[A n_0^2]/P_0 (d+1)]}} \,.
 \end{equation}
 It is easy to check that $u_0^2 < 1$ for $d \neq 1$; this is
 required, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would be imaginary.
@@ -1295,8 +1295,8 @@ $v_0 \to -v_0$.
 For stationary perturbations ($v_0 = 0$), we can solve for $u_0$ to
 recover the result from \cref{sec:stationary}:
 \begin{equation}
-  u_0 = \pm \sqrt{\frac{\frac{K_0}{d+1}+\frac{A n_0^2}{P_0
-  (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
+  u_0 = \pm \sqrt{\frac{[K_0/(d+1)]+[A n_0^2/P_0
+  (d+1)]}{1+[A n_0^2/P_0 (d+1)]}} \,.
 \end{equation}
 For reference, the velocity of propagation in the absence of a
 background flow ($u_0 = 0$) is
@@ -1567,12 +1567,12 @@ Furthermore, the Fermi-Dirac distribution function chosen by
 \citet{lucas2018hydrodynamics} (and hence, used in this paper):
 \citet{svintsov2013hydrodynamic} chose $f(\vec{p})$ as
 \begin{equation}
-  f(\vec{p}) = \frac{1}{1+\exp(\frac{\energy(\vec{p}) - \vec{u} \vdot
-    \vec{p} - \mu}{k_B T})} \,,
+  f(\vec{p}) = \frac{1}{1+\exp((\energy(\vec{p}) - \vec{u} \vdot
+    \vec{p} - \mu)/k_B T)} \,,
 \end{equation}
 while \citet{lucas2018hydrodynamics} chose the manifestly covariant
 \begin{equation}
-  f(\vec{p}) = \frac{1}{1+\exp(\frac{p^{\nu} u_{\nu} - \mu}{k_B T})} \,,
+  f(\vec{p}) = \frac{1}{1+\exp((p^{\nu} u_{\nu} - \mu)/k_B T)} \,,
 \end{equation}
 with $p^{\nu} = (\abs{\vec{p}}, \vec{p})$ and $u^{\nu} =
 (1,\vec{u})/\sqrt{1-\abs{\vec{u}}^2/v_F^2}$.
@@ -1871,7 +1871,7 @@ $\mathcal{A}'$ and $\mathcal{G}'$ from
 The only questionable term is $\sigma_Q/(1+u_0 v_0)$.
 This term is positive for
 \begin{equation}
-  \abs{u_0} < \frac{1}{\sqrt{1+\frac{A n_0^2}{P_0(d+1)}}} \,.
+  \abs{u_0} < \frac{1}{\sqrt{1+[A n_0^2/P_0(d+1)]}} \,.
 \end{equation}
 However, it blows up when $\abs{u_0} \to 1/\sqrt{1+\lambda}$, with
 $\lambda \coloneqq A n_0^2/P_0(d+1)$.
@@ -3137,8 +3137,8 @@ $v_0 \to -v_0$.
 
 For stationary perturbations ($v_0 = 0$), we can solve for $u_0$:
 \begin{equation}
-  u_0 = \pm \sqrt{\frac{\frac{1}{d}+\frac{A n_0^2}{P_0
-  (d+1)}}{1+\frac{A n_0^2}{P_0 (d+1)}}} \,.
+  u_0 = \pm \sqrt{\frac{(1/d)+[A n_0^2/P_0
+    (d+1)]}{1+[A n_0^2/P_0 (d+1)]}} \,.
 \end{equation}
 For reference, the velocity of propagation in the absence of a
 background flow ($u_0 = 0$) is
@@ -3600,8 +3600,8 @@ with
 and
 \begin{equation}
   v_0^{(\pm)} = v_F^2 \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
-    \sqrt{\frac{K_0 (d+1) v_F^2}{\gamma^2} + \frac{A n_0^2 l_{ee}^{d-2}}
-    {P_0} \bqty{v_F^2(d+1)-u_0^2 K_0}}}{v_F^2(d+1)-u_0^2 K_0} \,.
+    \sqrt{[K_0 (d+1) v_F^2]/\gamma^2 + (A n_0^2 l_{ee}^{d-2}/P_0)
+    \bqty{v_F^2(d+1)-u_0^2 K_0}}}{v_F^2(d+1)-u_0^2 K_0} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
