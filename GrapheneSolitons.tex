@@ -248,14 +248,14 @@ higher orders, but truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
 \begin{gather}
   J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e l_{ee}^{d-2}} \proj^{\mu
-    \nu} \left[ \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
-    F_{\nu \rho} u^{\rho} \right] \,,\\
+    \nu} \left( \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
+    F_{\nu \rho} u^{\rho} \right) \,,\\
   \begin{aligned}
   T^{\mu \nu} &= (\energy + P) \frac{u^{\mu}}{v_F} \frac{u^{\nu}}{v_F}
     + P g^{\mu \nu} - \frac{\hbar \eta}{v_F l_{ee}^{d+1}} \proj^{\mu \rho}
-    \proj^{\nu \alpha} \bigl[ \partial_{\rho} u_{\alpha} \\
+    \proj^{\nu \alpha} \bigl( \partial_{\rho} u_{\alpha} \\
   & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
-    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr] - \frac{\hbar
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr) - \frac{\hbar
     \zeta}{v_F l_{ee}^{d+1}} \proj^{\mu \nu} \partial_{\alpha}
     u^{\alpha} \,,
   \end{aligned}
@@ -452,15 +452,15 @@ Additionally, since our system is charge conjugation symmetric with $\mu
 
 In the Dirac regime ($\mu \ll k_B T$), $P$ can be expanded as
 \begin{align}
-  P(\mu, T) &= \frac{(k_B T)^{d+1}}{(\hbar v_F)^d} \Bigl(\mathcal{C}_0^D
+  P(\mu, T) &= \frac{(k_B T)^{d+1}}{(\hbar v_F)^d} \Bigl[\mathcal{C}_0^D
     + \mathcal{C}_1^D \qty(\frac{\mu}{k_B T})^2 \nonumber \\
-  &\qquad + \mathcal{C}_2^D \qty(\frac{\mu}{k_B T})^4 + \ldots \Bigr) \,.
+  &\qquad + \mathcal{C}_2^D \qty(\frac{\mu}{k_B T})^4 + \ldots \Bigr] \,.
 \end{align}
 Similarly, the carrier density can be expressed as
 \begin{align}
   n(\mu, T) &= \pdv{P}{\mu} = \frac{(k_B T)^d}{(\hbar v_F)^d}
-    \frac{\mu}{k_B T} \Bigl(2 \mathcal{C}_1^D  \nonumber \\
-  &\qquad + 4 \mathcal{C}_2^d \qty(\frac{\mu}{k_B T})^2 + \ldots \Bigr)
+    \frac{\mu}{k_B T} \Bigl[2 \mathcal{C}_1^D  \nonumber \\
+  &\qquad + 4 \mathcal{C}_2^d \qty(\frac{\mu}{k_B T})^2 + \ldots \Bigr]
       \,.
 \end{align}
 }
@@ -472,18 +472,18 @@ Similarly, the carrier density can be expressed as
 
 Instead, in the Fermi regime ($\mu \gg k_B T$), we can write $P$ as
 \begin{align}
-  P(\mu, T) &= \frac{\abs{\mu}^{d+1}}{(\hbar v_F)^d} \Bigl(
+  P(\mu, T) &= \frac{\abs{\mu}^{d+1}}{(\hbar v_F)^d} \Bigl[
     \mathcal{C}_0^F + \mathcal{C}_1^F \qty(\frac{k_B T}{\mu})^2
     \nonumber \\
-  &\qquad + \mathcal{C}_2^F \qty(\frac{k_B T}{\mu})^4 + \ldots \Bigr) \,.
+  &\qquad + \mathcal{C}_2^F \qty(\frac{k_B T}{\mu})^4 + \ldots \Bigr] \,.
 \end{align}
 Likewise, the carrier density is given by
 \begin{align}
-  n(\mu, T) &= (d+1) \frac{\abs{\mu}^d \sgn{\mu}}{(\hbar v_F)^d} \Bigl(
+  n(\mu, T) &= (d+1) \frac{\abs{\mu}^d \sgn{\mu}}{(\hbar v_F)^d} \Bigl[
     \mathcal{C}_0^F + \frac{d-1}{d+1} \mathcal{C}_1^F \qty(\frac{k_B
     T}{\mu})^2 \nonumber \\
   &\qquad + \frac{d-3}{d-1} \mathcal{C}_2^F \qty(\frac{k_B T}{\mu})^4 +
-    \ldots \Bigr) \,.
+    \ldots \Bigr] \,.
 \end{align}
 }
 
@@ -768,29 +768,29 @@ $\epsilon$ yields the following relations for the Dirac regime:
 \begin{gather}
   P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
   n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \\
-  P_1 = P_0 \qty(
+  P_1 = P_0 \bqty{
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \\
-  n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + 2
+    \Kronecker_{m,1}} \,, \\
+  n_1 = n_0 \bqty{\frac{\mu_1}{\mu_0} + 2
     \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker{m,1}) \,, \displaybreak[0] \\
+    \Kronecker{m,1}} \,, \displaybreak[0] \\
   \begin{aligned}
-    &P_2 = P_0 \Biggl(\frac{T_2}{T_0} (d+1) \frac{(d+1) d}{2} \\
+    &P_2 = P_0 \Biggl[\frac{T_2}{T_0} (d+1) \frac{(d+1) d}{2} \\
     &\qquad + 2 \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \frac{\mu_1}{\mu_0} \qty(\frac{\mu_0}{T_0})^2 \Kronecker{m,1} \\
     &\qquad +
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
       \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
+      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr] \,,
   \end{aligned} \displaybreak[0] \\
   \begin{aligned}
-    &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) \\
+    &n_2 = n_0 \Biggl[\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) \\
    &\qquad + 6 \frac{\mathcal{C}_2}{\mathcal{C}_1} \frac{\mu_1}{\mu_0}
     \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,1} \\
    &\qquad + 3
     \frac{\mathcal{C}_3}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^4
     \Kronecker_{m,1} + 2 \frac{\mathcal{C}_2}{\mathcal{C}_1}
-    \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
+    \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr] \,,
   \end{aligned}
 \end{gather}
 with $\Kronecker_{a,b}$ the Kronecker delta function.
@@ -804,24 +804,24 @@ Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
   n_0 = \abs{\mu_0}^d \sgn(\mu_0) \mathcal{C}_0 (d+1) \,, \\
-  P_1 = P_0 \qty(\frac{\mu_1}{\mu_0} (d+1) +
+  P_1 = P_0 \bqty{\frac{\mu_1}{\mu_0} (d+1) +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2
-    \Kronecker_{m,-1}) \,, \\
-  n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
+    \Kronecker_{m,-1}} \,, \\
+  n_1 = n_0 \bqty{\frac{\mu_1}{\mu_0} d +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \displaybreak[0] \\
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}} \,, \displaybreak[0] \\
   \begin{aligned}
-    &P_2 = P_0 \Biggl(\frac{\mu_2}{\mu_0} (d+1) +
+    &P_2 = P_0 \Biggl[\frac{\mu_2}{\mu_0} (d+1) +
       \frac{\mu_1^2}{\mu_0^2} \frac{(d+1) d}{2} \\
     &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0} (d-1)
       \frac{\mu_1}{\mu_0}
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1} \\
     &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
       \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,,
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr] \,,
   \end{aligned} \displaybreak[0] \\
   \begin{aligned}
-    &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
+    &n_2 = n_0 \Biggl[\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
       \frac{d (d-1)}{2} \\
     &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \frac{(d-1)(d-2)}{d+1} \frac{\mu_1}{\mu_0}
@@ -830,7 +830,7 @@ Similarly, for the Fermi regime, we find
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \frac{d-3}{d+1}
       \qty(\frac{T_0}{\mu_0})^4 \Kronecker_{m,-1} +
       \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,.
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr] \,.
   \end{aligned}
 \end{gather}
 }
@@ -960,8 +960,8 @@ Manipulating them as before gives
   	0 &= \gamma^2 d \qty(A n_0 + \frac{P_0 K_0}{n_0})
   		\mbox{(\ref{eq:pert_charge_2})} - \gamma d u_0
       \mbox{(\ref{eq:pert_mom_2})} \\
-  	& \qquad = \gamma^2 d \qty(A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
-      (d+1))) u_2 \\
+    & \qquad = \gamma^2 d \bqty{A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
+      (d+1))} u_2 \\
     &\quad = \text{RHS} \,.
   \end{aligned}
 \end{equation}
@@ -1270,11 +1270,11 @@ Using $\energy = P d$ and combining equations like
 gives
 \begin{equation}
   \begin{aligned}
-    0 &= \gamma^2 d \Biggl[ -\gamma^2 P_0 (d+1 - u_0^2 K_0)
+    0 &= \gamma^2 d \Biggl( -\gamma^2 P_0 (d+1 - u_0^2 K_0)
       \pdv[2]{u_1}{t_0} \\
     &\quad -2 \gamma^2 P_0 u_0 (d+1-K_0) \pdv{u_1}{t_0}{x} \\
-    &\quad + \qty( A n_0^2 + \gamma^2 P_0 \qty[-u_0^2 (d+1) + K_0] )
-    \pdv[2]{u_1}{x} \Biggr] \,.
+    &\quad + \Bqty{ A n_0^2 + \gamma^2 P_0 \qty[-u_0^2 (d+1) + K_0] }
+    \pdv[2]{u_1}{x} \Biggr) \,.
   \end{aligned}
 \end{equation}
 This wave equation has solutions $f(x+v_0 t_0) + g(x-v_0 t_0)$ with
@@ -1359,11 +1359,11 @@ We can manipulate the system to obtain
 which gives
 \begin{equation}
   \begin{aligned}
-    &\gamma^2 d \Biggl[ -\gamma^2 P_0 (d+1 - u_0^2 K_0)
+    &\gamma^2 d \Biggl( -\gamma^2 P_0 (d+1 - u_0^2 K_0)
       \pdv[2]{u_2}{t_0} \\
     &\quad -2 \gamma^2 P_0 u_0 (d+1-K_0) \pdv{u_2}{t_0}{x} \\
-    &\quad + \qty( A n_0^2 + \gamma^2 P_0 \qty[-u_0^2 (d+1) + K_0] )
-    \pdv[2]{u_2}{x} \Biggr] \\
+    &\quad + \Bqty{ A n_0^2 + \gamma^2 P_0 \qty[-u_0^2 (d+1) + K_0] }
+    \pdv[2]{u_2}{x} \Biggr) \\
     & = \text{L.O.T.} \,,
   \end{aligned}
   \label{eq:HOT_inhom}
@@ -1736,7 +1736,7 @@ Showing that the same holds true in the Fermi regime, with $K_0 =
 Using the expressions for $\mathcal{B}'$ and $\mathcal{C}'$ from
 \cref{sec:kdv_burgers}, we see
 \begin{equation}
-  \sgn\qty(\frac{n_1}{n_0}) = \sgn\qty(3d[u_0+v_0]^2-[1 + u_0 v_0]^2)
+  \sgn\qty(\frac{n_1}{n_0}) = \sgn\qty(3d(u_0+v_0)^2-(1 + u_0 v_0)^2)
   \,.
 \end{equation}
 We see that this is clearly positive when $u_0 = 0$; using the
@@ -1941,10 +1941,10 @@ for the divergence of the entropy current $s^{\mu}$
     \partial_{\rho} u_{\alpha} + \partial_{\alpha} u_{\rho} -
     \frac{2}{d} g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr) \\
 	& \qquad + \zeta \proj^{\mu \nu} \partial_{\alpha} u^{\alpha} \bigr] +
-	  \frac{\sigma_Q}{T} \qty[T\partial_{\mu} \frac{\mu}{T} +F_{\mu
-		\rho} u^{\rho} ] \\
-	& \qquad \times \proj^{\mu \nu} \left[ T
-	  \partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right] \,.
+	  \frac{\sigma_Q}{T} \pqty{T\partial_{\mu} \frac{\mu}{T} +F_{\mu
+		\rho} u^{\rho} } \\
+	& \qquad \times \proj^{\mu \nu} \left( T
+	  \partial_{\nu}\frac{\mu}{T}+F_{\nu \rho} u^{\rho} \right) \,.
 \end{aligned}
 \label{eq:entropy_div}
 \end{equation}
@@ -1957,8 +1957,8 @@ Upon implementing our usual nondimensionalization in the Dirac regime
   \begin{aligned}
     \partial_{\mu} s^{\mu} &=
       \frac{\eta}{T_0} \partial^{i} u_1^{j}
-      \bigl( \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
-      \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr) \\
+      \bigl[ \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
+      \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr] \\
     &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
       \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
   \end{aligned}
@@ -2454,11 +2454,11 @@ ensemble for a free Fermi gas in $d$ dimensions
   P(\mu, T) &= -\frac{\Phi_G}{V} = \frac{k_B T}{V} \sum_{A,\vec{p}}
     \ln(\mathcal{Z}_{A,\vec{p}}) \nonumber \\
   &= k_B T \sum_A \int \frac{\dd[d]{\vec{p}}}{(2 \pi \hbar)^d}
-    \ln(1+e^{[q_A \mu - \energy_A(\vec{p})]/k_B T}) \nonumber \\
+    \ln(1+e^{(q_A \mu - \energy_A(\vec{p}))/k_B T}) \nonumber \\
   &\begin{aligned}
   &= -\frac{4(k_B T)^{d+1} \Omega_{d-1} (d-1)!}{(2 \pi \hbar v_F)^d}
-    \bigl[\Li_{d+1}(-e^{\mu/k_B T}) \\
-  &\qquad + \Li_{d+1}(-e^{-\mu/k_B T}) \bigr] \,.
+    \bigl(\Li_{d+1}(-e^{\mu/k_B T}) \\
+  &\qquad + \Li_{d+1}(-e^{-\mu/k_B T}) \bigr) \,.
   \end{aligned}
   \label{eq:eqn_state}
 \end{align}
@@ -2480,8 +2480,8 @@ Likewise, the carrier density is given by
 \begin{align}
 	n(\mu, T) &= \pdv{P}{\mu} = \frac{4(k_B T)^d \Omega_{d-1} (d-1)!}{(2 \pi
 	  \hbar v_F)^d} \nonumber \\
-  &\qquad \times \bigl[-\Li_{d}(-e^{\mu/k_B T}) + \Li_{d}(-e^{-\mu/k_B
-    T}) \bigr] \,.
+  &\qquad \times \bigl(-\Li_{d}(-e^{\mu/k_B T}) + \Li_{d}(-e^{-\mu/k_B
+    T}) \bigr) \,.
 \end{align}
 We can develop series/asymptotic expansions in Dirac/Fermi regimes,
 respectively.
@@ -2500,9 +2500,9 @@ Thus, the pressure is given by
     &\qquad  \times \sum_{k=0}^{\infty} \frac{\eta(d+1-2k)}{(2k)!}
       \qty(\frac{\mu}{k_B T})^{2k} \\
     &= 8 \frac{(k_B T)^{d+1} \Omega_{d-1}(d-1)!}{(2 \pi \hbar v_F)^d}
-      \Bigl[\eta(d+1) \\
+      \Biggl[\eta(d+1) \\
     &\qquad + \frac{\eta(d-1)}{2}\qty(\frac{\mu}{k_B
-      T})^2 + \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
+      T})^2 + \order{\frac{\mu}{k_B T}}^4 \Biggr] \,,
   \end{aligned}
 \end{equation}
 and the carrier density is
@@ -2521,9 +2521,9 @@ and the carrier density is
 
 For instance, for $d=2$, we find
 \begin{equation}
-  P = \frac{(k_B T)^3}{(\hbar v_F)^2} \Bigl[ \frac{4 \eta(3)}{\pi} +
+  P = \frac{(k_B T)^3}{(\hbar v_F)^2} \Biggl[ \frac{4 \eta(3)}{\pi} +
     \frac{2 \ln(2)}{\pi} \left(\frac{\mu}{k_B T}\right)^2 +
-    \order{\frac{\mu}{k_B T}}^4 \Bigr] \,,
+    \order{\frac{\mu}{k_B T}}^4 \Biggr] \,,
 \end{equation}
 and
 \begin{equation}
@@ -2744,10 +2744,10 @@ Recall that \cref{eq:entropy_div} showed that
 \begin{equation}
   \begin{aligned}
     & \order{\partial_{\nu} s^{\nu}} = \frac{1}{\order{T}}
-      \order{\partial_x u}^2 \qty[\order{\eta} +
-      \order{\zeta}] \\
-    & \qquad + \frac{\order{\sigma_Q}}{\order{T}} \qty[
-      \order{\partial_x \mu} + \order{F^{x \rho} u_{\rho}} ]^2 \,.
+      \order{\partial_x u}^2 \pqty{\order{\eta} +
+      \order{\zeta}} \\
+    & \qquad + \frac{\order{\sigma_Q}}{\order{T}} \pqty{
+      \order{\partial_x \mu} + \order{F^{x \rho} u_{\rho}} }^2 \,.
   \end{aligned}
 \end{equation}
 Restricting our attention, as usual, to $u < 1$ such that $\gamma =
@@ -2757,10 +2757,10 @@ Thus, using the results from \cref{sec:nondim}, we have
 \begin{equation}
   \begin{aligned}
     \order{\partial_{\nu} s^{\nu}} &= \frac{\order{\eta}
-      \order{\partial_x}^2 \epsilon^{2-p}}{\order{T}} \Bigl[\epsilon^p +
+      \order{\partial_x}^2 \epsilon^{2-p}}{\order{T}} \Bigl(\epsilon^p +
       \frac{\order{\zeta}}{\order{\eta}} \epsilon^p \\
     & \qquad + \epsilon^{q} + \epsilon^{q + \frac{1}{2} m + \frac{1}{2}
-      \abs{m}} + \epsilon^{q + m + \abs{m}}\Bigr] \,.
+      \abs{m}} + \epsilon^{q + m + \abs{m}}\Bigr) \,.
   \end{aligned}
   \label{eq:entropy_div_order}
 \end{equation}
@@ -2962,14 +2962,14 @@ $\epsilon$ yields the following relations for the Dirac regime:
 \begin{gather}
   P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
   n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \label{eq:dirac_n0_adi} \\
-  P_1 = P_0 \qty(\frac{T_1}{T_0} (d+1) +
+  P_1 = P_0 \bqty{\frac{T_1}{T_0} (d+1) +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \displaybreak[0] \\
-  n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} + \frac{T_1}{T_0} (d-1) + 2
+    \Kronecker_{m,1}} \,, \displaybreak[0] \\
+  n_1 = n_0 \bqty{\frac{\mu_1}{\mu_0} + \frac{T_1}{T_0} (d-1) + 2
     \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^2
-    \Kronecker_{m,1}) \,, \displaybreak[0] \\\
+    \Kronecker_{m,1}} \,, \displaybreak[0] \\\
   \begin{aligned}
-    &P_2 = P_0 \Biggl(\frac{T_2}{T_0} (d+1) + \frac{T_1^2}{T_0^2}
+    &P_2 = P_0 \Biggl[\frac{T_2}{T_0} (d+1) + \frac{T_1^2}{T_0^2}
       \frac{(d+1) d}{2} \\
     &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(2
       \frac{\mu_1}{\mu_0} + (d-1) \frac{T_1}{T_0})
@@ -2977,10 +2977,10 @@ $\epsilon$ yields the following relations for the Dirac regime:
     &\qquad +
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{\mu_0}{T_0})^4
       \Kronecker_{m,1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr) \,,
+      \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr] \,,
   \end{aligned} \displaybreak[0] \\
   \begin{aligned}
-    &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) +
+    &n_2 = n_0 \Biggl[\frac{\mu_2}{\mu_0} + \frac{T_2}{T_0} (d-1) +
     \frac{T_1^2}{T_0^2} \frac{(d-1) (d-2)}{2} \\
    &\qquad + \frac{\mu_1}{\mu_0} \frac{T_1}{T_0} (d-1) \\
    &\qquad + 2 \frac{\mathcal{C}_2}{\mathcal{C}_1} \qty(3
@@ -2989,7 +2989,7 @@ $\epsilon$ yields the following relations for the Dirac regime:
    &\qquad + 3
     \frac{\mathcal{C}_3}{\mathcal{C}_1} \qty(\frac{\mu_0}{T_0})^4
     \Kronecker_{m,1} + 2 \frac{\mathcal{C}_2}{\mathcal{C}_1}
-    \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr)
+    \qty(\frac{\mu_0}{T_0})^2 \Kronecker_{m,2} \Biggr]
   \end{aligned}
 \end{gather}
 }
@@ -3002,24 +3002,24 @@ Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
   n_0 = \abs{\mu_0}^d \sgn(\mu_0) \mathcal{C}_0 (d+1) \,, \\
-  P_1 = P_0 \qty(\frac{\mu_1}{\mu_0} (d+1) +
+  P_1 = P_0 \bqty{\frac{\mu_1}{\mu_0} (d+1) +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^2
-    \Kronecker_{m,-1}) \,, \displaybreak[0] \\
-  n_1 = n_0 \qty(\frac{\mu_1}{\mu_0} d +
+    \Kronecker_{m,-1}} \,, \displaybreak[0] \\
+  n_1 = n_0 \bqty{\frac{\mu_1}{\mu_0} d +
     \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}) \,, \displaybreak[0] \\
+    \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1}} \,, \displaybreak[0] \\
   \begin{aligned}
-    &P_2 = P_0 \Biggl(\frac{\mu_2}{\mu_0} (d+1) + \frac{\mu_1^2}{\mu_0^2}
+    &P_2 = P_0 \Biggl[\frac{\mu_2}{\mu_0} (d+1) + \frac{\mu_1^2}{\mu_0^2}
       \frac{(d+1) d}{2} \\
     &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0} \qty(2
       \frac{T_1}{T_0} + (d-1) \frac{\mu_1}{\mu_0})
       \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-1} \\
     &\qquad + \frac{\mathcal{C}_2}{\mathcal{C}_0} \qty(\frac{T_0}{\mu_0})^4
       \Kronecker_{m,-1} + \frac{\mathcal{C}_1}{\mathcal{C}_0}
-      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr) \,,
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr] \,,
   \end{aligned} \displaybreak[0] \\
   \begin{aligned}
-    &n_2 = n_0 \Biggl(\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
+    &n_2 = n_0 \Biggl[\frac{\mu_2}{\mu_0} d + \frac{\mu_1^2}{\mu_0^2}
       \frac{d (d-1)}{2} \\
     &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
       \frac{d-1}{d+1} \qty(2 \frac{T_1}{T_0} + (d-2)
@@ -3028,7 +3028,7 @@ Similarly, for the Fermi regime, we find
       \frac{\mathcal{C}_2}{\mathcal{C}_0} \frac{d-3}{d+1}
       \qty(\frac{T_0}{\mu_0})^4 \Kronecker_{m,-1} +
       \frac{\mathcal{C}_1}{\mathcal{C}_0} \frac{d-1}{d+1}
-      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr)
+      \qty(\frac{T_0}{\mu_0})^2 \Kronecker_{m,-2} \Biggr]
   \end{aligned}
 \end{gather}
 
@@ -3114,11 +3114,11 @@ Using $\energy = P d$ and combining equations like \pagebreak[0]
 gives
 \begin{equation}
   \begin{aligned}
-    0 &= \gamma^2 \qty(\pdv{t_0} + u_0 \pdv{x}) \Biggl[\gamma^2 (d+1) P_0
+    0 &= \gamma^2 \qty(\pdv{t_0} + u_0 \pdv{x}) \Biggl\{\gamma^2 (d+1) P_0
     (u_0^2 -d) \pdv[2]{u_1}{t_0} \\
     &\quad -2 \gamma^2 (d+1) P_0 u_0 (d-1) \pdv{u_1}{t_0}{x} \\
-    &\quad + \qty( A d n_0^2 + \gamma^2 (d+1) P_0 (1-d u_0^2) )
-    \pdv[2]{u_1}{x} \Biggr] \,.
+    &\quad + \bqty{ A d n_0^2 + \gamma^2 (d+1) P_0 (1-d u_0^2) }
+    \pdv[2]{u_1}{x} \Biggr\} \,.
   \end{aligned}
 \end{equation}
 This wave equation has solutions $f(x+v_0 t_0) + g(x-v_0 t_0)$ with
@@ -3191,7 +3191,7 @@ We can manipulate the system to obtain
 \begin{align*}
   & \qty(\pdv{t_0}+u_0\pdv{x})\Biggl\{A d n_0 \gamma^2 \pdv{x}
     \mbox{(\ref{eq:MMS_charge_2_adi})} \\
-  &\qquad + \qty[u_0 \pdv{t_0} + \pdv{x} ]
+  &\qquad + \pqty{u_0 \pdv{t_0} + \pdv{x} }
     \mbox{(\ref{eq:MMS_energy_2_adi})} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
     \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \displaybreak[0] \\
@@ -3208,11 +3208,11 @@ We can manipulate the system to obtain
 to obtain
 \begin{equation}
   \begin{aligned}
-    &\gamma^4 P_0 (d+1) (d-u_0^2) \Biggl\{\qty[\pdv{t_0} + u_0 \pdv{x}]
+    &\gamma^4 P_0 (d+1) (d-u_0^2) \Biggl[\pqty{\pdv{t_0} + u_0 \pdv{x}}
       \\
     &\qquad - \Kronecker_{m,1} \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)}{n_0}
-      \frac{\mu_0^3}{T_0^2}\qty[\pdv{x}+u_0\pdv{t_0}]^2 \Biggr\} \\
+      \frac{\mu_0^3}{T_0^2}\pqty{\pdv{x}+u_0\pdv{t_0}}^2 \Biggr] \\
     &\qquad \times \qty(v_0^{(+)} \pdv{x} - \pdv{t_0}) \qty(v_0^{(-)}
       \pdv{x} - \pdv{t_0}) u_2 \\
     & = \text{L.O.T.} \,,
@@ -3381,17 +3381,17 @@ Now, our equation is
     &\qquad +\mathcal{B}' \partial_{\chi_0^{(+)}} \qty(n_1^{(0)}
       n_1^{(1)} )+ \mathcal{C}' \partial_{\chi_0^{(+)}}^3 n_1^{(1)} \Bigr)
       \\
-    &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
+    &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \pqty{-\partial_{t_1}
       \mathcal{A}' n_1^{(0)}
-      + \partial_{\chi_0^{(+)}}^4 \mathcal{G}' n_1^{(0)}] \\
+      + \partial_{\chi_0^{(+)}}^4 \mathcal{G}' n_1^{(0)}} \\
     &\qquad - \Kronecker_{m,-1} \gamma \frac{1}{2}
       \frac{\mathcal{C}_0}{\mathcal{C}_1} \frac{\sigma_Q (d+1)(1+u_0
       v_0)^2}{n_0} \frac{\mu_0^3}{T_0^2} \\
     &\qquad \times \partial{\chi_0^{(+)}}^3
       \eval{(\text{KdVB}[n_1^{(0)}])}_{\tilde{\sigma}_Q=0} \\
-    &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \qty[-\partial_{t_1}
+    &\quad= (u_0+v_0)\partial_{\chi_0^{(+)}}^2 \pqty{-\partial_{t_1}
       \mathcal{A}' n_1^{(0)} +\partial_{\chi_0^{(+)}}^2 \mathcal{G}'
-      n_1^{(0)}] \,.
+      n_1^{(0)}} \,.
   \end{aligned}
 \end{equation}
 In the last line, we used the fact that $n_1^{(0)}$ satisfies the
@@ -3487,10 +3487,10 @@ First-Order Corrections:
   &\pdv{n_2}{t_0} + \gamma^2 n_0 u_0 \pdv{u_2}{t_0} + u_0
     \pdv{n_2}{x} + n_0 \gamma^2 \pdv{u_2}{x} = \\
   &\qquad -\pdv{n_1}{t_1} - n_0 u_0 \gamma^2 \pdv{u_1}{t_1} - u_0 u_1
-    \gamma^2 \pdv{n_1}{t_0} - \gamma^2 \qty(\gamma^2(1+2u_0^2) n_0 u_1 +
-    u_0 n_1) \pdv{u_1}{t_0} \\
-  &\qquad - \gamma^2 \qty(u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
-    u_1) \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} \\
+    \gamma^2 \pdv{n_1}{t_0} - \gamma^2 \bqty{\gamma^2(1+2u_0^2) n_0 u_1 +
+    u_0 n_1} \pdv{u_1}{t_0} \\
+  &\qquad - \gamma^2 \bqty{u_0 \gamma^2 (2+u_0^2) n_0 u_1 + n_1 + n_0 u_0
+    u_1} \pdv{u_1}{x} - \gamma^2 u_1 \pdv{n_1}{x} \\
   &\qquad + \gamma u_0 A \sigma_Q
     \pdv{n_1}{t_0}{x} + \gamma A \sigma_Q \pdv[2]{n_1}{x} + \gamma^3
     u_0 A \sigma_Q n_0 \qty(\pdv[2]{u_1}{x} + u_0 \pdv{u_1}{t_0}{x}) \\
@@ -3531,10 +3531,10 @@ First-Order Corrections:
     \gamma \pdv{P_2}{x} + A n_0 \gamma \pdv{n_2}{x} + A n_0^2 u_0
     \gamma^3 \pdv{u_2}{x} = \\
   &\qquad -(\energy_0 + P_0) \gamma^3 \pdv{u_1}{t_1} - u_0 \gamma
-    \pdv{P_1}{t_1} - \gamma^3 \qty(2 u_0 u_1 \gamma^2 (\energy_0 + P_0)
-    + (\energy_1 + P_1))\pdv{u_1}{t_0} - u_1 \gamma \pdv{P_1}{t_0} \\
-  &\qquad -\gamma^3 \qty( u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
-    (\energy_0 + P_0)) \pdv{u_1}{x} - A n_1 \gamma \pdv{n_1}{x} - A n_0
+    \pdv{P_1}{t_1} - \gamma^3 \bqty{2 u_0 u_1 \gamma^2 (\energy_0 + P_0)
+    + (\energy_1 + P_1)}\pdv{u_1}{t_0} - u_1 \gamma \pdv{P_1}{t_0} \\
+  &\qquad -\gamma^3 \bqty{ u_0 (\energy_1 + P_1) + (1+u_0^2) u_1 \gamma^2
+    (\energy_0 + P_0)} \pdv{u_1}{x} - A n_1 \gamma \pdv{n_1}{x} - A n_0
     \gamma \frac{d_1 d_2}{3} \pdv[3]{n_1}{x} \\
   &\qquad - A n_0^2 (1+u_0^2) u_1 \gamma^5 \pdv{u_1}{x} - A n_0^2 u_0
     \gamma^3 \frac{d_1 d_2}{3} \pdv[3]{u_1}{x} - 2 A n_0 u_0 n_1
@@ -3563,13 +3563,13 @@ expressions.
 with
 \begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    l_{ee} d}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 (d+1)-u_0^2 K_0)+u_0
-    v_F^2 (d+1-K_0)) \,, \\
+    l_{ee} d}{n_0 \hbar v_F^3} \Bqty{v_0 \bqty{v_F^2 (d+1)-u_0^2 K_0}+u_0
+    v_F^2 (d+1-K_0)} \,, \\
   \begin{aligned}
     \mathcal{B}' &= -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
-      \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \bigl(d^2 v_F^2
+      \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \bigl\{d^2 v_F^2
       (u_0+v_0)^2 [4(d+1)-K_0(d+3)] \\
-    &\qquad + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2] \bigr)
+    &\qquad + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2] \bigr\}
       \order{n} \,,
   \end{aligned} \\
   \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
@@ -3577,13 +3577,13 @@ with
     \order{\partial_x}^2 \,, \\
   \begin{aligned}
   \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
-    \frac{u_0+v_0}{v_F^2+u_0 v_0} \Biggl(2 U_1 \gamma^2 (d+1-K_0) (u_0+v_0)
-    (v_F^2+u_0 v_0) \\
+    \frac{u_0+v_0}{v_F^2+u_0 v_0} \Biggl\{2 U_1 \gamma^2 (d+1-K_0)
+    (u_0+v_0) (v_F^2+u_0 v_0) \\
   &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{\mu_0}{k_B T_0})^{2m}
     \qty[v_F^2 (u_0+v_0)^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
     \Kronecker_{m,1}) - (v_F^2 + u_0 v_0)^2 \qty(\frac{d-1}{d^2}
-    \Kronecker_{m,-1} +2 \Kronecker_{m,1})] \Biggr) \,,
+    \Kronecker_{m,-1} +2 \Kronecker_{m,1})] \Biggr\} \,,
   \end{aligned}\\
   \begin{aligned}
     \mathcal{G}' &= \frac{\gamma^3 (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
@@ -3601,7 +3601,7 @@ and
 \begin{equation}
   v_0^{(\pm)} = v_F^2 \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
     \sqrt{\frac{K_0 (d+1) v_F^2}{\gamma^2} + \frac{A n_0^2 l_{ee}^{d-2}}
-    {P_0} \qty(v_F^2(d+1)-u_0^2 K_0)}}{v_F^2(d+1)-u_0^2 K_0} \,.
+    {P_0} \bqty{v_F^2(d+1)-u_0^2 K_0}}}{v_F^2(d+1)-u_0^2 K_0} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
@@ -3610,8 +3610,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
   \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 v_F^3} \,, \\
   \mathcal{B}' = -v_0 \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4}
-    \qty(d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
-    d^2]) \order{n} \,, \\
+    \Bqty{d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
+    d^2]} \order{n} \,, \\
   \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
     \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x}^2 \,, \displaybreak[0]
     \\
@@ -3621,12 +3621,12 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \qty[v_0^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
     \Kronecker_{m,1}) - v_F^2 \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
     +2 \Kronecker_{m,1})] \,, \\
-  \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl(
+  \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl\{
     \frac{\sigma_Q l_{ee}^{2-d}}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
     (d+1)^2 \qty[\frac{v_0^2 d}{v_F^2} +
     \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
     + v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
-    \Biggr) \order{\partial_x} \,,
+    \Biggr\} \order{\partial_x} \,,
 \end{gather}
 with
 \begin{equation}
@@ -3651,27 +3651,27 @@ expressions.
 with
 \begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    (d+1) l_{ee}}{n_0 \hbar v_F^3} \qty(v_0 \qty(v_F^2 d-u_0^2)+u_0
-    v_F^2 (d-1)) \,, \\
+    (d+1) l_{ee}}{n_0 \hbar v_F^3} \bqty{v_0 \qty(v_F^2 d-u_0^2)+u_0
+    v_F^2 (d-1)} \,, \\
   \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \qty(3d v_F^2
-    (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2)  \order{n} \,, \\
+    (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \bqty{3d v_F^2
+    (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2}  \order{n} \,, \\
   \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
     d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0}
     \order{\partial_x}^2 \,, \\
   \begin{aligned}
   \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ee}}{\epsilon n_0 \hbar
-    v_F^4} \frac{u_0+v_0}{v_F^2+u_0 v_0} \Bigl(2 U_1 \gamma^2 (d-1)
+    v_F^4} \frac{u_0+v_0}{v_F^2+u_0 v_0} \Bigl\{ 2 U_1 \gamma^2 (d-1)
     (u_0+v_0) (v_F^2+u_0 v_0) \\
   &\qquad + \Kronecker_{m,-1} \frac{1}{d}
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{k_B T_0}{\mu_0})^2 \qty[d v_F^2 (u_0+v_0)^2 - (v_F^2+u_0
-    v_0)^2] \Bigr) \,,
+    v_0)^2] \Bigr\} \,,
   \end{aligned}\\
   \mathcal{G}' = \frac{d \gamma (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
-      v_F^4} \Biggl(\frac{\sigma_Q}{e^2} l_{ee}^{d-2} \frac{A^2
+      v_F^4} \Biggl\{ \frac{\sigma_Q}{e^2} l_{ee}^{d-2} \frac{A^2
       n_0^2 v_F^2}{v_F^2+u_0 v_0} + \gamma^2 (u_0+v_0)^2
-      \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr)
+      \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr\}
       \order{\partial_x} \,,
 \end{gather}
 and
@@ -3697,8 +3697,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{k_B T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{\epsilon n_0 \hbar v_F^2}
-    \qty(\frac{\sigma_Q}{e^2} A^2 n_0^2 l_{ee}^{d-2}
-    + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})])
+    \Bqty{\frac{\sigma_Q}{e^2} A^2 n_0^2 l_{ee}^{d-2}
+    + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]}
     \order{\partial_x} \,,
 \end{gather}
 with
