@@ -136,7 +136,7 @@ if(plot_decay):
     # Zoom out slightly so labels aren't cut off
     ax.dist = 11
 
-    texplot.savefig(fig,'../Figures/Decay')
+    texplot.savefig(fig,'../Decay')
 
 
 if(plot_snapshots):
@@ -158,7 +158,7 @@ if(plot_snapshots):
 
     ax.legend(snapshot_ts, title='Time $t$')
 
-    texplot.savefig(fig,'../Figures/Snapshots')
+    texplot.savefig(fig,'../Snapshots')
 
 if(plot_entropy):
 
@@ -184,7 +184,7 @@ if(plot_entropy):
 
     fig.tight_layout()
 
-    texplot.savefig(fig,'../Figures/Entropy')
+    texplot.savefig(fig,'../Entropy')
 
 
 if(plot_int_entropy):
@@ -203,4 +203,4 @@ if(plot_int_entropy):
     ax.set_ylabel('Entropy Production $\\int \\partial_{\\mu} s^{\\mu} \\dd{x}$')
     ax.set_title('Total Instantaneous Entropy Production')
 
-    texplot.savefig(fig,'../Figures/Int-Entropy')
+    texplot.savefig(fig,'../Int-Entropy')
