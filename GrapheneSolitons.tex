@@ -922,14 +922,17 @@ Additionally, we have used the Heaviside function
 
 \subsection{Leading Order Equations}
 Using the thermodynamic relation $\energy = P d$, the leading order
-equations can be manipulated to write
+equations can be manipulated as
 \begin{align*}
-	0 &= \gamma^2 d \qty(A n_0 + \frac{P_0 K_0}{n_0})
-		\mbox{(\ref{eq:pert_charge_1})} - \gamma d u_0
-    \mbox{(\ref{eq:pert_mom_1})} \\
-	& \qquad = \gamma^2 d \qty[A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
-    (d+1))] u_1 \,.
+	\gamma^2 d \qty(A n_0 + \frac{P_0 K_0}{n_0})
+    \mbox{$\bigl[$\cref{eq:pert_charge_1}$\bigr]$]} - \gamma d u_0
+    \mbox{$\bigl[$\cref{eq:pert_mom_1}$\bigr]$}
 \end{align*}
+yielding
+\begin{equation}
+	0 = \gamma^2 d \qty[A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
+    (d+1))] u_1 \,.
+\end{equation}
 We want nontrivial perturbations $u_1 \neq 0$, so we require the terms
 in square brackets to vanish.
 We see that this gives an equation for $u_0$ required to make the
@@ -954,16 +957,16 @@ order).
 
 \subsection{First-Order Corrections}
 Now, we can do the same for the first-order corrections.
-Manipulating them as before gives
+Manipulating them as before,
+\begin{equation*}
+  \gamma^2 d \qty(A n_0 + \frac{P_0 K_0}{n_0})
+    \mbox{$\bigl[$\cref{eq:pert_charge_2}$\bigr]$} - \gamma d u_0
+    \mbox{$\bigl[$\cref{eq:pert_mom_2}$\bigr]$} \,,
+\end{equation*}
+gives
 \begin{equation}
-  \begin{aligned}
-  	0 &= \gamma^2 d \qty(A n_0 + \frac{P_0 K_0}{n_0})
-  		\mbox{(\ref{eq:pert_charge_2})} - \gamma d u_0
-      \mbox{(\ref{eq:pert_mom_2})} \\
-    & \qquad = \gamma^2 d \bqty{A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
-      (d+1))} u_2 \\
-    &\quad = \text{RHS} \,.
-  \end{aligned}
+  \gamma^2 d \bqty{A n_0^2 + \gamma^2 P_0 \qty(K_0-u_0^2
+    (d+1))} u_2 = \text{RHS} \,.
 \end{equation}
 Here, the right-hand side (RHS) depends only on $n_1$, $u_1$,
 $\energy_1$ and $P_1$.
@@ -1262,10 +1265,11 @@ addition of another timescale, $t_1$).
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like
 \begin{align*}
-  0 &= \gamma^2 d \Biggl[A n_0 \pdv{x} + \frac{P_0 K_0}{n_0} \qty(u_0
-    \pdv{t_0} + \pdv{x}) \Biggr] \mbox{(\ref{eq:MMS_charge_1})} \\
+  & \gamma^2 d \Biggl[A n_0 \pdv{x} + \frac{P_0 K_0}{n_0} \qty(u_0
+    \pdv{t_0} + \pdv{x}) \Biggr]
+    \mbox{$\bigl[$\cref{eq:MMS_charge_1}$\bigr]$} \\
   &\qquad - \gamma d \qty(\pdv{t_0} + u_0 \pdv{x})
-    \mbox{(\ref{eq:MMS_mom_1})}
+    \mbox{$\bigl[$\cref{eq:MMS_mom_1}$\bigr]$}
 \end{align*}
 gives
 \begin{equation}
@@ -1349,12 +1353,13 @@ Now considering the first-order corrections, preventing
 secular growth of the higher-order terms (\ie $n_2$, $u_2$, \etc)
 requires imposing a compatibility condition on the lower-order terms
 (\ie $n_1$, $u_1$, \etc).
-We can manipulate the system to obtain
+We can manipulate the system as
 \begin{align*}
-  0 &= \gamma^2 d \Biggl[A n_0 \pdv{x} + \frac{P_0 K_0}{n_0} \qty(u_0
-    \pdv{t_0} + \pdv{x}) \Biggr] \mbox{(\ref{eq:MMS_charge_2})} \\
+  & \gamma^2 d \Biggl[A n_0 \pdv{x} + \frac{P_0 K_0}{n_0} \qty(u_0
+    \pdv{t_0} + \pdv{x}) \Biggr]
+    \mbox{$\bigl[$\cref{eq:MMS_charge_2}$\bigr]$} \\
   &\qquad - \gamma d \qty(\pdv{t_0} + u_0 \pdv{x})
-    \mbox{(\ref{eq:MMS_mom_2})}
+    \mbox{$\bigl[$\cref{eq:MMS_mom_2}$\bigr]$}
 \end{align*}
 which gives
 \begin{equation}
@@ -3104,12 +3109,12 @@ See \cref{sec:full_equations} for the terms on the right-hand side.
 \subsection{Leading Order Equations}
 Using $\energy = P d$ and combining equations like \pagebreak[0]
 \begin{align*}
-  & \qty(\pdv{t_0}+u_0\pdv{x}) \Biggl[ A d n_0 \gamma^2 \pdv{x}
-    \mbox{(\ref{eq:MMS_charge_1_adi})} \\
+  & \qty(\pdv{t_0}+u_0\pdv{x}) \Biggl\{ A d n_0 \gamma^2 \pdv{x}
+    \mbox{$\bigl[$\cref{eq:MMS_charge_1_adi}$\bigr]$} \\
   &\qquad + \qty(u_0 \pdv{t_0} + \pdv{x} )
-    \mbox{(\ref{eq:MMS_energy_1_adi})} \\
+    \mbox{$\bigl[$\cref{eq:MMS_energy_1_adi}$\bigr]$} \\
   &\qquad - \gamma \qty((d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x})
-    \mbox{(\ref{eq:MMS_mom_1_adi})} \Biggr]
+  \mbox{$\bigl[$\cref{eq:MMS_mom_1_adi}$\bigr]$} \Biggr\}
 \end{align*}
 gives
 \begin{equation}
@@ -3190,19 +3195,22 @@ requires imposing a compatibility condition on the lower-order terms
 We can manipulate the system to obtain
 \begin{align*}
   & \qty(\pdv{t_0}+u_0\pdv{x})\Biggl\{A d n_0 \gamma^2 \pdv{x}
-    \mbox{(\ref{eq:MMS_charge_2_adi})} \\
+    \mbox{$\bigl[$\cref{eq:MMS_charge_2_adi}$\bigr]$} \\
   &\qquad + \pqty{u_0 \pdv{t_0} + \pdv{x} }
-    \mbox{(\ref{eq:MMS_energy_2_adi})} \\
+    \mbox{$\bigl[$\cref{eq:MMS_energy_2_adi}$\bigr]$} \\
   &\qquad - \gamma \qty[(d+u_0^2) \pdv{t_0} + u_0 (d+1) \pdv{x}]
-    \mbox{(\ref{eq:MMS_mom_2_adi})} \Biggr\} \displaybreak[0] \\
+    \mbox{$\bigl[$\cref{eq:MMS_mom_2_adi}$\bigr]$} \Biggr\}
+    \displaybreak[0] \\
   & +\Kronecker_{m,-1} \gamma \frac{1}{2} \frac{\mathcal{C}_0}{\mathcal{C}_1}
     \frac{\sigma_Q (d+1)}{n_0} \frac{\mu_0^3}{T_0^2}
     \qty(\pdv{x}+u_0\pdv{t_0})^2 \Biggl\{ \\
-  &\qquad -\qty(\pdv{x}+u_0\pdv{t_0}) \mbox{(\ref{eq:MMS_energy_2_adi})} \\
+  &\qquad -\qty(\pdv{x}+u_0\pdv{t_0})
+    \mbox{$\bigl[$\cref{eq:MMS_energy_2_adi}$\bigr]$} \\
   &\qquad + \gamma\qty[(d+u_0^2)\pdv{t_0} + u_0(d+1)\pdv{x}]
-    \mbox{(\ref{eq:MMS_mom_2_adi})} \\
+    \mbox{$\bigl[$\cref{eq:MMS_mom_2_adi}$\bigr]$} \\
   &\qquad + \frac{Adn_0^2}{P_0(d+1)} \pdv{x} \bigl[\gamma u_0
-    \mbox{(\ref{eq:MMS_mom_2_adi})} - \mbox{(\ref{eq:MMS_energy_2_adi})}\bigr]
+    \mbox{$\bigl[$\cref{eq:MMS_mom_2_adi}$\bigr]$} -
+    \mbox{$\bigl[$\cref{eq:MMS_energy_2_adi}$\bigr]$}\bigr]
     \Biggr\}
 \end{align*}
 to obtain
