@@ -469,7 +469,6 @@ Similarly, the carrier density can be expressed as
 \makeatletter
 \renewcommand\theequation{Fermi: \@arabic\c@equation}
 \makeatother
-
 Instead, in the Fermi regime ($\mu \gg k_B T$), we can write $P$ as
 \begin{align}
   P(\mu, T) &= \frac{\abs{\mu}^{d+1}}{(\hbar v_F)^d} \Bigl[
@@ -1221,6 +1220,7 @@ scales: $n = n(x,t_0,t_1,t_2,\ldots)$.
 If we again restrict to 1D motion and collect terms by powers of
 $\epsilon$ we get the following equations:
 \begin{widetext}
+\noindent
 \begin{minipage}{\linewidth}
 Leading Order:
 \begin{subequations}
@@ -1908,7 +1908,7 @@ It is easy to show~
   therefore, the entire expression is non-negative for $\abs{u_0} \le
   1$.
 }
-that $(u_0 + v_0) \qty[v_0 (d-u_0^2)+u_0 (d-1)] > 0$
+that $(u_0 + v_0) [v_0 (d - u_0^2) + u_0 (d - 1)] > 0$
 for $d > 1$ and $\abs{u_0} < 1$; recall that we already required
 $\abs{u_0} < 1$, otherwise $\gamma = 1/\sqrt{1-u_0^2}$ would blow up.
 Therefore, the $\eta$ and $\zeta$ terms are positive.
@@ -2488,7 +2488,7 @@ Likewise, the carrier density is given by
   &\qquad \times \bigl(-\Li_{d}(-e^{\mu/k_B T}) + \Li_{d}(-e^{-\mu/k_B
     T}) \bigr) \,.
 \end{align}
-We can develop series/asymptotic expansions in Dirac/Fermi regimes,
+We can develop series (asymptotic) expansions in Dirac (Fermi) regimes,
 respectively.
 
 In the Dirac regime ($\mu \ll k_B T$), the polylogarithm can be
@@ -3464,6 +3464,7 @@ we now have a complete solution.
 \begin{widetext}
 
 \section{\label{sec:full_equations} Full Equations}
+\noindent
 \begin{minipage}{\linewidth}
 All quantities are expressed in normalized, nondimensional form
 according to the procedures laid out in \cref{sec:normalization} and
