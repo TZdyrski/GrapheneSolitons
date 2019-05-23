@@ -1024,6 +1024,7 @@ The KdV equation has soliton solutions of the form
       \abs{\mathcal{A}}} \sgn(\mathcal{AC})  +
       \frac{\mathcal{F}}{\mathcal{A}}) t_1 \biggr] \Biggr) \,,
   \end{aligned}
+  \label{eq:kdv_solution}
 \end{equation}
 for arbitrary, order-$1$ constant $c_1>0$.
 
@@ -1082,18 +1083,9 @@ Then, to leading order, the equation
 \end{align}
 where we have again defined the linear operator $\mathcal{L}_1$ acting
 on $n_1^{(1)}$.
-This is the ordinary KdV equation and gives the same dissipationless
-soliton we have already derived:
-\begin{equation}
-  \begin{aligned}
-    &n_1^{(0)}(x,\tau_0) = c_1 \sgn(\mathcal{BC}) \sech^2 \Biggl(
-      \sqrt{\frac{c_1 \abs{\mathcal{B}}}{12 \abs{\mathcal{C}}}} \\
-    &\qquad \times \biggl[x - \qty(\frac{c_1 \abs{\mathcal{B}}}{3
-      \abs{\mathcal{A}}} \sgn(\mathcal{AC})  +
-      \frac{\mathcal{F}}{\mathcal{A}}) \tau_0 \biggr] \Biggr) \,,
-  \end{aligned}
-\end{equation}
-for arbitrary, order-$1$ constant $c_1>0$.
+This is the ordinary KdV equation; therefore, $n_1^{(0)}$ has the
+solution given by \cref{eq:kdv_solution} with order-$1$ free parameter
+$c_1>0$.
 
 At next order in $\delta$, we must allow the constant $c_1$ to become
 time-dependent on a slow time-scale $c_1 = c_1(\tau_1)$.
