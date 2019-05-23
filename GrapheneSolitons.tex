@@ -446,10 +446,7 @@ Additionally, since our system is charge conjugation symmetric with $\mu
 \to -\mu$, $F$ must be an even function.
 
 {
-\makeatletter
-\renewcommand\theequation{Dirac: \@arabic\c@equation}
-\makeatother
-
+\renewcommand{\theequation}{Dirac: \arabic{equation}}
 In the Dirac regime ($\mu \ll k_B T$), $P$ can be expanded as
 \begin{align}
   P(\mu, T) &= \frac{(k_B T)^{d+1}}{(\hbar v_F)^d} \Bigl[\mathcal{C}_0^D
@@ -466,9 +463,7 @@ Similarly, the carrier density can be expressed as
 }
 
 {
-\makeatletter
-\renewcommand\theequation{Fermi: \@arabic\c@equation}
-\makeatother
+\renewcommand{\theequation}{Fermi: \arabic{equation}}
 Instead, in the Fermi regime ($\mu \gg k_B T$), we can write $P$ as
 \begin{align}
   P(\mu, T) &= \frac{\abs{\mu}^{d+1}}{(\hbar v_F)^d} \Bigl[
@@ -756,10 +751,7 @@ For the nondimensionalization specified in \cref{sec:normalization}, $m
 = 1$.
 
 {
-\makeatletter
-\renewcommand\theequation{Dirac: \@arabic\c@equation}
-\makeatother
-
+\renewcommand{\theequation}{Dirac: \arabic{equation}}
 Expanding the thermodynamic variables and collecting powers of
 $\epsilon$ yields the following relations for the Dirac regime:
 \begin{gather}
@@ -792,11 +784,9 @@ $\epsilon$ yields the following relations for the Dirac regime:
 \end{gather}
 with $\Kronecker_{a,b}$ the Kronecker delta function.
 }
-{
-\makeatletter
-\renewcommand\theequation{Fermi: \@arabic\c@equation}
-\makeatother
 
+{
+\renewcommand{\theequation}{Fermi: \arabic{equation}}
 Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
@@ -2947,11 +2937,9 @@ We will be using the thermodynamic relationships of \cref{sec:thermo} to
 write $\mu$ and $T$ in terms of $n$ and $P$.
 Expanding the thermodynamic variables and collecting powers of
 $\epsilon$ yields the following relations for the Dirac regime:
-{
-\makeatletter
-\renewcommand\theequation{Dirac: \@arabic\c@equation}
-\makeatother
 
+{
+\renewcommand{\theequation}{Dirac: \arabic{equation}}
 \begin{gather}
   P_0 = T_0^{d+1} \mathcal{C}_0 \,, \\
   n_0 = 2 T_0^{d-1} \mu_0 \mathcal{C}_1 \,, \label{eq:dirac_n0_adi} \\
@@ -2986,11 +2974,9 @@ $\epsilon$ yields the following relations for the Dirac regime:
   \end{aligned}
 \end{gather}
 }
-{
-\makeatletter
-\renewcommand\theequation{Fermi: \@arabic\c@equation}
-\makeatother
 
+{
+\renewcommand{\theequation}{Fermi: \arabic{equation}}
 Similarly, for the Fermi regime, we find
 \begin{gather}
   P_0 = \abs{\mu_0}^{d+1} \mathcal{C}_0 \,, \\
