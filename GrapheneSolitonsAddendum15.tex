@@ -1,0 +1,322 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{natbib} %  improved bibliography
+\bibliographystyle{unsrtnat}
+\setcitestyle{super,open={},close={}}
+\usepackage{preamble}
+
+% Add references
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 15}
+
+\author{Tom Zdyrski}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Entropy}
+The entropy calculation was finally verified with Maple (it turns out I
+had accidentally dropped one term, so this was useful).
+Now, all of the calculations in the paper have been verified.
+
+\section{Conduction \vs Valence Band}
+This is simply a matter of terminology, but I wish to be consistent with
+established conventions.
+Essentially, I am confused whether to write the energy $\energy(\vec{p})
+= \pm v_F \abs{\vec{p}}$ using $\pm$ or without.
+
+When doing my thermodynamic derivation of the pressure, should I specify
+that I am in the conduction band to justify setting $\energy_A(\vec{p})
+= +v_F \abs{\vec{p}}$ when summing over both electrons and holes?
+Or is the energy always taken to be positive when doing this
+thermodynamic sum (and if so, why is energy given with a $\pm$?).
+
+As I mentioned, \textbf{this is just to clarify my derivation}; the end
+result matches the existing literature (\cf
+\citet{lucas2018hydrodynamics}), so \textbf{this won't change any
+results}.
+
+\section{Electrostatic Source}
+One relatively major change involves the derivation of the electric
+potential $\phi$.
+While I was working through Svintsov's derivation, I realized that his
+quantities ($n$, $T$, $P$, \etc) were given in the lab frame, while I
+(following the example of \citet{lucas2018hydrodynamics}) gave all these
+thermodynamic quantities as rest-frame quantities (with proper Lorentz
+factors to boost into the lab frame).
+However, I realized that in calculating $\phi$ via Gauss's law
+$\laplacian{\phi} = -4 \pi (-e) n$, I used the rest-frame quantity
+rather than the lab frame quantity.
+While the presence of an additional $\gamma$ adds a few more terms to
+the equations, the solutions actually become somewhat simpler (and
+closer to \citet{svintsov2013hydrodynamic}; see below).
+
+\section{Comparison with Previous Results}
+These edits clarified the relationship between our results and those in
+the existing literature.
+One interesting conclusion is that the ungated results by
+\citet{akbari2013universal} differ drastically from ours.
+While \citet{akbari2013universal} finds that
+increasing a soliton's velocity $v$ leads to a decreasing height $n_1$
+and increasing width $W$; however, our results show that increasing $v$
+causes an \emph{increasing} height $n_1$ and a \emph{decreasing} width
+$W$.
+Additionally, he finds that increasing $n_0$ decreases the soliton
+width $W$, while we find that it increases the width $W$.
+See the main paper for a possible explanation for this.
+
+Furthermore, I found one error his equations; this typo carries through the
+derivation, but doesn't qualitatively change his results, but it does
+make an interesting quantitative change.
+Namely, with the error, \citet{akbari2013universal} claims the critical
+propagation speed separating solitons (below) from periodic waves
+(above) is $3/\sqrt{38}$ for $d=2$: this seems rather arbitrary, but
+since we find solitons with speeds $v \ge 1/\sqrt{2}$, we satisfy this
+for certain parameter ranges.
+However, upon correcting his derivation (verified with Maple), the
+cutoffs become $1/\sqrt{d}$, which now exactly coincides with our
+minimum propagation speed.
+
+\Citet{svintsov2013hydrodynamic} provides a much closer analysis to
+ours, with a similar gating situation and a derivation of the KdV
+equation.
+However, it took a great deal of time to compare our results with his
+work: his method was somewhat unclear, and there were numerous errors in
+his equations and solutions.
+Taking into account our differing Lorentz factors (see below), I was
+able to get our solutions to agree.
+However, this required fixing many errors in the paper (which I double
+checked in Maple, since I don't trust my own math enough to dispute
+someone else's).
+I briefly mentioned these typos in our write-up's comparison section;
+but I have two questions.
+First, \textbf{should I include more/less detail regarding the typos?}
+And second, \textbf{what is the correct protocol regarding mistakes:
+should I contact the author, or simply make note of it in this paper?}
+
+\section{Lorentz Factors}
+The hydrodynamic equations derived by \citet{lucas2018hydrodynamics}
+(which I utilize) and \citet{svintsov2013hydrodynamic} differ slightly.
+Specifically, the differ in the number of $\gamma = 1/\sqrt{1-u^2/v_F^2}$
+factors they contain.
+\Citet{lucas2018hydrodynamics} shows that the quasi-relativistic
+hydrodynamics equations can be derived from the Boltzmann equation with
+distribution function
+\[
+  f_A(p^{\mu}) = \frac{1}{1+e^{p^{\mu} u_{\mu} - \mu q_A}} \,,
+\]
+for particles of flavor $A$ with charge $A$ and 4-momentum $p^{\mu} =
+(\abs{\vec{p}},\vec{p})$ moving in a flow with $u^{\mu} =
+\gamma(1,\vec{u})$.
+Carrying through the derivation appends a factor of $\gamma$ to $n$ and
+$\gamma^2$ to $\energy$ and $P$.
+
+However, \citet{svintsov2013hydrodynamic} derives hydrodynamic equations
+(with different factors of $\gamma$) using $f_A$ but with $u^{\mu} =
+(1,\vec{u})$ (\ie, no factors of $\gamma$).
+This derivation appends a factor of $\gamma^3$ to $n$ and $\gamma^5$ for
+$\energy$ and $P$.
+This approach does not seem to imply any quasi-relativistic character
+\apriori.
+My question becomes, how does one choose between different distribution
+functions?
+
+Qualitatively, the result is independent of this choice.
+However, it does have some qualitative effects; for instance,
+\citet{svintsov2013hydrodynamic} finds that as the background current
+approaches the Fermi velocity, $u_0 \to v_F$, the velocity of
+propagation $v \to \frac{1}{2} u_0 \pm v_0$ with $v_0$ the propagation
+velocity in the absence of $u_0$.
+However, we find that, as $u_0 \to v_F$, that $v \to u_0$; that is,
+disturbances don't propagate, but are instead dragged along by the
+current.
+
+Changing distribution functions \textbf{would change my
+$\bm{u_0 \sim v_F}$ results}, though my current choice matches that of
+\citet{lucas2018hydrodynamics} and also appears to be common in the
+existing literature.
+
+\subsection{Electrodynamics and $c$ \vs $v$}
+While fixing the above mentioned $\laplacian{\phi} \propto n$ to
+$\laplacian{\phi} \propto \gamma n$, I noticed what appeared to be an
+inconsistency in the derivation.
+Namely, I---like most authors including
+\citet{lucas2018hydrodynamics}---set $v_F=1$ for convenience.
+However, this makes it easy to conflate terms.
+Namely, my equations all involve 4-vectors with various factors of $v_F$
+(\ie $x^{\mu} = (v_F t, \vec{x})$, $u^{\mu} = \gamma(v_F, \vec{u})$,
+\etc).
+However, when coupling to the electromagnetic field, Maxwell's equations
+are only valid when the characteristic velocity is $c$.
+This is most prominent when my $\partial_{0} = \partial_t /v_F$, but
+Maxwell's equations (\eg $\partial_{\mu} F^{\mu \nu} = J^{\nu}$ use
+$\partial_{0} = \partial_t / c$.
+
+I re-did the relevant derivation with, I imagine, the correct procedure;
+I've included it below.
+However, I wanted your thoughts before I re-run the analysis with the
+new equations.
+In particular, I'm concerned that every graphene hydrodynamics paper
+I've seen just sets $v_F =1$, and uses the relevant Maxwell equations,
+which makes me believe I'm mistaken.
+The closest I've seen to someone addressing this is from
+\citet{hartnoll2007theory}; he briefly mentions that using $v_F$ rather
+than $c$ in $J^{\mu} = (q n v_F, \vec{J})$ is an approximation.
+He simply transfers a factor of $c/v_F$ to $F^{\mu \nu}$ and says it is
+accurate for propagation speeds $v/v_F \ll 1$.
+However, we can't use this approximation since $v \sim v_F/\sqrt{d}$.
+So, I'm wondering if I'm \textbf{fundamentally misunderstanding
+something here?}
+Or if we are in a \textbf{strange regime where this is necessary.}
+
+\subsection{\label{sec:electro_deriv} Electrodynamic Coupling}
+Since our 4-vectors are defined with limit velocity $v_F$ rather than
+$c$, a number of changes arise.
+Therefore, we will carefully re-derive the coupling between the
+energy-momentum tensor $T^{\mu \nu}$ and the electromagnetic tensor
+$F^{\mu \nu}$.
+For clarity, we will explicitly include factors of $v_F$ here.
+
+Energy-momentum conservation dictates that the total energy-momentum
+$T_{\text{total}}^{\mu \nu}$ is conserved $\partial_{\nu} T^{\mu
+\nu}_{\text{total}} = 0$.
+The total energy-momentum tensor has the usual, dynamical matter
+component $T^{\mu \nu}$ as well as the electromagnetic component
+\[
+  T^{\mu \nu}_{\text{EM}} = \frac{1}{4 \pi} \qty( F^{\mu \alpha}
+  F^{\nu}_{\alpha} - \frac{1}{4} g^{\mu \nu} F^{\alpha \beta} F_{\alpha
+  \beta} ) \,.
+\]
+Inserting this into the energy-momentum conservation equation gives
+\begin{align*}
+  \partial_{\nu} T^{\mu \nu} &= -\partial_{\nu} T^{\mu \nu}_{\text{EM}}
+    = -\pdv{(v_F t)}T^{\mu t}_{\text{EM}}-\partial_i T^{\mu i}_{\text{EM}}
+    \\
+  &= \qty(1-\frac{c}{v_F}) \pdv{(c t)}T^{\mu t}_{\text{EM}}
+    - \qty(\pdv{(c t)}T^{\mu t}_{\text{EM}}+
+    \partial_i T^{\mu i}_{\text{EM}}) \,.
+\end{align*}
+The second term in the last line gives the coupling of the 4-current $I
+= (-e\gamma n c, \vec{J})$ and the electromagnetic
+tensor~\citep{jackson2007classical}:
+\[
+  \qty(\pdv{(c t)}T^{\mu t}_{\text{EM}}+\partial_i T^{\mu i}_{\text{EM}})
+  = -\frac{1}{c} F^{\mu \nu} I_{\nu} \,.
+\]
+
+The other term, proportional to $(1-c/v_F)$, can be evaluated using the
+form of the stress energy tensor~\citep{jackson2007classical}
+\[
+  T^{\mu t}_{\text{EM}} =
+  \frac{1}{4 \pi}
+  \begin{pmatrix}
+    \frac{1}{2} (E^2 + B^2) \\
+    \vec{E} \cross \vec{B}
+  \end{pmatrix}^{\mu} \,.
+\]
+
+Furthermore, it will be helpful to explicitly write out $F^{\mu \nu}
+I_{\nu}$ to highlight the factors of $c$:
+\[
+  \frac{1}{c} F^{\mu \nu} I_{\nu} =
+  \begin{pmatrix}
+    -e \gamma n \vec{E} \vdot \frac{\vec{u}}{c} \\
+    -e \gamma n \vec{E} + \frac{\vec{J}}{c} \cross \vec{B}
+  \end{pmatrix}^{\mu} \,.
+\]
+Combining all of this together gives
+\[
+  \partial_{\nu} T^{\mu \nu} =
+  \begin{pmatrix*}[l]
+    \begin{aligned}
+      &\frac{1}{v_F} \Biggl[-\partial_t \frac{E^2+B^2}{8\pi} \\
+      &\quad + \frac{v_F}{c}
+        \qty(-e \gamma n \vec{E} \vdot \frac{\vec{u}}{v_F} + \partial_t
+        \frac{E^2+B^2}{8\pi}) \Biggr]
+    \end{aligned} \\
+    \begin{aligned}
+      & -e \gamma n \vec{E} - \frac{1}{v_F} \partial_t
+        \frac{\vec{E}\cross\vec{B}}{4\pi} \\
+      &\quad + \frac{v_F}{c} \Biggl[\frac{\vec{J}}{v_F} \cross \vec{B} +
+        \frac{1}{v_F} \partial_t \frac{E^2+B^2}{8\pi} \Biggr]
+    \end{aligned}
+  \end{pmatrix*}^{\mu} \,.
+\]
+
+Notice that, for propagation waves $f(x-vt)$ with propagation speeds
+$v/v_F \ll 1$ and $v_F/c \ll 1$, this is simply $\partial_{\mu}
+T^{\mu \nu} \approx (0, -e \gamma n \vec{E})^{\mu}$.
+This is equivalent to $F^{\mu \nu} J_{\nu}$ without the Joule heating
+term $\partial_{\nu} T^{0 \nu} \propto \vec{E} \vdot \vec{u}$, as
+expected.
+However, as we will see, solitons have $v \approx v_F$, so we must the
+$\partial_t$ terms:
+\begin{equation}
+  \partial_{\nu} T^{\mu \nu} =
+  \begin{pmatrix}
+    -\frac{1}{v_F} \partial_t \frac{E^2+B^2}{8\pi} \\
+    -e \gamma n \vec{E} - \frac{1}{v_F} \partial_t
+    \frac{\vec{E}\cross\vec{B}}{4\pi}
+  \end{pmatrix}^{\mu} + \order{\frac{v_F}{c}} \,.
+  \label{eq:coupling}
+\end{equation}
+Since $v_F/c \approx 1/300$, we will assume that $v_F/c \ll \epsilon$;
+therefore, the $v_F/c$ will be smaller than our first-order corrections,
+and hence can be neglected.
+
+\subsection{\label{sec:electro_approx} Magnitude of
+  \texorpdfstring{$\vec{E}$ and $\vec{B}$}{E and B}}
+It will be useful to clarify which terms in \cref{eq:coupling} can be
+further neglected, assuming there aren't any external fields.
+First, we have $\vec{J} = -e \gamma n \vec{u} = \vec{u} J^0$.
+Gauss' law shows that $\div{\vec{E}} \sim J^0$.
+Using the fact that $\vec{J}/c = J^0 \vec{u}/c$ and $\abs{\vec{u}} \sim
+v \sim v_F \ll c$ implies
+\[
+  \curl{\vec{B}} = \frac{4 \pi}{c} \vec{J} + \frac{1}{c}
+  \pdv{\vec{E}}{t} \sim \frac{v_F}{c} J^0 \ll J^0 \,.
+\]
+Combined with $\div{\vec{B}} = 0$, this means $\vec{B}/\vec{E} \sim
+v_F/c \ll 1$.
+Similarly, $\curl{\vec{E}} = -\partial_t \vec{B} /c  \sim J^0 (v_F/c)^2
+\ll J^0$.
+Thus, to leading order in $v_F/c$, we can say $\vec{B} =0$ and $\vec{E}
+= -\grad{\phi}$.
+
+Thus, we finally have
+\begin{equation}
+  \partial_{\nu} T^{\mu \nu} =
+  \begin{pmatrix}
+    -\frac{1}{v_F} \partial_t \frac{E^2}{8\pi} \\
+    -e \gamma n \vec{E}
+  \end{pmatrix}^{\mu}
+  + \order{\frac{v_F}{c}} := \frac{1}{v_F} f^{\mu} \,.
+  \label{eq:coupling_final}
+\end{equation}
+Here, we have defined the 4-vector $f^{\mu}$ for convenience.
+
+\bibliography{references.bib}
+
+\end{document}
