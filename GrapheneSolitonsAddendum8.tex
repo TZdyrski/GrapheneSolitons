@@ -1,0 +1,263 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 8}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{multicols}{2}
+
+\section{Breaking of
+  \texorpdfstring{``Lorentz-invariance''}{"Lorentz-invariance"}}
+Dirac fluids exhibit a pseudo-Lorentz invariance with respect to the
+Fermi velocity $v_F \approx c/300$.
+However, this ``Lorentz-invariance'' is broken by the electromagnetic
+field.
+Traveling $\approx 300x$ faster than $v_F$, photons mediate a ``nearly
+instantaneous'' electromagnetic
+interaction~\autocite{lucas2018hydrodynamics}.
+We can see this in our expression for the sound speed $v_0$:
+\[
+  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 4 \pi \alpha c n^2
+    d_1}{\kappa (\energy + P)}}.
+\]
+Note that \textcite{lucas2018hydrodynamics} derives a similar relation for
+ungated graphene (in Fourier space):%
+\footnote{
+  Note: \Textcite{lucas2018hydrodynamics} is missing the factor of $c$,
+  but it is correctly placed in the reference cited
+  therein~\autocite{phan2013ballistic}.
+}
+\[
+  v_0 = \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{d 2 \pi \alpha c n^2}{(\energy
+    + P) \abs{k}}}.
+\]
+Note that, depending on the choices of parameters, it is possible to
+have $v_0 > v_F$.
+However, \textcite{lucas2018hydrodynamics} claims that, to this order, the
+dynamics \emph{is} relativistically invariant and only breaks
+Lorentz-invariance at order $\order{u/v_F}^2$.
+The reasoning behind this statement is still unclear to this author.
+
+\section{Verification of Electrodynamics Terms}
+Recently there was a concern over the correct way to include
+self-electrodynamic effects of the electrons in the equations of motion.
+A review of the relevant
+literature~\autocite{lucas2016transport,muller2008collective} shows that
+our original prescription is correct.
+Specifically, we are fine including $\vec{E}$ as part of the
+electromagnetic tensor $F_{\mu \nu}$ appearing in the stress-energy
+forcing
+\[
+  \partial_{\mu} T^{\mu \nu} = -J_{\mu} F^{\mu \nu}
+\]
+and in the definition of $J^{\mu}$:
+\[
+  J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu \nu} \left[
+    T \partial_{\nu} \left(\frac{\mu}{T}\right) - e
+    F_{\nu \rho} u^{\rho} \right].
+\]
+
+\section{Shear-Viscosity Relevant Regime}
+\subsection{Justification}
+There has been some confusion regarding the impact of our
+sentimentalization.
+Here is a short justification of the reasoning; however, this subsection
+gives no new information and can be skipped.
+
+By choosing a different regime in the $\mu, T, u$ parameter space, it is
+possible to find a scenario where the shear viscosity $\eta$ becomes
+important.
+This is not dissimilar from standard fluid dynamics treatments.
+The textbook example of perturbation problems generally involve a single
+small parameter; this makes the math simple and sidesteps the necessity
+of nondimensionlization.
+However, as we see, many possible small parameters: $\mu/T$, $l_{ee}
+\partial_x$, $u/v_F$, $d_{1,2} \partial_x$, \etc.
+The relevant dynamics is intensely dependent on how small these
+quantities are \emph{relative to each other}.
+
+As a classic example in (nonrelativistic) fluid dynamics, consider a
+flow where the velocity $u/\partial_x$ is small relative to the
+viscosity $\nu$.
+This ratio, the Reynolds number $\text{Re} \coloneqq u/\nu \partial_x$,
+is small and we are in a regime where viscosity dominates inertia
+(Stokes flow).
+We see that, by choosing the size of various terms (in this case $u$ and
+$\partial_x$), different terms are important in our equations and other
+can be neglected.
+That is precisely what we have done here.
+
+One more point should be emphasized.
+In order to make the equations cleaner, we normalized various quantities
+like $\hbar = v_F = l_{ee} = 1$.
+Note that this is completely separate from the nondimensionalization
+procedure we perform below.
+The choice $\hbar = v_F = l_{ee} = 1$ corresponds to choosing a
+convenient unit system but has no bearing whatsoever on the physics.
+Indeed, we could just as well choose $42 \hbar = c \SI{1}{\mole} =
+\SI{1}{\kilo\meter} = 1$ and the equations would be unchanged.
+
+However, the choice of nondimensionaliztion (\eg $n = \epsilon n'
+l_{ee}^{-2}$) is physically meaningful.
+This choice corresponds to a specification of our location in parameter
+space.
+If we had chosen $n = \epsilon^3 n' l_{ee}^{-2}$ instead, we would be
+much closer to the Dirac point.
+
+How, then, is it possible that the choice to normalize via $l_{ee}$ is
+unphysical but the choice that $n = \epsilon n' l_{ee}^{-2}$ \emph{is}
+physical?
+What really matters is the ratio of various quantities; for instance
+$\partial_t n \sim \partial_x(n u)$.
+If we chose a different length system than $l_{ee}$, then the values of
+$\epsilon$ and $n'$ would change; but this would also affect
+$\partial_t/\partial_x$ and $u' = u/v_F \epsilon$.
+However, the ratio of $\partial_t n$ and $\partial_x(n u)$ is physically
+meaningful and would \emph{not} change.
+This is what we mean when we say the choice of units $\hbar = v_F =
+l_{ee} = 1$ is arbitrary but the nondimensionalization $n = \epsilon n'
+l_{ee}^{-2}$ is meaningful.
+
+\subsection{Specification}
+While choosing normalizations for the various dynamic variables, it was
+also necessary to choose a different normalization for $\sigma_Q$.
+As noted previously~\autocite{fritz2008quantum},
+\[
+  \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
+    \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
+  \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2.
+\]
+We previously chose $\sigma_Q$ to be normalized as $\sigma_Q = \sigma_Q'
+e^2/\hbar$.
+However, plugging in a value of $T = \SI{50}{\kelvin}$, we find $\sigma
+= 0.21 e^2/\hbar$.
+Therefore, $\sigma \hbar/e^2 = \sqrt{\epsilon} \sigma_Q'$ is more
+appropriate for $\epsilon \approx 0.1$.
+Thus, in addition to making the shear viscosity $\eta$ relevant, this
+choice of normalizations is also a better match to the numerical value
+of $\sigma_Q$.
+
+Our new nondimensionalizations are
+$n = \epsilon n' l_{ee}^{-d}$, $u = \epsilon u' v_F$, $\energy =
+\epsilon^{3/4} \energy' \hbar v_F l_{ee}^{-d-1}$, and $P =
+\epsilon^{3/4} P' \hbar v_F l_{ee}^{-d-1}$,
+$\mu = \epsilon^{3/4} \mu' \hbar v_F l_{ee}^{-d-1}$, and $T =
+\epsilon^{1/4} T' \hbar v_F l_{ee}^{-d-1} k_B^{-1}$.
+The parameters of the problem will be normalized as $d_i = l_{ee} d'_i
+\epsilon^{-5/2}$ and $\kappa = \kappa'$.
+As mentioned previously, we will write the intrinsic conductivity as
+$\sigma/e^2 = \epsilon^{1/2} \sigma' \hbar^{-1}$.
+According to \textcite{lucas2018hydrodynamics}, $\eta \sim \sigma_Q$ and
+$\zeta \approx 0$, so we write $\eta = \epsilon{1/2} \eta' \hbar
+l_{ee}^{-d}$ and $\zeta = \zeta' \epsilon^{3/2} \hbar l_{ee}^{-d}$.
+
+The only effect this has on our analysis is adding a term proportional
+to $\eta$ to the dissipative coefficient $\mathcal{G}$.
+Additionally, we needed to choose new values of experimental parameters
+to match our new nondimensionalization.
+It turns out that, under this new choice, common experimental values
+(\eg $T_0 \sim \SI{50}{\kelvin}$) now give nondimensional values much
+closer to unity ($T_0' = 0.89$).
+
+\subsection{Interpretation of Shear Viscosity}
+One interesting consequence of our new normalization is the presence of
+a shear viscosity $\eta$.
+Naively, one might think that motion restricted to one dimension (as we
+have done) would necessarily be free of shear forces.
+Indeed, if the shear stress were given by a tensor like
+\[
+  (\partial_i u_j = \partial_j u_i - 2 g_{i j} ) \eta
+\]
+we would indeed find that, when restricting to unidirectional motion,
+the shear stress would vanish.
+However, that is not the conventional definition of the shear stress
+tensor.
+Instead, it is defined to be traceless, giving
+\[
+  (\partial_i u_j + \partial_j u_i - \frac{2}{d} g_{i j} ) \eta
+\]
+Thus, in $d=2$, we see it gives $\eta \partial_x u(x,t) \neq 0$.
+
+Shear stress physically represents a stress arising from adjacent fluid
+particles moving past one another.
+Therefore, it is unclear to the author how 1D (divergent) flow generates
+shear stresses.
+Note: this is not restricted to relativistic hydrodynamics; the exact
+same shear stress tensor appears in nonrelativistic hydrodynamics as
+well.
+
+\section{Terminology}
+It seems that \textcite{lucas2018hydrodynamics} uses the term ``Dirac fluid''
+to refer to systems \emph{at} charge neutrality.
+Since we are considering systems \emph{near} charge neutrality ($\mu
+\ll T$) but not identically at the Dirac point ($\mu = 0$), are we still
+justified in calling this a ``Dirac fluid''?
+
+\section{Role of \texorpdfstring{$\tau_{\text{imp}}$}{Impurity
+  Scattering}}
+So far, we have neglected the effect of impurity scattering---that is,
+we've assumed clean samples with $\tau_{\text{imp}} \to \infty$.
+However, as discussed in section 7.1 of \textcite{lucas2018hydrodynamics}, it
+seems infinite $\tau_{\text{imp}}$ leads to strictly Ohmic charge
+diffusion.
+However, this argument is based on the charge neutrality ($\mu = 0$)
+case; is it still applicable to our $\mu \ll T$ scenario?
+
+\section{Experimental Realization}
+Given that we have derived a decaying soliton solution to the
+KdV-Burgers equation, the question of measurements remains.
+Unfortunately, as is also the case for the pure Burgers equation, our
+soliton's speed is independent of the dissipative coefficient
+$\mathcal{G}$.
+Therefore, a straightforward timing-based experiment will not measure
+the dissipative coefficients $\eta$ or $\sigma_Q$.
+The only effect these coefficients have on our solution is to generate a
+spreading and decay of our soliton.
+However, without resolving the full soliton, this measurement would be
+quite difficult.
+That is because the solitons travel at roughly the electron sound speed
+$v_F/\sqrt{2}$.
+
+It might be possible to superimpose these solitons on a current moving
+at $v_F$ in the opposite direction.
+Then, in the lab frame, the solitons would be nearly stationary and thus
+amenable to measurements.
+However, it is still unclear if such a boost is commensurate with the
+hydrodynamic approximations we have made.
+Further investigation is necessary.
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}
