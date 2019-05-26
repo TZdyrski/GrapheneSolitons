@@ -1,0 +1,285 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 12}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{multicols}{2}
+
+\section{Re-Check on Form of Electrodynamic Terms}
+Previously, the correct form for the inclusion of electrodynamic terms
+was discussed.
+Namely, this derivation included electrodynamic self-interactions in the
+external electromagnetic tensor $F_{\text{ext}}^{\mu \nu}$ in
+$\partial_{\nu} T^{\mu \nu} = F_{\text{ext}}^{\mu \nu} J_{\nu}$.
+This is in accordance with the method used in both
+\textcite{lucas2016transport,muller2008collective}.
+However, \textcite{lucas2016sound} instead includes Coulomb
+self-interactions by replacing $\mu$ with $\mu + \phi$.
+Interestingly, \textcite{lucas2016sound} cites
+\textcite{lucas2016transport} for justification.
+However, this approach appears to be more nuanced: only the spatial
+derivatives $\partial_i \mu$ of the chemical potential are replaced;
+time-derivatives are not replaced ($\partial_t \mu \not \to \partial_t
+\mu + \partial_t \phi$), nor are non-differentiated forms ($\mu/T
+\partial_i T \not \to (\mu + \phi)/T \partial_i T$).
+This does not seem to be well justified.
+
+Here, we derive how the electromagnetic self-interactions should be
+coupled from first principles.
+We start from the conservation of stress-energy:
+\[
+  \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = 0.
+\]
+However, unlike before, this is the \emph{total} stress energy tensor:
+\[
+  T^{\text{(tot)}}_{\mu \nu} = T_{\mu \nu} - F_{\mu \alpha}
+  F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
+  \gamma}
+\]
+with $T^{\mu \nu} = (\energy + P)u^{\mu} u^{\nu} - P g^{\mu \nu} +
+\order{\partial^2}$ the standard stress-energy tensor for matter and
+$F^{\mu \nu}$ the self-induced electromagnetic tensor.
+
+Then, distributing the derivative in the conservation equation gives
+\begin{align*}
+  0 &= \partial^{\nu} T^{\text{(tot)}}_{\mu \nu} = \partial^{\nu} T_{\mu
+    \nu} + \partial^{\nu} \qty(-F_{\mu \alpha}
+    F\indices{_\nu ^\alpha} + \frac{1}{4} g_{\mu \nu} F^{\delta \gamma} F_{\delta
+    \gamma}) \\
+    &= \partial^{\nu} T_{\mu \nu} - F_{\mu \alpha} J^{\alpha} +
+    \qty[-F\indices{_\nu ^\alpha} \partial^{\nu} F_{\mu \alpha} + \frac{1}{4}
+    \partial_{\mu} \qty(F^{\delta \gamma} F_{\delta \gamma})] \\
+  &\implies \partial^{\nu} T_{\mu \nu} = F_{\mu \alpha} J^{\alpha}.
+\end{align*}
+where we used the inhomogeneous Maxwell equations to get $J^{\alpha}$ and
+the homogeneous Maxwell equations to remove the terms in square
+brackets.
+
+Hence, we see that we are justified in applying the electromagnetic
+tensor as a forcing term to the matter stress-energy tensor.
+Then, replacing $F_{\text{ext}}$ with the full electromagnetic tensor
+$F_{\text{ext}} \to F_{\text{ext}} + F$, the standard derivation for the
+viscous terms in $J^{\mu}$ and $T^{\mu \nu}$ (\cf
+\textcite{lucas2018hydrodynamics}) carries through exactly.
+
+As clarified in \autocite{lucas2016transport}, we see that the
+replacement $\partial \mu \to \partial \mu - e \partial \phi$ is valid
+only in the time-independent case.
+This then resolves the discrepancy above: the time-dependent case is
+excluded (hence why time-derivatives are not replaced).
+However, it still doesn't account for the non-differentiated case
+$\mu/T \partial_i T$, though this is a higher-order term and doesn't
+affect our equations at this order.
+Regardless, our equation is in agreement with the statement by
+\textcite{lucas2018hydrodynamics} that the electromagnetic terms can be
+included by replacing $\partial_{\nu} \mu \to \partial_{\nu} \mu - e
+F^{\nu \rho}u_{\rho}$ (though again, only in the time-independent case).
+
+\section{Gateless Attempt}
+The current derivation relies on the presence of conducting plates
+parallel to the graphene layer (``gates'') in order to make the
+long-range Coulomb interaction mathematically tractable.
+However, \textcite{lucas2018hydrodynamics} derives a dispersion relation
+with Coulomb interactions without imposing gating, and
+\textcite{akbari2013universal} derives the soliton propagation velocity
+for ungated graphene.
+Therefore, it seems plausible that solitonic solutions can be derived
+without relying on gates.
+Here, we will attempt to determine if this is possible.
+
+As we know, the Coulomb interaction is given by a convolution of a
+source $\rho(\vec{x},t) = -e n(\vec{x},t)$ with a Poisson kernel
+$-1/\abs{\vec{x}}$.
+That is, the electric potential is given by%
+\footnote{
+  In unrationalized units.
+}
+\[
+  \phi(\vec{x},t) = e n(\vec{x},t) \star \frac{1}{\abs{\vec{x}}} = e \int
+    \dd[3]{\vec{x}'} \frac{n(\vec{x}',t)}{\abs{\vec{x}'-\vec{x}}}
+\]
+Of course, the electric field is given by minus the gradient of the
+potential $\vec{E} = -\grad{\phi}$.
+
+Now, if we expand the $x$-component of the electric field $E$ in a
+perturbation series $E = \epsilon E_1 + \epsilon^2 E_2 + \ldots$%
+\footnote{
+  Under some nondimensionalization which we won't detail here.
+},
+the leading order equations (for $u_0 = 0$) become
+and
+\begin{align*}
+  \pdv{n_1}{t_0} + n_0 \pdv{u_1}{x} &= 0,\\
+  \pdv{\energy_1}{t_0} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
+    (\energy_0 + P_0) \pdv{u_1}{t_0} + \pdv{P_1}{x} + n_0 e E_1 &= 0,
+\end{align*}
+Currently, this is a system of partial integrodifferential equations.
+However, we can make progress by Fourier transforming; recall that,
+under a Fourier transformation, convolutions like $\phi$ become
+products.
+That is,
+\[
+  \hat{E} = -ik\hat{\phi} = -ik \mathcal{F}[-4 \pi e \laplacian{n}] =
+    \frac{-4 \pi i e \hat{n}}{k}
+\]
+with $1/k^2$ the Fourier transform of the Poisson kernel.
+Then, the system can be reduced as usual to give
+\[
+  0 = \qty(k^2 + d \frac{4 \pi n_0^2 e^2 }{k (d+1) P_0})\hat{P}_1 - d
+    \pdv[2]{\hat{P}_1}{t}.
+\]
+This gives the dispersion relation
+\[
+  \omega^2 = \frac{k^2}{d} + 4 \pi n_0^2 e^2 k
+\]
+as derived in \textcite{lucas2018hydrodynamics}.
+
+However, we encounter problems at the next order.
+Here, we products of variables such as $n_1 \partial_x n_1$ and---even
+worse---$n_1 E_1$.
+In the first order equation, the system was linear, so we could use the
+Fourier transformation to exchange products for convolutions.
+However, here we have both products and convolutions, so Fourier
+transforming is of no use.
+It is unclear if there is any way forward here.
+
+This approach does shed light on the purpose of gating though.
+Namely, by imposing gated boundary conditions, we implement an IR
+cut-off in the $z$-direction
+Since $\phi$ satisfies a Poisson equation, this corresponds to an IR
+cut-off in the $x$-direction as well.
+Then, we are able to approximate the convolution integral with the
+method of stationary phase near this cutoff (since it decays like
+$\hat{n}_1/k$).
+This is how, mathematically, we are able to make progress with these
+convolutions.
+
+Side note: I can't quite figure out how to perform the stationary phase
+integral.
+I think the integral we want to be approximating is
+\begin{align*}
+  \phi(x) &= \int_{1/d_i}^{\infty} \ddbar{k} e^{ikx}
+    \frac{\hat{n}(k)}{k^2} + \int_{-\infty}^{-1/d_i} \ddbar{k} e^{ikx}
+    \frac{\hat{n}(k)}{k^2} \\
+  &= \int_{1/d_i}^{\infty} \ddbar{k} e^{ikx} \frac{\hat{n}(k)}{k^2} +
+    \cc \\
+  &= \int_{1/d_i}^{\infty} \ddbar{k} e^{ikx}
+    \int_{-\infty}^{\infty} \dd{x'} e^{-ikx'} \frac{n(x')}{k^2} + \cc
+\end{align*}
+Assuming $1/d_i \gg 1$, then $k \gg 1$ and the inner integral can be
+treated with the method of stationary phase.
+This gives
+\begin{align*}
+  &\int_{-\infty}^{\infty} \dd{x'} e^{-ikx'} \frac{n(x')}{k^2} \\
+  &\qquad = -i \eval{\frac{n(x') e^{ikx'}}{k^3}}_{x'=-\infty}^{\infty} +
+    \eval{\frac{\dot{n}(x') e^{ikx'}}{k^4}}_{x'=-\infty}^{\infty} +
+    \order{k^{-5}}
+\end{align*}
+It seems that these should somehow collapse to delta functions of $k$,
+but I can't see how.
+
+\section{Boundary Conditions}
+The time-evolution of these solitons represents a possible means to
+measure the viscosity of electrons in the Dirac-regime of graphene.
+Here, we present one methods to accomplish this.
+
+An initial disturbance needs to be generated in the graphene; for
+instance, this can be accomplished via a short voltage spike produced by
+a thin contact placed laterally atop the sample.
+As is well known, the KdV equation causes a localized profile to split
+into a series of left- and right-moving solitons sorted by height (with
+larger amplitude solitons moving faster).
+After the disturbance is allowed to propagate a sufficient distance, the
+individual solitons should have separated enough to be separately
+distinguished.
+
+Given that the solitons represent a localized change in the charge
+density, it should be possible to detect them with a voltmeter; a
+voltage time-series could then reconstruct the soliton profile.
+
+\subsection{Counter-Current}
+One way to determine the viscosity is to measure the soliton amplitude
+as a function of time.
+However measuring the soliton height while it's propagating at
+approximately the sound speed $v_F/\sqrt{2}$ could prove challenging.
+A way to mitigate this is to impose a counter-current $u_0$ in the
+opposite direction of propagation and equal to the propagation speed;
+that is, choose $u_0 = -v_0$.
+This way, the sum of soliton propagation and background flow will cause
+the soliton to be nearly stationary.
+The use of a counter-current could even make the timing measurement
+easier to perform.
+
+One possible barrier to implementation of this method is the boundary
+condition of graphene.
+So far, we have neglected boundary effects by assuming one-dimensional
+propagation; depending on graphene's boundary conditions, this might not
+be justified.
+Graphene most likely satisfies one of two possible boundary
+conditions~\autocite{wagner2015boundary}: either a no-slip boundary
+($\vec{u} = 0$) or free-boundary ($\vec{u} \vdot \hat{n} = 0$,
+\ie no normal velocity).
+If the actual boundary is no-slip, our assumptions here are violated;
+however, a free-boundary (equivalent to a no-stress boundary) permits
+our one-dimensional soliton solution.
+There is some experimental evidence that no-stress boundaries are the
+correct type~\autocite{lucas2018hydrodynamics}.
+
+\subsection{No Background Current}
+If it turns out that graphene has no-slip boundary conditions, a
+different experimental method will be needed.
+For this setup, we will not use a background flow $u_0 = 0$.
+Then, the boundary conditions are mostly irrelevant, since the
+fluid velocity is now of order $\order{u_1} = \epsilon v_F$ and can
+therefore be made small.
+
+Following the method proposed by \textcite{coelho2017kelvin}, we
+recommend periodically producing a voltage pulse and measuring a set
+distance away.
+By averaging over many realizations, it should be possible to obtain a
+wave profile.
+This could be repeated at a few locations, thereby measuring the decay
+rate as a function of downstream position.
+
+This method will likely be experimentally more difficult given that it
+requires taking measurements at multiple locations sequentially.
+However, it has the benefit of being theoretically sound regardless of
+graphene's boundary conditions.
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}
