@@ -1,0 +1,357 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{natbib} %  improved bibliography
+\bibliographystyle{unsrtnat}
+\setcitestyle{super,open={},close={}}
+\usepackage{preamble}
+
+% Add references
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 16}
+
+\author{Tom Zdyrski}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Minor Changes}
+I made a few minor changes just to clarify sections.
+I've highlighted them here, in case you are interested, so that you
+don't need to read the whole manuscript again to see the differences.
+
+\subsection{Akbari Comparison}
+I admit the explanation for the discrepancies between our results and
+those of \citet{akbari2013universal} was rather hand-wavey.
+I clarified the logic a bit; this doesn't make the argument any more
+formal, but I hope it at least makes the reasoning a bit more concrete.
+It was changed from
+\begin{quote}
+However, this should not be surprising: the electric field with gates is
+given by derivatives of the density $E \propto \partial_x n +
+(d_1 d_2/3) \partial^3_x n + \ldots$.
+On the other hand, the electric field without gates is given by the
+\emph{anti-derivative} of $n$: $E(x) \propto \int \dd{y}
+n(x)/\abs{x-y}^2$.
+Given that this is the only difference between the setup of the two
+problems, it appears this is the main cause of the discrepancy.
+\end{quote}
+to
+\begin{quote}
+However, this should not be surprising: the electric field with gates is
+given by derivatives of the density $E \propto \partial_x n +
+(d_1 d_2/3) \partial^3_x n + \ldots$.
+On the other hand, the electric field without gates is given by the
+\emph{anti-derivative} of $n$: $E(x) \propto \int \dd{y}
+n(x)/\abs{x-y}^2$.
+More specifically, the $x$-$k$ Fourier transform of the electric
+potential with gates is $\hat{\phi} \propto (1-k^2 d_1 d_2/3 + \ldots)
+\hat{n}$; highly-dispersive, large $k$-modes \emph{increase} the
+electric field's magnitude.
+The potential without gates is $\hat{\phi} \propto -\hat{n}/k^2$, so
+large $k$-modes \emph{decrease} the electric field's magnitude.
+Given that this is the only difference between the setup of the two
+problems, it appears this is the main cause of the discrepancy.
+\end{quote}
+
+\subsection{Lack of Energy Energy in Svintsov}
+We discussed how the \citet{svintsov2013hydrodynamic}
+neglected the energy conservation equation.
+As we were talking, I realized that my explanation could be made
+clearer.
+So, I changed the relevant section from
+\begin{quote}
+Additionally, for isothermal systems, the equation for
+$\dd{\energy}/\energy$ allows one to solve for $\energy$ as a function
+of $n$ immediately; since we instead use an adiabatic system, we must
+use the energy conservation equation $\partial_{\mu} T^{0 \mu} =
+F^{0 \nu} J_{\nu}$ to solve our system of equations.
+\end{quote}
+to
+\begin{quote}
+Finally, for our adiabatic system, we must
+use the energy conservation equation $\partial_{\mu} T^{0 \mu} =
+F^{0 \nu} J_{\nu}$ to relate the energy to the other variables.
+However, for the isothermal system in \citet{svintsov2013hydrodynamic},
+the above thermodynamic equation for
+$\dd{\energy}/\energy$ allows one to solve for $\energy$ as a function
+of $n$, without the need to use the energy conservation equation.
+\end{quote}
+
+\section{Modification of Coupling \texorpdfstring{when $v_F \neq
+c$}{with two characteristic speeds}}
+Using the same technique as last time (I have all of this written up; I
+can send it to you if you'd like), it is easy to show that, starting
+from
+\begin{equation}
+  0 = \partial_{\mu} \qty (T^{\mu \nu} + T_{\text{EM}}^{\mu \nu} ) \,,
+  \label{eq:energy_mom_cons}
+\end{equation}
+with $x_0 = v_F t$ yields
+\begin{align*}
+  \partial_{\nu} T^{\mu \nu} &=
+  \frac{1}{v_F} \Biggl[ \begin{pmatrix}
+    \vec{E} \vdot \vec{J} + \div{\vec{S}} \\
+    \vec{E} J^0
+  \end{pmatrix}^{\mu} \\
+  &\qquad + \frac{v_F}{c} \begin{pmatrix}
+    -\div{\vec{S}} \\
+    \vec{J} \cross \vec{B} + \frac{1}{v_F} \partial_t \vec{S}
+  \end{pmatrix}^{\mu}
+  - \qty(\frac{v_F}{c})^2 \begin{pmatrix}
+    0 \\
+    \frac{1}{v_F} \partial_t \vec{S}
+  \end{pmatrix}^{\mu} \Biggr] \,,
+\end{align*}
+with $\vec{S}$ the Poynting vector.
+Keeping only leading order terms in $v_F/c$ gives
+\begin{align}
+  \partial_{\nu} T^{\mu \nu} &=
+  \frac{1}{v_F} \begin{pmatrix}
+      \vec{E} \vdot \vec{J} + \div{\vec{S}} \\
+      \vec{E} J^0
+    \end{pmatrix}^{\mu} + \order{\frac{v_F}{c}} \nonumber \\
+  &= \frac{1}{v_F} F_{B=0}^{\mu \nu} J_{\nu} +
+    \frac{\delta^{\mu}_{0}}{v_F} \div{\vec{S}} + \order{\frac{v_F}{c}}
+    \,, \label{eq:EM_coupling}
+\end{align}
+where $F_{B = 0}^{\mu \nu}$ is the ordinary electromagnetic tensor with
+$\vec{B} = 0$.
+While $\vec{B} \sim v_F/c$ and can be neglected, $\vec{S} \propto
+\vec{E}\cross \vec{B} c$, so $\vec{S} \sim \vec{E} \sim 1$ and must be
+retained.
+
+However, this is unsatisfactory for two reasons.
+First, our derivation goes to order $\epsilon^2$; if we wish to neglect
+terms of order $v_F/c$ like $\partial_t \vec{S}$ (we can definitely
+ignore $v_F/c \vec{B}$ since $\vec{B}$ itself is order $v_F/c$), we
+require that $v_F/c \ll \epsilon$.
+However, given that $v_F/c \sim 1/300$ and we chose $\epsilon = 1/100$,
+this is not accurate.
+Thus, we would have to retain $\order{v_F/c}$ terms for
+consistency.
+
+More troubling is the fact that, when calculating the dissipative
+corrections $\hat{J}^{\mu}$ and $\hat{T}^{\mu \nu}$, we find the entropy
+current is
+\begin{align*}
+  & \partial_{\nu} \qty(su^{\nu} - \frac{\mu}{T} \hat{J}^{\nu}) =
+    -\hat{J}^{\nu} \qty(\partial_{\nu} \frac{\mu}{T} + \frac{u_{\nu}
+    \hat{J}_{\alpha}}{T} F_{B=0}^{\nu \alpha} ) \\
+  &\qquad - \frac{\hat{T}^{\alpha \nu}}{T} \partial_{\alpha} u_{\nu}  +
+    \frac{u^0}{T} \div{\vec{S}} \,.
+\end{align*}
+Ordinarily, $\hat{J}^{\mu}$ and $T^{\mu \nu}$ would be chosen to ensure
+that the entropy current on the LHS is positive-semidefinite.
+However, the presence of the new term $\div{\vec{S}}$ prevents this: if
+a large amount of radiation is entering a region, $\div{\vec{S}}$ can be
+sufficiently negative to cause $\partial_{\nu} s^{\nu} < 0$, violating
+the second law of thermodynamics.
+Therefore, this calls into question whether
+\cref{eq:energy_mom_cons}---specifically, with both terms being acted
+upon by $x^0 = v_F t$ derivatives---is accurate.
+We attempt to answer that question in the next section.
+
+\section{Form of Conservation Equations}
+As we just saw, blindly assuming $0 = \partial_{\nu} \qty(T^{\mu
+\nu} + T^{\mu \nu}_{\text{EM}})$ leads to a situation that is
+unphysical.
+It seems this issue could arrive from one of two causes: either the
+derivatives in this equation (\ie using $x^0 = v_F t$) are wrong, or we
+are missing a term in the total stress-energy tensor (for instance, a
+coupling term $J^{\mu}A_{\mu}$).
+Now, we will re-derive the conservation law from a microscopic
+formulation.
+
+\subsection{\label{sec:conserved} Conserved Quantities}
+I will quickly outline the logic here (setting $\hbar=1$ but leaving
+$v_F$ and $c$).
+Starting from the tight-binding model of electrons on graphene's carbon
+atoms, it is straightforward to derive the following Hamiltonian density
+\[
+  \mathcal{H}(\vec{k}) = v_F \qty(\sigma^x k_x + \sigma^y k_y ) \,,
+\]
+with $\sigma^i$ the Pauli matrices.
+If the field is quantized, this gives~\citep{gonzalez1994non}
+\[
+  \mathcal{H} = v_F \int \dd[2]{r} \bar{\Psi}(\vec{r}) \vec{\gamma} \vdot
+    \grad{\Psi(\vec{r})} \,,
+\]
+with $\vec{\gamma}$ a vector of gamma matrices.
+Additionally, this can be coupled to a dynamical electromagnetic field
+(Gaussian units) as~\citep{gonzalez1994non}
+\[
+  \mathcal{H} = \int \dd[2]{r} \bar{\Psi} i \gamma^0 \Psi + \bar{\Psi} \qty(
+    v_F \vec{\gamma} \vdot \grad - \frac{i e v_F}{c} \vec{\gamma} \vdot
+    \vec{A} ) \Psi - \frac{1}{16 \pi} F^2 \,.
+\]
+Finally, this yields the Lagrangian density
+\[
+  \mathcal{L} = \bar{\Psi} \qty(-\gamma_0 \partial_t + v_F \vec{\gamma}
+    \vdot \grad +ie \gamma_0 A_0 - ie \frac{v_F}{c} \vec{\gamma} \vdot
+    \vec{A}) \Psi -\frac{1}{16\pi} F^2 \,.
+\]
+Since we would like to write the energy-momentum tensor using $u^{\mu} =
+(v_F, \vec{u})/\sqrt{1-u^2/v_F^2}$, we wish to define $x^0 = v_F t$ and
+re-write the Lagrangian in covariant form.
+However, the $F^2$ term contains terms of the form $\hat{\partial}_{\nu}
+A^{\mu}$, where $\hat{\partial}_{\nu} = (\partial_t c, \grad)$; put
+another way, it is most conveniently written when $x^0 = c t$.
+If we insist on writing $\mathcal{L}$ with $x^0 = v_F t$, we find
+\begin{equation}
+  \mathcal{L} = \bar{\Psi} \qty( \gamma^{\mu}
+    \partial_{\mu} -ie \gamma^{\mu} l_{\mu}^{\nu} A_{\nu} )\Psi -
+    \frac{1}{16 \pi} F'^2 + \frac{1}{16\pi} \partial^0 A^{i} \partial_0
+    A_i \,.
+    \label{eq:lagrangian_vF}
+\end{equation}
+Here, we have defined $l_{\mu}^{\nu} = \text{diag}(1, v_F/c,
+v_F/c, v_F/c)$, and $F'^{\mu \nu} = \partial^{[\mu}, A^{\nu]}$, with
+derivatives wrt $x^0 = v_F t$.
+As usual, we have $g^{\mu \nu} = \text{diag}(-1,1,1,1)$.
+As we can see, this Lagrangian is not Lorentz invariant (with respect to
+either $c$ or $v_F$).
+If we instead choose to write it with $x^0 = c t$, we get a slightly
+better expression
+\begin{equation}
+  \mathcal{L} = \bar{\Psi} \qty( \gamma'^{\mu}
+    \hat{\partial}_{\mu} -ie \gamma'^{\mu} A_{\nu} )\Psi -
+    \frac{1}{16 \pi} F^2 \,,
+    \label{eq:lagrangian_c}
+\end{equation}
+with $\gamma'^{\mu} \coloneqq (\gamma^0, \vec{\gamma}v_F/c)$.
+
+This Lagrangian has a global U(1) symmetry $\Psi \to e^{ie\lambda}
+\Psi$ that gives rise to current conservation with $J^{\mu} = \bar{\Psi}
+\gamma^{\mu} \Psi$.
+Since the field is massless, it also has an axial current $J_A^{\mu} =
+\bar{\Psi} \gamma^5 \gamma^{\mu} \Psi$ arising from $\Psi \to e^{i e
+\lambda \gamma^5} \Psi$, though we won't concern ourself with that here.
+Most importantly, it has a conserved energy-momentum tensor
+$\Theta^{\mu}_{\nu}$ generated from spacetime translational symmetry
+$x^{\mu} \to x^{\mu} + \epsilon^{\mu}$.
+Note that these symmetries are present for both \cref{eq:lagrangian_vF}
+and \cref{eq:lagrangian_c}, so we have either $\partial_{\nu} J^{\nu}$
+or $\hat{\partial}_{\nu} J^{\nu}$ (and similar for $J_A^{\nu}$); this is
+expected, since $\partial_0 = \partial_t / v_c$ and $J^0 \propto v_c$
+with $v_c = c \text{ or } v_F$.
+
+We started this section hoping to derive the correct form of the
+energy-momentum equation; we can do that by applying Noether's theorem.
+However, we immediately see a problem: only \cref{eq:lagrangian_c} is
+invariant under spacetime translations $x^{\mu} \to x^{\mu} +
+\epsilon^{\mu}$.
+Thus, while we are able to write a stress-energy conservation equation
+for $x^0 = ct$ with $\hat{\partial}_{\nu} T^{\mu \nu}_{\text{total}} =
+0$, we cannot do the same for $x^0 = v_F t$ as desired.
+Hence, it seems that we are only able to write $T^{\mu \nu}$ in terms of
+$\hat{u}^{\mu} = (c, \vec{u})/\sqrt{1-u^2/c^2}$, and not $u^{\mu} = (v_F,
+\vec{u})/\sqrt{1-u^2/v_F^2}$ as desired.
+
+\subsection{\label{sec:energy_tensor} Form of
+\texorpdfstring{$T^{\mu \nu}$}{Energy-Momentum Tensor}}
+This section is just a short note to summarize my recent understanding
+of why the energy-momentum tensor has its form; it can be skipped.
+After a reading through much more of the literature, I finally think I
+have a clearer understanding why various sources use such different
+normalizations for their gradient expansion (\ie how many
+factors~\citep{svintsov2013hydrodynamic} of
+$\gamma$, whether~\citep{akbari2013universal} $\gamma =
+1/\sqrt{1-u^2/v_F^2}$ or $\hat{\gamma}=1/\sqrt{1-u^2/c^2}$, \etc).
+
+The 4-current $J^{\mu}$ and energy-momentum tensor $T^{\mu \nu}$ are
+observables and have explicit expressions in terms of the
+``microscopic'' field variables (\cf \cref{sec:conserved}).
+However, if we choose to express them in terms of the thermodynamic
+variables $u^{\mu}$, $\mu$, and $T$ (or equivalently $u^{\mu}$, $n$, and
+$P$), there is an ambiguity~\citep{lucas2018hydrodynamics}.
+To $\order{l_{ee} \partial_x}^0$ in the derivative expansion, we can
+choose to write the energy-momentum tensor in the form of the perfect
+fluid tensor
+\[
+  T^{\mu \nu} = \energy u^{\mu} u^{\nu} + P \proj^{\mu \nu}
+\]
+with $\proj^{\mu \nu} = g^{\mu \nu} + u^{\mu} u^{\nu}$.
+This form is convenient as it decomposes $T^{\mu \nu}$ into irreducible
+representations (parallel to $u^{\mu}$ and perpendicular).
+As written, both terms are multiplied by a factor of $\gamma^2$ coming
+from the pair of 4-velocities $u^{\mu} u^{\nu}$.
+However, $\energy$ and $P$ can be redefined to carry more or fewer
+factors of $\gamma$, or even factors of $\hat{\gamma} =
+1/\sqrt{1-u^2/c^2}$.
+Since this expression is only accurate to $\order{\partial_x}^0$,
+$\gamma=1/\sqrt{1-u^2/v_F^2}$ can be replaced with the uniform current
+$\gamma_0=1/\sqrt{1-u_0^2/v_F^2}$.
+Now, it is clear, that the presence of $\gamma_0$ factors only serves to
+define what we mean by $\energy$; after all, $\energy$ can simply be
+redefined to absorb extra factors of $1/\sqrt{1-u_0^2/v_F^2}$ or
+$1/\sqrt{1-u_0^2/c^2}$.
+This is equivalent to choosing which rest frame $\energy$ is defined in;
+similar considerations apply to $P$ and $n$.
+
+Even ignoring this ambiguity in the definition of $\energy$ and $n$,
+additional choice enters at higher orders in the derivative expansion.
+This is because, once dissipation is involved, the definition of
+$u^{\mu}$ becomes tricky.
+At leading order, charge flux $J^{\mu}$ and energy flux $T^{0 \mu}$ both
+occur in the same direction, $u^{\mu}$.
+However, when dissipation is included, but charge flux and energy flux
+can gain a charge diffusion current and energy diffusion current,
+respectively.
+Since these are not necessarily in the same direction, we no longer have
+$J^{\mu} \propto T^{0 \mu}$, and must now \emph{choose} how to define
+$u^{\mu}$.
+
+One way to remove this ambiguity is by choosing a reference frame.
+One historical choice was the Eckart frame where $J^{\mu}
+=  n u^{\mu}$, exact to all orders.
+This ensures that $u^{\mu} \propto J^{\mu}$, so $u^{\mu}$ is the
+direction of charge flux; in this frame, $T^{\mu \nu}$ will have
+additional terms to correct for $u^{\mu}$.
+A more useful choice is the Landau frame where $T^{\mu \nu} u_{\nu} =
+-\energy u^{\nu}$.
+This ensures that $u_{\mu} \propto T^{0 \mu}$ and $u^{\mu}$ follows the
+energy flux; in this frame, $J^{\mu}$ will have additional
+terms to correct for $u^{\mu}$.
+Further, we can require $J^{\mu} u_{\mu} = -n$, effectively defining
+$n$.
+We use the Landau frame since it allows finite $u_{\mu}$ at charge
+neutrality $n=0$.
+
+As described in \cref{sec:conserved}, we would like write $T^{\mu \nu}$
+in terms of $u^{\mu} = (v_F, \vec{u})/\sqrt{1-u^2/v_F^2}$.
+In the Landau frame, this would give
+\[
+  T^{\mu \nu} = \energy u^{\mu} u^{\nu} + P \proj^{\mu \nu} \,.
+\]
+However, it appears, so far, that we must write it instead in terms of
+$\hat{u}^{\mu} = (c, \vec{u})/\sqrt{1-u^2/c^2}$, giving
+\[
+  T^{\mu \nu} = \energy \hat{u}^{\mu} \hat{u}^{\nu} + P \proj^{\mu \nu}
+  \,.
+\]
+
+\bibliography{references.bib}
+
+\end{document}
