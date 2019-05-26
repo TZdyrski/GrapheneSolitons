@@ -1,0 +1,365 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 11}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{multicols}{2}
+
+\section{Graphene Sample Size}
+One of the key questions affecting our derivation has been ``how large
+can monocrystalline graphene be grown?''.
+Mainly, this is instrumental in determining how small the nonlinearity
+parameter $\epsilon$ can be made.
+
+Previously, we were assuming sample sizes were constrained to be
+\SI{10}{\micro\meter} or smaller.
+However, it has now been discovered that single-crystal graphene flakes
+can be grown significantly larger: from
+\SI{1}{\milli\meter}~\autocite{chen2013millimeter,wu2016growth,mohsin2013synthesis}
+up to \SI{50}{\centi\meter}~\autocite{xu2017ultrafast}.
+We will take a conservative estimate an assume sample sizes of
+\SI{1}{\milli\meter} square samples.
+This allows us to increase $\epsilon \sim
+\sqrt{l_{ee}/l_{\text{sample}}}$ from $\epsilon \sim 0.25$ to $\epsilon
+0.01$.
+
+\subsection{Voltage Magnitude}
+One effect of increasing the sample size and decreasing $\epsilon$ is
+that the signal is now smaller.
+
+The previous derivation was flawed.
+The background chemical potential is $\mu_0 = \epsilon^{3/4} \hbar v_F
+l_{ee}^{-1} \mu_0' = \SI{4e-23}{\joule}$.
+Then, the background voltage is $V_0 = \mu_0/e = \SI{0.2}{\milli\volt}$.
+Likewise, the signal voltage would be a factor of $\epsilon \sim 0.01$
+smaller, or $\SI{2}{\micro\volt}$.
+
+\subsection{Decay Time}
+As shown previously, the decay time goes like
+\[
+  t_{\text{decay}} \sim \frac{1}{\epsilon \mathcal{G}} t_{\text{char}}
+\]
+Since the characteristic time $t_{\text{char}}$ goes like
+$t_{\text{char}} \sim l_{ee}/v_F \epsilon^2$, we have
+\[
+  t_{\text{decay}} \sim \frac{l_{ee}}{\epsilon^3 v_F \mathcal{G}}
+\]
+Assuming $\mathcal{G} \sim \sqrt{\epsilon}$ (so it can approximately be
+kept at this order in the expansion), we find $t_{\text{decay}} \approx
+\SI{1}{\micro\second}$.
+This is far more reasonable than the previous estimate of
+\SI{10}{\pico\second}.
+
+\section{Lorentz Transform}
+During the derivation of the solitons, we occasionally change
+coordinates from $(x,t_0)$ to $(x' = x - v_0 t_0)$; this is equivalent to
+a boosted reference system.
+However, we never perform a Lorentz transform of the various quantities.
+Is this a valid method?
+That is, are we allowed to measure quantities ($n_1$, $u_1$, \etc) in
+the lab frame $O$, each identified by its location in a boosted reference
+frame $O'$?
+
+\section{Boundary Effects}
+Here, we will assume a no-flow $u=0$ boundary condition to see what
+implications this will have for our theory.
+This is a ``worst-case scenario''; partial no-flow or free-slip
+(tangential $u=0$) would disturb the flow to a smaller degree.
+
+Recall that the flow velocity $u_0 > v_F/\sqrt{2}$ is greater than the
+sound speed; our flow is supersonic.
+\Autocite{landau1959course} observes that most supersonic flows are
+turbulent.
+We can verify this for our flow as follows.
+
+When nondimensionalizing, we used the conventional assumption that the
+shear viscosity $\eta$ is the same order as the intrinsic conductivity
+$\sigma_Q$: this gives $\eta \sim \sigma_Q \approx 0.2$.
+It is more useful to define the kinematic viscosity $\nu = \eta/(P +
+\energy)$~\autocite{lucas2018hydrodynamics}.
+Re-dimensionalizing, this gives $\nu \approx
+\SI{0.02}{\meter\squared\per\second}$.
+\Autocite{bandurin2016negative} claimed a value of $\eta \sim
+\SI{0.1}{\meter\squared\per\second}$ from a negative local resistance
+measurement.
+
+Thus, for a sample width $w = \SI{1}{\milli\meter}$, flow velocity
+$u_0 \approx v_F = \SI{e6}{\meter\per\second}$, and viscosity $\nu =
+\SI{0.1}{\meter\squared\per\second}$, we find a Reynolds
+number of $\Re = u_0 w/\nu = \num{e4}$.
+This is a very large viscosity---roughly ten times as large as honey.
+However, we are also considering extremely large velocities, so the
+Reynolds number is still quite large.
+For pipe flow, transition to turbulence usually occurs around $\Re \sim
+2400$.
+Therefore, it is likely this flow will be fully turbulent.
+
+\subsection{Viscous Sublayer}
+Near the boundary, there will be a viscous sublayer where viscous shear
+stress is the most relevant.
+Here, the velocity increases linearly from $u=0$ in distance $y$
+perpendicular to the wall.
+This layer has thickness $\sim \nu/u_*$, with $u_* \coloneqq
+\sqrt{f/\rho}$ a characteristic velocity depending on the density $\rho$
+and the force per unit length along the wall, $f$.
+
+Unfortunately, we were unable to find a determination of $u_*$ for
+graphene.
+However, if we assume the friction velocity$u_*$ is similar to the bulk
+flow speed, $u_* \sim u_0$, then we find the viscous length scale to be
+approximately $\nu/u_0 = \SI{100}{\nano\meter}$, or comparable to the
+mean free path.
+Of course, at this distance, the hydrodynamic approximation breaks down,
+so hydrodynamic theory should not be applied in the viscous sublayer.
+However, this does imply that the slow-moving viscous sublayer is
+restricted to a very small layer near the wall.
+
+\subsection{Inertial Sublayer}
+Outside of the inertial sublayer, there is a region where turbulent
+shear stress dominates.
+This turbulent boundary layer extends away from the viscous sublayer in
+the $y$ direction.
+
+There, the velocity profile will be logarithmic, given
+by~\autocite{landau1959course}
+\[
+  u \propto u_* \ln(\frac{y u_*}{\nu})
+\]
+with $y$ the coordinate perpendicular to the boundary.
+Thus, we see that when $y \gg \nu/u_*$, the flow will
+be approximately uniform (to logarithmic accuracy).
+For instance, \autocite{weigand2015analytical} provided a numerical
+solution for turbulent flow in a rectangular duct \cref{fig:duct_flow}.
+It shows that the flow remains constant to within \SI{20}{\percent} for
+\SI{80}{\percent} of the duct's width.
+Thus, the flow is approximately uniform.
+
+\end{multicols}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.3\textwidth]{duct.png}
+  \caption{Mean velocity profile for turbulent flow in a duct as a
+    function of transverse coordinate. Source:
+    \autocite{weigand2015analytical}.}
+  \label{fig:duct_flow}
+\end{figure}
+\begin{multicols}{2}
+
+\subsection{Outer Layer}
+If our sample were infinitely long, then the inertial sublayer would
+fill the sample; our flow would have a logarithmic profile approaching
+the center from both edges.
+However, such a flow does not develop immediately when the fluid enters
+the sample.
+
+Indeed, the inertial sublayer grows with $x$-distance from the entrance
+of the sample.
+A derivation in \textcite{landau1959course} shows the thickness of this
+layer $\delta$ grows linearly in $x$ as $\delta \sim u_* x / u_0$.
+For the region inside the inertial boundary layer ($y < \delta$), the
+logarithmic velocity law applies.
+However, for $y> \delta$, the flow is in the ``outer'' or ``turbulent
+boundary'' layer.
+Here, the velocity is nearly the constant, undisturbed $u_0$
+velocity~\autocite{kudelaturbulent}.
+
+We see that, assuming $u_* \sim u_0$, the $\sim \SI{50}{\percent}$ of
+our sample nearest the entrance will be in the $u_0$ constant, outer
+layer.
+The remainder of the sample will be in the inertial sublayer where the
+log-law will apply (hence, it will only be constant to logarithmic
+accuracy).
+Thus, across our sample, the background flow is approximately constant;
+the accuracy of this approximation varies with distance from the
+entrance.
+
+\subsubsection{Longitudinal Velocity Variation}
+It is well known that supersonic flows in ducts/pipes of constant width
+slow down over distance due to viscous dissipation.
+Eventually, the flow will become subsonic, transitioning with a
+shock~\autocite{landau1959course}.
+This will occur at a definite distance $x = l_k$ from the entrance; we
+should ensure this occurs after the flow leaves the sample.
+One might be concerned that such a transition will happen within our
+sample.
+
+However, speed tunnel tests for supersonic flows (Mach numbers
+\numrange{0.27}{3.87} and Reynolds numbers \numrange{1e5}{8.7e5}) have
+shown that these shocks generally occur \numrange{10}{50} diameters
+downstream of the entrance~\autocite{keenan1945friction}.
+For square samples with $w \sim l$, this should not be a concern.
+
+Similarly, since these experimental flows only slowed by a factor of
+\num{2} over a length of $\sim 10$ diameters, we can neglect the
+background $u_0$ variation over the length of the sample.
+
+\section{Values of Experimental Parameters}
+Using the new value of $\epsilon = 0.01$, we must recalculate what the
+experimental values should be.
+However, note that this perturbation expansion is only valid for
+$\epsilon$ near $0.1$; otherwise, the physical constants $\sigma_Q
+\hbar/e^2 = \sqrt{\epsilon} \sigma_Q'$ and $\eta = \sqrt{\epsilon} \hbar
+l_{ee}^{-d} \eta'$ will no longer be nondimensionalized correctly (they
+have fixed numerical values and don't vary as $\epsilon$ does).
+Though this is mathematically acceptable, I'd like to reword the
+nondimensionalization scheme; I feel such a scenario is confusing.
+A more lucid explanation would highlight the fact that we have (more
+than) two non-dimensional parameters, $\epsilon = n_1/n_0$ and $\delta
+\coloneqq \sigma_Q \hbar$.
+We chose a regime where $\epsilon = \delta^2$, and changing $\epsilon$
+too much will break this choice and take us to a different regime.
+
+To save work in the future, we will also specify their values as a
+function of $\epsilon$.
+The mean number density of electrons $n_0$ relative to the Dirac point
+is $n_0 = \epsilon \SI{e10}{\per\centi\meter\squared}$, corresponding to
+a $n_0 = \SI{e8}{\per\centi\meter\squared}$ for $\epsilon = 0.01$.
+
+The distance between the graphene and the gates
+$d_i$ ($i = 1,2$) is $\epsilon^{-5/2} \SI{10}{\micro\meter}$ to
+corresponding to \SI{1}{\centi\meter}.
+The static dielectric constant $\kappa$ is unchanged at $\kappa \approx
+15$.
+
+Finally, for the thermodynamic variables, we have the temperature and
+pressure.
+The temperature is $T_0 = \epsilon^{1/4} \SI{76}{\kelvin}$.
+This corresponds to $T_0 = \SI{24}{\kelvin}$.
+The pressure is $P_0 = \epsilon^{3/4} \SI{1.2e-7}{\newton\per\meter}$.
+This corresponds to $P_0 = \SI{3.8e-9}{\newton\per\meter}$.
+Finally, the chemical potential is $\mu_0 = \epsilon^{3/4}
+\SI{1.3e-21}{\joule}$, giving $\mu_0 = \SI{4.2e-23}{\joule}$.
+
+\section{Arbitrary Current Derivation}
+The original derivation assumed no background current ($u_0 = 0$).
+Now, to increase the generality of the solution as well as incorporate
+the $u_0 = v_0$ stationary soliton case, we will do a derivation for the
+arbitrary $u_0$ case.
+
+Using the same nondimensionalization scheme as before, the leading-order
+equations become
+\end{multicols}
+\begin{align}
+  \label{eq:charge_cons}
+  \pdv{t_0} \left(n_1 + \gamma^2 n_0  u_0 u_1 \right)  + \pdv{x}
+    \left(u_0 n_1 + n_0 \gamma^2 u_1 \right) &= 0,\\
+  \label{eq:energy_cons}
+  \pdv{t_0} \left( 2 \gamma^3 u_0 (P_0+\energy_0) u_1 + \gamma u_0^2 P_1 +
+    \gamma \energy_1 \right) + \pdv{x} \left( A n_0 u_0 n_1 + \gamma^3
+    (P_0+\energy_0) \qty(1+u_0^2) u_1 + \gamma u_0 ( P_1 + \energy_1)
+  \right) &= 0, \\
+  \label{eq:mom_cons}
+  \pdv{t_0} \left(\gamma^3 (P_0+\energy_0) u_1 + \gamma u_0 P_1 \right)
+    + \pdv{x} \left( A n_0 n_1 + \gamma^3 u_0 (P_0+\energy_0) u_1 +
+    \gamma P_1 \right) &= 0,
+\end{align}
+\begin{multicols}{2}
+
+  \subsection{Leading Order}
+Using the thermodynamic relation $\energy = P d$, we can combine the
+equations as
+\begin{gather*}
+  A \gamma n_0 d \partial_x (\cref*{eq:charge_cons})
+    + (u_0 \partial_{t_0} + \partial_x)(\cref*{eq:energy_cons}) \\
+  - \gamma \qty( \qty(u_0^2+1) \partial_{t_0} + u_0 \qty(d+1)
+    \partial_x) (\cref*{eq:mom_cons})
+\end{gather*}
+This gives an equation only in terms of $u_1$:
+\begin{gather*}
+  \left(\gamma (P_0 + \energy_0) (u_0^2-d) \partial_0^2 \right. \\
+    \left. + \left[A d
+    n_0^2 u_0 - 2 \gamma u_0 (P_0 + \energy_0) (d-1)
+    \right]\partial_{t_0} \partial_x \right. \\
+    \left. + \left[ A d n_0^2 - \gamma (d u_0^2 - 1)
+    (P_0 + \energy_0) \right] \partial_x^2 \right) u_1 = 0
+\end{gather*}
+This is a wave equation and has solutions of the form
+\[
+  u_1 = f(x-v_0 t_0) + g(x+v_0 t_0)
+\]
+with $v_0$ given by
+\begin{align*}
+  v_0 &= u_0 \frac{d-1}{d-u_0^2} -A u_0 \frac{n_0^2}{2 \gamma
+    (P_0+\energy_0) \qty(1-\frac{u_0^2}{d})} \\
+    & + \frac{1}{\qty(1-\frac{u_0^2}{d}) \gamma^2 \sqrt{d}} \sqrt{1+A
+    \frac{d \gamma n_0^2}{P_0+\energy_0} + A^2 u_0^2
+    \frac{ d \gamma^2 n_0^4}{4 (P_0+\energy_0)^2}},
+\end{align*}
+You will notice this reduces to our previous expression for $v_0$ in the
+$u_0=0$ limit.
+Additionally, we can recover the stationary soliton current $u_0$ by
+solving for $u_0$ with $v_0 = 0$.
+
+Then, we can obtain $n_1$ and $P_1$ in terms of $u_1$:
+\begin{align*}
+  n_1 &= -\gamma^2 n_0 \left( f(x-v_0 t_0) \frac{1-u_0 v_0}{u_0 - v_0} +
+    g(x+v_0 t_0) \frac{1+u_0 v_0}{u_0 + v_0} \right)\\
+  P_1 &= -\gamma^2 (P_0 + \energy_0) \left( f(x-v_0 t_0)
+    \frac{u_0-v_0}{1-u_0 v_0} + g(x+v_0 t_0) \frac{u_0 + v_0}{1+u_0
+    v_0} \right) \\
+  & + A n_0^2 \gamma \left( f(x-v_0 t_0) \frac{1}{u_0 -
+    v_0} + g(x+v_0 t_0) \frac{1}{u_0 + v_0} \right).
+\end{align*}
+where we have assumed $u_1$, $n_1$, and $P_1$ go to zero as $\abs{x} \to
+\infty$.
+
+\subsection{Sub-Leading Order}
+Going to the next order, we can apply the same transformation
+\begin{gather*}
+  A \gamma n_0 d \partial_x (\cref*{eq:charge_cons})
+    + (u_0 \partial_{t_0} + \partial_x)(\cref*{eq:energy_cons}) \\
+  - \gamma \qty( \qty(u_0^2+1) \partial_{t_0} + u_0 \qty(d+1)
+    \partial_x) (\cref*{eq:mom_cons}).
+\end{gather*}
+This now gives an equation for $u_2$ forced by lower order terms ($u_1$,
+$n_1$, \etc).
+If we restrict to right-moving solutions for $u_1$ (\ie $g(x+v_0 t_0) =
+0$), then $u_2$ is forced by a resonant term, and the same argument in
+the main paper proves the forcing must vanish.
+
+As usual, this gives a KdV-Burgers equation for $n_1$:
+\[
+  \mathcal{A}\partial_{t_1} n_1 + \mathcal{B} n_1 \partial_r n_1 +
+  \mathcal{C} \partial_r^3 n_1 = \mathcal{G} \partial_r^2 n_1
+\]
+with $r \coloneqq x - v_0 t_0$.
+The expressions for $\mathcal{A}$, $\mathcal{B}$, $\mathcal{C}$, and
+$\mathcal{G}$ are extermely long and will not be reproduced here.
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}
