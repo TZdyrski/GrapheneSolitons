@@ -1,0 +1,343 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\proj}{\mathcal{P}}
+
+\title{Perturbative Analysis of Dirac Solitons in Graphene: Addendum 3}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\begin{multicols}{2}
+
+\section{Final Corrections}
+For the previous addendum, the equations were implemented in the Maple
+computer algebra system.
+This allowed a computer-aided verification of the perturbation expansion
+equation at each order.
+However, these were implemented in the 3-vector form appearing in the
+first write-up, Eqs.\ 1-3.
+Now, the equations have been implemented in the simpler tensor notation:
+\begin{gather*}
+  \partial_{\mu} J^\mu = 0,\\
+  \partial_{\nu} T^{\mu \nu} = F^{\mu \nu} J_{\mu},
+\end{gather*}
+with $F^{\mu \nu}$ the electromagnetic tensor.
+Recall that dissipationless $J^{\mu}$ and $T^{\mu \nu}$ are defined as%
+\footnote{
+  We're changing notation slightly once more; here, we include the
+  electron charge in $J$, but we still take the elementary charge
+  positive $e = \abs{e}$.
+}
+\begin{gather*}
+  J^{\mu} = -e n u^{\mu} + \order{\partial^2},\\
+  T^{\mu \nu} = (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu} +
+  \order{\partial^2}.
+\end{gather*}
+Implementing these equations directly in Maple has the benefit of
+removing opportunities for errors in converting to 3-vector form by
+hand.
+Unfortunately, it revealed just such an error in the original 3-vector
+forms of the first writeup.
+The correct equations should read
+\begin{gather}
+  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,
+    \label{eq:charge_cons}\\
+  \begin{aligned}
+  &\pdv{t}(\gamma^2 (\energy+P)) + \div(\gamma^2
+    (\energy + P) \vec{u}) - \pdv{P}{t}=\\
+  & \qquad -\gamma n e \vec{E} \vdot \vec{u},
+    \label{eq:energy_cons}
+  \end{aligned}\\
+  \begin{aligned}
+  &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
+    \vec{u}\vdot\grad\vec{u}\right) =\\
+  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
+    n e \gamma \left(\vec{E} + \vec{u} \cross \vec{B} - \vec{u} \vec{E}
+    \vdot \vec{u}\right)
+    \label{eq:mom_cons}.
+  \end{aligned}
+\end{gather}
+One correction is the change from $\gamma$ to $\gamma^2$ in
+\cref{eq:energy_cons,eq:mom_cons}.
+A second change is the inclusion of $\gamma$ in the Lorentz force in
+\cref{eq:mom_cons}.
+The third change is the term proportional to $\vec{u} \vec{E} \vdot
+\vec{u}$ in \cref{eq:mom_cons}.
+In the first write-up, it was mentioned that this $\vec{u} \vec{E} \vdot
+\vec{u}$ term appeared in \textcite{akbari2013universal} but we were
+missing it.
+It should have appeared when we were modifying the form of
+\cref{eq:mom_cons}; in order to put it in a more standard form, we added
+$\vec{u}$ times \cref{eq:energy_cons} to it.
+Thus, it arises from multiplying $\vec{u}$ by the power term
+$\vec{E}\vdot\vec{u}$ appearing in \cref{eq:energy_cons}.
+%%% TODO: What does it represent
+This appears to act as a drag term, a force opposing $\vec{E}$ and
+proportional to $u^2$.
+Luckily, it's inclusion won't impact our analysis to order
+$\order{\epsilon^3}$ since $u^2 \sim \order{\epsilon^2}$ and $E \propto
+\partial n \sim \order{\epsilon^2}$.
+Nevertheless, it is good to see that our equations now match the
+existing literature.%
+
+Note: there remains one small difference between our
+\cref{eq:mom_cons} and Eq.\ 1 of \citeauthor{akbari2013universal}: he
+has an extra minus sign in front of the magnetic term
+$\vec{u}\cross\vec{B}$ while our equation shows $\vec{E}$ and
+$\vec{u}\cross\vec{B}$ have the same sign.
+However, the standard Lorentz force shows these two terms
+to be the same sign, and the reference~\autocite{zhu2010relativistic}
+cited by \citeauthor{akbari2013universal} also shows them to have the
+same sign.
+Therefore, we are led to believe that our equation is (finally) correct
+while that of \citeauthor{akbari2013universal} contains an error.
+
+\emph{Author's note:} Unfortunately, each of the previous addenda contained
+errors.
+While it would be somewhat presumptuous to claim that this derivation is
+finally free of mistakes, its complete implementation in Maple bolsters
+this claim.
+Indeed, starting from just the tensorial conservation laws, the full
+equations are automatically calculated.
+This should greatly reduce the chance of human-created errors.
+
+Now, the equations take the form
+\end{multicols}
+\[
+\begin{array}{l c}
+  \order{\epsilon^2}:&\\
+  &\begin{aligned}
+    \pdv{n_1}{t_0} + n_0 \pdv{u_1}{x} &= 0,\\
+    \pdv{\energy_1}{t_0} + (\energy_0 + P_0) \pdv{u_1}{x} &= 0,\\
+      (\energy_0 + P_0) \pdv{u_1}{t_0} + \pdv{P_1}{x} - \frac{4 \pi
+      e^2 d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_1}{x} &= 0,
+    \end{aligned}\\
+  \order{\epsilon^3}:&\\
+  &\begin{aligned}
+    \pdv{n_2}{t_0} + n_0\pdv{u_2}{x} &= -\pdv{n_1}{t_1} -u_1 \pdv{n_1}{x}
+      - \frac{1}{2} n_0 \pdv{u_1^2}{t_0} -n_1 \pdv{u_1}{x},\\
+    \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} &=
+      -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \pdv{x}
+      \left((\energy_1 + P_1) u_1 \right) \\
+      & \qquad + \frac{4 \pi e^2 d_1
+      d_2}{\kappa (d_1 + d_2)} u_1 n_0
+      \pdv{n_1}{x},\\
+    (\energy_0 + P_0)\pdv{u_2}{t_0} +\pdv{P_2}{x} - \frac{4 \pi e^2
+      d_1 d_2}{\kappa (d_1 + d_2)} n_0 \pdv{n_2}{x} &= -(\energy_0 +
+      P_0) \pdv{u_1}{t_1} - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
+      (\energy_1 + P_1) \pdv{u_1}{t_0} \\
+      & \qquad - u_1 \pdv{P_1}{t_0} + \frac{4 \pi e^2 d_1 d_2}{\kappa
+      (d_1 + d_2)} \left(n_1 \pdv{n_1}{x} + d_1 d_2 n_0
+      \pdv[3]{n_1}{x}\right)
+  \end{aligned}
+\end{array}
+\]
+\begin{multicols}{2}
+
+Then, following the same procedure as last time gives the following
+equation for $n_1$:
+\begin{align*}
+  & -\frac{v_0^2 P_0^4 (d+1)^4 \abs{v_1} d}{n_0} n_1' + \frac{1}{2} A v_0 d
+    (d+1)^3 P_0^3 n_0 d_1 d_2 n_1''' \\
+  & \quad + \frac{v_0 (d+1)^2 P_0^2}{2 d n_0^2} \big(A^2 n_0^4
+    d^2+ A P_0 n_0^2 d (3 d-4) (d+1) \\
+  & \quad - 2 P_0^2 (d+1) (d^2-1)\big) n_1 n_1',
+\end{align*}
+where we have assumed $v_1 < 0$ to ensure this is a proper KdV equation.
+The only change to this equation was the term proportional to $(3d-5)n_1
+n_1'$ changing to $(3d-4)n_1 n_1'$.
+
+The solution to a KdV equation of the form
+\[
+  0 = - \mathcal{A} f' + \mathcal{C} f''' + \mathcal{B} f f'
+\]
+is
+\[
+  f(x) = 3 \frac{\mathcal{A}}{\mathcal{B}} \sech[2](\frac{1}{2}
+    \sqrt{\frac{\mathcal{A}}{\mathcal{C}}} x).
+\]
+Finally, this gives a solution
+\end{multicols}
+\begin{equation}
+  n_1(x - vt)=\frac{6 v_0 (d+1)^2 P_0^2 d^2 n_0
+  \abs{v_1}}{A^2 n_0^4 d^2 + A P_0 n_0^2 d (3d-4)
+  (d+1) - 2 P_0^2 (d+1)(d^2 - 1)} \sech[2](\sqrt{\frac{2v_0 P_0 (d+1)
+  \abs{v_1}}{A n_0^2 d_1 d_2}} \frac{(x-vt)}{2}).
+  \label{eq:solution}
+\end{equation}
+\begin{multicols}{2}
+
+Since the argument of $\sech$ is unchanged, the velocity correction and
+width are still related by
+\[
+  v_1 = -\frac{W A n_0^2 d_1 d_2}{2 v_0 P_0 (d+1)}.
+\]
+
+\subsection{Clean-Up}
+Again, redefining the nonlinearity parameter $\epsilon$ to $\epsilon'
+\coloneqq \abs{n_1/n_0}$ gives
+\[
+  \epsilon = \frac{A^2 n_0^4 d^2 + A P_0 n_0^2 d (3d-4) (d+1)
+  - 2 P_0^2 (d+1)(d^2 - 1)}{6 v_0 (d+1)^2 P_0^2 d^2 n_0 v_1} \epsilon'
+\]
+Finally, the solution is still given as
+\[
+  n = n_0 + \epsilon' \sech[2](\epsilon' \frac{x-vt}{2 W'}),
+\]
+and
+\[
+  v = v_f \left(v_0 - \epsilon' \frac{W' A n_0^2 d_1 d_2}{2 v_0 P_0
+    (d+1)}\right),
+\]
+with
+\[
+  v_0 = \sqrt{\frac{1}{d} \left(1 - \frac{d}{d+1} \frac{4 \pi n_0 e^2 d_1
+    d_2}{\kappa P_0 (d_1 + d_2)}\right)},
+\]
+and $W'$ and $\epsilon'$ free dynamical parameters.
+
+\subsection{Bright or Dark?}
+We see that, again the soliton can be either dark or bright.
+Using $d=2$, we see the condition for a bright soliton is
+\begin{equation}
+  2 A^2 n_0^4 + 6 A P_0 n_0^2 > 9 P_0^2
+  \label{eq:blowup}
+\end{equation}
+otherwise, it will be dark.
+Given that both $A$ and $P_0$ are tunable parameters, this can be chosen
+to have either sign.
+
+\subsection{Blow-up?}
+As noted previously, if the inequality in \cref{eq:blowup} is replaced
+by an equality, the solution blows up.
+Previously, the physical underpinning of this was unclear.
+Now, a justification is available, though the significance of the
+particular values given by \cref{eq:blowup} remain uncertain.
+
+First, it is useful to notice that the soliton's amplitude is
+inversely proportional to $\mathcal{B}$, the coefficient of the
+nonlinear term.
+Thus, if $\mathcal{B}$ decreases, nonlinearity is weakened and the
+soliton must grow to compensate.
+Likewise, if $\mathcal{C}$ decreases, dispersion is weakened and the
+soliton must become compressed (increasing $\partial_x n$) to compensate.
+
+Now, we see why $2 A^2 n_0^4 + 6 A P_0 n_0^2 = 9 P_0^2$ causes a
+singularity.
+When this is satisfied, $\mathcal{B} \to 0$ and the nonlinearity
+disappears.
+As we already described, the amplitude would have to grow infinitely
+large to compensate.
+Of course, once $\mathcal{B}$ become too small, the ordering of our
+terms breaks down and the solution is no longer valid.
+
+\section{Dissipation}
+Recall that $J^{\mu}$ and $T^{\mu \nu}$ are defined
+as~\autocite{lucas2018hydrodynamics}
+\begin{gather*}
+  J^{\mu} = n u^{\mu} + \sigma_Q \proj^{\mu \nu} \left[ \partial_{\nu}
+    \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu \rho} u^{\rho} \right],\\
+  T^{\mu \nu} = (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu} - \eta
+    \proj^{\mu \rho} \proj^{\nu \alpha} \left[ \partial_{\rho}
+    u_{\alpha} + \partial_{\alpha} u_{\rho} - \frac{2}{d} g_{\rho
+    \alpha} \partial_{\beta} u^{\beta}\right] - \zeta \proj^{\mu \nu}
+    \partial_{\alpha} u^{\alpha}.
+\end{gather*}
+The 3-vector form of these equations is quite messy and it is not yet
+clear if it can be put into abstract vector notation similar to
+\crefrange{eq:charge_cons}{eq:mom_cons}.
+
+However, if we again restrict to 1D motion and expand in a small
+parameter, we get the following equations at order $\order{\epsilon^3}$
+(the order $\order{\epsilon^2}$ equations are identical to the
+dissipationless case):
+\end{multicols}
+\[
+  \begin{aligned}
+    \pdv{n_2}{t_0} + n_0\pdv{u_2}{x} &= -\pdv{n_1}{t_1} -u_1
+      \pdv{n_1}{x} - \frac{1}{2} n_0 \pdv{u_1^2}{t_0} -n_1 \pdv{u_1}{x}
+      -\frac{\sigma_Q}{e} \pdv[2]{x}\left(\frac{\mu_1}{T_0}-\frac{\mu_0
+      T_1}{T_0^2} + \frac{A n_1}{e}\right) ,\\
+    \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} &=
+      -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \pdv{x}
+      \left((\energy_1 + P_1) u_1 \right) + A u_1 n_0
+      \pdv{n_1}{x},\\
+    (\energy_0 + P_0)\pdv{u_2}{t_0} +\pdv{P_2}{x} - A n_0 \pdv{n_2}{x} &= -(\energy_0 +
+      P_0) \pdv{u_1}{t_1} - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
+      (\energy_1 + P_1) \pdv{u_1}{t_0} \\
+      & \qquad - u_1 \pdv{P_1}{t_0} + A \left(n_1 \pdv{n_1}{x} + d_1 d_2
+      n_0 \pdv[3]{n_1}{x}\right) + \left(\zeta -\frac{2 \eta}{d}\right)
+      \pdv[2]{u_1}{x}
+  \end{aligned}
+\]
+\begin{multicols}{2}
+For convenience, we have defined $A \coloneqq 4 \pi e^2 d_1
+d_2/[\kappa(d_1 + d_2)]$.
+It is interesting to note that the energy conservation equation is not
+changed to this order.
+
+As usual, these can be combined to generate a compatibility equation:
+\begin{align*}
+  & \frac{1}{2} A v_0 d (d+1)^3 P_0^3 n_0 d_1 d_2 n_1''' +
+    \frac{v_0^2 P_0^4 (d+1)^4 v_1 d}{n_0} n_1' \\
+  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(A^2 n_0^4
+    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
+  & \quad -P_0^2 (d+1) (d^2-1)\big) n_1 n_1'
+  + A d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2 e}
+    \big(\frac{\mu''_1}{T_0}\\
+  & \quad -\frac{\mu_0 T''_1}{T_0^2}+\frac{A n''_1}{e} \big)
+    +\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
+  \big(\frac{\zeta}{(d-1)}+\frac{2 \eta}{d}\big) n''_1
+\end{align*}
+This is beginning to look like a KdV-Burgers equation.
+Of course, to finish solving this, we will need to make use of the
+thermodynamic relations to relate $\mu$ and $T$ to $n$.
+
+\section{Concerns}
+There is one small concern regarding the constraint equation.
+The perturbed equations are completely general and should hold as long
+as our ordering remains correct.
+However, to get the constraint equation, we assumed that all
+perturbations were steady $f(t,x) = f(x-vt)$.
+For a dissipative system, this is not true.
+However, we see that, to order $\order{\epsilon^3}$, the energy
+conservation equation contains no dissipative terms.
+Of course this energy $\energy$ represents the internal energy of the
+wave and neglects the kinetic energy; however, it is plausible that, to
+order $\order{\epsilon}$, the total energy remains static.
+In other words, it is possible that the energy only changes on
+timescales $t_2 \sim \epsilon^2 t$.
+If that is the case, then our steady-state approximation is valid.
+
+\section{Next Steps}
+Now that the equations have been verified with Maple, the project can
+tackle a number of questions:
+\begin{itemize}
+  \item Use energy equations to determine the time-scale of energy loss
+  \item Use thermodynamic relations to simplify constraint equation
+  \item Attempt to use the method from \textcite{akbari2013universal}
+    for the gated case
+\end{itemize}
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}

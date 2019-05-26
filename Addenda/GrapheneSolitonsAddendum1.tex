@@ -1,0 +1,297 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\proj}{\mathcal{P}}
+
+\title{Perturbative Analysis of Dirac Solitons in Graphene: Addendum}
+
+\author[1]{Tom Zdyrski}
+\author[1]{John McGreevy}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\begin{multicols}{2}
+
+\section{Corrections}
+A number of errors were found in the original work.
+Corrections are detailed below.
+
+\subsection{Sign of Charge}
+The current density was originally defined as
+\[
+  J^{\mu} = n u^{\mu} = e (n_{el} - n_{hol}) u^{\mu}.
+\]
+However, $e$ is conventionally taken to be positive (indeed, this
+convention was used in the formula for $E$, causing an inconsistency).
+If this convention is followed, then $J^{\mu}$ should be defined as
+\[
+  J^{\mu} = n u^{\mu} = -e (n_{el} - n_{hol}) u^{\mu}.
+\]
+to be consistent.
+
+Making this change flips the sign of th soliton; this causes the
+solution to have the form of a \textit{dark} soliton---\ie, a
+rarefactive solution.
+This is now in agreement with the finding by
+\textcite{akbari2013universal}.
+
+\subsection{Gated nonlinearity}
+\label{sec:gated}
+In the previous work, the graphene sheet was placed between two
+conductors and was therefore ``gated''.
+As described in the appendix of \textcite{svintsov2013hydrodynamic}, the
+electric potential is derived by imposing boundary conditions on the
+grounded conductors at $z=d_1$ and $z=-d_2$, as well as at the surface
+of the charged graphene:
+\begin{gather*}
+    \phi(z=d_1) = \phi(z=-d_2) = 0,\\
+    \phi(z=+0) = \phi(z=-0),\\
+    \kappa \eval{\pdv{\phi}{z}}_{z=+0} - \kappa
+    \eval{\pdv{\phi}{z}}_{z=-0} = 4 \pi e n
+\end{gather*}
+Then, Laplace's equation $\partial^2_x \phi + \partial^2_z \phi = 0$ can
+be solved by taking the Fourier transform in the $x$-direction to give
+\[
+  -k^2 \phi_k + \pdv[2]{\phi_k}{z} = 0.
+\]
+Applying the boundary conditions gives
+\[
+  \phi_k = \frac{4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}
+  \begin{cases}
+    \frac{e^{k z} - e^{-k z + 2 k d_1}}{e^{2k d_1} - 1} & z \ge 0\\
+    \\
+    \frac{e^{-k z} - e^{k z + 2 k d_2}}{e^{2k d_2} - 1} & z \le 0
+  \end{cases}
+\]
+with $n_k$ the $x$-Fourier transform of $n(x,t)$.
+We are only concerned with $\phi(z=0)$, so we find
+\[
+  \phi_k = \frac{-4 \pi n_k e}{k\kappa(\coth(k d_1) + \coth(k d_2))}.
+\]
+
+In order to perform the inverse Fourier transform, it is necessary to
+approximate this solution.
+\Textcite{svintsov2013hydrodynamic} made the approximation $k d_i \ll
+1$, which yields
+\[
+  \phi = \frac{-4 \pi n e d_1 d_2}{k\kappa(d_1 + d_2)} \left( 1 + d_1
+    d_2 \pdv[2]{z} \right) \pdv{n}{z} + \order{k d_i}^3.
+\]
+
+Notice that this derivation required that $k d_i \ll 1$.
+In the previous work, we mentioned this; however, when collecting term
+order-by-order, the $\pdv{n}{z}$ term and the $d_1 d_2 \pdv[3]{n}{z}$
+term were treated as being the same order.
+Therefore, at second order, there is no dispersive $\pdv[3]{n}{z}$ term;
+\ie there is no KdV equation at \nth{2}-order.
+
+This also raises concerns about the treatment presented by
+\textcite{svintsov2013hydrodynamic}.
+Though their analysis does not explicitly specify the order of terms,
+they do make a linearizing approximation by expanding $n$ in $n = n_0 +
+\epsilon n$.
+It is unclear how this approximation is consistent if $n$ is accurate to
+$\order{\epsilon^2}$ but $\order{\epsilon^3}$ terms are retained in
+$\phi$.
+
+\section{Order of Small Parameters}
+To ensure the consistency of our perturbation expansion in the previous
+work, we paid close attention to the size of all terms in the expansion.
+
+There was concern regarding the order of $n_0$; near charge neutrality,
+it is unclear that this should be an $\order{1}$ term.
+A modified dominant-balance argument is presented here.
+
+First, recall the governing equations:
+\begin{gather*}
+  \pdv{t}(\gamma n) + \div(\gamma n \vec{u}) = 0,\\
+  \begin{aligned}
+  &\pdv{t}(\gamma (\energy+P)) + \div(\gamma
+    (\energy + P) \vec{u}) - \pdv{P}{t}=\\
+  & \qquad -\gamma n e \vec{E} \vdot \vec{u},
+  \end{aligned}\\
+  \begin{aligned}
+  &\gamma^2(\energy + P)\left(\pdv{\vec{u}}{t} +
+    \vec{u}\vdot\grad\vec{u}\right) =\\
+  &\qquad- \left(\vec{u} \pdv{P}{t} + \grad{P}\right) -
+    n e \left(\vec{E} + \vec{u} \cross \vec{B}\right)
+  \end{aligned}
+\end{gather*}
+Then, applying dominant balance to the charge conservation equation
+yields
+\[
+  \order{v} \order{n_1} = \order{n_0} \order{u_1}.
+\]
+Additionally, the energy equation gives
+\[
+  \order{v} \order{P_1} = \order{P_0} \order{u_1},
+\]
+and the momentum equation gives a dominant balance
+\[
+  \order{v} \order{P_0} \order{u_1} = \order{P_1}.
+\]
+Here, we made use of the fact that $\order{\vec{E}} \sim \order{\epsilon}$
+(see discussion in \cref{sec:gated}) to preclude $\vec{E}$
+from appearing in the dominant balance.
+
+The energy and momentum equations imply $\order{v} = \order{1}$.
+Then, taking $\order{P_0} = \order{1}$ (since we are using $P_0$ as a
+reference value), we find $\order{u_1} = \order{P_1}$.
+Charge conservation implies $\order{n_1} = \order{u_1}$;
+
+Taken together, this implies $\order{P_1} = \order{n_1} = \order{u_1}$,
+which we take to be $\order{\epsilon}$.
+Finally, we will assume that $l_{ee} \partial_x = d_i \partial_x =
+\epsilon$ for simplicity.
+
+One concern was that at charge neutrality, $n_0 = 0$ would seem to
+invalidate this argument.
+However, the only change occurs in the charge conservation equation, and
+this can be remedied by making $n_1$ independent of time, as seen from
+the leading-order equation $\partial_t n_1 + n_0 \partial_x u_1 = 0$.
+This means that any density perturbations (at first order) are frozen in
+place.
+This matches with the findings of \textcite{lucas2018hydrodynamics} who
+found---when including dissipation---that density only disperses via
+diffusion at charge neutrality.
+Since we haven't yet included dissipation, this pathway is unavailable
+and thus density cannot disperse.
+
+\section{Dissipation}
+We previously neglected dissipation in our expansion.
+However---as mentioned in \cref{sec:gated}---the dispersive term
+doesn't appear until a much higher order.
+Therefore, in order to create solitons, we need another source of
+dispersion.
+It seems plausible that we can get this by including dissipative
+terms.
+
+Following \textcite{lucas2018hydrodynamics}, the density current and
+stress-energy tensor are given by
+\end{multicols}
+\begin{gather*}
+  J^{\mu} = n u^{\mu} + \sigma_Q \proj^{\mu \nu} \left[ \partial_{\nu}
+    \mu - \frac{\mu}{T} \partial_{\nu}T- F_{\nu \rho} u^{\rho} \right],\\
+  T^{\mu \nu} = (\energy + P) u^{\mu} u^{\nu} + P g^{\mu \nu} - \eta
+    \proj^{\mu \rho} \proj^{\nu \alpha} \left[ \partial_{\rho}
+    u_{\alpha} + \partial_{\alpha} u_{\rho} - \frac{2}{d} g_{\rho
+    \alpha} \partial_{\beta} u^{\beta}\right] - \zeta \proj^{\mu \nu}
+    \partial_{\alpha} u^{\alpha}.
+\end{gather*}
+Substituting these into our conservation equations $\partial_{\mu}
+J^{\mu} = 0$ and $\partial_{\nu} T^{\mu \nu} = -e F^{\mu \nu} J_{\mu}$
+%yields
+%\begin{gather*}
+%  0 = \pdv{t}(\gamma n) + \div{\gamma \vec{u} n} + \sigma_Q \left(
+%    -\pdv{t}(\gamma \vec{E} \vdot \vec{u}) + \div{\gamma(-\vec{E} +
+%    \vec{u} \cross \vec{B})} + \pdv{t}
+%\end{gather*}
+%Collecting terms order-by-order yields a new set of equations.
+and collecting terms order-by-order yields a new set of equations.
+
+This is still a work-in-progress.
+
+\begin{multicols}{2}
+
+% dissipation, neutrality => density diffuses
+% dissipation, non-neutral => sound wave fluctuations
+
+\section{Additional Corrections}
+In deriving the perturbation expansions of the governing equations, we
+paid special attention to the small corrections to most quantities.
+Nevertheless, there were a few quantities that were not expanded beyond
+leading order.
+
+First, the dispersion relation $\energy(\vec{k}) = \pm v_F \hbar \vec{k}$
+can be taken to higher order.
+This equation is derived from a tight-binding model
+as~\autocite{lucas2018hydrodynamics}
+\[
+  \energy(\vec{k}) = \pm t \abs{e^{i a \vec{k} \vdot \vec{e}_1} + e^{i a
+  \vec{k} \vdot \vec{e}_2} + e^{i a \vec{k} \vdot \vec{e}_3}}.
+\]
+with $a$ the lattice spacing, $t$ the binding energy, and $\vec{e}_i$
+the displacement vectors between adjacent atoms in the honeycomb
+lattice.
+The relativistic dispersion relation is given by Taylor expanding;
+higher order corrections could be calculated by retaining additional
+terms.
+However, these terms are suppressed by factors of $T/T_{\Lambda}$ with
+$T_{\Lambda} = t/k_B \sim \SI{e5}{\kelvin}$; thus, these terms will be
+very small (suppressed by roughly $\order{\epsilon^2}$ to
+$\order{\epsilon^3}$) for most
+scenarios~\autocite{lucas2018hydrodynamics}.
+Furthermore, the exact form of the dispersion relation doesn't seem to
+enter our calculation for this problem.
+Thus, we won't expand these terms.
+
+Additionally, we used the approximation that $\energy = P d$ with $d=2$
+the spatial dimension.
+In fact, this holds for both Fermi and Dirac liquids to leading order.
+It is derived from the Gibbs-Duhem relation (\ie the \nth{2} law of
+thermodynamics and extensivity) $\energy + P = \mu n + T s$.
+Then, if we assume there are only two relevant energy scales---$\mu$ and
+$T$---then the form of $P$ is constrained by dimensional
+analysis~\autocite{lucas2018hydrodynamics}
+\[
+  P = \frac{T^{d+1}}{v_F^d} \mathcal{F}\left(\frac{\mu}{T}\right)
+\]
+Combining these two equations with the assumption of constant volume
+$dV=0$ gives $\energy = P d$.
+
+The only way that corrections could arise to this energy relation would
+be if there were other energy scales.
+One such scale would arise from charge puddles; the root-mean-square
+potential $\mu_{rms}$ would define one such
+scale~\autocite{lucas2018hydrodynamics}.
+However, high quality samples could make this very small.
+
+The other would arise from the temperature dependence of the coupling,
+$\alpha(T)$.
+However, this again has an energy scale $T_{\Lambda}$; so, as mentioned
+above, corrections are suppressed by factors of $T/T_{\Lambda} \sim
+\order{\epsilon^2}$.
+Thus, these corrections won't affect our calculations either.
+
+\section{Remaining Questions}
+
+\subsection{Relativistic Equations}
+One small detail that the author finds concerning is the use of
+relativistic notation.
+\Citeauthor{lucas2018hydrodynamics} uses relativistic notation to write
+the hydrodynamic equations, but uses $v_F$ instead of $c$ as the
+relevant speed.
+Without justification, this seems like a dangerous analogy to make, as
+true Lorentz invariance imposes additional structure (namely, $SO(d,1)$
+symmetry) which does not seem inherent in this setup.
+
+\Citeauthor{svintsov2013hydrodynamic} argue as much, claiming that
+``such a spurious analogy is misleading'' since ``the distortion of
+spacetime metrics is negligible.''
+Instead, they derive the relevan hydrodynamic equations from kinetic
+theory.
+Though this is less straight-forward than the purely hydrodynamic
+derivation, it does sidestep this issue.
+It is, as yet, unclear to this author whether such a distinction is
+necessary
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}

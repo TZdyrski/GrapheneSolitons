@@ -1,0 +1,201 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\addbibresource{./references.bib}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+
+\title{Perturbative Analysis of Dirac Solitons in Graphene: Addendum 5}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\begin{multicols}{2}
+
+\section{Strained Coordinate \vs Multiple Scales}
+A short discussion is in order on the distinction between the
+strained coordinate (Poincar\'{e}-Lindstedt)  method and the method of
+multiple scales.
+The original, dissipationless derivation used the strained coordinate
+method, although---perhaps confusingly---it borrowed \emph{notation}
+from the multiple scale method.
+However, it has become clear that the dissipative case cannot be treated
+with strained coordinates and must instead use the method of multiple
+scales.
+Therefore, we will clarify both previous derivations here.
+
+Ordinary perturbation theory attempts to construct progressively better
+approximations of a function by expanding it in a sum of smaller and
+smaller terms.
+For instance, a function of a single variable might be expanded in a
+small parameter $\epsilon$ as $y(t) = y_0(t) + \epsilon y_1(t) +
+\epsilon^2 y_2(t) + \ldots$.
+One of the primary rules of perturbation expansions is that it must
+remain properly ordered.
+That is, under no circumstances should a higher order term $\epsilon^m
+y_m(t)$ ever become larger than a lower order term $\epsilon^n y_n(t)$
+for $n < m$.
+If this occurs, it no longer makes sense to truncate the perturbation
+expansion and expect it to approximate the true solution.
+
+When linearizing the problem, as we found previously, the solutions give
+rise to nondispersive travelling wave solutions $f(x \pm v t)$ with $v^2
+= 1/d - A$ and $A$ defined previously as a combination of constants.
+
+One potential problem occurs with regards to oscillatory solutions.
+If the nonlinearities of the problem affect the period, then the
+solutions to the linearized problem may have different periods than the
+true solution.
+For instance, if the true solution to a problem is $y(t) =
+\sin(t(1+\epsilon))$, then we see that its perturbation expansion would
+take the form
+\[
+  y(t) = y_0(t) + \epsilon y_1(t) = \sin{t} + \epsilon t \cos{t}.
+\]
+Here, we see that the $y_1$ term $t \cos{t}$ grows linearly in time.
+The expansion will become disordered after a period of time of the order $t
+\sim 1/\epsilon$; the solution will then become invalid.
+
+One way to remedy this is to perturbatively correct the frequency as
+well as the amplitude $y$.
+This is done by writing the solution $y(t) = y(\omega t')$ with $\omega
+= \omega_0 + \epsilon \omega_1 + \ldots$.
+Then, the true frequency can be approximated and the solution will
+remain well-ordered for longer time periods.
+
+Since the strained coordinate method relies on the periodicity of the
+true solution, it is inapplicable to solutions that either grow or
+shrink with time.
+
+Unfortunately, nondispersive waves
+
+\subsection{Velocity of Soliton}
+In a previous addendum, we found that the density $n_1$ in the
+dissipative case satisfies a KdV-Burgers equation
+\begin{align*}
+  & \frac{1}{2} A v_0 d (d+1)^3 P_0^3 n_0 d_1 d_2 n_1''' +
+    \frac{v_0^2 P_0^4 (d+1)^4 v_1 d}{n_0} n_1' \\
+  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(A^2 n_0^4
+    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
+  & \quad -P_0^2 (d+1) (d^2-1)\big) n_1 n_1'
+  + A d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2 e}
+    \big(\frac{\mu''_1}{T_0}\\
+  & \quad -\frac{\mu_0 T''_1}{T_0^2}+\frac{A n''_1}{e} \big)
+    +\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
+  \big(\frac{\zeta}{(d-1)}+\frac{2 \eta}{d}\big) n''_1.
+\end{align*}
+However, this was derived under the assumption that the disturbance
+propagates at velocity $v_0$.
+If we convert back to space- and time-derivatives (with $-v_0 \partial_t
+n_1 = \partial_x n_1 = n_1'$), we instead have
+\begin{align*}
+  & -\frac{1}{2} A d (d+1)^3 P_0^3 n_0 d_1 d_2 \partial_t \partial_x^2
+    n_1 + \frac{v_0^2 P_0^4 (d+1)^4 v_1 d}{n_0} n_1' \\
+  & \quad + \frac{v_0 (d+1)^2 P_0^2}{d n_0^2} \big(A^2 n_0^4
+    d^2+\frac{1}{2} A P_0 n_0^2 d (3 d-5) (d+1) \\
+  & \quad -P_0^2 (d+1) (d^2-1)\big) n_1 n_1'
+  + A d n_0 \frac{\sigma_Q P_0^3 (d+1)^3}{2 e}
+    \big(\frac{\mu''_1}{T_0}\\
+  & \quad -\frac{\mu_0 T''_1}{T_0^2}+\frac{A n''_1}{e} \big)
+    +\frac{v_0^2 P_0^3 d (d-1) (d+1)^3}{2 n_0}
+  \big(\frac{\zeta}{(d-1)}+\frac{2 \eta}{d}\big) n''_1.
+\end{align*}
+
+
+\section{Combined Equations}
+Originally, when dealing with the dissipative case, we immediately
+expanded the governing equations in a perturbation series and collected
+terms.
+In order to clarify the analysis, it would be useful to forgo this
+expansion temporarily and simply write out the governing equations (to
+first order in the derivative expansion).
+
+Unfortunately, it seems that, even for the 1D case, the equations are
+extremely long.
+For instance, consider the charge conservation equation $\partial_{\mu}
+J^{\mu}$ as this tends to be the simplest of the governing equations.
+As noted last time, the charge current $J^{\mu}$ can be written as
+\begin{align*}
+  J^0 &= \gamma n + \sigma_Q \left[ \left( -\pdv{t} + \gamma^2 D
+     \right) \left( \frac{\mu}{T} \right) +
+    \gamma \vec{E} \vdot \vec{u} \right] \\
+  J^i &= \gamma n \vec{u} + \sigma_Q \left[ \left(\grad +
+    \gamma^2 \vec{u} D \right) \left( \frac{\mu}{T} \right) - \gamma (
+    \vec{E} + \vec{u} \cross \vec{B} ) \right].
+\end{align*}
+where $u^{\mu} = \gamma(1,\vec{u})$ and $D \coloneqq \partial_t +
+\vec{u} \vdot \grad$ is a material derivative.
+
+Here, we note that while the dissipationless case is quite simple
+($\partial_t (\gamma n) + \partial_x (\gamma n u_x) = 0$), the
+dissipative case is quite long.
+Even restricting to one-dimensional motion fails to sufficiently simply
+the equations.
+The energy-momentum equations are equally lengthy.
+It seems that, rather than illuminating, dealing with these full
+equations only hinders understanding.
+
+Nevertheless, as a compromise, we can retain only terms up to order
+$\order{\epsilon^3}$, in essence combining the $\order{\epsilon^2}$ and
+$\order{\epsilon^3}$ equations previously derived.
+
+\subsection{Boussinesq Equation}
+
+Doing that yields
+\end{multicols}
+\[
+  \begin{aligned}
+    -e \pdv{n}{t} - e \pdv{x}(n u)+ n_0\pdv{u_2}{x} &= -\pdv{n_1}{t_1} -u_1
+      \pdv{n_1}{x} - \frac{1}{2} n_0 \pdv{u_1^2}{t_0} -n_1 \pdv{u_1}{x}
+      -\frac{\sigma_Q}{e} \pdv[2]{x}\left(\frac{\mu_1}{T_0}-\frac{\mu_0
+      T_1}{T_0^2} + \frac{A n_1}{e}\right) ,\\
+    \pdv{\energy_2}{t_0} + (\energy_0 + P_0) \pdv{u_2}{x} &=
+      -\pdv{\energy_1}{t_1} -(\energy_0 + P_0)\pdv{u_1^2}{t_0} - \pdv{x}
+      \left((\energy_1 + P_1) u_1 \right) + A u_1 n_0
+      \pdv{n_1}{x},\\
+    (\energy_0 + P_0)\pdv{u_2}{t_0} +\pdv{P_2}{x} - A n_0 \pdv{n_2}{x} &= -(\energy_0 +
+      P_0) \pdv{u_1}{t_1} - \frac{1}{2}(\energy_0 + P_0)\pdv{u_1^2}{x} -
+      (\energy_1 + P_1) \pdv{u_1}{t_0} \\
+      & \qquad - u_1 \pdv{P_1}{t_0} + A \left(n_1 \pdv{n_1}{x} + d_1 d_2
+      n_0 \pdv[3]{n_1}{x}\right) + \left(\zeta -\frac{2 \eta}{d}\right)
+      \pdv[2]{u_1}{x}
+  \end{aligned}
+\]
+\begin{multicols}{2}
+
+\end{multicols}
+
+
+
+\begin{itemize}
+  \item Intro:
+  \begin{itemize}
+    \item Regular perturbation series
+    \item Write appendix for Boussinesq and KdV derivation
+    \item Re-write in left- and right-moving variables
+    \item Show gives secular terms
+      \href{https://www.whoi.edu/fileserver.do?id=136544&pt=10&p=85713}
+      {from here}
+  \end{itemize}
+  \item Poincare for dissipationless?
+  \item Multiple scales gives KdV-Burgers
+  \item Maybe Whitham?
+\end{itemize}
+\twocolprintbibliography{References}
+
+\end{document}
