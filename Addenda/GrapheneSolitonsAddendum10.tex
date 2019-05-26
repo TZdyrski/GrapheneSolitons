@@ -3,6 +3,26 @@
 % Import custom style file containing common packages and options
 \usepackage{preamble}
 
+\usepackage{epigraph} % allow typesetting of epigraphs
+\usepackage{authblk} % allow author/affiliation-style in author block
+\usepackage{multicol} % allow multiple columns of text
+\usepackage[backend=biber,
+% PHYS
+            style=phys,
+            articletitle=false,
+            biblabel=brackets,
+            chaptertitle=false,
+            pageranges=false,
+            sorting=none,
+            url=false,
+            bibencoding=utf8]{biblatex} % improved bibliography
+
+\newcommand\twocolprintbibliography[2][0pt]{%
+  \begingroup\setlength{\multicolsep}{#1}%
+  \begin{multicols}{2}[{\printbibheading[title={#2}]}]
+  \printbibliography[heading=none]
+  \end{multicols}\endgroup}
+
 % Add references
 \addbibresource{./references.bib}
 \graphicspath{{./Figures/}}

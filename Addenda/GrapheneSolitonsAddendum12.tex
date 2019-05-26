@@ -3,6 +3,39 @@
 % Import custom style file containing common packages and options
 \usepackage{preamble}
 
+\usepackage{authblk} % allow author/affiliation-style in author block
+\usepackage{multicol} % allow multiple columns of text
+\usepackage[backend=biber,
+% PHYS
+            style=phys,
+            articletitle=false,
+            biblabel=brackets,
+            chaptertitle=false,
+            pageranges=false,
+            sorting=none,
+            url=false,
+            bibencoding=utf8]{biblatex} % improved bibliography
+
+\newcommand\twocolprintbibliography[2][0pt]{%
+  \begingroup\setlength{\multicolsep}{#1}%
+  \begin{multicols}{2}[{\printbibheading[title={#2}]}]
+  \printbibliography[heading=none]
+  \end{multicols}\endgroup}
+
+% Remove trailing period if newcommand followed by sentence period
+\catcode`@=11
+\def\checkperiod{\futurelet\next\check@period}
+\def\check@period{%
+  \if\noexpand\next.%
+    \text{\spacefactor\sfcode`.}
+    \expandafter\@gobble
+  \fi}
+\long\def\@gobble#1{}
+\def\@{\spacefactor\@m}
+\catcode`@=12
+
+\newcommand{\cc}{\text{c.c.}\checkperiod} % complex conjugate abbreviation
+
 % Add references
 \addbibresource{./references.bib}
 \graphicspath{{./Figures/}}
