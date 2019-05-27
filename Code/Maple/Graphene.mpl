@@ -569,6 +569,18 @@ nondim_orders := {m=1,p=0,q=0,sigma_Q_order=1/2,eta_order=0,zeta_order=0}:
 ## Adiabatic or isothermal conditions
 adiabatic := false:
 
+# Frame choice
+v0equals0 := true: # choose u0 such that v0=0
+v1equals0 := false: # choose U1 such that v1=0
+v1HalfEquals0 := true: # choose U1 such that it is half the required value for v1=0 (this can give a nicer plot)
+
+## Printing options
+print_num_values := false: # Print numerical values of variables
+print_dimensional := false: # Print dimensional form of variables
+print_coeffs_of_dim_vars := false: # Print KdVB coeffs using dimensional variables
+print_observables_without_free_param := false: # Print observables after eliminating free param c1
+verify_full_sol := false: # Verify final form of fullly substituted solution
+
 Graphene:-Graphene(2, 't_num'=2, ':-nondim_orders'=nondim_orders):
 pdes := %:
 
@@ -1139,20 +1151,40 @@ nondim_vals :=
   n0 = 1.0,
   d1 = 5,
   d2 = 5,
-  kappa = kappa__norm, # dielectric constant (normalized)
-#  u0 = 0,
-  u0 = sqrt((1/d+AA*n0^2/P0/(d+1))/(1+AA*n0^2/P0/(d+1)))*indicator(adiabatic) # This gives v0=0
-      +sqrt((K0/(d+1)+AA*n0^2/P0/(d+1))/(1+AA*n0^2/P0/(d+1)))*indicator(not adiabatic),
-  U1 = 0
-#  U1 = # This gives v1=0
-#1/6*(((-C__0*c1*d*mu0^2+3*C__1*T0^2*n0*P1_corrections_delta+C__0*c1*mu0^2)*v0^2+3*d*(C__0*c1*d*mu0^2-C__1*T0^2*n0*
-#P1_corrections_delta-C__0*c1*mu0^2))*u0^2+6*v0*(d-1)*(C__0*c1*d*mu0^2-P1_corrections_delta*C__1*T0^2*n0-1/3*c1*C__0*mu0^2)*u0+3*d*(
-#C__0*c1*d*mu0^2-C__1*T0^2*n0*P1_corrections_delta-C__0*c1*mu0^2)*v0^2-C__0*c1*d*mu0^2+3*P1_corrections_delta*C__1*T0^2*n0+c1*C__0*mu0^
-#2)/n0/d/C__0/mu0^2/Gamma^2/(d-1)/(v0+u0)/(u0*v0+1)*indicator(adiabatic)
-#+1/6*(-3*n0*(((v0+u0)^2*d^2+((-v0^2+1)*u0^2+v0^2-1)*d+(u0*v0+1)^2)*delta(m,-1)+d^2*((v0+u0)^2*d+(-2*v0^2+1)*u0^2-2*u0*v0+v0^2-2)*delta
-#(m,1))*C__1*(mu0/T0)^(2*m)-C__0*c1*((u0*v0+1)^2*(d+1)*Heaviside(m)+(v0+u0)^2*(K0-4)*d^3+((K0*v0^2+3*K0-4)*u0^2+8*v0*(K0-1)*u0+(3*K0-4)
-#*v0^2+K0)*d^2-(u0*v0+1)^2*d-(u0*v0+1)^2))/n0/d^2/C__0/Gamma^2/(v0+u0)/(u0*v0+1)/(d+1-K0)*indicator(not adiabatic)
+  kappa = kappa__norm # dielectric constant (normalized)
 }:
+
+if v0equals0 then
+  % union {u0 = sqrt((1/d+AA*n0^2/P0/(d+1))/(1+AA*n0^2/P0/(d+1)))*indicator(adiabatic) # This gives v0=0
+    +sqrt((K0/(d+1)+AA*n0^2/P0/(d+1))/(1+AA*n0^2/P0/(d+1)))*indicator(not adiabatic)}:
+else
+  % union {u0 = 0}:
+end if:
+
+if v1equals0 then
+  % union {U1 = # This gives v1=0
+1/6*(((-C__0*c1*d*mu0^2+3*C__1*T0^2*n0*P1_corrections_delta+C__0*c1*mu0^2)*v0^2+3*d*(C__0*c1*d*mu0^2-C__1*T0^2*n0*
+P1_corrections_delta-C__0*c1*mu0^2))*u0^2+6*v0*(d-1)*(C__0*c1*d*mu0^2-P1_corrections_delta*C__1*T0^2*n0-1/3*c1*C__0*mu0^2)*u0+3*d*(
+C__0*c1*d*mu0^2-C__1*T0^2*n0*P1_corrections_delta-C__0*c1*mu0^2)*v0^2-C__0*c1*d*mu0^2+3*P1_corrections_delta*C__1*T0^2*n0+c1*C__0*mu0^
+2)/n0/d/C__0/mu0^2/Gamma^2/(d-1)/(v0+u0)/(u0*v0+1)*indicator(adiabatic)
++1/6*(-3*n0*(((v0+u0)^2*d^2+((-v0^2+1)*u0^2+v0^2-1)*d+(u0*v0+1)^2)*delta(m,-1)+d^2*((v0+u0)^2*d+(-2*v0^2+1)*u0^2-2*u0*v0+v0^2-2)*delta
+(m,1))*C__1*(mu0/T0)^(2*m)-C__0*c1*((u0*v0+1)^2*(d+1)*Heaviside(m)+(v0+u0)^2*(K0-4)*d^3+((K0*v0^2+3*K0-4)*u0^2+8*v0*(K0-1)*u0+(3*K0-4)
+*v0^2+K0)*d^2-(u0*v0+1)^2*d-(u0*v0+1)^2))/n0/d^2/C__0/Gamma^2/(v0+u0)/(u0*v0+1)/(d+1-K0)*indicator(not adiabatic)}:
+elif v1HalfEquals0 then
+  % union {U1 = # This is 1/2 the required value for v1=0
+1/2*(
+1/6*(((-C__0*c1*d*mu0^2+3*C__1*T0^2*n0*P1_corrections_delta+C__0*c1*mu0^2)*v0^2+3*d*(C__0*c1*d*mu0^2-C__1*T0^2*n0*
+P1_corrections_delta-C__0*c1*mu0^2))*u0^2+6*v0*(d-1)*(C__0*c1*d*mu0^2-P1_corrections_delta*C__1*T0^2*n0-1/3*c1*C__0*mu0^2)*u0+3*d*(
+C__0*c1*d*mu0^2-C__1*T0^2*n0*P1_corrections_delta-C__0*c1*mu0^2)*v0^2-C__0*c1*d*mu0^2+3*P1_corrections_delta*C__1*T0^2*n0+c1*C__0*mu0^
+2)/n0/d/C__0/mu0^2/Gamma^2/(d-1)/(v0+u0)/(u0*v0+1)*indicator(adiabatic)
++1/6*(-3*n0*(((v0+u0)^2*d^2+((-v0^2+1)*u0^2+v0^2-1)*d+(u0*v0+1)^2)*delta(m,-1)+d^2*((v0+u0)^2*d+(-2*v0^2+1)*u0^2-2*u0*v0+v0^2-2)*delta
+(m,1))*C__1*(mu0/T0)^(2*m)-C__0*c1*((u0*v0+1)^2*(d+1)*Heaviside(m)+(v0+u0)^2*(K0-4)*d^3+((K0*v0^2+3*K0-4)*u0^2+8*v0*(K0-1)*u0+(3*K0-4)
+*v0^2+K0)*d^2-(u0*v0+1)^2*d-(u0*v0+1)^2))/n0/d^2/C__0/Gamma^2/(v0+u0)/(u0*v0+1)/(d+1-K0)*indicator(not adiabatic)
+)}:
+else
+  % union {U1 = 0}:
+end if:
+
 nondim_vals := eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 nondim_vals := eval(%, c1=1):
 
@@ -1196,6 +1228,13 @@ eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 eval(%, nondim_vals):
 nondim_vals := nondim_vals union %: # Append to list of nondim_vals
 
+# Add calculated value of decay time t_d
+{t__decay = -45*A*C/4/G/B }:
+eval(%, coefficients):
+eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
+eval['recurse'](%, deltas): # Apply deltas
+nondim_vals := nondim_vals union %: # Append to list of nondim_vals
+
 # Define thermo coefficients
 thermo_coeffs :=
 {
@@ -1208,9 +1247,10 @@ thermo_coeffs :=
 
 ## Calculate values of coefficients and quantities of interest
 # Display -G to match notation in paper
+if print_num_values then
 {A_ = A, B_ = B, C_ = C, F_ = F, G_ = -G, u0_=u0, v0_ = v0, AA_ = AA, kappa_ = kappa, d1_= d1, n0_=n0,
 T0_ = T0, P0_ = P0, mu0_ = mu0, sigma_Q_/ee_^2 = sigma_Q/ee^2, G_/sqrt(B_*C_) = G/sqrt(B*C), alpha_ = alpha, T0__cutoff_ = T0__cutoff,
-`45`*A_*C_/`4`/G_/B_ = 45*A*C/4/G/B, U1_=U1}:
+t__decay_ = t__decay, U1_=U1}:
 
 eval(%, eval(coefficients, nondim_orders)):
 eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
@@ -1222,14 +1262,16 @@ eval(%, nondim_orders): # Apply nondim_orders
 eval(%, delta__def):
 eval(%, d=2):
 
-#print(%):
-#print(evalf(%)):
+print(%):
+print(evalf(%)):
+end if:
 
 
 ## Specify values of dimesionful variables
+if print_dimensional then
 dim_to_nondim := {
-  d = d,
-  epsilon_var = epsilon_var,
+  d__ = d,
+  epsilon_var__ = epsilon_var,
   T0__dim = T0/k__B*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
   n0__dim = n0/l__ee^d*epsilon_var^(q*d/2-p*d/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*d/2-sigma_Q_order*d/2),
   d1__dim = d1*l__ee*epsilon_var^(-1/2-q*(d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d+1)/2),
@@ -1238,37 +1280,64 @@ dim_to_nondim := {
   u0__dim = u0*v__F,
   U1__dim = U1*v__F*epsilon_var,
   T0__cutoff__dim = T0__cutoff/k__B*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
-  alpha0 = alpha0,
-  alpha = alpha,
+  alpha0__ = alpha0,
+  alpha__ = alpha,
   P0__dim = P0*hbar*v__F/l__ee^(d+1)*epsilon_var^(q*(d+1)/2-p*(d+1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d+1)/2-sigma_Q_order*(d+1)/2),
   mu0__dim = mu0*hbar*v__F/l__ee*epsilon_var^(q/2-p/2+m/2+abs(m)/2+eta_order/2-sigma_Q_order/2),
-  Gamma = Gamma,
+  Gamma__ = Gamma,
   sigma_Q__dim = sigma_Q/hbar*epsilon_var^(sigma_Q_order),
   zeta__dim = zeta*hbar/l__ee^d*epsilon_var^(zeta_order),
   eta__dim = eta*hbar/l__ee^d*epsilon_var^(eta_order),
   AA__dim = AA*hbar*v__F*l__ee*epsilon_var^(q*(-d+1)/2+p*(d-1)/2-m*(d+1)/4-abs(m)*(d+1)/4-eta_order*(d-1)/2+sigma_Q_order*(d-1)/2),
   v0__dim = v0*v__F,
-  xi__dim = l__ee/epsilon_var^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2) # characteristic length, inverse of partial_x
+  xi__dim = l__ee/epsilon_var^(1+q*(d+1)/2-p*(d-1)/2+m*(d+1)/4+abs(m)*(d+1)/4+eta_order*(d-1)/2-sigma_Q_order*(d+1)/2), # characteristic length, inverse of partial_x
+  t__passing__dim = xi__dim/v0__dim, # time to travel one body length
+  bandwidth__dim = 1/t__passing__dim, # bandwidth of signal
+  t__decay__dim = t__decay/epsilon_var*xi__dim/v__F,
+  specific__heat__dim = graphene__specific__heat,
+  conductive__power__dim = graphene__thermal__cond*epsilon_var*T0__dim,
+  conductive_heat_rate__dim = conductive__power__dim/specific__heat__dim,
+  t__cond__dim = 1/conductive__power__dim*graphene__specific__heat*epsilon_var*T0__dim,
+  radiative__power__dim = 4*stefan__boltzmann*graphene__emissivity*epsilon_var*(T0__dim)^4, # approximation emissivity*stefan_boltzmann*(T0__dim^4-(T0__dim+epsilon*T0__dim)^4) = 4*emissivity*boltzmann*epsilon*T0__dim^4
+  t__radiat__dim = 1/radiative__power__dim*graphene__specific__heat*epsilon_var*T0__dim,
+  xi__phonon__dim = xi__phonon__experimental__value/T0__dim/n0__dim^(1/2), # electron-phonon mean-free-path; source: DOI: 10.1038/s41467-018-07004-4
+  t__phonon__dim = xi__phonon__dim/(v0__dim+u0__dim) # average time needed for one electron to encounter one phonon
 }:
-dim_to_nondim := map(x->lhs(x)=eval['recurse'](rhs(x), nondim_vals),%):
+dim_to_nondim := map(x->lhs(x)=eval['recurse'](rhs(x), dim_to_nondim),%): # evaluate nested definitions
+dim_to_nondim := map(x->lhs(x)=eval['recurse'](rhs(x), nondim_vals),%): # Give nondimensional, order-1 results
 
-## Display variables in units of (meters, seconds, kilograms, kelvin)
+with(Units[Standard]):
+
+## Display variables in units of (meters, seconds, kilograms, kelvin, ohms); ie, define a unit system
 physical_units := {
-  l__ee = 1e-7, # electron-electron mean-free path 100 nm = 1e-7 m
-  v__F = 1e6, # Fermi velocity 1e8 m / s
-  k__B = 1.38e-23, # Boltzmann constant 1.4e-19 kg m^2 / s^2 / K
-  hbar = 1.05e-34, # Planck's constant 6.6e-30 cm^2 kg / s
-  ee = 1.602e-19 # Elementary charge 1.602e-19 C
+  l__ee = 1e-7*Unit(`m`), # electron-electron mean-free path 100 nm = 1e-7 m
+  v__F = 1e6*Unit(`m`/`s`), # Fermi velocity 1e8 m / s
+  k__B = 1.38e-23*Unit(`kg`*`m`^2/`s`^2/`K`), # Boltzmann constant 1.4e-19 kg m^2 / s^2 / K
+  hbar = 1.055e-34*Unit(`kg`*`m`^2/`s`), # Planck's constant 1.055e-34 kg m^2 / s
+  ee = 1.602e-19*Unit(`C`) # Elementary charge 1.602e-19 C
+}:
+
+## Define additional physical constants
+physical_constants := {
+  stefan__boltzmann = 5.670e-8*Unit(`W`/`m`^2/`K`^4),
+  graphene__thermal__cond = 3*Unit(`kW`/`cm`^2/`K`), # Temperature dependent
+  graphene__emissivity = 0.01,
+  graphene__specific__heat = 40*Unit(`mJ`/`g`/`K`)*12.01*Unit(`g`/`mol`)*6.3e-9*Unit(`mol`/`cm`^2), # Temperature dependent
+  xi__phonon__experimental__value=6*Unit(`um`)*(10^12*Unit(`cm`^(-2)))^(1/2)*100*Unit(`K`) # electron-phonon mean-free-path; source: DOI: 10.1038/s41467-018-07004-4
 }:
 
 dim_to_nondim:
+eval(%, physical_constants):
 eval(%, physical_units): # express answers in terms of (m, s, kg, K)
 eval['recurse'](%, thermo_coeffs): # Apply thermo coeffs
 eval(%, nondim_orders): # Apply nondim_orders
+eval(%, delta__def):
 eval(%, d=2):
+combine(%, `units`):
 
-#print(%):
-#print(evalf(%)):
+print(%):
+print(evalf(%)):
+end if:
 
 ## Convert nondim, order-1 vars to dimensionful, non-order-1 vars
 nondim_to_dim := {
@@ -1302,7 +1371,7 @@ char_units :=
 }:
 
 ## Calculate dimensional coefficients
-
+if print_coeffs_of_dim_vars then
 # Absorb dimensional factors and epsilon factors from KdV equation into coefficients
 common_factor := 1/epsilon_var^(p/2-q/2-eta_order/2+sigma_Q_order/2): # Factor out common epsilon term
 {A__dim = A/v__F*common_factor, B__dim = B/n0__char*common_factor, C__dim = C*xi__char^2*common_factor,
@@ -1317,8 +1386,10 @@ eval(%, nondim_to_dim):
 eval(%, char_units):
 simplify(%) assuming l__ee>0,d>0,v__F>0,hbar>0,k__b>0,p>0,q>0,m::real:
 
-#print(%):
+print(%):
+end if:
 
+if print_observables_without_free_param then
 ## Calculate observables (there is still a free, order-1 parameter $c1$); use total $u_0' = u_0 + eps*U1$ and
 # $P_0' = P_0 + eps*Theta*(T0/mu)^2...$ (see writeup)
 {width = sqrt(12*C/B/c1)*xi__char, speed = v0*v__F - epsilon_var*v__F*(c1*B/3/A+F/A),
@@ -1343,9 +1414,11 @@ eval(%, char_units):
 simplify(%) assuming AA__dim>0,P0__dim>0,d1__dim>0,d2__dim>0,epsilon_var>0,d::integer,d>0,
   m::real,p>=0,q>=0,sigma_Q_order>=0,eta_order>=0,zeta_order>=0:
 
-#print(%):
+print(%):
+end if:
 
 # Verify solution
+if verify_full_sol then
 eval(KdVB,n1 = unapply(sol,X,t__1)):
 eval(%, eval(coefficients, nondim_orders)):
 eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
@@ -1356,3 +1429,4 @@ CodeTools:-Test(%, true, label="Verify Soliton Solution", quiet=true):
 # Show soliton
 print(`Soliton Solution`):
 print(sol):
+end if:
