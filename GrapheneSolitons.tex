@@ -27,6 +27,13 @@
 \newcommand{\Vastl}{\mathopen\Vast}
 \newcommand{\Vastr}{\mathclose\Vast}
 
+% Define values of KdVB coeffs
+\newcommand{\Aval}{1.0}
+\newcommand{\Bval}{-0.4}
+\newcommand{\Cval}{-0.8}
+\newcommand{\Fval}{-0.3}
+\newcommand{\Gval}{0.3}
+
 \begin{document}
 
 \title{Effects of dissipation on  solitons in the hydrodynamic regime of graphene}
@@ -1142,9 +1149,9 @@ That is, the soliton slowly decays as it progresses.
   \centering
   \inputpgf{Figures}{Snapshots.pgf}
   \caption{(Color online) Solitonic solution to KdV-Burgers.
-    Values used were $\mathcal{A}=1.0$, $\mathcal{B}=-0.4$,
-    $\mathcal{C}=-0.8$, $\mathcal{F}=-0.3$, and $\mathcal{G}=0.3$ with
-    the height normalized to unity.
+    Values used were $\mathcal{A}=\Aval{}$, $\mathcal{B}=\Bval{}$,
+    $\mathcal{C}=\Cval{}$, $\mathcal{F}=\Fval{}$, and $\mathcal{G}=\Gval{}$
+    with the height normalized to unity.
     The distance is measured in units of $l_{ee}/\epsilon^{7/4}$ and
     the charge density in units of $l_{ee}^{-2} \epsilon$.
     This choice of parameters gives a soliton propagating in the $+x$
@@ -1159,9 +1166,9 @@ That is, the soliton slowly decays as it progresses.
   \includegraphics{Decay.pdf}
   \caption{(Color online) Solitonic solution to KdV-Burgers showing
     decay as a function of time.
-    Values used were $\mathcal{A}=1.0$, $\mathcal{B}=-0.4$,
-    $\mathcal{C}=-0.8$, $\mathcal{F}=-0.3$, and $\mathcal{G}=0.3$ with
-    the height normalized to unity.
+    Values used were $\mathcal{A}=\Aval{}$, $\mathcal{B}=\Bval{}$,
+    $\mathcal{C}=\Cval{}$, $\mathcal{F}=\Fval{}$, and $\mathcal{G}=\Gval{}$
+    with the height normalized to unity.
     The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, the
     time in units of $l_{ee}/v_F \epsilon^{7/4}$, and the charge density
     in units of $l_{ee}^{-2} \epsilon$.
@@ -1972,9 +1979,9 @@ time (\cref{fig:entropy_prod}).
   \inputpgf{Figures}{Entropy.pgf}
   \caption{(Color online) The entropy production $\partial_{\mu}
     s^{\mu}$ (a) and soliton charge density $n_1$ (b) at select times.
-    Values used were $\mathcal{A}=1.0$, $\mathcal{B}=-0.4$,
-    $\mathcal{C}=-0.8$, $\mathcal{F}=-0.3$, and $\mathcal{G}=0.3$ with
-    the height normalized to unity.
+    Values used were $\mathcal{A}=\Aval{}$, $\mathcal{B}=\Bval{}$,
+    $\mathcal{C}=\Cval{}$, $\mathcal{F}=\Fval{}$, and $\mathcal{G}=\Gval{}$
+    with the height normalized to unity.
     The distance is measured in units of $l_{ee}/\epsilon^{7/4}$, the
     charge density in units of $l_{ee}^{-2} \epsilon$, and the entropy
     divergence in units of $k_B l_{ee}^{-2} \epsilon^{21/4}$.
@@ -1987,9 +1994,9 @@ time (\cref{fig:entropy_prod}).
   \inputpgf{Figures}{Int-Entropy.pgf}
   \caption{(Color online) The instantaneous entropy production
     $\partial_{\mu} s^{\mu}$ as a function of time.
-    Values used were $\mathcal{A}=1.0$, $\mathcal{B}=-0.4$,
-    $\mathcal{C}=-0.8$, $\mathcal{F}=-0.3$, and $\mathcal{G}=0.3$ with
-    the soliton height normalized to unity.
+    Values used were $\mathcal{A}=\Aval{}$, $\mathcal{B}=\Bval{}$,
+    $\mathcal{C}=\Cval{}$, $\mathcal{F}=\Fval{}$, and $\mathcal{G}=\Gval{}$
+    with the height normalized to unity.
     The time is measured in units of $l_{ee}/v_F \epsilon^{7/4}$ and
     the integrated entropy divergence
     in units of $k_B l_{ee}^{-1} \epsilon^{7/2}$.
@@ -2104,8 +2111,8 @@ For instance, consider the case with $v_0 = 0$, $u_0>0$, and $U_1=0$; we
 will also set $\zeta=\eta=0$ to highlight the influence of $\sigma_Q$.
 Using the above values and the bare thermodynamic coefficients
 $\mathcal{C}_0$ and $\mathcal{C}_1$ (\cf \cref{sec:thermo_coeffs}), we
-find $\mathcal{A}=1.0$, $\mathcal{B}=-0.4$, $\mathcal{C}=-0.8$,
-$\mathcal{F}=-0.3$, and $\mathcal{G}=0.3$ (\cf \cref{fig:soliton}).
+find $\mathcal{A}=\Aval{}$, $\mathcal{B}=\Bval{}$, $\mathcal{C}=\Cval{}$,
+$\mathcal{F}=\Fval{}$, and $\mathcal{G}=\Gval{}$ (\cf \cref{fig:soliton}).
 Importantly, we see that $\mathcal{B}$, $\mathcal{C}$, and $\mathcal{G}$
 are all roughly the same order, implying nonlinearity, dispersion, and
 dissipation are equally important.
