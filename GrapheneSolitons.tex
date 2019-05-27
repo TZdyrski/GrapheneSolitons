@@ -227,7 +227,8 @@ Given the pseudo-relativistic dispersion, it is natural to write the
 conserved currents in relativistic notation with $x^{\mu} =
 (v_F t, \vec{x})^{\mu}$ and $\partial_{\mu} = (\partial_t/v_F,
 \grad)_{\mu}$.
-Then, the equations of motion are~\citep{lucas2018hydrodynamics}
+Ignoring impurity and phonon scattering, the equations of motion
+are~\citep{lucas2018hydrodynamics}
 \begin{gather}
   \partial_{\mu} J^\mu = 0 \,,\\
   \partial_{\mu} T^{\mu \nu} = \frac{1}{v_F} F^{\nu \mu} J_{\mu} \,.
@@ -2162,22 +2163,6 @@ Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
 \sim \epsilonVal{}$ smaller, or $\SI{1.8}{\micro\volt}$.
 
 \subsection{Experimental Considerations}
-In this discussion, we have neglected processes where phonons are
-created; this can be justified since, at low temperature,
-electron-phonon coupling is weak~\citep{lucas2018hydrodynamics}.
-For instance, below approximately $T = \SI{100}{\kelvin}$,
-phonon-induced resistivity is less than
-\SI{30}{\ohm}~\citep{morozov2008giant}.
-Similarly, \citet{efetov2010controlling} find the phonon-induced
-resistivity above the Bloch-Gr\"{u}neisen temperature (applicable for
-our parameter choice) to be parameterized as
-$\SI{0.14}{\ohm\per\kelvin}$, or \SI{4.2}{\ohm} for our
-$T=\SI{30}{\kelvin}$ system.
-This is much smaller than the intrinsic resistivity $1/\sigma_Q \approx
-\SI{16}{\kilo\ohm}$.
-Therefore, the dissipative processes we considered will dominate
-phonon-induced dissipation.
-
 For the non-propagating case ($v_0 = 0$), a large uniform background
 current $u_0$ flows through the graphene; this will cause Joule heating
 of the sample due to graphene's resistance.
