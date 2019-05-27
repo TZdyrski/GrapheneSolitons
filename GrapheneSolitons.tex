@@ -34,6 +34,15 @@
 \newcommand{\Fval}{-0.3}
 \newcommand{\Gval}{0.3}
 
+% Define epsilon value
+\newcommand{\epsilonVal}{0.01}
+  % If this is changed, must change:
+  %   $T_1$ value in "Isothermal vs Adiabatic" section
+  %   $\sigma_Q$ numerical value relative to epsilon in "Dirac Nondim" section
+  %   $\sigma_Q$ numerical value relative to epsilon in "Experimental Values" section
+  %   All calculations in "Source and Signal" section
+  %   $\sigma_Q$ numerical value relative to epsilon in "Order of dissipative coeffs" section
+
 \begin{document}
 
 \title{Effects of dissipation on  solitons in the hydrodynamic regime of graphene}
@@ -369,7 +378,7 @@ silicon dioxide is $G \approx
 out-of-plane direction at \SI{30}{\kelvin}~\citep{koh2010heat}.
 Assuming that the environment is at the same temperature $T_0 =
 \SI{30}{\kelvin}$ as the graphene, the only heat transfer would come
-from the temperature disturbance $T_1 \approx 0.01 T_0 =
+from the temperature disturbance $T_1 \approx \epsilonVal{} T_0 =
 \SI{0.3}{\kelvin}$.
 Thus, heat is transfered at $G T_1 =
 \SI{1}{\kilo\watt\per\centi\meter\squared}$.
@@ -417,7 +426,7 @@ T_1$, with $\sigma =
 $\epsilon \le 1$ the graphene's emissivity.
 Using $\epsilon \approx
 \SI{1}{\percent}$~\citep{freitag2010thermal}, $T_0 = \SI{30}{\kelvin}$,
-and $T_1 = 0.01 T_0 = \SI{0.3}{\kelvin}$, we find a power loss
+and $T_1 = \epsilonVal{} T_0 = \SI{0.3}{\kelvin}$, we find a power loss
 density of \SI{1.84e-12}{\kilo\watt\per\centi\meter\squared}.
 Using the same argument as before, this would give a thermalization time
 of \SI{500}{\milli\second}.
@@ -696,8 +705,8 @@ Therefore, $\sigma_Q \hbar/e^2$ is now a second small parameter (after
 $\epsilon$).
 To make progress with our perturbation expansion we need to fix the
 magnitude of $\sigma_Q \hbar/e^2$ relative to $\epsilon$.
-Since we will later choose $\epsilon \sim 0.01$, we see that
-$\hat{\sigma}_Q = 0.26 \approx \sqrt{0.01}$.
+Since we will later choose $\epsilon \sim \epsilonVal{}$, we see that
+$\hat{\sigma}_Q = 0.26 \approx \sqrt{\epsilonVal{}}$.
 Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \hat{\sigma}_Q
 \epsilon^{1/2} e^2/\hbar$.
 
@@ -2036,7 +2045,7 @@ experiment.
   \end{tabular}
   \caption{Values of the various parameters in terms of the small
     parameter $\epsilon$.
-    Sample values are given for $\epsilon = 0.01$ and dimension $d=2$.
+    Sample values are given for $\epsilon = \epsilonVal{}$ and dimension $d=2$.
   }
   \label{table:values}
 \end{table}
@@ -2058,7 +2067,7 @@ For the remainder of this section, we will specialize to dimension
 $d=2$.
 Note that we are using the values $v_F = c/300$ and $l_{ee} =
 \SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}.
-For computing the sample values, we have chosen $\epsilon = 0.01$.
+For computing the sample values, we have chosen $\epsilon = \epsilonVal{}$.
 We see that all of the parameters are approximately equal to
 unity, as required.
 However, there are a few points to note.
@@ -2087,8 +2096,8 @@ At a temperature of \SI{30}{\kelvin}, $\sigma_Q/e^2$ has a fixed value
 of $0.26 \hbar^{-1}$.
 We needed to relate the relative sizes of nondimensional parameters
 $\epsilon$ and $\sigma_Q \hbar/e^2$ to solve the problem.
-Our derivation assumed $\epsilon \sim 0.01$, so that $\epsilon^{1/2} \sim
-\sigma_Q \hbar/e^2$.
+Our derivation assumed $\epsilon \sim \epsilonVal{}$, so that
+$\epsilon^{1/2} \sim \sigma_Q \hbar/e^2$.
 This fixes the value of $\hat{\sigma}_Q$ as $\hat{\sigma}_Q = 0.26
 \epsilon^{-1/2}$.
 
@@ -2121,7 +2130,7 @@ dissipation are equally important.
 As we discussed in \cref{sec:normalization}, the characteristic length
 of the disturbance $\xi$ is related to $l_{ee}$ as $\xi =
 l_{ee}/\epsilon^{(d+5)/4}$.
-For $d=2$ and $\epsilon=0.01$ with graphene's $l_{ee} =
+For $d=2$ and $\epsilon=\epsilonVal{}$ with graphene's $l_{ee} =
 \SI{100}{\nano\meter}$, we find a pulse width of approximately
 $\SI{300}{\micro\meter}$.
 For the $u_0=0$ case, the propagation speed is approximately $v = 0.2
@@ -2150,7 +2159,7 @@ l_{ee}^{-1} \hat{\mu}_0 = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
-\sim 0.01$ smaller, or $\SI{1.8}{\micro\volt}$.
+\sim \epsilonVal{}$ smaller, or $\SI{1.8}{\micro\volt}$.
 
 \subsection{Experimental Considerations}
 In this discussion, we have neglected processes where phonons are
@@ -2725,7 +2734,7 @@ Using the definition of $A$, it is easy to check that $\kappa \ge 1$
 satisfies $\order{\kappa} = \epsilon^{-1/2 -q}
 \order{\sigma_Q} \order{\alpha} \ge 1$; this provides a constraint on
 the allowed parameters.
-For $\epsilon=0.01$, $q=0$, $\order{\sigma_Q}=\epsilon^{1/2}$, and
+For $\epsilon=\epsilonVal{}$, $q=0$, $\order{\sigma_Q}=\epsilon^{1/2}$, and
 $\order{\alpha}=1$ used throughout the main text, we find
 $\order{\kappa} = 1$, consistent with our choice of $\kappa = 4$.
 
@@ -2814,7 +2823,7 @@ For instance, in \cref{sec:normalization}, we calculated $\hat{\sigma}_Q
 = 0.26$ for our choices of parameters.
 This value can then be compared to the expected value of $\epsilon$ to
 determine the correct scaling.
-Continuing our example, assuming $\epsilon \approx 0.01$, we found
+Continuing our example, assuming $\epsilon \approx \epsilonVal{}$, we found
 $\hat{\sigma}_Q \approx \epsilon^{1/2}$.
 While this method is somewhat more \adhoc than the previously described
 one, it has the benefit that it is now valid in a neighborhood of the
