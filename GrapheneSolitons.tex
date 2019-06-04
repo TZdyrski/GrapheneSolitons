@@ -437,6 +437,22 @@ must quickly lose energy to the environment.
 Alternatively, if faster phonon modes are excited (\eg optical phonons,
 substrate phonons, \etc), it is possible for $v_s \gg u$ and energy
 relaxation might occur quickly enough.
+
+However, single-phonon interactions are unlikely to extract heat quickly
+enough.
+Each phonon with wavenumber $k$ carries a momentum $\hbar k$ while the
+electron fluid has momentum density $u (\energy+P) \sim u \energy$.
+Likewise, phonons have energy $\hbar k v_s$ with sound speed $v_s$,
+while the electrons have energy $\energy$.
+Therefore, phonons extract energy at a slower rate
+$1/t^{(\energy)}_{\text{e-ph}} \sim v_s/u t^{(p)}_{\text{e-ph}} \ll
+1/t^{(p)}_{\text{e-ph}}$ since $v_s \approx \SI{2e4}{\meter\per\second}$
+for acoustic phonons~\citep{virtanen2014energy} and $u \approx
+\SI{2e5}{\meter\per\second}$ for our system.
+Hence, phonon-induced energy relaxation occurs much slower than
+phonon-induced momentum relaxation; if phonon-induced momentum
+relaxation can be neglected, so can phonon-induced energy relaxation.
+
 For instance, multiphonon supercollisions~\citep{virtanen2014energy} can
 increase the energy flux relative to the momentum flux.
 Under the assumption of weak phonon coupling, we can ignore the
@@ -445,19 +461,6 @@ Regardless of the mechanism, isothermal conditions are only valid if the
 energy relaxation time $t_{(\energy)}$ satisfies $t^{(\energy)} \le
 t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}}$.
 
-If, instead, acoustic phonons are the dominant energy relaxation
-mechanism, adiabatic conditions are most appropriate.
-The characteristic energy flux is $\partial_t (\energy + P) \sim k_B T /
-t_{\text{char}}$, with the characteristic energy flux from dissipation a
-factor of $\epsilon$ smaller: $\epsilon k_B T/t_{\text{char}}$.
-Likewise, a phonon's energy is $\hbar k v_s$.
-For acoustic phonons, $v_s \ll u \sim \epsilon v_F$.
-Thus, above the Bloch-Gr\"{u}neisein temperature, the average phonon
-energy flux is $k_B T v_s \ll k_B T / t_{e-ph}$.
-% TODO: fix
-Hence, phonon-energy fluxes occur much slower than phonon-momentum
-fluxes; if phonon-momentum fluxes can be neglected, so can phonon-energy
-fluxes.
 
 In this paper, we will utilize isothermal conditions: these are more
 common in the literature
