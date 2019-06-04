@@ -355,30 +355,7 @@ represent charge, energy, and $3$-momentum conservation, respectively.
 We have neglected the interactions (emission/absorption/scattering)
 with phonons in our governing equations,
 \crefrange{eq:charge_cons}{eq:mom_cons}.
-In order to justify this, the phonon energy and momentum fluxes must be
-significantly smaller than the other fluxes of interest.
-The momentum of a phonon with wavenumber $k$ is $\hbar k$.
-In the Dirac regime, it likely that the temperature will be greater than
-Bloch-Gr\"{u}neisein temperature $T_{BG} = \hbar v_s
-k_F/k_B$, placing the system in the equipartition regime.
-Thus, the average momentum is $k_B T/v_s$.
-The phonons move relative to the soliton at a speed $u+v_s \sim u$, so
-momentum is fluxed at a rate of $k_B T u / v_s$.
-Finally, the phonon-induced momentum relaxation rate is $\partial_x k_B
-T u / v_s \sim k_B T u / v_s l_{\text{e-ph}} =  k_B T / v_s
-t_{\text{e-ph}}$ with $t^{(p)}_{\text{e-ph}} \coloneqq
-l_{\text{e-ph}}/u$ as the phonon-induced momentum relaxation time.
-% TODO: fix this
 
-For comparison, the characteristic momentum relaxation rate is
-$\partial_t u (\energy+P)$.
-In the Dirac regime, $\energy + P \sim T$ giving the characteristic
-relaxation rate $u k_B T/ t_{\text{char}}$ with $t_{\text{char}}$
-the system's characteristic timescale, $u / \partial_t u$.
-Likewise, as we show in \cref{sec:dissipation}, the characteristic
-relaxation rate associated with the dissipative coefficients ($\sigma_Q$,
-$\eta$, $\zeta$) is a factor of $\epsilon$ smaller: $\epsilon u k_B T/
-t_{\text{char}}$.
 Thus, we are justified in neglecting phonon momentum fluxes if the
 dissipative timescale $t_{diss}$ is smaller than the electron-phonon
 mean-free time $\epsilon t_{\text{char}} = t_{\text{diss}} \ll
