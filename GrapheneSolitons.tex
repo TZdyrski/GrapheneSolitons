@@ -355,15 +355,22 @@ represent charge, energy, and $3$-momentum conservation, respectively.
 We have neglected the interactions (emission/absorption/scattering)
 with phonons in our governing equations,
 \crefrange{eq:charge_cons}{eq:mom_cons}.
-Consider first the momentum equation \cref{eq:mom_cons}.
+First, we consider the momentum equation \cref{eq:mom_cons}.
 
-Thus, we are justified in neglecting phonon momentum fluxes if the
-dissipative timescale $t_{diss}$ is smaller than the electron-phonon
-mean-free time $\epsilon t_{\text{char}} = t_{\text{diss}} \ll
+The hydrodynamic regime is relevant when the
+electron-electron interaction time $t_{\text{ee}}$ is the smallest
+timescale: $t_{\text{ee}} \ll t_{\text{char}} \ll t_{\text{diss}}$ with
+$t_{\text{char}}$ the soliton's propagation timescale and
+$t_{\text{diss}}$ its dissipation timescale.
+Following the standard
+prescription~\citep[\eg][]{lucas2018hydrodynamics}, we will neglect
+phonons-induced momentum relaxation in the momentum equations if the
+phonon-induced momentum relaxation time $t^{(p)}_{\text{e-ph}}$ is much
+longer than the other timescales of interest, $t_{\text{diss}} \ll
 t^{(p)}_{\text{e-ph}}$.
-Of course, for the hydrodynamic regime to be valid, the
-electron-electron interaction time must be the smallest timescale, so we
-require $t_{\text{ee}} \ll t_{\text{char}} \ll t_{\text{diss}} \ll
+Therefore, in order to neglect phonon interactions in the momentum
+conservation equation \cref{eq:mom_cons}, we require that
+$t_{\text{ee}} \ll t_{\text{char}} \ll t_{\text{diss}} \ll
 t^{(p)}_{\text{e-ph}}$.
 
 % TODO: add calculation here
