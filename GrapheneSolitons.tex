@@ -434,7 +434,9 @@ responsible for the majority of the heat transfer to the
 environment~\citep{ong2011effect,chen2017coupled}.
 
 In order for the isothermal condition to be applicable, the electrons
-must quickly lose energy to the environment.
+must quickly lose energy to the environment: that is, the energy
+relaxation time $t_{(\energy)}$ satisfies $t^{(\energy)}_{\text{e-ph}}
+\le t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}}$.
 However, single-phonon interactions are unlikely to extract heat quickly
 enough.
 Each phonon with wavenumber $k$ carries a momentum $\hbar k$ while the
@@ -457,10 +459,6 @@ Alternatively, multiphonon supercollisions~\citep{virtanen2014energy} can
 increase the energy flux relative to the momentum flux.
 Under the assumption of weak phonon coupling, we can ignore the
 influence of multiphonon processes.
-Regardless of the mechanism, isothermal conditions are only valid if the
-energy relaxation time $t_{(\energy)}$ satisfies $t^{(\energy)} \le
-t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}}$.
-
 
 In this paper, we will utilize isothermal conditions: these are more
 common in the literature
