@@ -373,7 +373,39 @@ conservation equation \cref{eq:mom_cons}, we require that
 $t_{\text{ee}} \ll t_{d} \ll t_d \ll
 t^{(p)}_{\text{e-ph}}$.
 
-% TODO: add calculation here
+In order to support the claim that such a regime exists, we now present
+sample numerical values that satisfy such a timescale hierarchy.
+Nevertheless, we stress that this is simply an example; the derivation
+in remainder of the paper will be valid over a wide range of
+experimental parameters; see \cref{sec:nondim} for further details.
+
+The electron-electron scattering time in the Dirac regime
+is~\citep{lucas2018hydrodynamics}
+\begin{equation}
+  t_{\text{ee}} \sim \SI{0.1}{\pico\second} \times \pqty{
+    \frac{\SI{100}{\kelvin}}{T}} \,.
+\end{equation}
+At $T=\SI{30}{\kelvin}$, this gives $t_{\text{ee}} =
+\SI{0.3}{\pico\second}$.
+Using the sample values chosen in \cref{sec:experimental}, we find (\cf
+\cref{sec:source_signal}) a characteristic propagation time of
+$t_{\text{char}} = \SI{2}{\nano\second}$.
+In that same section, we calculate a decay time of $t_d \approx
+\SI{2}{\micro\second}$.
+Finally, the electron-phonon momentum relaxation time for acoustic
+phonons (with speed $v_s = \SI{2e4}{\meter\per\second}$) is given
+by~\citep{stauber2007electronic}
+\begin{equation}
+  t^{(p)}_{\text{e-ph}} \sim
+    \frac{\SI{10}{\pico\second}}{\pqty{\frac{T}{\SI{100}{\kelvin}}}
+    \sqrt{\frac{n}{\SI{e12}{\per\centi\meter\squared}}}} \,.
+\end{equation}
+This yields $t^{(p)}_{\text{e-ph}} = \SI{4}{\nano\second}$.
+Therefore, we see that we have $t_{\text{ee}} \ll t_{\text{char}} \ll
+t_d \ll t_{\text{e-ph}}$.
+Thus, with the experimental values chosen here, phonon-induced momentum
+relaxation can be neglected from \cref{eq:mom_cons}.
+
 Importantly, as shown in recent
 experiments~\citep{crossno2016observation}, there does appear to
 exist an experimentally realizable regime where the requisite
