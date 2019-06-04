@@ -411,11 +411,29 @@ Therefore, (as in the case of Newton's calculation of sound-speed in
 air) it is important to determine whether adiabatic or isothermal
 conditions are more applicable.
 
+The most likely thermalization pathway would involve energy loss to
+phonons: the soliton's location in the middle of the sample minimizes
+heat advection through the edge contacts; similarly, radiative cooling
+is far too slow to thermalize the system on relevant timescales~
+\footnote{
+  The Stefan-Boltzmann law would give a power loss rate of $\sigma
+  \epsilon \qty[(T_0+ T_1)^4-T_0^4] \approx 4 \sigma \epsilon T_0^3
+  T_1$, with $\sigma =
+  \SI{5.67e-8}{\watt\per\meter\squared\per\kelvin\tothe{4}}$ and
+  $\epsilon \le 1$ the graphene's emissivity.
+  Using $\epsilon \approx \SI{1}{\percent}$~\citep{freitag2010thermal},
+  $T_0 = \SI{30}{\kelvin}$, and $T_1 = \epsilonVal{} T_0 =
+  \SI{0.3}{\kelvin}$, we find a power loss density of
+  \SI{1.84e-12}{\kilo\watt\per\centi\meter\squared}.
+  Using the same argument as before, this would give a thermalization
+  time of \SI{500}{\milli\second}.
+}.
+Indeed, if the graphene is placed on a substrate, phonons are
+responsible for the majority of the heat transfer to the
+environment~\citep{ong2011effect,chen2017coupled}.
+
 In order for the isothermal condition to be applicable, the electrons
 must quickly lose energy to the environment.
-Indeed, if the graphene is placed on a substrate, phonons are
-responsible for the majority of heat
-transfer~\citep{ong2011effect,chen2017coupled}.
 Alternatively, if faster phonon modes are excited (\eg optical phonons,
 substrate phonons, \etc), it is possible for $v_s \gg u$ and energy
 relaxation might occur quickly enough.
