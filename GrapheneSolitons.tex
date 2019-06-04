@@ -369,13 +369,13 @@ Defining $t^{(p)}_{\text{e-ph}} = l_{\text{e-ph}}/v_s$ as the
 phonon-induced momentum relaxation time.
 % TODO: fix this
 
-For comparison, the characteristic momentum flux is $\partial_t u
-(\energy+P)$.
+For comparison, the characteristic momentum relaxation rate is
+$\partial_t u (\energy+P)$.
 In the Dirac regime, $\energy + P \sim T$ giving the characteristic
-momentum flux $u k_B T/ t_{\text{char}}$ with $t_{\text{char}}$
+relaxation rate $u k_B T/ t_{\text{char}}$ with $t_{\text{char}}$
 the system's characteristic timescale, $u / \partial_t u$.
 Likewise, as we show in \cref{sec:dissipation}, the characteristic
-momentum flux associated with the dissipative coefficients ($\sigma_Q$,
+relaxation rate associated with the dissipative coefficients ($\sigma_Q$,
 $\eta$, $\zeta$) is a factor of $\epsilon$ smaller: $\epsilon u k_B T/
 t_{\text{char}}$.
 Thus, we are justified in neglecting phonon momentum fluxes if the
@@ -386,6 +386,15 @@ Of course, for the hydrodynamic regime to be valid, the
 electron-electron interaction time must be the smallest timescale, so we
 require $t_{\text{ee}} \ll t_{\text{char}} \ll t_{\text{diss}} \ll
 t^{(p)}_{\text{e-ph}}$.
+
+% TODO: add calculation here
+Importantly, as shown in recent
+experiments~\citep[\eg][]{crossno2016observation}, there does appear to
+exist a regime where the requisite hydrodynamic condition $t_{ee} \ll
+t_{char} \ll t^{(p)}_{\text{e-ph}}$ exists.
+Nevertheless, the derivation in remainder of the paper will be valid
+over a wide range of experimental parameters; see \cref{sec:nondim} for
+further details.
 
 \subsubsection{\label{sec:iso_vs_adi} Isothermal \vs Adiabatic}
 The energy conservation equation \cref{eq:energy_cons} implicitly
@@ -402,6 +411,51 @@ Therefore, (as in the case of Newton's calculation of sound-speed in
 air) it is important to determine whether adiabatic or isothermal
 conditions are more applicable.
 
+In order for the isothermal condition to be applicable, the electrons
+must quickly lose energy to the environment.
+The soliton propagates through the center of the sample and
+would therefore be unaffected by heat loss through the contact edges.
+Furthermore, as shown above, radiative cooling is far too slow to
+thermalize the system on relevant timescales.
+Therefore, the most likely thermalization pathway would involve energy
+loss to phonons.
+Indeed, if the graphene is placed on a substrate, phonons are
+responsible for the majority of heat
+transfer~\citep{ong2011effect,chen2017coupled}.
+
+However, if there are other energy-relaxing processes, it is possible
+that isothermal conditions are more relevant.
+For instance, multiphonon supercollisions~\citep{virtanen2014energy} can
+increase the energy flux relative to the momentum flux.
+Alternatively, if faster phonon modes are excited (\eg optical phonons,
+substrate phonons, \etc), it is possible for $v_s \gg u$ and energy
+relaxation might occur quickly enough.
+Regardless of the mechanism, isothermal conditions are only valid if the
+energy relaxation time $t_{(\energy)}$ satisfies $t^{(\energy)} \le
+t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}}$.
+
+If, instead, acoustic phonons are the dominant energy relaxation
+mechanism, adiabatic conditions are most appropriate.
+The characteristic energy flux is $\partial_t (\energy + P) \sim k_B T /
+t_{\text{char}}$, with the characteristic energy flux from dissipation a
+factor of $\epsilon$ smaller: $\epsilon k_B T/t_{\text{char}}$.
+Likewise, a phonon's energy is $\hbar k v_s$.
+For acoustic phonons, $v_s \ll u \sim \epsilon v_F$.
+Thus, above the Bloch-Gr\"{u}neisein temperature, the average phonon
+energy flux is $k_B T v_s \ll k_B T / t_{e-ph}$.
+% TODO: fix
+Hence, phonon-energy fluxes occur much slower than phonon-momentum
+fluxes; if phonon-momentum fluxes can be neglected, so can phonon-energy
+fluxes.
+
+In this paper, we will utilize isothermal conditions: these are more
+common in the literature
+\citep[\eg][]{akbari2013universal,svintsov2013hydrodynamic} and are
+somewhat simpler.
+Nevertheless, adiabatic conditions appear to be more practical and are
+used for the derivation in \cref{sec:adiabatic}.
+
+\subsubsection{Sample Phonon Values}
 We can determine the correct heat-assumption by calculating how quickly
 the system cools.
 As the perturbation passes a fixed point in space, the electron fluid
