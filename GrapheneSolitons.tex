@@ -610,13 +610,12 @@ handled perturbatively.
 We impose gates a distance $d_1$ above and $d_2$ below the sample and
 fill the intervening space with a dielectric of relative permittivity
 $\kappa$.
-Again considering arbitrary $d$-dimensional space, this gives a potential
-of the form~\citep{svintsov2013hydrodynamic}
+This gives a potential (in $d=2$) of the
+form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
   \phi = \frac{-\alpha \hbar v_F d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1
     + \frac{d_1 d_2}{3} \pdv[2]{x} \right) (\gamma n) + \order{d_i
     \partial_x}^4 \,.
-  \label{eq:electric_potential}
 \end{equation}
 Naturally, the electric field is given by the negative gradient of
 $\phi$.
@@ -632,6 +631,21 @@ screening and is given by~\citep{lucas2018hydrodynamics}
 with $\alpha_0 \approx 1$ depending on the graphene's substrate.
 For the Dirac regime at $T = \SI{30}{\kelvin}$ considered throughout
 this paper, this gives $\alpha \approx \num{0.407}$.
+
+For convenience, we will define the collection of coefficients
+\begin{equation}
+  A \coloneqq \frac{\alpha \hbar v_F d_1 d_2}{\kappa (d_1 + d_2)} \,,
+  \label{eq:A_def}
+\end{equation}
+so that the potential is given as
+\begin{equation}
+  \phi = -\frac{A}{e} \left( 1 + \frac{d_1 d_2}{3} \pdv[2]{x} \right)
+    (\gamma n) + \order{d_i \partial_x}^4 \,.
+  \label{eq:electric_potential}
+\end{equation}
+While \cref{eq:A_def} only applies for $d=2$, we will use $\phi$ given
+by \cref{eq:electric_potential} for arbitrary dimension, with
+appropriately chosen $A$.
 
 The first term on the right-hand side of \cref{eq:electric_potential}
 represents the electric potential from a uniform charge density.
@@ -744,9 +758,8 @@ in place.
 
 The gating distance will be normalized as $d_i = l_{ee} \hat{d}_i
 \epsilon^{-(d+3)/4}$.
-For convenience, we define the combination  $A \coloneqq 4\pi e^2 d_1
-d_2/[\kappa(d_1 + d_2)]$; it is nondimensionalized as $A = \hat{A}
-\epsilon^{-(d+3)/4} \hbar l_{ee} v_F$.
+The electrostatic coefficient $A$ (defined for $d=2$ in \cref{eq:A_def})
+is normalized as $A = \hat{A} \epsilon^{-(d+3)/4} \hbar l_{ee}^{d-1} v_F$.
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
 represents another non-dimensional parameter in our problem.
@@ -973,8 +986,9 @@ First-Order Correction:
 \end{align}
 \end{subequations}
 \end{widetext}
-Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ (with $v_F=1$) and $A
-\coloneqq \alpha d_1 d_2/[\kappa(d_1 + d_2)]$.
+Here, we have defined $\gamma = 1/\sqrt{1-u_0^2}$ (with $v_F=1$) and
+used the electrostatic coupling $A$ according to
+\cref{eq:electric_potential}.
 Additionally, we have used the Heaviside function
 \begin{equation}
   \Theta(-m) =
@@ -1305,8 +1319,8 @@ First-Order Correction:
 \end{subequations}
 \end{minipage}
 \end{widetext}
-Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
-d_2)]$.
+Again, we have used the electrostatic coupling $A$ according to
+\cref{eq:electric_potential}.
 See \cref{sec:full_equations} for the terms on the right-hand side.
 
 Notice that, as is often the case for multiple scales analyses, the
@@ -3145,8 +3159,8 @@ First-Order Correction:
 \end{align}
 \end{subequations}
 \end{widetext}
-Again, we have defined $A \coloneqq \alpha d_1 d_2/[\kappa(d_1 +
-d_2)]$.
+Again, we have used the electrostatic coupling $A$ according to
+\cref{eq:electric_potential}.
 See \cref{sec:full_equations} for the terms on the right-hand side.
 
 \subsection{Leading Order Equations}
