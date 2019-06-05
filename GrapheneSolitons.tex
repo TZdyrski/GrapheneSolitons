@@ -566,9 +566,9 @@ a dynamical quantity dependent on space or time, but is merely a
 parameter.
 
 \subsection{\label{sec:electrodynamics} Electrostatics}
-We will be restricting our attention to one-dimensional propagation of
-localized disturbances in an infinite sample of two-dimensional
-graphene.
+While our electron fluid moves in $d$-dimensions ($d=2$ for graphene),
+we will assume the electromagnetic field propagate in $d+1$ dimensions
+(\ie 3-space for graphene, as usual).
 We are only concerned with the electric potential $\phi$ since the
 magnetic terms are smaller by a factor of $v_F/c \approx 1/300$.
 The self-interaction of the charge distribution
@@ -577,7 +577,9 @@ $n(x,t)$ generates an electric potential in the Lorenz gauge as
   -\frac{1}{c^2} \pdv[2]{\phi}{t} + \laplacian{\phi} = -4 \pi J^0 = -4
   \pi (-e n(x,t) \gamma ) \,.
 \end{equation}
-Neglecting the $1/c^2$ time derivative, we can solve the equation as
+Note that here we use the $d+1$-dimensional Laplacian.
+Neglecting the $1/c^2$ time derivative gives Poisson's equation.
+For instance, with $d=2$; this gives
 \begin{equation}
   \phi(\vec{x},t) = -e \int \frac{n(y,t) \gamma}{\abs{x-y}}
     \dd[3]{y} \,.
@@ -608,7 +610,8 @@ handled perturbatively.
 We impose gates a distance $d_1$ above and $d_2$ below the sample and
 fill the intervening space with a dielectric of relative permittivity
 $\kappa$.
-This gives a potential of the form~\citep{svintsov2013hydrodynamic}
+Again considering arbitrary $d$-dimensional space, this gives a potential
+of the form~\citep{svintsov2013hydrodynamic}
 \begin{equation}
   \phi = \frac{-\alpha \hbar v_F d_1 d_2}{e \kappa(d_1 + d_2)} \left( 1
     + \frac{d_1 d_2}{3} \pdv[2]{x} \right) (\gamma n) + \order{d_i
