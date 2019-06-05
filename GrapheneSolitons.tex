@@ -269,17 +269,16 @@ The expansions for $T^{\mu \nu}$ and $J^{\mu}$ become unwieldy at
 higher orders, but truncating at order $l_{ee} \delta$ we
 find~\citep{lucas2018hydrodynamics}
 \begin{gather}
-  J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e l_{ee}^{d-2}} \proj^{\mu
+  J^{\mu} = - en u^{\mu} + \frac{\sigma_Q}{e} \proj^{\mu
     \nu} \left( \partial_{\nu} \mu - \frac{\mu}{T} \partial_{\nu}T+ e
     F_{\nu \rho} u^{\rho} \right) \,,\\
   \begin{aligned}
   T^{\mu \nu} &= (\energy + P) \frac{u^{\mu}}{v_F} \frac{u^{\nu}}{v_F}
-    + P g^{\mu \nu} - \frac{\hbar \eta}{v_F l_{ee}^{d+1}} \proj^{\mu \rho}
+    + P g^{\mu \nu} - \eta \proj^{\mu \rho}
     \proj^{\nu \alpha} \bigl( \partial_{\rho} u_{\alpha} \\
   & \quad + \partial_{\alpha} u_{\rho} - \frac{2}{d}
-    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr) - \frac{\hbar
-    \zeta}{v_F l_{ee}^{d+1}} \proj^{\mu \nu} \partial_{\alpha}
-    u^{\alpha} \,,
+    g_{\rho \alpha} \partial_{\beta} u^{\beta}\bigr) - \zeta \proj^{\mu
+    \nu} \partial_{\alpha} u^{\alpha} \,,
   \end{aligned}
 \end{gather}
 with $\energy$ the energy density $P$ pressure, $\mu$ chemical
@@ -299,12 +298,12 @@ It is sometimes more instructive to write-out four-vectors in terms of
 their three-vector and time-like components.
 For instance, $J^{\mu}$ is
 \begin{align}
-  J^0 &= -\gamma e n v_F + \frac{\sigma_Q}{e l_{ee}^{d-2}} \Bigl[ \frac{T
+  J^0 &= -\gamma e n v_F + \frac{\sigma_Q}{e} \Bigl[ \frac{T
       \gamma^2}{v_F} \left(
       \frac{\abs{\vec{u}}^2}{v_F^2} \pdv{t} + \vec{u} \vdot \grad
       \right) \left( \frac{\mu}{T} \right) \nonumber \\
   &\qquad + \gamma e \frac{\vec{E} \vdot \vec{u}}{v_F} \Bigr] \,, \\
-    \vec{J} &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e l_{ee}^{d-2}}
+    \vec{J} &= -\gamma e n \vec{u} + \frac{\sigma_Q}{e}
     \Bigl[ T \left(\grad + \gamma^2 \frac{\vec{u}}{v_F^2} D\right)
     \left( \frac{\mu}{T} \right) \nonumber \\
   &\qquad + \gamma e \left( \vec{E} + \frac{\vec{u}}{v_F} \cross \vec{B}
