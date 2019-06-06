@@ -69,7 +69,8 @@ pgf_with_latex = {                      # setup matplotlib to use latex
         r"\usepackage{siunitx}",         # typsetting units
         r'\sisetup{detect-all}',         # force siunitx to actually use
                                          # your fonts
-        r"\usepackage{physics}",          # use physics package for symbols
+        r"\usepackage{physics}",         # use physics package for symbols
+        r"\delimitershortfall=-2pt",
         ]
     }
 mpl.rcParams.update(pgf_with_latex)
