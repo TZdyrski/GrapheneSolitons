@@ -104,7 +104,6 @@ def kdv_solution(u0, t, xMax):
 
 
 # Set the initial conditions.
-# Not exact for two solitons on a periodic domain, but close enough...
 u0 = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
 
 print("Computing the solution.")
