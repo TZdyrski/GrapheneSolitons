@@ -143,6 +143,7 @@ if(plot_decay):
 
     ax.plot_surface(tUnits_ns*T,xUnits_um*um_to_mm*X,nUnits_per_cm_sq*sol,rstride=5,cstride=30)
     ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
+    ax.set_proj_type('ortho')
 
     # Move exponential offset into label
     fig.canvas.draw()
