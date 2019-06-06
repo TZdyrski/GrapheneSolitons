@@ -1605,6 +1605,7 @@ all $\epsilon$ and $c_1$ to drop out, showing that this is a
 one-parameter family of solutions.
 Note that these results hold in general for all nondimensionalizations
 specified in \cref{sec:nondim}.
+Similarly, we note that the observables are all independent of $l_{ee}$.
 
 \subsection{Relation to Previous Results}
 As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
@@ -3639,8 +3640,8 @@ with
     &\qquad + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2] \bigr\}
       \order{n l_{ee}^d} \,,
   \end{aligned} \\
-  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
-    d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ee} \hbar} A d \frac{d_1
+    d_2}{3} \frac{u_0+v_0}{v_F^2+u_0 v_0}
     \order{\partial_x l_{ee}}^2 \,, \\
   \begin{aligned}
   \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
@@ -3654,7 +3655,7 @@ with
   \end{aligned}\\
   \begin{aligned}
     \mathcal{G}' &= \frac{\gamma^3 (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
-      v_F^{10}} \Biggl( \frac{\sigma_Q l_{ee}^{2-d}}{e^2}
+      v_F^{10}} \Biggl( \frac{\sigma_Q}{e^2}
       \gamma^2 \qty(\frac{P_0}{n_0})^2 (u_0+v_0)
       (v_F^2+u_0 v_0) (d+1) \qty[v_0 \qty(v_F^2(d+1)-u_0^2 K_0) + u_0
       v_F^2 (d+1-K_0)] \\
@@ -3667,7 +3668,7 @@ with
 and
 \begin{equation}
   v_0^{(\pm)} = v_F^2 \frac{-u_0 (d+1-K_0) \pm \frac{1}{\gamma}
-    \sqrt{[K_0 (d+1) v_F^2]/\gamma^2 + (A n_0^2 l_{ee}^{d-2}/P_0)
+    \sqrt{[K_0 (d+1) v_F^2]/\gamma^2 + (A n_0^2/P_0)
     \bqty{v_F^2(d+1)-u_0^2 K_0}}}{v_F^2(d+1)-u_0^2 K_0} \,.
 \end{equation}
 
@@ -3679,8 +3680,8 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
   \mathcal{B}' = -v_0 \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4}
     \Bqty{d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
     d^2]} \order{n l_{ee}^d} \,, \\
-  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
-    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x l_{ee}}^2 \,,
+  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ee} \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} v_0 \order{\partial_x l_{ee}}^2 \,,
     \displaybreak[0] \\
   \mathcal{F}' = \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
     v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
@@ -3689,7 +3690,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \Kronecker_{m,1}) - v_F^2 \qty(\frac{d-1}{d^2} \Kronecker_{m,-1}
     +2 \Kronecker_{m,1})] \,, \\
   \mathcal{G}' = \frac{1}{\epsilon n_0 \hbar v_F^4} \Biggl\{
-    \frac{\sigma_Q l_{ee}^{2-d}}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
+    \frac{\sigma_Q}{e^2} \qty(\frac{P_0}{n_0})^2 v_0^2
     (d+1)^2 \qty[\frac{v_0^2 d}{v_F^2} +
     \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
     + v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
@@ -3697,8 +3698,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
 \end{gather}
 with
 \begin{equation}
-  v_0 = \pm \frac{v_F}{\sqrt{d+1}} \sqrt{K_0 + \frac{A n_0^2
-    l_{ee}^{d-2}}{P_0}} \,.
+  v_0 = \pm \frac{v_F}{\sqrt{d+1}} \sqrt{K_0 + \frac{A n_0^2}{P_0}} \,.
 \end{equation}
 
 \section{\label{sec:kdv_burgers_adi} Adiabatic KdV-Burgers}
@@ -3724,8 +3724,8 @@ with
   \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
     (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \bqty{3d v_F^2
     (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2}  \order{n l_{ee}^d} \,, \\
-  \mathcal{C}' = -\frac{l_{ee}^{d-3}}{\epsilon \hbar} A d \frac{d_1
-    d_2}{3} n_0 \frac{u_0+v_0}{v_F^2+u_0 v_0}
+  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ee} \hbar} A d \frac{d_1
+    d_2}{3} \frac{u_0+v_0}{v_F^2+u_0 v_0}
     \order{\partial_x l_{ee}}^2 \,, \\
   \begin{aligned}
   \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ee}}{\epsilon n_0 \hbar
@@ -3737,7 +3737,7 @@ with
     v_0)^2] \Bigr\} \,,
   \end{aligned}\\
   \mathcal{G}' = \frac{d \gamma (v_F^2+u_0 v_0)}{\epsilon n_0 \hbar
-      v_F^4} \Biggl\{ \frac{\sigma_Q}{e^2} l_{ee}^{d-2} \frac{A^2
+      v_F^4} \Biggl\{ \frac{\sigma_Q}{e^2} \frac{A^2
       n_0^2 v_F^2}{v_F^2+u_0 v_0} + \gamma^2 (u_0+v_0)^2
       \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr\}
       \order{\partial_x l_{ee}} \,,
@@ -3746,7 +3746,7 @@ and
 \begin{equation}
   v_0^{(\pm)} = -\frac{u_0 v_F^2 (d-1)}{v_F^2 d-u_0^2} \pm
     \frac{v_F^2 \sqrt{d}}{(v_F^2 d-u_0^2) \gamma^2} \sqrt{v_F^2 +
-    \frac{A n_0^2 \gamma^2 (v_F^2 d-u_0^2) l_{ee}^{d-2}}{P_0 (d+1)}} \,.
+    \frac{A n_0^2 \gamma^2 (v_F^2 d-u_0^2)}{P_0 (d+1)}} \,.
 \end{equation}
 
 If we impose $v_0 =0$, then the coefficients take the form given in
@@ -3757,22 +3757,21 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     \\
   \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4}
     \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \order{n l_{ee}^d} \,, \\
-  \mathcal{C}' = - \frac{l_{ee}^{d-3}}{\epsilon \hbar v_F^2} A d
-    \frac{d_1 d_2}{3} n_0 v_0 \order{\partial_x l_{ee}}^2 \,,
+  \mathcal{C}' = - \frac{n_0}{\epsilon l_{ee} \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} v_0 \order{\partial_x l_{ee}}^2 \,,
     \displaybreak[0] \\
-  \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0
-    l_{ee}^{d-1}}{\epsilon \hbar v_F^2}
-    \frac{\mathcal{C}_1}{\mathcal{C}_0}
+  \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0 l_{ee}}{\epsilon
+    \hbar v_F^2} \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{k_B T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{\epsilon n_0 \hbar v_F^2}
-    \Bqty{\frac{\sigma_Q}{e^2} A^2 n_0^2 l_{ee}^{d-2}
+    \Bqty{\frac{\sigma_Q}{e^2} A^2 n_0^2
     + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]}
     \order{\partial_x l_{ee}} \,,
 \end{gather}
 with
 \begin{equation}
-  v_0 = \pm \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2
-    l_{ee}^{d-2}}{(d+1) P_0}} \,.
+  v_0 = \pm \frac{v_F}{\sqrt{d}} \sqrt{1 + \frac{A d n_0^2}{(d+1) P_0}}
+    \,.
 \end{equation}
 
 \end{widetext}
