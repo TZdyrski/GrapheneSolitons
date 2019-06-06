@@ -651,7 +651,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=5.744766in,y=1.063983in,left,base,rotate=86.301480]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont Charge Density \(\displaystyle n\) \(\displaystyle \pqty{\SI{e8}{\per\centi\meter\squared}}\)}%
+\pgftext[x=5.744766in,y=1.063983in,left,base,rotate=86.301480]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont Charge Density \(\displaystyle n\) \(\displaystyle \bigl(\SI{e8}{\per\centi\meter\squared}\bigr)\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%

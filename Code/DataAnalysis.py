@@ -153,7 +153,7 @@ if(plot_decay):
 
     ax.set_xlabel(r'Time $t$ (\si{\nano\second})')
     ax.set_ylabel(r'Distance $x$ (\si{\milli\meter})')
-    ax.set_zlabel(r'Charge Density $n$ $\pqty{\SI{'+offsetNum+'}{\per\centi\meter\squared}}$')
+    ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Decay of KdV-Burgers Soliton')
 
     # Zoom out slightly so labels aren't cut off
@@ -183,7 +183,7 @@ if(plot_snapshots):
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     ax.set_xlabel(r'Distance $x$ (\si{\milli\meter})')
-    ax.set_ylabel(r'Charge Density $n$ $\pqty{\SI{'+offsetNum+'}{\per\centi\meter\squared}}$')
+    ax.set_ylabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Density Profile at Successive Times')
 
     ax.legend(sp.around(tUnits_ns*snapshot_ts,1), title=r'Time $t$ (\si{\nano\second})')
@@ -213,8 +213,8 @@ if(plot_entropy):
     offsetNum1 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     ax[1].set_xlabel(r'Distance $x$ (\si{\milli\meter})')
-    ax[0].set_ylabel('Entropy\nProduction $\partial_{\mu} s^{\mu}$\n$\pqty{\SI{'+offsetNum0+'}{\joule\per\kelvin\per\centi\meter\cubed}}$')
-    ax[1].set_ylabel('Charge\nDensity $n$\n$\pqty{\SI{'+offsetNum1+'}{\per\centi\meter\squared}}$')
+    ax[0].set_ylabel(r'\begin{tabular}{c}Entropy \\ Production $\partial_{\mu} s^{\mu}$ \\ $\bigl(\SI{'+offsetNum0+r'}{\joule\per\kelvin\per\centi\meter\cubed}\bigr)$\end{tabular}')
+    ax[1].set_ylabel(r'\begin{tabular}{c}Charge \\ Density $n$ \\ $\bigl(\SI{'+offsetNum1+r'}{\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax[0].set_title('Entropy Production and Charge Density')
 
     ax[0].legend(sp.around(tUnits_ns*entropy_ts,1), title=r'Time $t$ (\si{\nano\second})')
@@ -251,7 +251,7 @@ if(plot_int_entropy):
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     ax.set_xlabel( r'Time $t$ (\si{\nano\second})')
-    ax.set_ylabel('Entropy Production $\int \partial_{\mu} s^{\mu} \dd{x}$\n$\pqty{\SI{'+offsetNum+'}{\joule\per\kelvin\per\centi\meter\squared}}$')
+    ax.set_ylabel(r'\begin{tabular}{c}Entropy Production $\int \partial_{\mu} s^{\mu} \dd{x}$ \\ $\bigl(\SI{'+offsetNum+r'}{\joule\per\kelvin\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Int-Entropy')
