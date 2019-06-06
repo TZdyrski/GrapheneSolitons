@@ -1558,24 +1558,22 @@ The amplitude is simply given by
 \end{equation}
 We can use $n_{\text{max}}$ to eliminate $c_1$ in the following
 expressions.
-Furthermore, we will factor out the explicit factors of $\epsilon$ from
-the KdV-Burgers coefficients; we will denote the original, order
-unity, coefficients with a hat.
+Furthermore, we will factor out the explicit factors of $\epsilon$ and
+$l_{ref}$ from the KdV-Burgers coefficients; we will denote the
+original, order unity, coefficients with a hat.
 Then, we can write the speed as
 \begin{align}
   v &\coloneqq v_0 - \epsilon v_F \qty( \frac{c_1
     \hat{\mathcal{B}}'}{3 \hat{\mathcal{A}}'} \sgn(\mathcal{B' C'}) +
     \frac{\hat{\mathcal{F}}'}{\hat{\mathcal{A}}'}) \nonumber \\
-  &= v_0 - \frac{n_{\text{max}} l_{ref}^d \mathcal{B}'}{3 \mathcal{A}'}
+  &= v_0 - \frac{n_{\text{max}} \mathcal{B}'}{3 \mathcal{A}'}
     - v_F \frac{\mathcal{F}'}{\mathcal{A}'} \,.
-  \label{eq:v_observ}
 \end{align}
 Similarly, the width is given by
 \begin{equation}
   W \coloneqq \xi \sqrt{\frac{12 \abs{\hat{\mathcal{C}}'}}{c_1
     \abs{\hat{\mathcal{B}}'}}}
-  = l_{ref} \sqrt{\frac{12 \mathcal{C}'}{n_{\text{max}} \mathcal{B}'
-    l_{ref}^d}} \,.
+  =  \sqrt{\frac{12 \mathcal{C}'}{n_{\text{max}} \mathcal{B}'}} \,.
 \end{equation}
 Finally, the soliton decays with
 \begin{equation}
@@ -1588,9 +1586,8 @@ and decay period
   t_d \coloneqq \frac{1}{\epsilon} \frac{45 \hat{\mathcal{A}}'
     \abs{\hat{\mathcal{C}}'} \xi}{4 c_1(0) \hat{\mathcal{G}}'
     \hat{\abs{\mathcal{B}}'} v_F}
-  = \frac{45 \mathcal{A' C'} l_{ref}}{4 n_{\text{max}}(0) l_{ref}^d
-    v_F \mathcal{G' B'}} \,.
-  \label{eq:td_observ}
+  = \frac{45 \mathcal{A' C'}}{4 n_{\text{max}}(0) v_F \mathcal{G' B'}}
+    \,.
 \end{equation}
 Here, $n_{\text{max}}(0)$ is the initial value of $n_{\text{max}}$.
 The factor of $\epsilon$ in the first equality came from converting
@@ -1604,11 +1601,9 @@ all $\epsilon$ and $c_1$ to drop out, showing that this is a
 one-parameter family of solutions.
 Note that these results hold in general for all nondimensionalizations
 specified in \cref{sec:nondim}.
-
-Similarly, it is easy to check that the factors of $l_{ref}$ in
-\crefrange{eq:v_observ}{eq:td_observ} cancel the factors of $l_{ref}$
-in the KdV-Burgers coefficients; the observables are all independent of
-$l_{ref}$, as they must be since $l_{ref}$ is arbitrary.
+Similarly, notice that the factors of $l_{ref}$ have all canceled:
+the observables are all independent of $l_{ref}$, as they must be since
+$l_{ref}$ is arbitrary.
 
 \subsection{Relation to Previous Results}
 As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
