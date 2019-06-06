@@ -5,6 +5,8 @@ import numpy as np
 import matplotlib as mpl
 from mpl_toolkits.mplot3d.axes3d import Axes3D
 
+mpl.use('pgf')
+
 # return figure size [width,height] for a given scale
 def figsize(scale,golden=True,orientation='landscape',columnWidth=False):
     text_width_pt = 510.0                 # Get this from LaTeX
