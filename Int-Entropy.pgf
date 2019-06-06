@@ -444,7 +444,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.558648in,y=1.430052in,,bottom,rotate=90.000000]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \begin{tabular}{c}Entropy Production \(\displaystyle \int \partial_{\mu} s^{\mu} \dd{x}\) \\ \(\displaystyle \bigl(\SI{}{\joule\per\kelvin\per\centi\meter\squared}\bigr)\)\end{tabular}}%
+\pgftext[x=0.558648in,y=1.430052in,,bottom,rotate=90.000000]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \begin{tabular}{c}Entropy Production \(\displaystyle \int \partial_{\mu} s^{\mu} \dd{x}\) \\ \(\displaystyle \bigl(\SI{e-1}{\joule\per\kelvin\per\centi\meter\squared}\bigr)\)\end{tabular}}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfpathrectangle{\pgfqpoint{0.888895in}{0.414288in}}{\pgfqpoint{5.162288in}{2.031527in}}%

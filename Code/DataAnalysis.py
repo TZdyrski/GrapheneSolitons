@@ -146,7 +146,7 @@ if(plot_decay):
     ax.set_proj_type('ortho')
 
     # Move exponential offset into label
-    fig.canvas.draw()
+    fig.savefig('{}.pgf'.format('../Decay')) # Draw figure to generate offsetText
     ax.zaxis.offsetText.set_visible(False)
     offset = ax.zaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -177,7 +177,7 @@ if(plot_snapshots):
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
     # Move exponential offset into label
-    fig.canvas.draw()
+    fig.savefig('{}.pgf'.format('../Snapshots')) # Draw figure to generate offsetText
     ax.yaxis.offsetText.set_visible(False)
     offset = ax.yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -200,14 +200,14 @@ if(plot_entropy):
     ax[1].plot(xUnits_um*um_to_mm*x,nUnits_per_cm_sq*sol[:,entropy_ts_indxs])
 
     # Move exponential offset into label
-    fig.canvas.draw()
+    fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
     ax[0].yaxis.offsetText.set_visible(False)
     offset = ax[0].yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum0 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     # Move exponential offset into label
-    fig.canvas.draw()
+    fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
     ax[1].yaxis.offsetText.set_visible(False)
     offset = ax[1].yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -245,7 +245,7 @@ if(plot_int_entropy):
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
     # Move exponential offset into label
-    fig.canvas.draw()
+    fig.savefig('{}.pgf'.format('../Int-Entropy')) # Draw figure to generate offsetText
     ax.yaxis.offsetText.set_visible(False)
     offset = ax.yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
