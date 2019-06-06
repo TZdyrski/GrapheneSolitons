@@ -663,8 +663,9 @@ Interest}
 It will be helpful in the following sections to be rather precise
 in specifying a nondimensionalization scheme.
 For convenience, we will choose units where $k_B = \hbar = v_F = e = 1$.
-Additionally, we will normalize the electron-electron mean free path
-$l_{ee} = 1$.
+We still have one dimension unspecified; in order to fully specify our
+unit system, we will choose an arbitrary reference length $l_{ref} =
+\SI{100}{\nano\meter} \approx l_{ee}(T=\SI{100}{\kelvin}$.
 
 In later sections, we will be performing a perturbation expansion to
 solve the nonlinear system of equations.
@@ -688,7 +689,7 @@ Equivalently, this process can be viewed through the lens of
 dimensional analysis.
 Our system has seventeen variables (six dynamic $n$, $u$, $\energy$,
 $P$, $\mu$, and $k_B T$; nine static: $x$, $t$, $d_i$,
-$\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and $l_{ee}$;
+$\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and $l_{ref}$;
 and the previously defined perturbation scale $\epsilon$).
 In total, there are three independent physical units (mass, length, and
 time).
@@ -705,7 +706,7 @@ additional restrictions arising from our conservation equations,
 \crefrange{eq:charge_cons}{eq:mom_cons}.
 This leaves a total of seven independent nondimensional parameters:
 $\epsilon$, $m$, $p$, $q$, $\order{\sigma_Q \hbar}$,
-$\order{\eta l_{ee}^d/\hbar}$, and $\order{\zeta l_{ee}^d/\hbar}$, as
+$\order{\eta l_{ref}^d/\hbar}$, and $\order{\zeta l_{ref}^d/\hbar}$, as
 defined in \cref{sec:nondim}~
 \footnote{
   As discussed in \cref{sec:diss_order}, we could introduce three
@@ -737,35 +738,35 @@ Restricting to the Dirac regime and using a bit of foresight, we will
 choose to nondimensionalize the dynamical variables as follows:
 \begin{equation}
   \begin{aligned}
-    n &= \epsilon^{(d+2)/4} \hat{n} l_{ee}^{-d} \,, &  u &= \hat{u} v_F
+    n &= \epsilon^{(d+2)/4} \hat{n} l_{ref}^{-d} \,, &  u &= \hat{u} v_F
       \,, \\
-    \energy &= \epsilon^{(d+1)/4} \hat{\energy} \hbar v_F l_{ee}^{-d-1}
+    \energy &= \epsilon^{(d+1)/4} \hat{\energy} \hbar v_F l_{ref}^{-d-1}
       \,,
-    & P &= \epsilon^{(d+1)/4} \hat{P} \hbar v_F l_{ee}^{-d-1} \,, \\
-    \mu &= \epsilon^{3/4} \hat{\mu} \hbar v_F l_{ee}^{-1} \,, \qq{and}
-    & T &= \epsilon^{1/4} \hat{T} \hbar v_F l_{ee}^{-1} k_B^{-1} \,.
+    & P &= \epsilon^{(d+1)/4} \hat{P} \hbar v_F l_{ref}^{-d-1} \,, \\
+    \mu &= \epsilon^{3/4} \hat{\mu} \hbar v_F l_{ref}^{-1} \,, \qq{and}
+    & T &= \epsilon^{1/4} \hat{T} \hbar v_F l_{ref}^{-1} k_B^{-1} \,.
   \end{aligned}
 \end{equation}
 Here, we made use of the fact that we are in the Dirac regime
 ($\mu/T \ll 1$) and the thermodynamic equations of \cref{sec:thermo} by
 ensuring
 \begin{equation}
-  \order{n l_{ee}^d} = \order{\frac{\mu l_{ee}^{d+1}}{\hbar v_F}
-    \qty(\frac{T l_{ee}}{\hbar v_F})^{d-1} }
+  \order{n l_{ref}^d} = \order{\frac{\mu l_{ref}^{d+1}}{\hbar v_F}
+    \qty(\frac{T l_{ref}}{\hbar v_F})^{d-1} }
 \end{equation}
 and
 \begin{equation}
-  \order{\frac{P l_{ee}^{d+1}}{\hbar v_F}} =
-  \order{\frac{k_B T l_{ee}}{\hbar v_F}}^{d+1}.
+  \order{\frac{P l_{ref}^{d+1}}{\hbar v_F}} =
+  \order{\frac{k_B T l_{ref}}{\hbar v_F}}^{d+1}.
 \end{equation}
 Note that we took $\mu$ to be small but finite; as we will see later,
 taking $\mu$ to be identically zero causes disturbances to be ``frozen''
 in place.
 
-The gating distance will be normalized as $d_i = l_{ee} \hat{d}_i
+The gating distance will be normalized as $d_i = l_{ref} \hat{d}_i
 \epsilon^{-(d+3)/4}$.
 The electrostatic coefficient $A$ (defined for $d=2$ in \cref{eq:A_def})
-is normalized as $A = \hat{A} \epsilon^{-(d+3)/4} \hbar l_{ee}^{d-1} v_F$.
+is normalized as $A = \hat{A} \epsilon^{-(d+3)/4} \hbar l_{ref}^{d-1} v_F$.
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
 represents another non-dimensional parameter in our problem.
@@ -785,7 +786,7 @@ magnitude of $\sigma_Q \hbar/e^2$ relative to $\epsilon$.
 Since we will later choose $\epsilon \sim \epsilonVal{}$, we see that
 $\hat{\sigma}_Q = 0.26 \approx \sqrt{\epsilonVal{}}$.
 Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \hat{\sigma}_Q
-\epsilon^{1/2} e^2 l_{ee}^{2-d}/\hbar$.
+\epsilon^{1/2} e^2 l_{ref}^{2-d}/\hbar$.
 
 According to \citet{lucas2018hydrodynamics}, near the charge neutrality
 point with $d=2$, the shear viscosity is given by
@@ -793,29 +794,24 @@ point with $d=2$, the shear viscosity is given by
   \eta \approx 0.028 \frac{(k_B T)^2}{\hbar v_F^2 }
     \ln(\frac{\SI{e4}{\kelvin}}{T})^2 \,.
 \end{equation}
-For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta l_{ee}^2 / \hbar
+For $T \approx \text{\SI{30}{\kelvin}}$, we have $\eta l_{ref}^2 / \hbar
 = 1.0$.
 Therefore, we will choose $\eta = \epsilon^0 \hat{\eta} \hbar
-l_{ee}^{-d}$.
+l_{ref}^{-d}$.
 Though the bulk viscosity $\zeta$ is expected to be much smaller than
 $\eta$ (due to approximate scale invariance), our setup is only
 sensitive to $\zeta + 2\eta(1-1/d)$; therefore, we will simply choose
-$\zeta = \epsilon^0 \hat{\zeta} \hbar l_{ee}^{-d}$ as well.
+$\zeta = \epsilon^0 \hat{\zeta} \hbar l_{ref}^{-d}$ as well.
 We can safely take $\hat{\zeta} \to 0$ without affecting the derivation.
 
-In performing a derivative expansion, it is assumed that the relevant
-variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
-l_{ee}$.
-If we normalize the length scales by $\xi$ as $x = \hat{x} \xi$, then
-the derivatives are normalized according to \cref{sec:nondim} as
+Finally, if we normalize the length scales by $\xi$ as $x = \hat{x}
+\xi$, then the derivatives are normalized according to \cref{sec:nondim}
+as
 \begin{equation}
-  \pdv{x} = \frac{1}{\xi} \pdv{\hat{x}} = \frac{l_{ee}}{\xi}
-  \frac{1}{l_{ee}} \pdv{\hat{x}} = \epsilon^{(d+5)/4} \frac{1}{l_{ee}}
+  \pdv{x} = \frac{1}{\xi} \pdv{\hat{x}} = \frac{l_{ref}}{\xi}
+  \frac{1}{l_{ref}} \pdv{\hat{x}} = \epsilon^{(d+5)/4} \frac{1}{l_{ref}}
   \pdv{\hat{x}} \,.
 \end{equation}
-This is precisely why the derivative expansion works: each derivative
-carries a factor of $\epsilon^{(d+5)/4}$ with it, making higher-derivative
-terms smaller.
 For the remainder of this paper, hats denoting normalized variables
 will be dropped for convenience.
 
@@ -1556,7 +1552,7 @@ The observables that characterize the system, to this order, are
 the amplitude, width, speed, and decay period of the soliton.
 The amplitude is simply given by
 \begin{equation}
-  \norm{n_1} = l_{ee}^{-d} \epsilon^{(d+2)/4} \epsilon c_1(t)
+  \norm{n_1} = l_{ref}^{-d} \epsilon^{(d+2)/4} \epsilon c_1(t)
     \sgn(\mathcal{B'C'})
   \coloneqq n_{\text{max}} \,.
 \end{equation}
@@ -1570,19 +1566,20 @@ Then, we can write the speed as
   v &\coloneqq v_0 - \epsilon v_F \qty( \frac{c_1
     \hat{\mathcal{B}}'}{3 \hat{\mathcal{A}}'} \sgn(\mathcal{B' C'}) +
     \frac{\hat{\mathcal{F}}'}{\hat{\mathcal{A}}'}) \nonumber \\
-  &= v_0 - \frac{n_{\text{max}} l_{ee}^d \mathcal{B}'}{3 \mathcal{A}'}
+  &= v_0 - \frac{n_{\text{max}} l_{ref}^d \mathcal{B}'}{3 \mathcal{A}'}
     - v_F \frac{\mathcal{F}'}{\mathcal{A}'} \,.
+  \label{eq:v_observ}
 \end{align}
 Similarly, the width is given by
 \begin{equation}
   W \coloneqq \xi \sqrt{\frac{12 \abs{\hat{\mathcal{C}}'}}{c_1
     \abs{\hat{\mathcal{B}}'}}}
-  = l_{ee} \sqrt{\frac{12 \mathcal{C}'}{n_{\text{max}} \mathcal{B}'
-    l_{ee}^d}} \,.
+  = l_{ref} \sqrt{\frac{12 \mathcal{C}'}{n_{\text{max}} \mathcal{B}'
+    l_{ref}^d}} \,.
 \end{equation}
 Finally, the soliton decays with
 \begin{equation}
-  n_{\text{max}}(t) \coloneqq l_{ee}^{-d} \epsilon^{(d+6)/4} c_1(t)
+  n_{\text{max}}(t) \coloneqq l_{ref}^{-d} \epsilon^{(d+6)/4} c_1(t)
     \sgn(\mathcal{B'C'})
   = \frac{n_{\text{max}}(0)}{1 + \frac{t}{t_d}} \,,
 \end{equation}
@@ -1591,8 +1588,9 @@ and decay period
   t_d \coloneqq \frac{1}{\epsilon} \frac{45 \hat{\mathcal{A}}'
     \abs{\hat{\mathcal{C}}'} \xi}{4 c_1(0) \hat{\mathcal{G}}'
     \hat{\abs{\mathcal{B}}'} v_F}
-  = \frac{45 \mathcal{A' C'} l_{ee}}{4 n_{\text{max}}(0) l_{ee}^d
+  = \frac{45 \mathcal{A' C'} l_{ref}}{4 n_{\text{max}}(0) l_{ref}^d
     v_F \mathcal{G' B'}} \,.
+  \label{eq:td_observ}
 \end{equation}
 Here, $n_{\text{max}}(0)$ is the initial value of $n_{\text{max}}$.
 The factor of $\epsilon$ in the first equality came from converting
@@ -1606,7 +1604,11 @@ all $\epsilon$ and $c_1$ to drop out, showing that this is a
 one-parameter family of solutions.
 Note that these results hold in general for all nondimensionalizations
 specified in \cref{sec:nondim}.
-Similarly, we note that the observables are all independent of $l_{ee}$.
+
+Similarly, it is easy to check that the factors of $l_{ref}$ in
+\crefrange{eq:v_observ}{eq:td_observ} cancel the factors of $l_{ref}$
+in the KdV-Burgers coefficients; the observables are all independent of
+$l_{ref}$, as they must be since $l_{ref}$ is arbitrary.
 
 \subsection{Relation to Previous Results}
 As mentioned in the introduction, \citet{svintsov2013hydrodynamic}
@@ -2139,8 +2141,9 @@ The dimensional and nondimensional values of the various parameters in
 the problem are listed in \cref{table:values}.
 For the remainder of this section, we will specialize to dimension
 $d=2$.
-Note that we are using the values $v_F = c/300$ and $l_{ee} =
-\SI{100}{\nano\meter}$~\citep{lucas2018hydrodynamics}.
+Note that we are using the values $v_F =
+c/300$~\citep{lucas2018hydrodynamics} and $l_{ref} =
+\SI{100}{\nano\meter}$.
 For computing the sample values, we have chosen $\epsilon = \epsilonVal{}$.
 We see that all of the parameters are approximately equal to
 unity, as required.
@@ -2202,9 +2205,9 @@ dissipation are equally important.
 
 \subsection{\label{sec:source_signal} Source and Signal}
 As we discussed in \cref{sec:normalization}, the characteristic length
-of the disturbance $\xi$ is related to $l_{ee}$ as $\xi =
-l_{ee}/\epsilon^{(d+5)/4}$.
-For $d=2$ and $\epsilon=\epsilonVal{}$ with graphene's $l_{ee} =
+of the disturbance $\xi$ is related to $l_{ref}$ as $\xi =
+l_{ref}/\epsilon^{(d+5)/4}$.
+For $d=2$ and $\epsilon=\epsilonVal{}$ with graphene's $l_{ref} =
 \SI{100}{\nano\meter}$, we find a pulse width of approximately
 $\SI{300}{\micro\meter}$.
 For the $u_0=0$ case, the propagation speed is approximately $v = 0.2
@@ -2221,7 +2224,7 @@ In \cref{sec:stationary}, we found that $u_0 \approx v_F = c/300 =
 As shown previously, the system has a (dimensional) characteristic decay
 time of
 \begin{equation}
-  t_d = \frac{45 l_{ee} \mathcal{A} \abs{\mathcal{C}}}{4
+  t_d = \frac{45 l_{ref} \mathcal{A} \abs{\mathcal{C}}}{4
     \epsilon^{11/4} v_F \mathcal{G} \abs{\mathcal{B}}} \,.
 \end{equation}
 Inserting the previously chosen values for these coefficients, we find
@@ -2229,7 +2232,7 @@ $t_d \approx \SI{2}{\micro\second}$.
 
 In order to estimate the magnitude of the signal, we first calculate the
 background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
-l_{ee}^{-1} \hat{\mu}_0 = \SI{3.0e-23}{\joule}$.
+l_{ref}^{-1} \hat{\mu}_0 = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
@@ -2679,7 +2682,7 @@ appropriate.
 In order to elucidate the relationship between these various schemes a
 single, general nondimensionalization can be performed.
 In this section, we will use a unit system where $\hbar = v_F = k_B =
-l_{ee} = e = 1$.
+l_{ref} = e = 1$.
 
 For convenience, the main results are collected here:
 \begin{equation}
@@ -3610,7 +3613,7 @@ First-Order Corrections:
 
 \section{\label{sec:kdv_burgers} Isothermal KdV-Burgers}
 All quantities are expressed in dimensional form; to get the
-dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
+dimensionless expressions, simply set $v_F = \hbar = l_{ref} = k_B = e =
 1$ and remove all factors of $\epsilon$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and
 $\mathcal{C}_1$ and \cref{sec:nondim} for the $\ordersymbol$
@@ -3618,28 +3621,28 @@ expressions.
 The KdV-Burgers equation is given by
 \begin{equation}
   \frac{\mathcal{A}'}{v_F} \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
-    \mathcal{B}' \frac{l_{ee}^d}{\order{n l_{ee}^d}} n_1 \pdv{n_1}{x} +
-    \mathcal{C}' \frac{l_{ee}^2}{\order{\partial_x l_{ee}}^2}
-    \pdv[3]{n_1}{x} = \mathcal{G}' \frac{l_{ee}}{\order{\partial_x
-    l_{ee}}} \pdv[2]{n_1}{x} \,,
+    \mathcal{B}' \frac{l_{ref}^d}{\order{n l_{ref}^d}} n_1 \pdv{n_1}{x} +
+    \mathcal{C}' \frac{l_{ref}^2}{\order{\partial_x l_{ref}}^2}
+    \pdv[3]{n_1}{x} = \mathcal{G}' \frac{l_{ref}}{\order{\partial_x
+    l_{ref}}} \pdv[2]{n_1}{x} \,,
 \end{equation}
 with
 \begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    l_{ee} d}{n_0 \hbar v_F^3} \Bqty{v_0 \bqty{v_F^2 (d+1)-u_0^2 K_0}+u_0
+    l_{ref} d}{n_0 \hbar v_F^3} \Bqty{v_0 \bqty{v_F^2 (d+1)-u_0^2 K_0}+u_0
     v_F^2 (d+1-K_0)} \,, \\
   \begin{aligned}
     \mathcal{B}' &= -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0}
-      \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4} \bigl\{d^2 v_F^2
+      \frac{P_0 l_{ref}^{1-d}}{n_0^2 d \hbar v_F^4} \bigl\{d^2 v_F^2
       (u_0+v_0)^2 [4(d+1)-K_0(d+3)] \\
     &\qquad + (v_F^2+u_0 v_0)^2 [(d+1)\Theta(-m) - K_0 d^2] \bigr\}
-      \order{n l_{ee}^d} \,,
+      \order{n l_{ref}^d} \,,
   \end{aligned} \\
-  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ee} \hbar} A d \frac{d_1
+  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ref} \hbar} A d \frac{d_1
     d_2}{3} \frac{u_0+v_0}{v_F^2+u_0 v_0}
-    \order{\partial_x l_{ee}}^2 \,, \\
+    \order{\partial_x l_{ref}}^2 \,, \\
   \begin{aligned}
-  \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
+  \mathcal{F}' &= \gamma^2 \frac{P_0 l_{ref} d}{\epsilon n_0 \hbar v_F^4}
     \frac{u_0+v_0}{v_F^2+u_0 v_0} \Biggl\{2 U_1 \gamma^2 (d+1-K_0)
     (u_0+v_0) (v_F^2+u_0 v_0) \\
   &\qquad + \frac{\mathcal{C}_1}{\mathcal{C}_0}
@@ -3657,7 +3660,7 @@ with
     &\qquad \times \qty[\frac{d(u_0+v_0)^2}{(v_F^2 + u_0 v_0)^2} +
       \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
       + v_F^6 d (u_0+v_0)^2 \qty[\zeta+2 \eta
-      \qty(1-\frac{1}{d})] \Biggr) \order{\partial_x l_{ee}} \,,
+      \qty(1-\frac{1}{d})] \Biggr) \order{\partial_x l_{ref}} \,,
   \end{aligned}
 \end{gather}
 and
@@ -3671,14 +3674,14 @@ If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 \hbar v_F^3} \,, \\
-  \mathcal{B}' = -v_0 \frac{P_0 l_{ee}^{1-d}}{n_0^2 d \hbar v_F^4}
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ref} d}{n_0 \hbar v_F^3} \,, \\
+  \mathcal{B}' = -v_0 \frac{P_0 l_{ref}^{1-d}}{n_0^2 d \hbar v_F^4}
     \Bqty{d^2 v_0^2 [4(d+1)-K_0(d+3)] + v_F^2\qty[(d+1)\Theta(-m) - K_0
-    d^2]} \order{n l_{ee}^d} \,, \\
-  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ee} \hbar v_F^2} A d
-    \frac{d_1 d_2}{3} v_0 \order{\partial_x l_{ee}}^2 \,,
+    d^2]} \order{n l_{ref}^d} \,, \\
+  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ref} \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} v_0 \order{\partial_x l_{ref}}^2 \,,
     \displaybreak[0] \\
-  \mathcal{F}' = \frac{P_0 l_{ee} d}{\epsilon n_0 \hbar v_F^4}
+  \mathcal{F}' = \frac{P_0 l_{ref} d}{\epsilon n_0 \hbar v_F^4}
     v_0 \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{\mu_0}{k_B T_0})^{2m}
     \qty[v_0^2 (d+1) \qty(\frac{1}{d} \Kronecker_{m,-1} +
@@ -3689,7 +3692,7 @@ If instead we impose $u_0 = U_1 = 0$, they take the form
     (d+1)^2 \qty[\frac{v_0^2 d}{v_F^2} +
     \underbrace{\Theta(-m) - K_0 \frac{d}{d+1}}_{=0}]
     + v_0^2 v_F^2 d \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]
-    \Biggr\} \order{\partial_x l_{ee}} \,,
+    \Biggr\} \order{\partial_x l_{ref}} \,,
 \end{gather}
 with
 \begin{equation}
@@ -3698,7 +3701,7 @@ with
 
 \section{\label{sec:kdv_burgers_adi} Adiabatic KdV-Burgers}
 All quantities are expressed in dimensional form; to get the
-dimensionless expressions, simply set $v_F = \hbar = l_{ee} = k_B = e =
+dimensionless expressions, simply set $v_F = \hbar = l_{ref} = k_B = e =
 1$ and remove all factors of $\epsilon$.
 See \cref{sec:thermo_coeffs} for the values of $\mathcal{C}_0$ and
 $\mathcal{C}_1$ and \cref{sec:nondim} for the $\ordersymbol$
@@ -3706,24 +3709,24 @@ expressions.
 The KdV-Burgers equation is given by
 \begin{equation}
   \frac{\mathcal{A}'}{v_F} \pdv{n_1}{t_1} + \mathcal{F}' \pdv{n_1}{x} +
-    \mathcal{B}' \frac{l_{ee}^d}{\order{n} l_{ee}^d} n_1 \pdv{n_1}{x} +
-    \mathcal{C}' \frac{l_{ee}^2}{\order{\partial_x l_{ee}}^2}
-    \pdv[3]{n_1}{x} = \mathcal{G}' \frac{l_{ee}}{\order{\partial_x
-    l_{ee}}} \pdv[2]{n_1}{x} \,,
+    \mathcal{B}' \frac{l_{ref}^d}{\order{n} l_{ref}^d} n_1 \pdv{n_1}{x} +
+    \mathcal{C}' \frac{l_{ref}^2}{\order{\partial_x l_{ref}}^2}
+    \pdv[3]{n_1}{x} = \mathcal{G}' \frac{l_{ref}}{\order{\partial_x
+    l_{ref}}} \pdv[2]{n_1}{x} \,,
 \end{equation}
 with
 \begin{gather}
   \mathcal{A}' = 2 \gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    (d+1) l_{ee}}{n_0 \hbar v_F^3} \bqty{v_0 \qty(v_F^2 d-u_0^2)+u_0
+    (d+1) l_{ref}}{n_0 \hbar v_F^3} \bqty{v_0 \qty(v_F^2 d-u_0^2)+u_0
     v_F^2 (d-1)} \,, \\
   \mathcal{B}' = -\gamma^2 \frac{u_0+v_0}{v_F^2+u_0 v_0} \frac{P_0
-    (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \bqty{3d v_F^2
-    (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2}  \order{n l_{ee}^d} \,, \\
-  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ee} \hbar} A d \frac{d_1
+    (d+1) l_{ref}^{1-d}}{n_0^2 \hbar v_F^4} \frac{d-1}{d} \bqty{3d v_F^2
+    (u_0+v_0)^2 - (v_F^2+u_0 v_0)^2}  \order{n l_{ref}^d} \,, \\
+  \mathcal{C}' = -\frac{n_0}{\epsilon l_{ref} \hbar} A d \frac{d_1
     d_2}{3} \frac{u_0+v_0}{v_F^2+u_0 v_0}
-    \order{\partial_x l_{ee}}^2 \,, \\
+    \order{\partial_x l_{ref}}^2 \,, \\
   \begin{aligned}
-  \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ee}}{\epsilon n_0 \hbar
+  \mathcal{F}' &= \gamma^2 \frac{P_0 (d+1) l_{ref}}{\epsilon n_0 \hbar
     v_F^4} \frac{u_0+v_0}{v_F^2+u_0 v_0} \Bigl\{ 2 U_1 \gamma^2 (d-1)
     (u_0+v_0) (v_F^2+u_0 v_0) \\
   &\qquad + \Kronecker_{m,-1} \frac{1}{d}
@@ -3735,7 +3738,7 @@ with
       v_F^4} \Biggl\{ \frac{\sigma_Q}{e^2} \frac{A^2
       n_0^2 v_F^2}{v_F^2+u_0 v_0} + \gamma^2 (u_0+v_0)^2
       \qty[\zeta+2 \eta \qty(1-\frac{1}{d})] \Biggr\}
-      \order{\partial_x l_{ee}} \,,
+      \order{\partial_x l_{ref}} \,,
 \end{gather}
 and
 \begin{equation}
@@ -3748,20 +3751,20 @@ If we impose $v_0 =0$, then the coefficients take the form given in
 \cref{eq:stationary_coeffs}.
 If instead we impose $u_0 = U_1 = 0$, they take the form
 \begin{gather}
-  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ee} d}{n_0 \hbar v_F^3} \,,
+  \mathcal{A}' = 2 \frac{P_0 (d+1) v_0^2 l_{ref} d}{n_0 \hbar v_F^3} \,,
     \\
-  \mathcal{B}' = -\frac{P_0 (d+1) l_{ee}^{1-d}}{n_0^2 \hbar v_F^4}
-    \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \order{n l_{ee}^d} \,, \\
-  \mathcal{C}' = - \frac{n_0}{\epsilon l_{ee} \hbar v_F^2} A d
-    \frac{d_1 d_2}{3} v_0 \order{\partial_x l_{ee}}^2 \,,
+  \mathcal{B}' = -\frac{P_0 (d+1) l_{ref}^{1-d}}{n_0^2 \hbar v_F^4}
+    \frac{d-1}{d} v_0 \qty(3d v_0^2-v_F^2) \order{n l_{ref}^d} \,, \\
+  \mathcal{C}' = - \frac{n_0}{\epsilon l_{ref} \hbar v_F^2} A d
+    \frac{d_1 d_2}{3} v_0 \order{\partial_x l_{ref}}^2 \,,
     \displaybreak[0] \\
-  \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0 l_{ee}}{\epsilon
+  \mathcal{F}' = \Kronecker_{m,-1} \frac{A n_0 v_0 l_{ref}}{\epsilon
     \hbar v_F^2} \frac{\mathcal{C}_1}{\mathcal{C}_0}
     \qty(\frac{k_B T_0}{\mu_0})^2 \,, \\
   \mathcal{G}' = \frac{d}{\epsilon n_0 \hbar v_F^2}
     \Bqty{\frac{\sigma_Q}{e^2} A^2 n_0^2
     + v_0^2 \qty[\zeta+2 \eta \qty(1-\frac{1}{d})]}
-    \order{\partial_x l_{ee}} \,,
+    \order{\partial_x l_{ref}} \,,
 \end{gather}
 with
 \begin{equation}
