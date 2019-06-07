@@ -26,6 +26,7 @@ um_to_cm = 1e-4 # um to cm
 um_to_mm = 1e-3 # um to cm
 
 ## Physical parameters from calculation of coeffs (for printing units)
+c1 = 1
 eps = 0.01
 vF_um_ns = 1e3 # 10^6 m/s in um/nsk
 k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
@@ -125,7 +126,7 @@ nDistInit = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
 
 print("Computing the solution.")
 # Calculate solution, n1(t), and add to n0
-sol = 1+eps*kdv_solution(nDistInit, t, xMax)
+sol = 1+c1*eps*kdv_solution(nDistInit, t, xMax)
 
 print("Computing the entropy.")
 entropy = sp.gradient(sol,dx,axis=0)**2
