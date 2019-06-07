@@ -120,11 +120,12 @@ def kdv_solution(u0, t, xMax):
     return sol
 
 
-# Set the initial conditions.
-u0 = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
+# Set the initial conditions of the disturbance
+nDistInit = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
 
 print("Computing the solution.")
-sol = kdv_solution(u0, t, xMax)
+# Calculate solution, n1(t)
+sol = kdv_solution(nDistInit, t, xMax)
 
 print("Computing the entropy.")
 entropy = sp.gradient(sol,dx,axis=0)**2
