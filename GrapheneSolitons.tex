@@ -450,7 +450,7 @@ is far too slow to thermalize the system on relevant timescales~%
   \SI{5.67e-8}{\watt\per\meter\squared\per\kelvin\tothe{4}}$ and
   $\epsilon \le 1$ the graphene's emissivity.
   Using $\epsilon \approx \SI{1}{\percent}$~\citep{freitag2010thermal},
-  $T_0 = \SI{30}{\kelvin}$, and $T_1 = \epsilonVal{} T_0 =
+  $T_0 = \SI{30}{\kelvin}$, and $T_1 = \epsilonVal T_0 =
   \SI{0.3}{\kelvin}$, we find a power loss density of
   \SI{1.84e-12}{\kilo\watt\per\centi\meter\squared}.
   Using the same argument as before, this would give a thermalization
@@ -793,8 +793,8 @@ Therefore, $\sigma_Q \hbar/e^2$ is now a second small parameter (after
 $\epsilon$).
 To make progress with our perturbation expansion we need to fix the
 magnitude of $\sigma_Q \hbar/e^2$ relative to $\epsilon$.
-Since we will later choose $\epsilon \sim \epsilonVal{}$, we see that
-$\hat{\sigma}_Q = 0.26 \approx \sqrt{\epsilonVal{}}$.
+Since we will later choose $\epsilon \sim \epsilonVal$, we see that
+$\hat{\sigma}_Q = 0.26 \approx \sqrt{\epsilonVal}$.
 Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \hat{\sigma}_Q
 \epsilon^{1/2} e^2 l_{\text{ref}}^{2-d}/\hbar$.
 
@@ -2137,7 +2137,7 @@ experiment.
   \end{tabular}
   \caption{Values of the various parameters in terms of the small
     parameter $\epsilon$.
-    Sample values are given for $\epsilon = \epsilonVal{}$ and dimension $d=2$.
+    Sample values are given for $\epsilon = \epsilonVal$ and dimension $d=2$.
   }
   \label{table:values}
 \end{table}
@@ -2160,7 +2160,7 @@ $d=2$.
 Note that we are using the values $v_F =
 c/300$~\citep{lucas2018hydrodynamics} and $l_{\text{ref}} =
 \SI{100}{\nano\meter}$.
-For computing the sample values, we have chosen $\epsilon = \epsilonVal{}$.
+For computing the sample values, we have chosen $\epsilon = \epsilonVal$.
 We see that all of the parameters are approximately equal to
 unity, as required.
 However, there are a few points to note.
@@ -2189,7 +2189,7 @@ At a temperature of \SI{30}{\kelvin}, $\sigma_Q/e^2$ has a fixed value
 of $0.26 \hbar^{-1}$.
 We needed to relate the relative sizes of nondimensional parameters
 $\epsilon$ and $\sigma_Q \hbar/e^2$ to solve the problem.
-Our derivation assumed $\epsilon \sim \epsilonVal{}$, so that
+Our derivation assumed $\epsilon \sim \epsilonVal$, so that
 $\epsilon^{1/2} \sim \sigma_Q \hbar/e^2$.
 This fixes the value of $\hat{\sigma}_Q$ as $\hat{\sigma}_Q = 0.26
 \epsilon^{-1/2}$.
@@ -2223,7 +2223,7 @@ dissipation are equally important.
 As we discussed in \cref{sec:normalization}, the characteristic length
 of the disturbance $\xi$ is related to $l_{\text{ref}}$ as $\xi =
 l_{\text{ref}}/\epsilon^{(d+5)/4}$.
-For $d=2$ and $\epsilon=\epsilonVal{}$ with graphene's $l_{\text{ref}} =
+For $d=2$ and $\epsilon=\epsilonVal$ with graphene's $l_{\text{ref}} =
 \SI{100}{\nano\meter}$, we find a pulse width of approximately
 $\SI{300}{\micro\meter}$.
 For the $u_0=0$ case, the propagation speed is approximately $v = 0.2
@@ -2252,7 +2252,7 @@ l_{\text{ref}}^{-1} \hat{\mu}_0 = \SI{3.0e-23}{\joule}$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \SI{0.18}{\milli\volt}$.
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
-\sim \epsilonVal{}$ smaller, or $\SI{1.8}{\micro\volt}$.
+\sim \epsilonVal$ smaller, or $\SI{1.8}{\micro\volt}$.
 
 \subsection{Experimental Considerations}
 For the non-propagating case ($v_0 = 0$), a large uniform background
@@ -2811,7 +2811,7 @@ Using the definition of $A$, it is easy to check that $\kappa \ge 1$
 satisfies $\order{\kappa} = \epsilon^{-1/2 -q}
 \order{\sigma_Q} \order{\alpha} \ge 1$; this provides a constraint on
 the allowed parameters.
-For $\epsilon=\epsilonVal{}$, $q=0$, $\order{\sigma_Q}=\epsilon^{1/2}$, and
+For $\epsilon=\epsilonVal$, $q=0$, $\order{\sigma_Q}=\epsilon^{1/2}$, and
 $\order{\alpha}=1$ used throughout the main text, we find
 $\order{\kappa} = 1$, consistent with our choice of $\kappa = 4$.
 
@@ -2900,7 +2900,7 @@ For instance, in \cref{sec:normalization}, we calculated $\hat{\sigma}_Q
 = 0.26$ for our choices of parameters.
 This value can then be compared to the expected value of $\epsilon$ to
 determine the correct scaling.
-Continuing our example, assuming $\epsilon \approx \epsilonVal{}$, we found
+Continuing our example, assuming $\epsilon \approx \epsilonVal$, we found
 $\hat{\sigma}_Q \approx \epsilon^{1/2}$.
 While this method is somewhat more \adhoc than the previously described
 one, it has the benefit that it is now valid in a neighborhood of the
