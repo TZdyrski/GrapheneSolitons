@@ -665,7 +665,17 @@ in specifying a nondimensionalization scheme.
 For convenience, we will choose units where $k_B = \hbar = v_F = e = 1$.
 We still have one dimension unspecified; in order to fully specify our
 unit system, we will choose an arbitrary reference length $l_{\text{ref}} =
-\SI{100}{\nano\meter} \approx l_{ee}(T=\SI{100}{\kelvin}$.
+\SI{100}{\nano\meter} \approx l_{ee}(T=\SI{100}{\kelvin}$~
+\footnote{
+  After choosing $\hbar=v_F=k_B=e=1$, all quantities will be expressed
+  in various powers of length.
+  If the parameters have been chosen correctly, there will exist a
+  characteristic length $\Xi$ shared by all quantities.
+  It is most convienent to choose $l_{\text{ref}}=\Xi$,
+  though it is not strictly necessary---choosing $l_{\text{ref}}$
+  otherwise will multiply all terms in each equation by the same factor
+  of $l_{\text{ref}}/\Xi$.
+}.
 
 In later sections, we will be performing a perturbation expansion to
 solve the nonlinear system of equations.
