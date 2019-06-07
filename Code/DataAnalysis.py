@@ -124,8 +124,8 @@ def kdv_solution(u0, t, xMax):
 nDistInit = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
 
 print("Computing the solution.")
-# Calculate solution, n1(t)
-sol = kdv_solution(nDistInit, t, xMax)
+# Calculate solution, n1(t), and add to n0
+sol = 1+eps*kdv_solution(nDistInit, t, xMax)
 
 print("Computing the entropy.")
 entropy = sp.gradient(sol,dx,axis=0)**2
