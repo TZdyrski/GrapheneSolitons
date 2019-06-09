@@ -2127,16 +2127,14 @@ for the divergence of the entropy current $s^{\mu}$
 
 For simplicity, consider the case with no background flow, $u_0=U_1=0$.
 Upon implementing our usual nondimensionalization in the Dirac regime
-(\cf \cref{sec:normalization}) and using the fact that $\zeta \ll \eta
-\sim \sigma_Q$, we see the highest-order terms are
+(\cf \cref{sec:normalization}) we see the highest-order terms are
 \begin{equation}
   \begin{aligned}
     \partial_{\mu} s^{\mu} &=
       \frac{\eta}{T_0} \partial^{i} u_1^{j}
       \bigl[ \partial_{i} (u_1)_{j} + \partial_{j} (u_1)_{i} -
       \frac{2}{d} g_{i j} \partial_{k} u_1^{k}\bigr] \\
-    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2 +
-      \frac{\sigma_Q}{T_0} \abs{\grad{\phi}}^2
+    &\qquad + \frac{\zeta}{T_0} \qty(\partial_{k} u_1^{k})^2
   \end{aligned}
 \end{equation}
 Then, restricting to 1-dimensional motion and using our thermodynamic
@@ -2144,9 +2142,8 @@ relations and first-order solutions, we find
 \begin{equation}
   \begin{aligned}
     \partial_{\mu} s^{\mu} &= (\partial_x n_1)^2 \qty[\zeta + 2\eta
-      \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} \\
-    &\qquad + \frac{\sigma_Q}{T_0} \qty(A \partial_x n_1)^2 +
-      \order{\epsilon} \,.
+      \qty(1-\frac{1}{d})] \frac{v_0^2}{T_0 n_0^2} + \order{\epsilon}
+      \,.
   \end{aligned}
 \end{equation}
 
@@ -2155,6 +2152,9 @@ $n_1$ is largest: for solitons, this occurs at the leading and trailing
 faces (\cref{fig:entropy}).
 Further, as the soliton spreads out, the entropy production slows over
 time (\cref{fig:entropy_prod}).
+Finally, for the Dirac regime, $\sigma_Q$-induced entropy production is
+suppressed to sub-leading order; $\eta$ and $\zeta$ are the main
+producers of entropy.
 
 \begin{figure*}
   \centering
