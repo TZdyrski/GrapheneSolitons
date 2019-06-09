@@ -23,15 +23,16 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 ### Set global parameters
 ## Conversion factors
 um_to_cm = 1e-4 # um to cm
+ns_to_ps = 1e3 # ns to ps
 
 ## Physical parameters from calculation of coeffs (for printing units)
-c1 = 0.9
+c1 = 1.4
 eps = 0.1
 vF_um_ns = 1e3 # 10^6 m/s in um/ns
 k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
 
-lRef_um = 0.1 # 100 nm = 0.1 um
-entropy_div_coeff = 0.133 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
+lRef_um = 0.5 # 500 nm = 0.5 um
+entropy_div_coeff = 0.0432 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
 
 xUnits_um = eps**(-7/4)*lRef_um # characteristic length in um
 tUnits_ns = eps**(-7/4)*lRef_um/vF_um_ns # characteristic time in ns
@@ -46,11 +47,11 @@ sDivIntUnits_J_per_K_per_cm_sq = eps**(7/2)/(lRef_um*um_to_cm)**2*k_B_J_per_K # 
 # A/G*C/B = decay time
 # G/sqrt(B*C) = travel time/decay time
 
-A=1
-B=-0.4
-C=-0.8
-G=0.7
-F=-0.3
+A=0.88
+B=-0.70
+C=-0.058
+G=0.53
+F=-1.2
 
 ## Relevant timescales
 decay_time = abs(sp.float64(A)/G*C/B)
@@ -67,7 +68,7 @@ tNum = 501 # Number of time points
 ## Plotting parameters
 snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
 entropy_ts = sp.array([0,3,6,9,12])*char_time # Times to plot entropy
-xWin = sp.array([-10,17.5])*sp.sqrt(abs(C)/abs(B))+xOffset # [xMin, xMax]
+xWin = sp.array([-17.5,20])*sp.sqrt(abs(C)/abs(B))+xOffset # [xMin, xMax]
 
 # Mathcal_B values
 mathcal_B_d = 2 # spatial dimension
@@ -158,8 +159,8 @@ if(plot_decay):
     T[sp.where(xmask | tmask)] = sp.nan
     X[sp.where(xmask | tmask)] = sp.nan
 
-    ax.plot_surface(tUnits_ns*T,xUnits_um*X,nUnits_per_cm_sq*sol_ma,
-            rstride=5,cstride=30)
+    ax.plot_surface(tUnits_ns*ns_to_ps*T,xUnits_um*X,
+            nUnits_per_cm_sq*sol_ma,rstride=5,cstride=30)
 
     ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
     ax.set_proj_type('ortho')
@@ -171,10 +172,13 @@ if(plot_decay):
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax.set_xlabel(r'Time $t$ (\si{\nano\second})')
+    ax.set_xlabel(r'Time $t$ (\si{\pico\second})')
     ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})')
     ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Decay of KdV-Burgers Soliton')
+
+    # Decrease the number of major tick marks to prevent overcrowding
+    ax.yaxis.set_major_locator(MaxNLocator(nbins='auto',steps=[1,5,10]))
 
     # Zoom out slightly so labels aren't cut off
     ax.dist = 11
@@ -206,7 +210,7 @@ if(plot_snapshots):
     ax.set_ylabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Density Profile at Successive Times')
 
-    ax.legend(sp.around(tUnits_ns*snapshot_ts,1), title=r'Time $t$ (\si{\nano\second})')
+    ax.legend(sp.around(tUnits_ns*ns_to_ps*snapshot_ts,1), title=r'Time $t$ (\si{\pico\second})')
 
     texplot.savefig(fig,'../Snapshots')
 
@@ -237,7 +241,7 @@ if(plot_entropy):
     ax[1].set_ylabel(r'\begin{tabular}{c}Charge \\ Density $n$ \\ $\bigl(\SI{'+offsetNum1+r'}{\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax[0].set_title('Entropy Production and Charge Density')
 
-    ax[0].legend(sp.around(tUnits_ns*entropy_ts,1), title=r'Time $t$ (\si{\nano\second})')
+    ax[0].legend(sp.around(tUnits_ns*ns_to_ps*entropy_ts,1), title=r'Time $t$ (\si{\pico\second})')
 
     ax[0].annotate('a)', xy=(0.02,0.8), xycoords="axes fraction")
 
@@ -260,7 +264,7 @@ if(plot_int_entropy):
     figsize = fig.get_size_inches()
     fig.set_size_inches([figsize[0],figsize[1]*0.75])
 
-    ax.plot(tUnits_ns*t,sDivIntUnits_J_per_K_per_cm_sq*int_entropy)
+    ax.plot(tUnits_ns*ns_to_ps*t,sDivIntUnits_J_per_K_per_cm_sq*int_entropy)
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
     # Move exponential offset into label
@@ -270,7 +274,7 @@ if(plot_int_entropy):
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax.set_xlabel( r'Time $t$ (\si{\nano\second})')
+    ax.set_xlabel( r'Time $t$ (\si{\pico\second})')
     ax.set_ylabel(r'\begin{tabular}{c}Entropy Production $\int \partial_{\mu} s^{\mu} \dd{x}$ \\ $\bigl(\SI{'+offsetNum+r'}{\joule\per\kelvin\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax.set_title('Total Instantaneous Entropy Production')
 
