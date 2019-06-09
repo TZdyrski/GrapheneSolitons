@@ -68,6 +68,7 @@ tNum = 501 # Number of time points
 ## Plotting parameters
 snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
 entropy_ts = sp.array([0,3,6,9,12])*char_time # Times to plot entropy
+xWin = sp.array([-10,17.5])*sp.sqrt(abs(C)/abs(B))+xOffset # [xMin, xMax]
 
 # Mathcal_B values
 mathcal_B_d = 2 # spatial dimension
@@ -136,17 +137,31 @@ entropy = entropy_div_coeff*sp.gradient(n1,dx,axis=0)**2
 
 int_entropy = sp.integrate.trapz(entropy,dx=dx,axis=0)
 
+# Set x limits
+x = sp.ma.masked_outside(x,*xWin)
+
 print("Plotting.")
 
 if(plot_decay):
 
     # Generate mesh
     T,X = np.meshgrid(t,x)
+    tmask,xmask = np.meshgrid(sp.ma.getmaskarray(t),sp.ma.getmaskarray(x))
 
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(tUnits_ns*T,xUnits_um*um_to_mm*X,nUnits_per_cm_sq*sol,rstride=5,cstride=30)
+    # Manually apply mask; surface plots don't respect masked x/y
+    # coordinates
+    sol_ma = sol
+    sol_ma[sp.where(xmask | tmask)] = sp.nan
+    # Also mask coordinates so limits readjust
+    T[sp.where(xmask | tmask)] = sp.nan
+    X[sp.where(xmask | tmask)] = sp.nan
+
+    ax.plot_surface(tUnits_ns*T,xUnits_um*um_to_mm*X,
+            nUnits_per_cm_sq*sol_ma,rstride=5,cstride=30)
+
     ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
     ax.set_proj_type('ortho')
 
