@@ -792,11 +792,9 @@ The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
 represents another non-dimensional parameter in our problem.
 In the hydrodynamic regime for $d=2$, we have~\citep{fritz2008quantum}
 \begin{equation}
-  \frac{\sigma_Q}{e^2} \approx \frac{0.760}{32 \pi \hbar}
-    \ln(\frac{\SI{1}{\electronvolt}}{k_B T})^2
-    \approx \frac{0.760}{32 \pi \hbar} \ln(\frac{\SI{e4}{\kelvin}}{T})^2
-    \,.
+  \frac{\sigma_Q}{e^2} \approx \frac{0.760}{2 \pi \hbar \alpha(T)^2} \,,
 \end{equation}
+with $\alpha(T)$ given by \cref{eq:alpha_renorm}.
 We see that for $T \approx \SI{30}{\kelvin}$, we have $\sigma_Q
 = 0.26 e^2/\hbar$.
 Therefore, $\sigma_Q \hbar/e^2$ is now a second small parameter (after
@@ -811,11 +809,10 @@ Thus, we will nondimensionalize $\sigma_Q$ as $\sigma_Q = \hat{\sigma}_Q
 According to \citet{lucas2018hydrodynamics}, near the charge neutrality
 point with $d=2$, the shear viscosity is given by
 \begin{equation}
-  \eta \approx 0.028 \frac{(k_B T)^2}{\hbar v_F^2 }
-    \ln(\frac{\SI{e4}{\kelvin}}{T})^2 \,.
+  \eta \approx 0.45 \frac{(k_B T)^2}{\hbar v_F^2 \alpha(T)^2} \,.
 \end{equation}
 For $T \approx \SI{30}{\kelvin}$, we have $\eta l_{\text{ref}}^2 / \hbar
-= 1.0$.
+= 4.2$.
 Therefore, we will choose $\eta = \epsilon^0 \hat{\eta} \hbar
 l_{\text{ref}}^{-d}$.
 Though the bulk viscosity $\zeta$ is expected to be much smaller than
