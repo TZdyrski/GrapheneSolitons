@@ -23,7 +23,6 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 ### Set global parameters
 ## Conversion factors
 um_to_cm = 1e-4 # um to cm
-um_to_mm = 1e-3 # um to cm
 
 ## Physical parameters from calculation of coeffs (for printing units)
 c1 = 1
@@ -159,8 +158,8 @@ if(plot_decay):
     T[sp.where(xmask | tmask)] = sp.nan
     X[sp.where(xmask | tmask)] = sp.nan
 
-    ax.plot_surface(tUnits_ns*T,xUnits_um*um_to_mm*X,
-            nUnits_per_cm_sq*sol_ma,rstride=5,cstride=30)
+    ax.plot_surface(tUnits_ns*T,xUnits_um*X,nUnits_per_cm_sq*sol_ma,
+            rstride=5,cstride=30)
 
     ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
     ax.set_proj_type('ortho')
@@ -173,7 +172,7 @@ if(plot_decay):
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     ax.set_xlabel(r'Time $t$ (\si{\nano\second})')
-    ax.set_ylabel(r'Distance $x$ (\si{\milli\meter})')
+    ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})')
     ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Decay of KdV-Burgers Soliton')
 
@@ -191,7 +190,7 @@ if(plot_snapshots):
     figsize = fig.get_size_inches()
     fig.set_size_inches([figsize[0],figsize[1]*0.75])
 
-    ax.plot(xUnits_um*um_to_mm*x,nUnits_per_cm_sq*sol[:,snapshot_ts_indxs])
+    ax.plot(xUnits_um*x,nUnits_per_cm_sq*sol[:,snapshot_ts_indxs])
     ax.annotate('$u_0$', xy=(0.1,0.8), xycoords="axes fraction")
     ax.annotate('', xy=(0.2,0.7), xytext=(0.02,0.7),
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
@@ -203,7 +202,7 @@ if(plot_snapshots):
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax.set_xlabel(r'Distance $x$ (\si{\milli\meter})')
+    ax.set_xlabel(r'Distance $x$ (\si{\micro\meter})')
     ax.set_ylabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Density Profile at Successive Times')
 
@@ -216,8 +215,8 @@ if(plot_entropy):
     # Initialize figure
     fig, ax = texplot.newfig(0.9, 2,sharex=True,sharey=False)
 
-    ax[0].plot(xUnits_um*um_to_mm*x,sDivUnits_J_per_K_per_cm_cub*entropy[:,entropy_ts_indxs])
-    ax[1].plot(xUnits_um*um_to_mm*x,nUnits_per_cm_sq*sol[:,entropy_ts_indxs])
+    ax[0].plot(xUnits_um*x,sDivUnits_J_per_K_per_cm_cub*entropy[:,entropy_ts_indxs])
+    ax[1].plot(xUnits_um*x,nUnits_per_cm_sq*sol[:,entropy_ts_indxs])
 
     # Move exponential offset into label
     fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
@@ -233,7 +232,7 @@ if(plot_entropy):
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum1 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax[1].set_xlabel(r'Distance $x$ (\si{\milli\meter})')
+    ax[1].set_xlabel(r'Distance $x$ (\si{\micro\meter})')
     ax[0].set_ylabel(r'\begin{tabular}{c}Entropy \\ Production $\partial_{\mu} s^{\mu}$ \\ $\bigl(\SI{'+offsetNum0+r'}{\joule\per\kelvin\per\centi\meter\cubed}\bigr)$\end{tabular}')
     ax[1].set_ylabel(r'\begin{tabular}{c}Charge \\ Density $n$ \\ $\bigl(\SI{'+offsetNum1+r'}{\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax[0].set_title('Entropy Production and Charge Density')
