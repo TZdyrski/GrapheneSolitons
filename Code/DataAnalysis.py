@@ -28,10 +28,10 @@ um_to_mm = 1e-3 # um to cm
 ## Physical parameters from calculation of coeffs (for printing units)
 c1 = 1
 eps = 0.01
-vF_um_ns = 1e3 # 10^6 m/s in um/nsk
+vF_um_ns = 1e3 # 10^6 m/s in um/ns
 k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
 
-lRef_um = 0.1 # 100 nm in 0.1 um
+lRef_um = 0.1 # 100 nm = 0.1 um
 entropy_div_coeff = 0.133 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
 
 xUnits_um = eps**(-7/4)*lRef_um # characteristic length in um
