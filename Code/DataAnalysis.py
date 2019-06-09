@@ -32,6 +32,7 @@ vF_um_ns = 1e3 # 10^6 m/s in um/nsk
 k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
 
 lRef_um = 0.1 # 100 nm in 0.1 um
+entropy_div_coeff = 0.133 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
 
 xUnits_um = eps**(-7/4)*lRef_um # characteristic length in um
 tUnits_ns = eps**(-7/4)*lRef_um/vF_um_ns # characteristic time in ns
@@ -126,10 +127,12 @@ nDistInit = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
 
 print("Computing the solution.")
 # Calculate solution, n1(t), and add to n0
-sol = 1+c1*eps*kdv_solution(nDistInit, t, xMax)
+n1 = c1*kdv_solution(nDistInit, t, xMax)
+sol = 1+eps*n1
 
 print("Computing the entropy.")
-entropy = sp.gradient(sol,dx,axis=0)**2
+# Use n1 since we've already accounted for factors of epsilon in sDivUnits_J_per_K_per_cm_cub
+entropy = entropy_div_coeff*sp.gradient(n1,dx,axis=0)**2
 
 int_entropy = sp.integrate.trapz(entropy,dx=dx,axis=0)
 

@@ -24,7 +24,7 @@
 \begingroup%
 \makeatletter%
 \begin{pgfpicture}%
-\pgfpathrectangle{\pgfpointorigin}{\pgfqpoint{6.051183in}{2.643935in}}%
+\pgfpathrectangle{\pgfpointorigin}{\pgfqpoint{5.943158in}{2.643935in}}%
 \pgfusepath{use as bounding box, clip}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -36,8 +36,8 @@
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
 \pgfpathmoveto{\pgfqpoint{0.000000in}{0.000000in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{0.000000in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{2.643935in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{0.000000in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{2.643935in}}%
 \pgfpathlineto{\pgfqpoint{0.000000in}{2.643935in}}%
 \pgfpathclose%
 \pgfusepath{fill}%
@@ -52,10 +52,10 @@
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetstrokeopacity{0.000000}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{0.888895in}{0.414288in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{0.414288in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{2.445815in}}%
-\pgfpathlineto{\pgfqpoint{0.888895in}{2.445815in}}%
+\pgfpathmoveto{\pgfqpoint{0.780870in}{0.414288in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{0.414288in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{2.445815in}}%
+\pgfpathlineto{\pgfqpoint{0.780870in}{2.445815in}}%
 \pgfpathclose%
 \pgfusepath{fill}%
 \end{pgfscope}%
@@ -74,7 +74,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{1.123544in}{0.414288in}%
+\pgfsys@transformshift{1.015519in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -82,7 +82,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=1.123544in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 0\)}%
+\pgftext[x=1.015519in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 0\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -99,7 +99,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{1.865571in}{0.414288in}%
+\pgfsys@transformshift{1.757546in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -107,7 +107,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=1.865571in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 2\)}%
+\pgftext[x=1.757546in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 2\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -124,7 +124,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{2.607598in}{0.414288in}%
+\pgfsys@transformshift{2.499573in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -132,7 +132,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=2.607598in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 4\)}%
+\pgftext[x=2.499573in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 4\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -149,7 +149,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{3.349625in}{0.414288in}%
+\pgfsys@transformshift{3.241600in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -157,7 +157,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=3.349625in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 6\)}%
+\pgftext[x=3.241600in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 6\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -174,7 +174,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{4.091651in}{0.414288in}%
+\pgfsys@transformshift{3.983626in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -182,7 +182,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=4.091651in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 8\)}%
+\pgftext[x=3.983626in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 8\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -199,7 +199,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{4.833678in}{0.414288in}%
+\pgfsys@transformshift{4.725653in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -207,7 +207,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=4.833678in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 10\)}%
+\pgftext[x=4.725653in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 10\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -224,7 +224,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{5.575705in}{0.414288in}%
+\pgfsys@transformshift{5.467680in}{0.414288in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -232,13 +232,13 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=5.575705in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 12\)}%
+\pgftext[x=5.467680in,y=0.317066in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 12\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=3.470039in,y=0.138855in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont Time \(\displaystyle t\) (\si{\nano\second})}%
+\pgftext[x=3.362014in,y=0.138855in,,top]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont Time \(\displaystyle t\) (\si{\nano\second})}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -255,7 +255,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{0.888895in}{0.648783in}%
+\pgfsys@transformshift{0.780870in}{0.820627in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -263,7 +263,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.614203in,y=0.600955in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 0.5\)}%
+\pgftext[x=0.614203in,y=0.772799in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 1\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -280,7 +280,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{0.888895in}{0.989906in}%
+\pgfsys@transformshift{0.780870in}{1.333594in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -288,7 +288,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.614203in,y=0.942078in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 1.0\)}%
+\pgftext[x=0.614203in,y=1.285766in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 2\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -305,7 +305,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{0.888895in}{1.331029in}%
+\pgfsys@transformshift{0.780870in}{1.846561in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -313,7 +313,7 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.614203in,y=1.283201in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 1.5\)}%
+\pgftext[x=0.614203in,y=1.798733in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 3\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \pgfsetbuttcap%
@@ -330,7 +330,7 @@
 \pgfusepath{stroke,fill}%
 }%
 \begin{pgfscope}%
-\pgfsys@transformshift{0.888895in}{1.672152in}%
+\pgfsys@transformshift{0.780870in}{2.359528in}%
 \pgfsys@useobject{currentmarker}{}%
 \end{pgfscope}%
 \end{pgfscope}%
@@ -338,66 +338,16 @@
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.614203in,y=1.624325in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 2.0\)}%
-\end{pgfscope}%
-\begin{pgfscope}%
-\pgfsetbuttcap%
-\pgfsetroundjoin%
-\definecolor{currentfill}{rgb}{0.000000,0.000000,0.000000}%
-\pgfsetfillcolor{currentfill}%
-\pgfsetlinewidth{0.803000pt}%
-\definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
-\pgfsetstrokecolor{currentstroke}%
-\pgfsetdash{}{0pt}%
-\pgfsys@defobject{currentmarker}{\pgfqpoint{-0.048611in}{0.000000in}}{\pgfqpoint{0.000000in}{0.000000in}}{%
-\pgfpathmoveto{\pgfqpoint{0.000000in}{0.000000in}}%
-\pgfpathlineto{\pgfqpoint{-0.048611in}{0.000000in}}%
-\pgfusepath{stroke,fill}%
-}%
-\begin{pgfscope}%
-\pgfsys@transformshift{0.888895in}{2.013276in}%
-\pgfsys@useobject{currentmarker}{}%
-\end{pgfscope}%
+\pgftext[x=0.614203in,y=2.311701in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 4\)}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=0.614203in,y=1.965448in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 2.5\)}%
+\pgftext[x=0.558647in,y=1.430052in,,bottom,rotate=90.000000]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \begin{tabular}{c}Entropy Production \(\displaystyle \int \partial_{\mu} s^{\mu} \dd{x}\) \\ \(\displaystyle \bigl(\SI{e-22}{\joule\per\kelvin\per\centi\meter\squared}\bigr)\)\end{tabular}}%
 \end{pgfscope}%
 \begin{pgfscope}%
-\pgfsetbuttcap%
-\pgfsetroundjoin%
-\definecolor{currentfill}{rgb}{0.000000,0.000000,0.000000}%
-\pgfsetfillcolor{currentfill}%
-\pgfsetlinewidth{0.803000pt}%
-\definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
-\pgfsetstrokecolor{currentstroke}%
-\pgfsetdash{}{0pt}%
-\pgfsys@defobject{currentmarker}{\pgfqpoint{-0.048611in}{0.000000in}}{\pgfqpoint{0.000000in}{0.000000in}}{%
-\pgfpathmoveto{\pgfqpoint{0.000000in}{0.000000in}}%
-\pgfpathlineto{\pgfqpoint{-0.048611in}{0.000000in}}%
-\pgfusepath{stroke,fill}%
-}%
-\begin{pgfscope}%
-\pgfsys@transformshift{0.888895in}{2.354399in}%
-\pgfsys@useobject{currentmarker}{}%
-\end{pgfscope}%
-\end{pgfscope}%
-\begin{pgfscope}%
-\definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
-\pgfsetstrokecolor{textcolor}%
-\pgfsetfillcolor{textcolor}%
-\pgftext[x=0.614203in,y=2.306571in,left,base]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \(\displaystyle 3.0\)}%
-\end{pgfscope}%
-\begin{pgfscope}%
-\definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
-\pgfsetstrokecolor{textcolor}%
-\pgfsetfillcolor{textcolor}%
-\pgftext[x=0.558648in,y=1.430052in,,bottom,rotate=90.000000]{\color{textcolor}\rmfamily\fontsize{10.000000}{12.000000}\selectfont \begin{tabular}{c}Entropy Production \(\displaystyle \int \partial_{\mu} s^{\mu} \dd{x}\) \\ \(\displaystyle \bigl(\SI{e-25}{\joule\per\kelvin\per\centi\meter\squared}\bigr)\)\end{tabular}}%
-\end{pgfscope}%
-\begin{pgfscope}%
-\pgfpathrectangle{\pgfqpoint{0.888895in}{0.414288in}}{\pgfqpoint{5.162288in}{2.031527in}}%
+\pgfpathrectangle{\pgfqpoint{0.780870in}{0.414288in}}{\pgfqpoint{5.162288in}{2.031527in}}%
 \pgfusepath{clip}%
 \pgfsetbuttcap%
 \pgfsetroundjoin%
@@ -405,57 +355,57 @@
 \definecolor{currentstroke}{rgb}{0.143576,0.225236,0.590542}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{{4.500000pt}{0.000000pt}}{0.000000pt}%
-\pgfpathmoveto{\pgfqpoint{1.123544in}{2.353473in}}%
-\pgfpathlineto{\pgfqpoint{1.151702in}{2.274893in}}%
-\pgfpathlineto{\pgfqpoint{1.179860in}{2.201856in}}%
-\pgfpathlineto{\pgfqpoint{1.208018in}{2.133901in}}%
-\pgfpathlineto{\pgfqpoint{1.236176in}{2.070491in}}%
-\pgfpathlineto{\pgfqpoint{1.273720in}{1.992227in}}%
-\pgfpathlineto{\pgfqpoint{1.311264in}{1.920309in}}%
-\pgfpathlineto{\pgfqpoint{1.348808in}{1.853970in}}%
-\pgfpathlineto{\pgfqpoint{1.386352in}{1.792568in}}%
-\pgfpathlineto{\pgfqpoint{1.423896in}{1.735554in}}%
-\pgfpathlineto{\pgfqpoint{1.461440in}{1.682471in}}%
-\pgfpathlineto{\pgfqpoint{1.498984in}{1.632910in}}%
-\pgfpathlineto{\pgfqpoint{1.536528in}{1.586526in}}%
-\pgfpathlineto{\pgfqpoint{1.583457in}{1.532579in}}%
-\pgfpathlineto{\pgfqpoint{1.630387in}{1.482622in}}%
-\pgfpathlineto{\pgfqpoint{1.677317in}{1.436216in}}%
-\pgfpathlineto{\pgfqpoint{1.724247in}{1.393026in}}%
-\pgfpathlineto{\pgfqpoint{1.771177in}{1.352727in}}%
-\pgfpathlineto{\pgfqpoint{1.818107in}{1.315018in}}%
-\pgfpathlineto{\pgfqpoint{1.874423in}{1.272846in}}%
-\pgfpathlineto{\pgfqpoint{1.930739in}{1.233673in}}%
-\pgfpathlineto{\pgfqpoint{1.987054in}{1.197271in}}%
-\pgfpathlineto{\pgfqpoint{2.043370in}{1.163347in}}%
-\pgfpathlineto{\pgfqpoint{2.109072in}{1.126534in}}%
-\pgfpathlineto{\pgfqpoint{2.174774in}{1.092388in}}%
-\pgfpathlineto{\pgfqpoint{2.240476in}{1.060651in}}%
-\pgfpathlineto{\pgfqpoint{2.315564in}{1.027017in}}%
-\pgfpathlineto{\pgfqpoint{2.390652in}{0.995945in}}%
-\pgfpathlineto{\pgfqpoint{2.465739in}{0.967126in}}%
-\pgfpathlineto{\pgfqpoint{2.550213in}{0.937105in}}%
-\pgfpathlineto{\pgfqpoint{2.634687in}{0.909359in}}%
-\pgfpathlineto{\pgfqpoint{2.728547in}{0.880914in}}%
-\pgfpathlineto{\pgfqpoint{2.822407in}{0.854735in}}%
-\pgfpathlineto{\pgfqpoint{2.925652in}{0.828211in}}%
-\pgfpathlineto{\pgfqpoint{3.038284in}{0.801692in}}%
-\pgfpathlineto{\pgfqpoint{3.160302in}{0.775460in}}%
-\pgfpathlineto{\pgfqpoint{3.282319in}{0.751532in}}%
-\pgfpathlineto{\pgfqpoint{3.413723in}{0.728000in}}%
-\pgfpathlineto{\pgfqpoint{3.554513in}{0.705056in}}%
-\pgfpathlineto{\pgfqpoint{3.704688in}{0.682823in}}%
-\pgfpathlineto{\pgfqpoint{3.864250in}{0.661421in}}%
-\pgfpathlineto{\pgfqpoint{4.042584in}{0.639841in}}%
-\pgfpathlineto{\pgfqpoint{4.230303in}{0.619420in}}%
-\pgfpathlineto{\pgfqpoint{4.436795in}{0.599291in}}%
-\pgfpathlineto{\pgfqpoint{4.652672in}{0.580492in}}%
-\pgfpathlineto{\pgfqpoint{4.887322in}{0.562244in}}%
-\pgfpathlineto{\pgfqpoint{5.140743in}{0.544726in}}%
-\pgfpathlineto{\pgfqpoint{5.422323in}{0.527499in}}%
-\pgfpathlineto{\pgfqpoint{5.732060in}{0.510818in}}%
-\pgfpathlineto{\pgfqpoint{5.816534in}{0.506630in}}%
-\pgfpathlineto{\pgfqpoint{5.816534in}{0.506630in}}%
+\pgfpathmoveto{\pgfqpoint{1.015519in}{2.353473in}}%
+\pgfpathlineto{\pgfqpoint{1.043677in}{2.274893in}}%
+\pgfpathlineto{\pgfqpoint{1.071835in}{2.201856in}}%
+\pgfpathlineto{\pgfqpoint{1.099993in}{2.133901in}}%
+\pgfpathlineto{\pgfqpoint{1.128151in}{2.070491in}}%
+\pgfpathlineto{\pgfqpoint{1.165695in}{1.992227in}}%
+\pgfpathlineto{\pgfqpoint{1.203239in}{1.920309in}}%
+\pgfpathlineto{\pgfqpoint{1.240783in}{1.853970in}}%
+\pgfpathlineto{\pgfqpoint{1.278327in}{1.792568in}}%
+\pgfpathlineto{\pgfqpoint{1.315871in}{1.735554in}}%
+\pgfpathlineto{\pgfqpoint{1.353415in}{1.682471in}}%
+\pgfpathlineto{\pgfqpoint{1.390959in}{1.632910in}}%
+\pgfpathlineto{\pgfqpoint{1.428503in}{1.586526in}}%
+\pgfpathlineto{\pgfqpoint{1.475432in}{1.532579in}}%
+\pgfpathlineto{\pgfqpoint{1.522362in}{1.482622in}}%
+\pgfpathlineto{\pgfqpoint{1.569292in}{1.436216in}}%
+\pgfpathlineto{\pgfqpoint{1.616222in}{1.393026in}}%
+\pgfpathlineto{\pgfqpoint{1.663152in}{1.352727in}}%
+\pgfpathlineto{\pgfqpoint{1.710082in}{1.315018in}}%
+\pgfpathlineto{\pgfqpoint{1.766398in}{1.272846in}}%
+\pgfpathlineto{\pgfqpoint{1.822714in}{1.233673in}}%
+\pgfpathlineto{\pgfqpoint{1.879029in}{1.197271in}}%
+\pgfpathlineto{\pgfqpoint{1.935345in}{1.163347in}}%
+\pgfpathlineto{\pgfqpoint{2.001047in}{1.126534in}}%
+\pgfpathlineto{\pgfqpoint{2.066749in}{1.092388in}}%
+\pgfpathlineto{\pgfqpoint{2.132451in}{1.060651in}}%
+\pgfpathlineto{\pgfqpoint{2.207539in}{1.027017in}}%
+\pgfpathlineto{\pgfqpoint{2.282627in}{0.995945in}}%
+\pgfpathlineto{\pgfqpoint{2.357714in}{0.967126in}}%
+\pgfpathlineto{\pgfqpoint{2.442188in}{0.937105in}}%
+\pgfpathlineto{\pgfqpoint{2.526662in}{0.909359in}}%
+\pgfpathlineto{\pgfqpoint{2.620522in}{0.880914in}}%
+\pgfpathlineto{\pgfqpoint{2.714382in}{0.854735in}}%
+\pgfpathlineto{\pgfqpoint{2.817627in}{0.828211in}}%
+\pgfpathlineto{\pgfqpoint{2.930259in}{0.801692in}}%
+\pgfpathlineto{\pgfqpoint{3.052277in}{0.775460in}}%
+\pgfpathlineto{\pgfqpoint{3.174294in}{0.751532in}}%
+\pgfpathlineto{\pgfqpoint{3.305698in}{0.728000in}}%
+\pgfpathlineto{\pgfqpoint{3.446488in}{0.705056in}}%
+\pgfpathlineto{\pgfqpoint{3.596663in}{0.682823in}}%
+\pgfpathlineto{\pgfqpoint{3.756225in}{0.661421in}}%
+\pgfpathlineto{\pgfqpoint{3.934559in}{0.639841in}}%
+\pgfpathlineto{\pgfqpoint{4.122278in}{0.619420in}}%
+\pgfpathlineto{\pgfqpoint{4.328770in}{0.599291in}}%
+\pgfpathlineto{\pgfqpoint{4.544647in}{0.580492in}}%
+\pgfpathlineto{\pgfqpoint{4.779297in}{0.562244in}}%
+\pgfpathlineto{\pgfqpoint{5.032718in}{0.544726in}}%
+\pgfpathlineto{\pgfqpoint{5.314298in}{0.527499in}}%
+\pgfpathlineto{\pgfqpoint{5.624035in}{0.510818in}}%
+\pgfpathlineto{\pgfqpoint{5.708509in}{0.506630in}}%
+\pgfpathlineto{\pgfqpoint{5.708509in}{0.506630in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -465,8 +415,8 @@
 \definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{0.888895in}{0.414288in}}%
-\pgfpathlineto{\pgfqpoint{0.888895in}{2.445815in}}%
+\pgfpathmoveto{\pgfqpoint{0.780870in}{0.414288in}}%
+\pgfpathlineto{\pgfqpoint{0.780870in}{2.445815in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -476,8 +426,8 @@
 \definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{6.051183in}{0.414288in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{2.445815in}}%
+\pgfpathmoveto{\pgfqpoint{5.943158in}{0.414288in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{2.445815in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -487,8 +437,8 @@
 \definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{0.888895in}{0.414288in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{0.414288in}}%
+\pgfpathmoveto{\pgfqpoint{0.780870in}{0.414288in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{0.414288in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
@@ -498,15 +448,15 @@
 \definecolor{currentstroke}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{currentstroke}%
 \pgfsetdash{}{0pt}%
-\pgfpathmoveto{\pgfqpoint{0.888895in}{2.445815in}}%
-\pgfpathlineto{\pgfqpoint{6.051183in}{2.445815in}}%
+\pgfpathmoveto{\pgfqpoint{0.780870in}{2.445815in}}%
+\pgfpathlineto{\pgfqpoint{5.943158in}{2.445815in}}%
 \pgfusepath{stroke}%
 \end{pgfscope}%
 \begin{pgfscope}%
 \definecolor{textcolor}{rgb}{0.000000,0.000000,0.000000}%
 \pgfsetstrokecolor{textcolor}%
 \pgfsetfillcolor{textcolor}%
-\pgftext[x=3.470039in,y=2.529148in,,base]{\color{textcolor}\rmfamily\fontsize{12.000000}{14.400000}\selectfont Total Instantaneous Entropy Production}%
+\pgftext[x=3.362014in,y=2.529148in,,base]{\color{textcolor}\rmfamily\fontsize{12.000000}{14.400000}\selectfont Total Instantaneous Entropy Production}%
 \end{pgfscope}%
 \end{pgfpicture}%
 \makeatother%
