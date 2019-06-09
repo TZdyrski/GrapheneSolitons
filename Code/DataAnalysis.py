@@ -6,7 +6,7 @@ from cycler import cycler
 from scipy.fftpack import diff as psdiff
 from scipy.integrate import trapz, solve_ivp
 import matplotlib.pyplot as plt
-from matplotlib.ticker import StrMethodFormatter
+from matplotlib.ticker import StrMethodFormatter,MaxNLocator
 import texplot
 
 ### Debug options
@@ -161,6 +161,9 @@ if(plot_decay):
     ax.set_ylabel(r'Distance $x$ (\si{\milli\meter})')
     ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Decay of KdV-Burgers Soliton')
+
+    # Decrease the number of major tick marks to prevent overcrowding
+    ax.yaxis.set_major_locator(MaxNLocator(nbins='auto',steps=[1,5,10]))
 
     # Zoom out slightly so labels aren't cut off
     ax.dist = 11
