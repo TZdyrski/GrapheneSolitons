@@ -37,7 +37,7 @@ xUnits_um = eps**(-7/4)*lRef_um # characteristic length in um
 tUnits_ns = eps**(-7/4)*lRef_um/vF_um_ns # characteristic time in ns
 nUnits_per_cm_sq = eps/(lRef_um*um_to_cm)**2 # characteristic density in cm^(-2)
 sDivUnits_J_per_K_per_cm_cub = eps**(21/4)/(lRef_um*um_to_cm)**3*k_B_J_per_K # characteristic entropy density divergence in J/K/cm^3
-sUnits_J_per_K_per_cm_sq = eps**(7/2)/(lRef_um*um_to_cm)**2*k_B_J_per_K # characteristic entropy density in J/K/cm^2
+sDivIntUnits_J_per_K_per_cm_sq = eps**(7/2)/(lRef_um*um_to_cm)**2*k_B_J_per_K # characteristic entropy density in J/K/cm^2
 
 ## Physical parameters
 
@@ -243,7 +243,7 @@ if(plot_int_entropy):
     figsize = fig.get_size_inches()
     fig.set_size_inches([figsize[0],figsize[1]*0.75])
 
-    ax.plot(tUnits_ns*t,sUnits_J_per_K_per_cm_sq*int_entropy)
+    ax.plot(tUnits_ns*t,sDivIntUnits_J_per_K_per_cm_sq*int_entropy)
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
     # Move exponential offset into label
