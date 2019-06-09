@@ -49,7 +49,7 @@ sDivIntUnits_J_per_K_per_cm_sq = eps**(7/2)/(lRef_um*um_to_cm)**2*k_B_J_per_K # 
 A=1
 B=-0.4
 C=-0.8
-G=0.3
+G=0.7
 F=-0.3
 
 ## Relevant timescales
