@@ -25,8 +25,8 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 um_to_cm = 1e-4 # um to cm
 
 ## Physical parameters from calculation of coeffs (for printing units)
-c1 = 1
-eps = 0.01
+c1 = 0.9
+eps = 0.1
 vF_um_ns = 1e3 # 10^6 m/s in um/ns
 k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
 
