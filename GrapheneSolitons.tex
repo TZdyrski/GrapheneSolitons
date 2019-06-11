@@ -2787,16 +2787,16 @@ Finally, note that we have assumed $\order{\eta} \ge \order{\zeta}$.
 \subsection{\label{sec:param_choice} Parameter Choice}
 For concreteness, the main paper utilizes a Dirac regime
 nondimensionalization of $m=1$ and $p=q=0$ with
-$\order{\hat{\eta}} = 1$ and $\order{\hat{\sigma}_Q} = \epsilon^{1/2}$.
+$\order{\eta} = 1$ and $\order{\sigma_Q} = \epsilon^{1/2}$.
 
 We also highlight additional terms in the multiple scales expansion
 arising from the Fermi regime.
 These come about from a nondimensionalization with $m=-1$ and $p=q=0$
-with $\order{\hat{\eta}} = \order{\hat{\sigma}_Q} = 1$.
+with $\order{\eta} = \order{\sigma_Q} = 1$.
 
 The alternate derivation for small $\epsilon$ mentioned in
 \cref{sec:experimental} would correspond to $m=p=1$ and $q=0$ with
-$\order{\hat{\eta}} = \order{\hat{\sigma}_Q} = 1$.
+$\order{\eta} = \order{\sigma_Q} = 1$.
 
 It is worth highlighting that different choices of $\order{\sigma_Q}$
 and $\order{\eta}$ do not affect the calculated results or observables
@@ -2867,8 +2867,8 @@ $\order{\eta} \le \order{\zeta}$, so $\order{\zeta}/\order{\eta}$ in
 \cref{eq:entropy_div_order} can be, at most, unity.
 
 \subsection{\label{sec:diss_order} Order of Dissipative Coefficients}
-Notice that we have left $\order{\hat{\sigma}_Q}$ and
-$\order{\hat{\eta}}$ undetermined.
+Notice that we have left $\order{\sigma_Q}$ and
+$\order{\eta}$ undetermined.
 There is some subtlety in choosing these parameters.
 This most obvious manner to proceed involves using existing theoretical
 predictions~\citep{lucas2018hydrodynamics} for their magnitude~%
@@ -2878,7 +2878,7 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude~%
   expression for the (screened) Fermi case.
 }; for instance, in $d=2$,
 \begin{equation}
-  \hat{\eta} \approx
+  \eta \approx
   \begin{cases}
     \frac{0.45 T^2}{\alpha^2} & \text{Dirac} \,. \\
     \frac{3 \mu^2 \abs{n}}{64 \pi \alpha^2 \ln(\alpha^{-1})
@@ -2887,7 +2887,7 @@ predictions~\citep{lucas2018hydrodynamics} for their magnitude~%
 \end{equation}
 and
 \begin{equation}
-  \hat{\sigma}_Q =
+  \sigma_Q =
   \begin{cases}
     \frac{0.12}{\alpha^2} & \text{Dirac} \,, \\
     \hfil 1 & \text{Fermi} \,,
@@ -2903,13 +2903,13 @@ If $\epsilon$ is large enough that, for instance, $3/64 \pi \approx
 \epsilon$, then this assumption breaks down.
 
 Alternatively, one could instead calculate the numerical values for
-$\hat{\sigma}_Q$ and $\hat{\eta}$ from the existing theories.
-For instance, in \cref{sec:normalization}, we calculated $\hat{\sigma}_Q
+$\sigma_Q$ and $\eta$ from the existing theories.
+For instance, in \cref{sec:normalization}, we calculated $\sigma_Q
 = 0.26$ for our choices of parameters.
 This value can then be compared to the expected value of $\epsilon$ to
 determine the correct scaling.
 Continuing our example, assuming $\epsilon \approx \epsilonVal$, we found
-$\hat{\sigma}_Q \approx \epsilon^{1/2}$.
+$\sigma_Q \approx \epsilon^{1/2}$.
 While this method is somewhat more \adhoc than the previously described
 one, it has the benefit that it is now valid in a neighborhood of the
 desired $\epsilon$ rather than for solely infinitesimal $\epsilon$.
