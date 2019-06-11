@@ -546,17 +546,23 @@ t^{(p)}_{\text{e-ph}}$.
 However, single-phonon interactions are unlikely to extract heat quickly
 enough.
 Each phonon with wavenumber $k$ carries a momentum $\hbar k$ while the
-electron fluid has momentum density $u (\energy+P) \sim u \energy$.
+electron fluid has momentum density $u (\energy+P)/v_F^2 \sim u
+\energy/v_F^2$.
 Likewise, phonons have energy $\hbar k v_s$ with sound speed $v_s$,
-while the electrons have energy $\energy$.
-Therefore, phonons extract energy at a slower rate
-$1/t^{(\energy)}_{\text{e-ph}} \sim v_s/u t^{(p)}_{\text{e-ph}} \ll
-1/t^{(p)}_{\text{e-ph}}$ since $v_s \approx \SI{2e4}{\meter\per\second}$
-for acoustic phonons~\citep{virtanen2014energy} and $u \approx \uDim$
-for our system.
-Hence, phonon-induced energy relaxation occurs much slower than
-phonon-induced momentum relaxation; if phonon-induced momentum
-relaxation can be neglected, so can phonon-induced energy relaxation.
+while the electrons have energy density $\energy$.
+Recall that we require the electron-electron momentum exchange rate
+$\dot{p}_{ee}$ to be much greater than the electron-phonon momentum
+relaxation rate $\dot{p}_{\text{e-ph}}$ in order for hydrodynamics to be
+valid: $\hat{p}_{ee} \gg \hat{p}_{\text{e-ph}}$.
+However, multiplying by $v_s$ and re-writing in terms of the energy
+exchange rates yields $\dot{\energy}_{ee} u v_s / v_F^2 \gg
+\dot{\energy}_{\text{e-ph}}$.
+Given that $v_s \approx \SI{2e4}{\meter\per\second} \ll v_F$ for
+acoustic phonons~\citep{virtanen2014energy} and $u \approx \uDim \sim
+v_F$ for our system, we see that $\dot{\energy}_{ee} \gg
+\dot{\energy}_{\text{e-ph}}$.
+Hence, if phonon-induced momentum relaxation can be neglected, so can
+phonon-induced energy relaxation.
 
 If the electrons are hot enough, it is possible for faster phonon modes
 to be excited (\eg optical phonons, substrate phonons, \etc) with $v_s
