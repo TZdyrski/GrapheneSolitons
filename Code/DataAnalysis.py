@@ -6,7 +6,7 @@ from cycler import cycler
 from scipy.fftpack import diff as psdiff
 from scipy.integrate import trapz, solve_ivp
 import matplotlib.pyplot as plt
-from matplotlib.ticker import StrMethodFormatter,MaxNLocator
+from matplotlib.ticker import StrMethodFormatter,MultipleLocator
 import texplot
 
 ### Debug options
@@ -32,7 +32,7 @@ vF_um_ns = 1e3 # 10^6 m/s in um/ns
 k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
 
 lRef_um = 0.5 # 500 nm = 0.5 um
-entropy_div_coeff = 0.00270 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
+entropy_div_coeff = 0.0431 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
 
 xUnits_um = eps**(-7/4)*lRef_um # characteristic length in um
 tUnits_ns = eps**(-7/4)*lRef_um/vF_um_ns # characteristic time in ns
@@ -47,11 +47,11 @@ sDivIntUnits_J_per_K_per_cm_sq = eps**(7/2)/(lRef_um*um_to_cm)**2*k_B_J_per_K # 
 # A/G*C/B = decay time
 # G/sqrt(B*C) = travel time/decay time
 
-A=0.29
-B=-0.14
-C=-0.012
-G=0.15
-F=-0.76
+A=0.88
+B=-0.70
+C=-0.060
+G=0.53
+F=-1.1
 
 ## Relevant timescales
 decay_time = abs(sp.float64(A)/G*C/B)
@@ -59,8 +59,8 @@ travel_time = abs(A/B)*sp.sqrt(abs(C/B))
 char_time = min(decay_time,travel_time)
 
 ## Code parameters
-xMax = 60.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
-xOffset = -18*sp.sqrt(abs(C)/abs(B)) # Offset origin from display window
+xMax = 40.*sp.sqrt(abs(C)/abs(B)) # Length of space domain
+xOffset = -8*sp.sqrt(abs(C)/abs(B)) # Offset origin from display window
 xNum = 4*128 # Number of space points
 tMax = 14*char_time # Length of time domain
 tNum = 501 # Number of time points
@@ -68,7 +68,7 @@ tNum = 501 # Number of time points
 ## Plotting parameters
 snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
 entropy_ts = sp.array([0,3,6,9,12])*char_time # Times to plot entropy
-xWin = sp.array([-17.5,30])*sp.sqrt(abs(C)/abs(B))+xOffset # [xMin, xMax]
+xWin = sp.array([-17.5,20])*sp.sqrt(abs(C)/abs(B))+xOffset # [xMin, xMax]
 
 # Mathcal_B values
 mathcal_B_d = 2 # spatial dimension
@@ -178,7 +178,7 @@ if(plot_decay):
     ax.set_title('Decay of KdV-Burgers Soliton')
 
     # Decrease the number of major tick marks to prevent overcrowding
-    ax.yaxis.set_major_locator(MaxNLocator(nbins='auto',steps=[1,10]))
+    ax.yaxis.set_major_locator(MultipleLocator(75))
 
     # Zoom out slightly so labels aren't cut off
     ax.dist = 11
