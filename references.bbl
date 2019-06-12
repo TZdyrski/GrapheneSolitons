@@ -1,0 +1,770 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{63}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Lucas}\ and\ \citenamefont
+  {Fong}(2018)}]{lucas2018hydrodynamics}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Lucas}}\ and\ \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont
+  {Fong}},\ }\bibfield  {title} {\bibinfo {title} {Hydrodynamics of electrons
+  in graphene},\ }\href {https://doi.org/10.1088/1361-648X/aaa274} {\bibfield
+  {journal} {\bibinfo  {journal} {Journal of Physics: Condensed Matter}\
+  }\textbf {\bibinfo {volume} {30}},\ \bibinfo {pages} {053001} (\bibinfo
+  {year} {2018})},\ \Eprint {https://arxiv.org/abs/1710.08425}
+  {arXiv:1710.08425 [cond-mat]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Landau}\ and\ \citenamefont
+  {Lifshitz}(1959)}]{landau1959fluid}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}}\ and\ \bibinfo {author} {\bibfnamefont {E.~M.}\ \bibnamefont
+  {Lifshitz}},\ }\bibfield  {title} {\bibinfo {title} {Fluid mechanics, 1959},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Course of
+  theoretical physics}\ } (\bibinfo {year} {1959})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Landau}(1959)}]{landau1959theory}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {On the theory of the fermi
+  liquid},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Sov.
+  Phys. JETP}\ }\textbf {\bibinfo {volume} {8}},\ \bibinfo {pages} {70}
+  (\bibinfo {year} {1959})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Novoselov}\ \emph {et~al.}(2005)\citenamefont
+  {Novoselov}, \citenamefont {Geim}, \citenamefont {Morozov}, \citenamefont
+  {Jiang}, \citenamefont {Katsnelson}, \citenamefont {Grigorieva},
+  \citenamefont {Dubonos},\ and\ \citenamefont {Firsov}}]{novoselov2005two}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~S.}\ \bibnamefont
+  {Novoselov}}, \bibinfo {author} {\bibfnamefont {A.~K.}\ \bibnamefont {Geim}},
+  \bibinfo {author} {\bibfnamefont {S.~V.}\ \bibnamefont {Morozov}}, \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Jiang}}, \bibinfo {author}
+  {\bibfnamefont {M.~I.}\ \bibnamefont {Katsnelson}}, \bibinfo {author}
+  {\bibfnamefont {I.~V.}\ \bibnamefont {Grigorieva}}, \bibinfo {author}
+  {\bibfnamefont {S.~V.}\ \bibnamefont {Dubonos}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.~A.}\ \bibnamefont {Firsov}},\ }\bibfield  {title}
+  {\bibinfo {title} {Two-dimensional gas of massless dirac fermions in
+  graphene},\ }\href {https://doi.org/10.1038/nature04233} {\bibfield
+  {journal} {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {438}},\
+  \bibinfo {pages} {197} (\bibinfo {year} {2005})},\ \Eprint
+  {https://arxiv.org/abs/cond-mat/0509330} {cond-mat/0509330} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Crossno}\ \emph {et~al.}(2016)\citenamefont
+  {Crossno}, \citenamefont {Shi}, \citenamefont {Wang}, \citenamefont {Liu},
+  \citenamefont {Harzheim}, \citenamefont {Lucas}, \citenamefont {Sachdev},
+  \citenamefont {Kim}, \citenamefont {Taniguchi}, \citenamefont {Watanabe}
+  \emph {et~al.}}]{crossno2016observation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Crossno}}, \bibinfo {author} {\bibfnamefont {J.~K.}\ \bibnamefont {Shi}},
+  \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Wang}}, \bibinfo {author}
+  {\bibfnamefont {X.}~\bibnamefont {Liu}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Harzheim}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Lucas}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Sachdev}}, \bibinfo {author} {\bibfnamefont
+  {P.}~\bibnamefont {Kim}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Taniguchi}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Watanabe}},
+  \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title} {Observation of the
+  dirac fluid and the breakdown of the wiedemann-franz law in graphene},\
+  }\href {https://doi.org/10.1126/science.aad0343} {\bibfield  {journal}
+  {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume} {351}},\ \bibinfo
+  {pages} {1058} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1509.04713} {arXiv:1509.04713 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Torre}\ \emph {et~al.}(2015)\citenamefont {Torre},
+  \citenamefont {Tomadin}, \citenamefont {Geim},\ and\ \citenamefont
+  {Polini}}]{torre2015nonlocal}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Torre}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Tomadin}},
+  \bibinfo {author} {\bibfnamefont {A.~K.}\ \bibnamefont {Geim}},\ and\
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Polini}},\ }\bibfield
+  {title} {\bibinfo {title} {Nonlocal transport and the hydrodynamic shear
+  viscosity in graphene},\ }\href {https://doi.org/10.1103/PhysRevB.92.165433}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review B}\ }\textbf
+  {\bibinfo {volume} {92}},\ \bibinfo {pages} {165433} (\bibinfo {year}
+  {2015})},\ \Eprint {https://arxiv.org/abs/1508.00363} {arXiv:1508.00363
+  [cond-mat]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Tomadin}\ \emph {et~al.}(2014)\citenamefont
+  {Tomadin}, \citenamefont {Vignale},\ and\ \citenamefont
+  {Polini}}]{tomadin2014corbino}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Tomadin}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Vignale}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Polini}},\
+  }\bibfield  {title} {\bibinfo {title} {Corbino disk viscometer for 2d quantum
+  electron liquids},\ }\href {https://doi.org/10.1103/PhysRevLett.113.235901}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical review letters}\
+  }\textbf {\bibinfo {volume} {113}},\ \bibinfo {pages} {235901} (\bibinfo
+  {year} {2014})},\ \Eprint {https://arxiv.org/abs/1401.0938} {arXiv:1401.0938
+  [cond-mat]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Levitov}\ and\ \citenamefont
+  {Falkovich}(2016)}]{levitov2016electron}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Levitov}}\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Falkovich}},\ }\bibfield  {title} {\bibinfo {title} {Electron viscosity,
+  current vortices and negative nonlocal resistance in graphene},\ }\href
+  {https://doi.org/10.1038/nphys3667} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Physics}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo
+  {pages} {672} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1508.00836} {arXiv:1508.00836 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Dyakonov}\ and\ \citenamefont
+  {Shur}(1993)}]{dyakonov1993shallow}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Dyakonov}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Shur}},\ }\bibfield  {title} {\bibinfo {title} {Shallow water analogy for a
+  ballistic field effect transistor: New mechanism of plasma wave generation by
+  dc current},\ }\href {https://doi.org/10.1103/PhysRevLett.71.2465} {\bibfield
+   {journal} {\bibinfo  {journal} {Physical review letters}\ }\textbf {\bibinfo
+  {volume} {71}},\ \bibinfo {pages} {2465} (\bibinfo {year}
+  {1993})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bandurin}\ \emph {et~al.}(2016)\citenamefont
+  {Bandurin}, \citenamefont {Torre}, \citenamefont {Kumar}, \citenamefont
+  {Shalom}, \citenamefont {Tomadin}, \citenamefont {Principi}, \citenamefont
+  {Auton}, \citenamefont {Khestanova}, \citenamefont {Novoselov}, \citenamefont
+  {Grigorieva} \emph {et~al.}}]{bandurin2016negative}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Bandurin}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Torre}},
+  \bibinfo {author} {\bibfnamefont {R.~K.}\ \bibnamefont {Kumar}}, \bibinfo
+  {author} {\bibfnamefont {M.~B.}\ \bibnamefont {Shalom}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Tomadin}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {Principi}}, \bibinfo {author} {\bibfnamefont {G.~H.}\
+  \bibnamefont {Auton}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Khestanova}}, \bibinfo {author} {\bibfnamefont {K.~S.}\ \bibnamefont
+  {Novoselov}}, \bibinfo {author} {\bibfnamefont {I.~V.}\ \bibnamefont
+  {Grigorieva}}, \emph {et~al.},\ }\bibfield  {title} {\bibinfo {title}
+  {Negative local resistance caused by viscous electron backflow in graphene},\
+  }\href {https://doi.org/10.1126/science.aad0201} {\bibfield  {journal}
+  {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume} {351}},\ \bibinfo
+  {pages} {1055} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1509.04165} {arXiv:1509.04165 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Kumar}\ \emph {et~al.}(2017)\citenamefont {Kumar},
+  \citenamefont {Bandurin}, \citenamefont {Pellegrino}, \citenamefont {Cao},
+  \citenamefont {Principi}, \citenamefont {Guo}, \citenamefont {Auton},
+  \citenamefont {Shalom}, \citenamefont {Ponomarenko}, \citenamefont
+  {Falkovich} \emph {et~al.}}]{kumar2017superballistic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~K.}\ \bibnamefont
+  {Kumar}}, \bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont {Bandurin}},
+  \bibinfo {author} {\bibfnamefont {F.~M.~D.}\ \bibnamefont {Pellegrino}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Cao}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Principi}}, \bibinfo {author}
+  {\bibfnamefont {H.}~\bibnamefont {Guo}}, \bibinfo {author} {\bibfnamefont
+  {G.~H.}\ \bibnamefont {Auton}}, \bibinfo {author} {\bibfnamefont {M.~B.}\
+  \bibnamefont {Shalom}}, \bibinfo {author} {\bibfnamefont {L.~A.}\
+  \bibnamefont {Ponomarenko}}, \bibinfo {author} {\bibfnamefont
+  {G.}~\bibnamefont {Falkovich}}, \emph {et~al.},\ }\bibfield  {title}
+  {\bibinfo {title} {Superballistic flow of viscous electron fluid through
+  graphene constrictions},\ }\href {https://doi.org/10.1038/nphys4240}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nature Physics}\ }\textbf
+  {\bibinfo {volume} {13}},\ \bibinfo {pages} {1182} (\bibinfo {year}
+  {2017})},\ \Eprint {https://arxiv.org/abs/1703.06672} {arXiv:1703.06672
+  [cond-mat]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lucas}\ and\ \citenamefont
+  {Das~Sarma}(2018)}]{lucas2018electronic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Lucas}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Das~Sarma}},\ }\bibfield  {title} {\bibinfo {title} {Electronic sound modes
+  and plasmons in hydrodynamic two-dimensional metals},\ }\href
+  {https://doi.org/10.1103/PhysRevB.97.115449} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {97}},\ \bibinfo
+  {pages} {115449} (\bibinfo {year} {2018})},\ \Eprint
+  {https://arxiv.org/abs/1801.01495} {arXiv:1801.01495 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Sun}\ \emph {et~al.}(2016)\citenamefont {Sun},
+  \citenamefont {Basov},\ and\ \citenamefont {Fogler}}]{sun2016adiabatic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Sun}}, \bibinfo {author} {\bibfnamefont {D.~N.}\ \bibnamefont {Basov}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.~M.}\ \bibnamefont {Fogler}},\
+  }\bibfield  {title} {\bibinfo {title} {Adiabatic amplification of plasmons
+  and demons in 2d systems},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.117.076805} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physical review letters}\ }\textbf {\bibinfo {volume}
+  {117}},\ \bibinfo {pages} {076805} (\bibinfo {year} {2016})},\ \Eprint
+  {https://arxiv.org/abs/1601.02722} {arXiv:1601.02722 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Akbari-Moghanjoughi}(2013)}]{akbari2013universal}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Akbari-Moghanjoughi}},\ }\bibfield  {title} {\bibinfo {title} {Universal
+  aspects of localized excitations in graphene},\ }\href
+  {https://doi.org/10.1063/1.4818707} {\bibfield  {journal} {\bibinfo
+  {journal} {Journal of Applied Physics}\ }\textbf {\bibinfo {volume} {114}},\
+  \bibinfo {pages} {073302} (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Svintsov}\ \emph {et~al.}(2013)\citenamefont
+  {Svintsov}, \citenamefont {Vyurkov}, \citenamefont {Ryzhii},\ and\
+  \citenamefont {Otsuji}}]{svintsov2013hydrodynamic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Svintsov}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Vyurkov}},
+  \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Ryzhii}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Otsuji}},\ }\bibfield  {title}
+  {\bibinfo {title} {Hydrodynamic electron transport and nonlinear waves in
+  graphene},\ }\href {https://doi.org/10.1103/PhysRevB.88.245444} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical Review B}\ }\textbf {\bibinfo
+  {volume} {88}},\ \bibinfo {pages} {245444} (\bibinfo {year} {2013})},\
+  \Eprint {https://arxiv.org/abs/1310.3963} {arXiv:1310.3963 [cond-mat]}
+  \BibitemShut {NoStop}%
+\bibitem [{Note1()}]{Note1}%
+  \BibitemOpen
+  \bibinfo {note} {Note that some of our variable definitions differ from those
+  of \protect \citet {lucas2018hydrodynamics} to better match usual
+  conventions. The relevant changes (with the variables of \protect \citet
+  {lucas2018hydrodynamics} subscripted with L) are $J^{\mu } = -e J^{\mu
+  }_{\protect \text {L}}$, $F^{\mu ,\nu } = -F^{\mu \nu }_{\protect \text
+  {L}}/e$, and $\sigma _Q = e^2 \sigma _{Q, \protect \text {L}}$.}\BibitemShut
+  {Stop}%
+\bibitem [{Note2()}]{Note2}%
+  \BibitemOpen
+  \bibinfo {note} {Note that, as mentioned previously, $\delta \sim \partial $;
+  the factor of $l_{ee}$ is implicit in the definitions of the dissipative
+  coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
+  {lucas2018hydrodynamics}.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Gurzhi}(1963)}]{gurzhi1963minimum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~N.}\ \bibnamefont
+  {Gurzhi}},\ }\bibfield  {title} {\bibinfo {title} {Minimum of resistance in
+  impurity-free conductors},\ }\href
+  {http://www.jetp.ac.ru/cgi-bin/dn/e_017_02_0521.pdf} {\bibfield  {journal}
+  {\bibinfo  {journal} {J Exp Theor Phys}\ }\textbf {\bibinfo {volume} {17}},\
+  \bibinfo {pages} {521} (\bibinfo {year} {1963})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bandurin}\ \emph {et~al.}(2018)\citenamefont
+  {Bandurin}, \citenamefont {Shytov}, \citenamefont {Levitov}, \citenamefont
+  {Kumar}, \citenamefont {Berdyugin}, \citenamefont {Shalom}, \citenamefont
+  {Grigorieva}, \citenamefont {Geim},\ and\ \citenamefont
+  {Falkovich}}]{bandurin2018fluidity}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Bandurin}}, \bibinfo {author} {\bibfnamefont {A.~V.}\ \bibnamefont
+  {Shytov}}, \bibinfo {author} {\bibfnamefont {L.~S.}\ \bibnamefont {Levitov}},
+  \bibinfo {author} {\bibfnamefont {R.~K.}\ \bibnamefont {Kumar}}, \bibinfo
+  {author} {\bibfnamefont {A.~I.}\ \bibnamefont {Berdyugin}}, \bibinfo {author}
+  {\bibfnamefont {M.~B.}\ \bibnamefont {Shalom}}, \bibinfo {author}
+  {\bibfnamefont {I.~V.}\ \bibnamefont {Grigorieva}}, \bibinfo {author}
+  {\bibfnamefont {A.~K.}\ \bibnamefont {Geim}},\ and\ \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Falkovich}},\ }\bibfield  {title} {\bibinfo
+  {title} {Fluidity onset in graphene},\ }\bibfield  {journal} {\bibinfo
+  {journal} {Nature communications}\ }\textbf {\bibinfo {volume} {9}},\ \href
+  {https://doi.org/10.1038/s41467-018-07004-4} {10.1038/s41467-018-07004-4}
+  (\bibinfo {year} {2018}),\ \Eprint {https://arxiv.org/abs/1806.03231}
+  {arXiv:1806.03231 [cond-mat]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Stauber}\ \emph {et~al.}(2007)\citenamefont
+  {Stauber}, \citenamefont {Peres},\ and\ \citenamefont
+  {Guinea}}]{stauber2007electronic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Stauber}}, \bibinfo {author} {\bibfnamefont {N.~M.~R.}\ \bibnamefont
+  {Peres}},\ and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Guinea}},\ }\bibfield  {title} {\bibinfo {title} {Electronic transport in
+  graphene: A semiclassical approach including midgap states},\ }\href
+  {https://doi.org/10.1103/PhysRevB.76.205423} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {76}},\ \bibinfo
+  {pages} {205423} (\bibinfo {year} {2007})},\ \Eprint
+  {https://arxiv.org/abs/0707.3004} {arXiv:0707.3004 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{Note3()}]{Note3}%
+  \BibitemOpen
+  \bibinfo {note} {The Stefan-Boltzmann law would give a power loss rate of
+  $P_r = \sigma \epsilon \qty [(T_0+ T_1)^4-T_0^4] \approx 4 \sigma \epsilon
+  T_0^3 T_1$, with $\sigma = \SI {5.67e-8}{\watt \per \meter \squared \per
+  \kelvin \tothe {4}}$ and $\epsilon \le 1$ graphene's emissivity. Using
+  $\epsilon \approx \SI {1}{\percent }$~\protect \citep {freitag2010thermal},
+  $T_0 = \SI {60}{\kelvin }$, and $T_1 = 0.1T_0 = \SI {6.0}{\kelvin }$, we find
+  a power loss density of $P_r = \SI {2.9e-7}{\kilo \watt \per \centi \meter
+  \squared }$. \par As we will calculate in \protect \cref {sec:joule},
+  graphene has a specific heat of $c_s = \SI {4.5e-9}{\joule \per \centi \meter
+  \squared \per \kelvin }$. Therefore, the soliton's temperature will change at
+  a rate of $P_r/c_s = \SI {65}{\kelvin \per \second }$. Hence, it would take
+  approximately $T_1 c_s / P_r = \SI {93}{\milli \second }$ for the system to
+  thermalize with the environment via radiation.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Ong}\ and\ \citenamefont
+  {Pop}(2011)}]{ong2011effect}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.-Y.}\ \bibnamefont
+  {Ong}}\ and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Pop}},\
+  }\bibfield  {title} {\bibinfo {title} {Effect of substrate modes on thermal
+  transport in supported graphene},\ }\href
+  {https://doi.org/10.1103/PhysRevB.84.075471} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {84}},\ \bibinfo
+  {pages} {075471} (\bibinfo {year} {2011})},\ \Eprint
+  {https://arxiv.org/abs/1101.2463} {arXiv:1101.2463 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Chen}\ \emph {et~al.}(2017)\citenamefont {Chen},
+  \citenamefont {Yan},\ and\ \citenamefont {Kumar}}]{chen2017coupled}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Chen}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Yan}},\ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Kumar}},\ }\bibfield
+  {title} {\bibinfo {title} {Coupled electron-phonon transport and heat
+  transfer pathways in graphene nanostructures},\ }\href
+  {https://doi.org/10.1016/j.carbon.2017.07.095} {\bibfield  {journal}
+  {\bibinfo  {journal} {Carbon}\ }\textbf {\bibinfo {volume} {123}},\ \bibinfo
+  {pages} {525} (\bibinfo {year} {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Virtanen}(2014)}]{virtanen2014energy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Virtanen}},\ }\bibfield  {title} {\bibinfo {title} {Energy transport via
+  multiphonon processes in graphene},\ }\href
+  {https://doi.org/10.1103/PhysRevB.89.245409} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {89}},\ \bibinfo
+  {pages} {245409} (\bibinfo {year} {2014})},\ \Eprint
+  {https://arxiv.org/abs/1312.3833} {arXiv:1312.3833 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Govorov}\ \emph {et~al.}(1999)\citenamefont
+  {Govorov}, \citenamefont {Kovalev},\ and\ \citenamefont
+  {Chaplik}}]{govorov1999solitons}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~O.}\ \bibnamefont
+  {Govorov}}, \bibinfo {author} {\bibfnamefont {V.~M.}\ \bibnamefont
+  {Kovalev}},\ and\ \bibinfo {author} {\bibfnamefont {A.~V.}\ \bibnamefont
+  {Chaplik}},\ }\bibfield  {title} {\bibinfo {title} {Solitons in semiconductor
+  microstructures with a two-dimensional electron gas},\ }\href
+  {https://doi.org/10.1134/1.568201} {\bibfield  {journal} {\bibinfo  {journal}
+  {JETP Letters}\ }\textbf {\bibinfo {volume} {70}},\ \bibinfo {pages} {488}
+  (\bibinfo {year} {1999})}\BibitemShut {NoStop}%
+\bibitem [{Note4()}]{Note4}%
+  \BibitemOpen
+  \bibinfo {note} {After choosing $\hbar =v_F=k_B=e=1$, all quantities will be
+  expressed in various powers of length. If the parameters have been chosen
+  correctly, there will exist a characteristic length $\Xi $ shared by all
+  quantities. It is most convienent to choose $l_{\protect \text {ref}}=\Xi $,
+  though it is not strictly necessary---choosing $l_{\protect \text {ref}}$
+  otherwise will multiply all terms in each equation by the same factor of
+  $l_{\protect \text {ref}}/\Xi $.}\BibitemShut {Stop}%
+\bibitem [{Note5()}]{Note5}%
+  \BibitemOpen
+  \bibinfo {note} {As discussed in \protect \cref {sec:diss_order}, we could
+  introduce three additional microscopic equations and eliminate $\eta $,
+  $\zeta $, and $\sigma _Q/e^2$ as independent quantities. However, we will
+  refrain from doing so.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Fritz}\ \emph {et~al.}(2008)\citenamefont {Fritz},
+  \citenamefont {Schmalian}, \citenamefont {M{\"u}ller},\ and\ \citenamefont
+  {Sachdev}}]{fritz2008quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Fritz}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Schmalian}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {M{\"u}ller}},\ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Sachdev}},\ }\bibfield
+  {title} {\bibinfo {title} {Quantum critical transport in clean graphene},\
+  }\href {https://doi.org/10.1103/PhysRevB.78.085416} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {78}},\
+  \bibinfo {pages} {085416} (\bibinfo {year} {2008})},\ \Eprint
+  {https://arxiv.org/abs/0802.4289} {arXiv:0802.4289 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Mei}\ \emph {et~al.}(2005)\citenamefont {Mei},
+  \citenamefont {Stiassnie},\ and\ \citenamefont {Yue}}]{mei2005theory}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~C.}\ \bibnamefont
+  {Mei}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Stiassnie}},\
+  and\ \bibinfo {author} {\bibfnamefont {D.~K.-P.}\ \bibnamefont {Yue}},\
+  }\href@noop {} {\emph {\bibinfo {title} {Theory and applications of ocean
+  surface waves: nonlinear aspects}}},\ Vol.~\bibinfo {volume} {23}\ (\bibinfo
+  {publisher} {World scientific},\ \bibinfo {year} {2005})\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Akbari-Moghanjoughi}(2012)}]{akbari2012higher}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Akbari-Moghanjoughi}},\ }\bibfield  {title} {\bibinfo {title} {Higher-order
+  nonlinear electron-acoustic solitary excitations in partially degenerate
+  quantum electron-ion plasmas},\ }\href
+  {https://doi.org/10.1007/s12648-012-0071-9} {\bibfield  {journal} {\bibinfo
+  {journal} {Indian Journal of Physics}\ }\textbf {\bibinfo {volume} {86}},\
+  \bibinfo {pages} {413} (\bibinfo {year} {2012})},\ \Eprint
+  {https://arxiv.org/abs/1109.1847} {arXiv:1109.1847 [astro-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{Note6()}]{Note6}%
+  \BibitemOpen
+  \bibinfo {note} {Note that it is possible to generate a stationary soliton by
+  appropriate choice of $F_1$ instead, though the resulting coefficients will
+  be different.}\BibitemShut {Stop}%
+\bibitem [{Note7()}]{Note7}%
+  \BibitemOpen
+  \bibinfo {note} {A few terms were simplified using Kronecker deltas in
+  \protect \cref {sec:kdv_burgers,sec:kdv_burgers_adi}. For instance,
+  substituting the dimensional expressions into $\protect \mathcal {G}'$
+  generates an $\epsilon ^{-q}$ term multiplying $\sigma _Q$ and an $\epsilon
+  ^{-p}$ term multiplying $\eta $ and $\zeta $. However, these can be
+  neglected: as mentioned at the end of \protect \cref {sec:nondim}, $\sigma
+  _Q$ carries an implicit $\delta _{q,0}$ while $\eta $ and $\zeta $ have
+  implicit $\delta _{q,0}$ and $\delta _{q,0} \order {\zeta }/\order {\eta }$,
+  respectively. Similarly, the thermodynamic contribution of $\protect \mathcal
+  {F}'$ has a factor of $\epsilon ^{-m^2}$; however, given the presence of the
+  Kronecker deltas, this is equivalent to $\epsilon ^{-1}$.}\BibitemShut
+  {Stop}%
+\bibitem [{Note8()}]{Note8}%
+  \BibitemOpen
+  \bibinfo {note} {Actually, as written, the coefficients in \protect \cref
+  {sec:kdv_burgers,sec:kdv_burgers_adi} have all had a common factor of
+  $\epsilon ^{p/2-q/2} \protect \sqrt {\order {\sigma _Q}/\order {\eta }}$
+  removed for brevity.}\BibitemShut {Stop}%
+\bibitem [{Note9()}]{Note9}%
+  \BibitemOpen
+  \bibinfo {note} {Hence, $c_1$ is the normalized, order-unity analogue of
+  $n_{\protect \text {max}}$.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Svintsov}\ \emph {et~al.}(2012)\citenamefont
+  {Svintsov}, \citenamefont {Vyurkov}, \citenamefont {Yurchenko}, \citenamefont
+  {Otsuji},\ and\ \citenamefont {Ryzhii}}]{svintsov2012hydrodynamic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Svintsov}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Vyurkov}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Yurchenko}}, \bibinfo
+  {author} {\bibfnamefont {T.}~\bibnamefont {Otsuji}},\ and\ \bibinfo {author}
+  {\bibfnamefont {V.}~\bibnamefont {Ryzhii}},\ }\bibfield  {title} {\bibinfo
+  {title} {Hydrodynamic model for electron-hole plasma in graphene},\ }\href
+  {https://doi.org/10.1063/1.4705382} {\bibfield  {journal} {\bibinfo
+  {journal} {Journal of Applied Physics}\ }\textbf {\bibinfo {volume} {111}},\
+  \bibinfo {pages} {083715} (\bibinfo {year} {2012})},\ \Eprint
+  {https://arxiv.org/abs/1201.0592} {arXiv:1201.0592 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{Note10()}]{Note10}%
+  \BibitemOpen
+  \bibinfo {note} {The sign of the $\beta ^2$ term multiplying $u \partial _x
+  u$ in \protect \citet [Eq.{} (16)][]{svintsov2013hydrodynamic} should be
+  flipped. Additionally, the expression for $F(\nu )$ in Eq.{} (26) should read
+  \begin {equation} \begin {aligned} F(\nu ) &= \protect \mathaccentV
+  {tilde}07E{s}_0^2 -\protect \frac {\beta ^2}{2} -\protect \frac {\beta
+  _0^2}{1+\nu } \\ &\hskip 2em\relax - \protect \frac {\beta _0^2 \beta
+  ^2}{(1+\nu )^2} \protect \frac {5-6\xi }{1-\beta ^2} + \protect \frac {\nu
+  \beta _0^2 (3-4 \xi )}{(1+\nu )^2} \protect \tmspace +\thinmuskip {.1667em}.
+  \end {aligned} \end {equation} In the KdV equation, Eq.{} (27), the
+  coefficient of the $\nu \partial _{\zeta } \nu $ term should be \begin
+  {equation} (1-\xi ) \qty (2\protect \mathaccentV {tilde}07E{s}_0^2-\protect
+  \frac {4}{3}\xi +4\beta _0^2) \protect \tmspace +\thinmuskip {.1667em}. \end
+  {equation} Also, the solution to the KdV equation, Eq.{} (28), should be
+  \begin {equation} \delta n(z) = \delta n_{\protect \text {max}} \cosh
+  ^{-2}\qty [\protect \frac {z}{2} \protect \sqrt {\protect \frac {\protect \bm
+  {2}}{d_1 d_2} \protect \frac {s_0^2}{2 s_0^2-v_F^2}\protect \frac {\delta
+  n_{\protect \text {max}}}{n_0}}] \protect \tmspace +\thinmuskip {.1667em},
+  \end {equation} with Eq.{} (29) changed to \begin {equation} \delta
+  n_{\protect \text {max}} = \protect \bm {3} \protect \frac {n_0}{2} \protect
+  \frac {u_0^2-s_0^2}{s_0^2} \protect \tmspace +\thinmuskip {.1667em}, \end
+  {equation} with corrections highlighted in bold. \par For the $u_0 \not =0$
+  case, Eq.(34) should be adjusted by flipping the sign of the $\gamma $ term
+  multiplying the $u_0 \partial _x \delta u$ term. Furthermore, the dispersion
+  relation, Eq.(36), should read \begin {equation} \scriptstyle s_{\pm } =
+  \protect \frac {u_0 (2-2 \xi _0+\gamma ) \pm \protect \sqrt {s_0^2(1+\gamma )
+  + u_0^2 \qty [(2-2\xi _0+\gamma )^2 -(1+\gamma )\qty (3-\protect \frac
+  {10}{3}\xi _0+\gamma )] }}{1+\gamma } \protect \tmspace +\thinmuskip
+  {.1667em}. \end {equation}}\BibitemShut {NoStop}%
+\bibitem [{Note11()}]{Note11}%
+  \BibitemOpen
+  \bibinfo {note} {Note that \protect \citet {svintsov2013hydrodynamic} include
+  factors of $\gamma $ in the definitions of $\varepsilon $ and $n$; here, they
+  have been factored out to match our definitions.}\BibitemShut {Stop}%
+\bibitem [{Note12()}]{Note12}%
+  \BibitemOpen
+  \bibinfo {note} {Note that \protect \citet {akbari2013universal} uses a
+  different terminology. There, the term ``Dirac fluid'' refers to massless
+  fermions (as in graphene) while ``Fermi liquid'' refers to massive fermions.
+  Both of these are dealt with in the completely degenerate $T=0$ limit. By
+  contrast, we follow the terminology of \protect \citet
+  {lucas2018hydrodynamics} to analyze both a ``Fermi liquid'' ($k_B T \ll \mu
+  $) and ``Dirac fluid'' ($\mu \ll k_B T$) regime for massless fermions.
+  Therefore, the ``Dirac'' results in \protect \citet {akbari2013universal}
+  correspond to our $T=0$ Fermi regime, while the ``Fermi'' results correspond
+  to massive fermions not discussed here. Interestingly, bilayer graphene can
+  induce such an effective mass for the quasiparticle excitations~\protect
+  \citep {mccann2006landau}.}\BibitemShut {Stop}%
+\bibitem [{Note13()}]{Note13}%
+  \BibitemOpen
+  \bibinfo {note} {Here we used the fact that $\protect \sgn (\protect \mathcal
+  {A}'\protect \mathcal {C}') = \protect \sgn (v_0)$ for $u_0=0$}\BibitemShut
+  {NoStop}%
+\bibitem [{Note14()}]{Note14}%
+  \BibitemOpen
+  \bibinfo {note} {Note that this expression has a removable singularity at
+  $u_0 = 0$; however, the double-sided limit exists and is $0$.}\BibitemShut
+  {Stop}%
+\bibitem [{Note15()}]{Note15}%
+  \BibitemOpen
+  \bibinfo {note} {A number of other minor differences exist between our work
+  and that of \protect \citet {akbari2013universal}: there, velocities were
+  normalized by $c$, giving $v_c = c/\protect \sqrt {d}$. However, we found it
+  more useful to normalize by $v_F$---yielding $v_c = v_F/\protect \sqrt {d}$.
+  This difference arose because \protect \citet {akbari2013universal} chose to
+  define $u^{\mu } = (c,\protect \mathbf {\protect \bm {u}})/\protect \sqrt
+  {1-(u/c)^2}$ following~\protect \citet {zhu2010relativistic}, while we
+  defined $u^{\mu } = (v_F,\protect \mathbf {\protect \bm {u}})/\protect \sqrt
+  {1-(u/v_F)^2}$. Again, the choice of $v_F$, as opposed to $c$, is preferred
+  since it preserves the form of the dispersion relation. Replacing the
+  original choice of $u^{\mu }$ (involving $c$) with our choice (involving
+  $v_F$) in \protect \citeauthor {akbari2013universal}'s derivation yields $v_c
+  = v_F/\protect \sqrt {d}$, \protect \ie our minimum propagation speed. \par
+  Finally, our expressions for the pressure differ slightly: it appears
+  \protect \citet {akbari2013universal} considered only $g=2$ spin degeneracy
+  in Eq.{} (4), rather than graphene's $g=4$ spin/valley degeneracy. This only
+  affects the normalization constant ($A_{2D}$ or $A_{3D}$ in, for example,
+  Eq.{} (11)), and the subsequent conclusions are unaffected.}\BibitemShut
+  {Stop}%
+\bibitem [{Note16()}]{Note16}%
+  \BibitemOpen
+  \bibinfo {note} {This can be seen by noting that the expression is positive
+  for $u_0=0$ and only crosses zero at $\pm 1$, $\pm \protect \sqrt {1+\lambda
+  d}$, or $\pm \protect \sqrt {1+\lambda d}/\protect \sqrt {1+\lambda }$, with
+  $\lambda \mathrel {\mathop :}\mathrel {\mkern -1.2mu}=A n_0^2/P_0(d+1)$.
+  These are each greater than (or equal to) unity for $d\ge 1$; therefore, the
+  entire expression is non-negative for $\abs {u_0} \le 1$.}\BibitemShut
+  {Stop}%
+\bibitem [{Note17()}]{Note17}%
+  \BibitemOpen
+  \bibinfo {note} {The $\mu _0 n_0$ term is non-negative because $\protect \sgn
+  \mu _0 = \protect \sgn n_0$; \protect \cf \protect \cref
+  {eq:dirac_n0_adi}.}\BibitemShut {Stop}%
+\bibitem [{Note18()}]{Note18}%
+  \BibitemOpen
+  \bibinfo {note} {Note that we have added an additional factor to the $\sigma
+  _Q$ term in order to account for the electrostatic interactions.}\BibitemShut
+  {Stop}%
+\bibitem [{\citenamefont {Dmitriev}\ \emph {et~al.}(2001)\citenamefont
+  {Dmitriev}, \citenamefont {Kachorovskii},\ and\ \citenamefont
+  {Shur}}]{dmitriev2001plasma}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~P.}\ \bibnamefont
+  {Dmitriev}}, \bibinfo {author} {\bibfnamefont {V.~Y.}\ \bibnamefont
+  {Kachorovskii}},\ and\ \bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont
+  {Shur}},\ }\bibfield  {title} {\bibinfo {title} {Plasma wave instability in
+  gated collisionless two-dimensional electron gas},\ }\href
+  {https://doi.org/10.1063/1.1391395} {\bibfield  {journal} {\bibinfo
+  {journal} {Applied Physics Letters}\ }\textbf {\bibinfo {volume} {79}},\
+  \bibinfo {pages} {922} (\bibinfo {year} {2001})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Popov}(2002)}]{popov2002low}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~N.}\ \bibnamefont
+  {Popov}},\ }\bibfield  {title} {\bibinfo {title} {Low-temperature specific
+  heat of nanotube systems},\ }\href
+  {https://doi.org/10.1103/PhysRevB.66.153408} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {66}},\ \bibinfo
+  {pages} {153408} (\bibinfo {year} {2002})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bong}\ \emph {et~al.}(2015)\citenamefont {Bong},
+  \citenamefont {Jo}, \citenamefont {Kang}, \citenamefont {Lee}, \citenamefont
+  {Kim}, \citenamefont {Lee},\ and\ \citenamefont {Cho}}]{bong2015graphene}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Bong}}, \bibinfo {author} {\bibfnamefont {S.~B.}\ \bibnamefont {Jo}},
+  \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Kang}}, \bibinfo {author}
+  {\bibfnamefont {S.~K.}\ \bibnamefont {Lee}}, \bibinfo {author} {\bibfnamefont
+  {H.~H.}\ \bibnamefont {Kim}}, \bibinfo {author} {\bibfnamefont {S.~G.}\
+  \bibnamefont {Lee}},\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Cho}},\ }\bibfield  {title} {\bibinfo {title} {Graphene growth under knudsen
+  molecular flow on a confined catalytic metal coil},\ }\href
+  {https://doi.org/10.1039/C4NR04153D} {\bibfield  {journal} {\bibinfo
+  {journal} {Nanoscale}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo {pages}
+  {1314} (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ablowitz}\ \emph {et~al.}(1974)\citenamefont
+  {Ablowitz}, \citenamefont {Kaup}, \citenamefont {Newell},\ and\ \citenamefont
+  {Segur}}]{ablowitz1974inverse}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~J.}\ \bibnamefont
+  {Ablowitz}}, \bibinfo {author} {\bibfnamefont {D.~J.}\ \bibnamefont {Kaup}},
+  \bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont {Newell}},\ and\
+  \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Segur}},\ }\bibfield
+  {title} {\bibinfo {title} {The inverse scattering transform-fourier analysis
+  for nonlinear problems},\ }\href {https://doi.org/10.1002/sapm1974534249}
+  {\bibfield  {journal} {\bibinfo  {journal} {Studies in Applied Mathematics}\
+  }\textbf {\bibinfo {volume} {53}},\ \bibinfo {pages} {249} (\bibinfo {year}
+  {1974})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gardner}\ \emph {et~al.}(1967)\citenamefont
+  {Gardner}, \citenamefont {Greene}, \citenamefont {Kruskal},\ and\
+  \citenamefont {Miura}}]{gardner1967method}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~S.}\ \bibnamefont
+  {Gardner}}, \bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Greene}},
+  \bibinfo {author} {\bibfnamefont {M.~D.}\ \bibnamefont {Kruskal}},\ and\
+  \bibinfo {author} {\bibfnamefont {R.~M.}\ \bibnamefont {Miura}},\ }\bibfield
+  {title} {\bibinfo {title} {Method for solving the korteweg-devries
+  equation},\ }\href {https://doi.org/10.1103/PhysRevLett.19.1095} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical review letters}\ }\textbf {\bibinfo
+  {volume} {19}},\ \bibinfo {pages} {1095} (\bibinfo {year}
+  {1967})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kiselev}\ and\ \citenamefont
+  {Schmalian}(2019)}]{kiselev2018boundary}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~I.}\ \bibnamefont
+  {Kiselev}}\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Schmalian}},\ }\bibfield  {title} {\bibinfo {title} {Boundary conditions of
+  viscous electron flow},\ }\href {https://doi.org/10.1103/PhysRevB.99.035430}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf {\bibinfo
+  {volume} {99}},\ \bibinfo {pages} {035430} (\bibinfo {year} {2019})},\
+  \Eprint {https://arxiv.org/abs/1806.03933} {arXiv:1806.03933 [cond-mat]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Coelho}\ \emph {et~al.}(2017)\citenamefont {Coelho},
+  \citenamefont {Mendoza}, \citenamefont {Doria},\ and\ \citenamefont
+  {Herrmann}}]{coelho2017kelvin}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~C.~V.}\
+  \bibnamefont {Coelho}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Mendoza}}, \bibinfo {author} {\bibfnamefont {M.~M.}\ \bibnamefont {Doria}},\
+  and\ \bibinfo {author} {\bibfnamefont {H.~J.}\ \bibnamefont {Herrmann}},\
+  }\bibfield  {title} {\bibinfo {title} {Kelvin-helmholtz instability of the
+  dirac fluid of charge carriers on graphene},\ }\href
+  {https://doi.org/10.1103/PhysRevB.96.184307} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {96}},\ \bibinfo
+  {pages} {184307} (\bibinfo {year} {2017})},\ \Eprint
+  {https://arxiv.org/abs/1706.00801} {arXiv:1706.00801 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {a~division~of Waterloo
+  Maple~Inc.}(2018)}]{maple2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {a~division~of Waterloo Maple~Inc.}},\ }\href@noop {} {\bibinfo {title}
+  {Maple 2018}} (\bibinfo {year} {2018}),\ \bibinfo {note} {waterloo,
+  Ontario}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wood}(1992)}]{wood1992computation}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Wood}},\ }\href {https://www.cs.kent.ac.uk/pubs/1992/110} {\emph {\bibinfo
+  {title} {The Computation of Polylogarithms}}},\ \bibinfo {type} {Tech. Rep.}\
+  \bibinfo {number} {15-92*}\ (\bibinfo  {institution} {University of Kent,
+  Computing Laboratory},\ \bibinfo {address} {University of Kent, Canterbury,
+  UK},\ \bibinfo {year} {1992})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lucas}\ \emph {et~al.}(2016)\citenamefont {Lucas},
+  \citenamefont {Crossno}, \citenamefont {Fong}, \citenamefont {Kim},\ and\
+  \citenamefont {Sachdev}}]{lucas2016transport}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Lucas}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Crossno}},
+  \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont {Fong}}, \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Kim}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Sachdev}},\ }\bibfield  {title} {\bibinfo
+  {title} {Transport in inhomogeneous quantum critical fluids and in the dirac
+  fluid in graphene},\ }\href {https://doi.org/10.1103/PhysRevB.93.075426}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review B}\ }\textbf
+  {\bibinfo {volume} {93}},\ \bibinfo {pages} {075426} (\bibinfo {year}
+  {2016})},\ \Eprint {https://arxiv.org/abs/1510.01738} {arXiv:1510.01738
+  [cond-mat]} \BibitemShut {NoStop}%
+\bibitem [{Note19()}]{Note19}%
+  \BibitemOpen
+  \bibinfo {note} {\label {foot:disallowed_params} Note that one combination of
+  parameters is not allowed in this derivation: $m < -1$ and $q=0$. Owing to
+  the thermodynamic relations, $m < -1$ implies that $T_1$ will depend on
+  density and pressure of the form $n_{1+\abs {m}}$ and $P_{1+\abs {m}}$. We
+  are able manipulate the results for $m=-1$ (\protect \cf \protect \cref
+  {sec:MMS_first_order_adi}) to handle these $n_2$ and $P_2$ terms. However,
+  for $m < -1$, these terms cannot be eliminated. If $q > 0$, then $\mu _1$ and
+  $T_1$ do not appear in our first-order corrections, so this is acceptable; if
+  $q = 0$, we would have these $n_{1+\abs {m}}$ and $P_{1+\abs {m}}$ terms
+  which cannot be eliminated.}\BibitemShut {Stop}%
+\bibitem [{Note20()}]{Note20}%
+  \BibitemOpen
+  \bibinfo {note} {Furthermore, $m<-1$ precludes the choice of $q=0$; see \ref
+  {foot:disallowed_params}.}\BibitemShut {Stop}%
+\bibitem [{Note21()}]{Note21}%
+  \BibitemOpen
+  \bibinfo {note} {Note that the expression for $\sigma _Q$ in the Fermi regime
+  lacks numerical factors; see \protect \citet {muller2008quantum} for the
+  exact expression for the (screened) Fermi case.}\BibitemShut {Stop}%
+\bibitem [{Note22()}]{Note22}%
+  \BibitemOpen
+  \bibinfo {note} {Equivalently, \protect \citet {lucas2016transport} prove
+  $P(\mu ,T)$ only involves even powers by recognizing that the equation of
+  state is charge conjugation invariant.}\BibitemShut {Stop}%
+\bibitem [{Note23()}]{Note23}%
+  \BibitemOpen
+  \bibinfo {note} {Note that it is possible to generate a stationary soliton by
+  appropriate choice of $F_1$ or $F_3$ instead, though the resulting
+  coefficients will be different.}\BibitemShut {Stop}%
+\bibitem [{\citenamefont {Freitag}\ \emph {et~al.}(2010)\citenamefont
+  {Freitag}, \citenamefont {Chiu}, \citenamefont {Steiner}, \citenamefont
+  {Perebeinos},\ and\ \citenamefont {Avouris}}]{freitag2010thermal}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Freitag}}, \bibinfo {author} {\bibfnamefont {H.-Y.}\ \bibnamefont {Chiu}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Steiner}}, \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Perebeinos}},\ and\ \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Avouris}},\ }\bibfield  {title}
+  {\bibinfo {title} {Thermal infrared emission from biased graphene},\ }\href
+  {https://doi.org/10.1038/nnano.2010.90} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature nanotechnology}\ }\textbf {\bibinfo {volume} {5}},\
+  \bibinfo {pages} {497} (\bibinfo {year} {2010})},\ \Eprint
+  {https://arxiv.org/abs/1004.0369} {arXiv:1004.0369 [cond-mat]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {McCann}\ and\ \citenamefont
+  {Fal’ko}(2006)}]{mccann2006landau}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {McCann}}\ and\ \bibinfo {author} {\bibfnamefont {V.~I.}\ \bibnamefont
+  {Fal’ko}},\ }\bibfield  {title} {\bibinfo {title} {Landau-level degeneracy
+  and quantum hall effect in a graphite bilayer},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.96.086805} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume}
+  {96}},\ \bibinfo {pages} {086805} (\bibinfo {year} {2006})},\ \Eprint
+  {https://arxiv.org/abs/cond-mat/0510237} {cond-mat/0510237} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Zhu}\ and\ \citenamefont
+  {Ji}(2010)}]{zhu2010relativistic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Zhu}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Ji}},\
+  }\bibfield  {title} {\bibinfo {title} {Relativistic quantum corrections to
+  laser wakefield acceleration},\ }\href
+  {https://doi.org/10.1103/PhysRevE.81.036406} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review E}\ }\textbf {\bibinfo {volume} {81}},\ \bibinfo
+  {pages} {036406} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {M{\"u}ller}\ \emph {et~al.}(2008)\citenamefont
+  {M{\"u}ller}, \citenamefont {Fritz},\ and\ \citenamefont
+  {Sachdev}}]{muller2008quantum}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {M{\"u}ller}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Fritz}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Sachdev}},\
+  }\bibfield  {title} {\bibinfo {title} {Quantum-critical relativistic
+  magnetotransport in graphene},\ }\href
+  {https://doi.org/10.1103/PhysRevB.78.115406} {\bibfield  {journal} {\bibinfo
+  {journal} {Physical Review B}\ }\textbf {\bibinfo {volume} {78}},\ \bibinfo
+  {pages} {115406} (\bibinfo {year} {2008})},\ \Eprint
+  {https://arxiv.org/abs/0805.1413} {arXiv:0805.1413 [cond-mat]} \BibitemShut
+  {NoStop}%
+\end{thebibliography}%
