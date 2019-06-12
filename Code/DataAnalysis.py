@@ -154,8 +154,8 @@ if(plot_decay):
     T[sp.where(xmask | tmask)] = sp.nan
     X[sp.where(xmask | tmask)] = sp.nan
 
-    ax.plot_surface(tUnits_ns*ns_to_ps*T,xUnits_um*X,
-            nUnits_per_cm_sq*sol_ma,rstride=5,cstride=30)
+    ax.plot_wireframe(tUnits_ns*ns_to_ps*T,xUnits_um*X,
+            nUnits_per_cm_sq*sol_ma)
 
     ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
     ax.set_proj_type('ortho')
