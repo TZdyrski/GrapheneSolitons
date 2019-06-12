@@ -154,6 +154,11 @@ if(plot_decay):
     T[sp.where(xmask | tmask)] = sp.nan
     X[sp.where(xmask | tmask)] = sp.nan
 
+    # Make axis panes completely opaque to prevent rasterization
+    ax.w_xaxis.set_pane_color((0.95,0.95,0.95,1))
+    ax.w_yaxis.set_pane_color((0.95,0.95,0.95,1))
+    ax.w_zaxis.set_pane_color((0.95,0.95,0.95,1))
+
     ax.plot_wireframe(tUnits_ns*ns_to_ps*T,xUnits_um*X,
             nUnits_per_cm_sq*sol_ma)
 
@@ -161,7 +166,7 @@ if(plot_decay):
     ax.set_proj_type('ortho')
 
     # Move exponential offset into label
-    fig.savefig('{}.pgf'.format('../Decay')) # Draw figure to generate offsetText
+    fig.savefig('{}.eps'.format('../Decay')) # Draw figure to generate offsetText
     ax.zaxis.offsetText.set_visible(False)
     offset = ax.zaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -195,7 +200,7 @@ if(plot_snapshots):
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
     # Move exponential offset into label
-    fig.savefig('{}.pgf'.format('../Snapshots')) # Draw figure to generate offsetText
+    fig.savefig('{}.eps'.format('../Snapshots')) # Draw figure to generate offsetText
     ax.yaxis.offsetText.set_visible(False)
     offset = ax.yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -218,14 +223,14 @@ if(plot_entropy):
     ax[1].plot(xUnits_um*x,nUnits_per_cm_sq*sol[:,entropy_ts_indxs])
 
     # Move exponential offset into label
-    fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
+    fig.savefig('{}.eps'.format('../Entropy')) # Draw figure to generate offsetText
     ax[0].yaxis.offsetText.set_visible(False)
     offset = ax[0].yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum0 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     # Move exponential offset into label
-    fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
+    fig.savefig('{}.eps'.format('../Entropy')) # Draw figure to generate offsetText
     ax[1].yaxis.offsetText.set_visible(False)
     offset = ax[1].yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -263,7 +268,7 @@ if(plot_int_entropy):
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
     # Move exponential offset into label
-    fig.savefig('{}.pgf'.format('../Int-Entropy')) # Draw figure to generate offsetText
+    fig.savefig('{}.eps'.format('../Int-Entropy')) # Draw figure to generate offsetText
     ax.yaxis.offsetText.set_visible(False)
     offset = ax.yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
