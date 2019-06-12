@@ -64,6 +64,8 @@
 \newcommand{\voltagePertDim}{\SI{380}{\micro\volt}} % epsilon*mu0/e
 \newcommand{\rhoQ}{\SI{21}{\kilo\ohm}} % 1/sigma_Q
 \newcommand{\jouleHeatingDim}{\SI{13}{\watt\per\centi\meter\squared}}
+\newcommand{\JouleTempRateDim}{\SI{3.0}{\kelvin\per\nano\second}}
+\newcommand{\tJouleDim}{\SI{2.0}{\nano\second}}
 \newcommand{\ThermCondDim}{\SI{5.0}{\kilo\watt\per\centi\meter\squared\per\kelvin}} % G; temperature dependent
 \newcommand{\solitonHeightDim}{\SI{4.0e8}{\per\centi\meter\squared}} % eps*mag(n1) / l_{ref}^d = eps*c1*order(n0*l_{ref}^d) / l_{ref}^d
 \newcommand{\AADim}{\SI{2.1e-35}{\joule\meter\squared}}
@@ -522,13 +524,8 @@ is far too slow to thermalize the system on relevant timescales~%
   $T_0 = \TDim$, and $T_1 = \epsilonVal T_0 = \TPertDim$, we find a
   power loss density of $P_r = \powerRadDim$.
 
-  The specific heat of graphene~\citep{popov2002low} at \TDim{} is
-  approximately \csMassDim{}.
-  Given an atomic mass of \SI{12.01}{\gram\per\mole} for carbon and an
-  atomic density of \SI{6.3}{\mole\per\centi\meter\squared} for carbon
-  atoms in graphene~\citep{bong2015graphene}, we find a specific heat of
-  $c_s = \csAreaDim$.
-
+  As we will calculate in \cref{sec:joule}, graphene has a specific heat
+  of $c_s = \csAreaDim$.
   Therefore, the soliton's temperature will change at a rate of $P_r/c_s
   = \radTempRateDim$.
   Hence, it would take approximately $T_1 c_s / P_r = \tRadDim$
@@ -2322,64 +2319,47 @@ From this, we find the background voltage $V_0 = \mu_0/e =
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
 \sim \epsilonVal$ smaller, or $\voltagePertDim$.
 
-\subsection{Experimental Considerations}
+\subsection{\label{sec:joule} Joule Heating}
 For the non-propagating case ($v_0 = 0$), a large uniform background
 current $u_0$ flows through the graphene; this will cause Joule heating
-of the sample due to graphene's resistance.
-However, it is straightforward to show that, when sandwiched between
-dielectrics, graphene will dissipate this heat before it can warm
-appreciably.
-Here, we will calculate the worst-case scenario by determining how much
-the graphene heats up after it has reached steady-state.
-
-From the first law of thermodynamics, we have $ \dd{U} = \delta Q +
-\delta W$, with $U$ the internal energy of the graphene system, $Q$ the
-heat added, $W$ the work done on the system by Joule heating, and
-$\delta$ an inexact differential.
-Dividing by $\dd{t}$ and considering the steady-state $\dv*{U}{t}=0$, we
-thus find the scenario where heat loss balances Joule heating:
-\begin{equation}
-  -\frac{\delta Q}{\dd{t}} = \frac{\delta W}{\dd{t}} \,.
-\end{equation}
+of the entire sample due to graphene's resistance.
+It is worthwhile to verify that this heating occurs sufficiently slowly
+so as not to interfere with the soliton's propagation and decay.
 
 The power produced, per unit area, by Joule heating is
 \begin{equation}
-  \frac{\delta W}{\dd{t}} = K_0^2 \rho \,,
+  P_J = K_0^2 \rho \,,
 \end{equation}
 with resistivity $\rho$ and surface current density $K_0$.
-Additionally, the heat lost, per unit area, through conduction is given
-by
-\begin{equation}
-  \frac{\delta Q}{\dd{t}} = G \qty(T_{\text{env}} - T_{\text{g}}) \,,
-\end{equation}
-with $G$ the interfacial (out-of-plane) thermal conductance.
-Using the temperature of graphene $T_{\text{g}} = T_0 + \Delta T$ and
-the temperature of the environment $T_{\text{env}} = T_0$, we finally
-find
-\begin{equation}
-  \Delta T = \frac{\rho K_0^2}{G} \,.
-\end{equation}
-We can calculate the Joule heating using an electrical current density
-of $K_0 = \abs{e n_0 u_0} = \currentDensityDim$
-and the intrinsic resistivity of graphene $\rho = 1/\sigma_Q \approx
-\rhoQ$, since $1/\sigma_Q$ dominates the resistivity for low
-temperatures~\citep{morozov2008giant}.
-Thus, we find Joule heating generates $K_0^2 \rho = \jouleHeatingDim$.
-However, graphene has an extremely high thermal conductance $G$.
-For $T = \SI{50}{\kelvin}$,
-experiments~\citep{chen2009thermal} with graphene on silicon
-dioxide have estimated $G =
-\SI{4}{\kilo\watt\per\centi\meter\squared\per\kelvin}$; $G$ decreases
-slightly for $T = \TDim$, and can be
-estimated~\citep{chen2009thermal} to be at least $\ThermCondDim$.
-Therefore, we see that the temperature increment at steady-state is at
-most $\Delta T = \TJouleDim$.
-This is negligible compared to the system's background temperature $T_0
-= \TDim$.
-Furthermore, it is also much smaller than the temperature perturbation
-$T_1 = \epsilon T_0 = \TPertDim$ produced in the adiabatic setup
-in \cref{sec:adiabatic}.
-Therefore, Joule heating is completely negligible.
+As a worst-case scenario, assuming the graphene does not lose any heat
+to the environment, this power goes solely towards heating the graphene.
+
+The specific heat of graphene~\citep{popov2002low} at \TDim{} is
+approximately \csMassDim{}.
+Given an atomic mass of \SI{12.01}{\gram\per\mole} for carbon and an
+atomic density of \SI{6.3}{\mole\per\centi\meter\squared} for carbon
+atoms in graphene~\citep{bong2015graphene}, we find a specific heat of
+$c_s = \csAreaDim$.
+
+Therefore, the soliton's temperature will change at a rate of $P_J/c_s
+= \JouleTempRateDim$.
+Given that the suggested experiment would be measuring the soliton's
+temperature anomaly $T_1 = \epsilon T_0$, it would only be sensitive to
+Joule heating after a temperature change of similar magnitude had been
+generated.
+Hence, it would take approximately $T_1 c_s / P_J = \tJouleDim$
+for the system to heat appreciably.
+Given that this time is long compared to the characteristic timescales
+of the problem ($t_{\text{char}}$ and $t_d$), we are justified in
+neglected Joule heating.
+
+Notice that the characteristic Joule-heating time is also long compared
+to the electron-phonon scattering time; this implies the electrons and
+graphene lattice would thermalize relatively quickly compared to the
+Joule heating time.
+This is why we utilized the specific heat of the entire graphene system
+(electrons and lattice) as opposed to the specific heat of only the
+electrons.
 
 \subsection{Experimental Setup}
 
