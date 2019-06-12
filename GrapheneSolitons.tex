@@ -128,7 +128,7 @@
 \affiliation{University of California San Diego, La Jolla, California,
 92093, USA}
 
-\date{17 April 2019}
+\date{13 June 2019}
 
 \begin{abstract}
   We use hydrodynamic techniques to analyze the one-dimensional
@@ -445,7 +445,7 @@ $t_{\text{char}}$ the soliton's propagation timescale and
 $t_d$ its dissipation timescale.
 Following the standard
 prescription~\citep{gurzhi1963minimum,crossno2016observation,bandurin2018fluidity,lucas2018hydrodynamics},
-we will neglect phonons-induced momentum relaxation in the momentum
+we will neglect phonon-induced momentum relaxation in the momentum
 conservation equation, \cref{eq:mom_cons}, if the phonon-induced
 momentum-relaxation time $t^{(p)}_{\text{e-ph}}$ is much longer than the
 other timescales of interest, $t_{\text{ee}} \ll t_{d} \ll t_d \ll
@@ -454,7 +454,7 @@ t^{(p)}_{\text{e-ph}}$.
 In order to support the claim that such a regime exists, we now present
 sample numerical values that satisfy such a timescale hierarchy.
 Nevertheless, we stress that this is simply an example; the derivation
-in remainder of the paper will be valid over a wide range of
+in the remainder of the paper will be valid over a wide range of
 experimental parameters; see \cref{sec:nondim} for further details.
 
 The electron-electron scattering time in the Dirac regime
@@ -498,8 +498,8 @@ equation \cref{eq:energy_cons}
 The energy conservation equation implicitly assumes our system is
 adiabatic: that is, the absence of energy sources/sinks presumes that
 heat neither enters nor leaves the system.
-In general, we could include terms (such as phonons) representing heat
-gain/loss.
+In general, we could include terms (such as coupling to phonons)
+representing heat gain/loss.
 Instead, we could consider the opposite limit involving rapid heat
 transfer with the environment resulting in isothermal conditions.
 Under this assumption, the energy conservation equation is no longer
@@ -572,9 +572,9 @@ appears that adiabatic conditions are more appropriate for our system,
 with $t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}} \ll
 t^{(\energy)}_{\text{e-ph}}$.
 
-In this paper, we will utilize isothermal conditions: these are more
-common in the literature
-\citep{akbari2013universal,svintsov2013hydrodynamic} and are
+In the body of this paper, we will use isothermal conditions: these are
+more common in the
+literature~\citep{akbari2013universal,svintsov2013hydrodynamic} and are
 somewhat simpler.
 Nevertheless, adiabatic conditions appear to be more practical and are
 used for the derivation in \cref{sec:adiabatic}.
@@ -661,7 +661,7 @@ $n(x,t)$ generates an electric potential in the Lorenz gauge as
   -\frac{1}{c^2} \pdv[2]{\phi}{t} + \laplacian{\phi} = -4 \pi J^0 = -4
   \pi (-e n(x,t) \gamma ) \,.
 \end{equation}
-Note that we are use the $d+1$-dimensional Laplacian.
+Note that we are using the $d+1$-dimensional Laplacian.
 Neglecting the $1/c^2$ time derivative gives Poisson's equation.
 For instance, with $d=2$; this gives
 \begin{equation}
@@ -682,8 +682,8 @@ While we can deal with this (via a Fourier transform) for the linear
 approximation, going to higher orders would necessarily involve
 convolutions.
 
-The main problem with this setup is that the electric field is a
-long-range force; we can simplify this by using conducting gates.
+The main problem with this setup is that the Coulomb force is
+long-ranged; we can simplify this by using conducting gates.
 Since the electric field lines must be normal to conductors, placing
 conductors directly above and below the graphene will force $\vec{E}$ to
 be nearly normal to the
@@ -890,7 +890,9 @@ sensitive to $\zeta + 2\eta(1-1/d)$; therefore, we will simply choose
 $\zeta = \epsilon^0 \hat{\zeta} \hbar l_{\text{ref}}^{-d}$ as well.
 We can safely take $\hat{\zeta} \to 0$ without affecting the derivation.
 
-Finally, if we normalize the length scales by $\xi$ as $x = \hat{x}
+In performing a derivative expansion, it is assumed that the relevant
+variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg l_{ee}$.
+If we normalize the length scales by $\xi$ as $x = \hat{x}
 \xi$, then the derivatives are normalized according to \cref{sec:nondim}
 as
 \begin{equation}
