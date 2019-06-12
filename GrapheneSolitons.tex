@@ -119,6 +119,9 @@
 \newcommand{\sigmaUnits}{\SI{0.24}{\per\kilo\ohm}} % e^2 l_{ref}^(2-d) / hbar
 \newcommand{\etaUnits}{\SI{4.2e-20}{\kilo\gram\per\second}} % hbar l_{ref}^(-d)
 
+%% Generate external pdfs of tikz figures
+%\tikzexternalize
+
 \begin{document}
 
 \title{Effects of dissipation on  solitons in the hydrodynamic regime of graphene}
@@ -1318,7 +1321,8 @@ That is, the soliton slowly decays as it progresses.
 
 \begin{figure*}
   \centering
-  \pgfimage{Snapshots}
+%  \pgfimage{Snapshots}
+  \includegraphics{Snapshots.eps}
   \caption{(Color online) Solitonic solution to KdV-Burgers.
     Values used were $\mathcal{A}=\AVal$, $\mathcal{B}=\BVal$,
     $\mathcal{C}=\CVal$, $\mathcal{F}=\FVal$, and $\mathcal{G}=\GVal$
@@ -1332,7 +1336,8 @@ That is, the soliton slowly decays as it progresses.
 
 \begin{figure*}
   \centering
-  \includegraphics{Decay.pdf}
+%  \includegraphics{Decay.pdf}
+  \includegraphics{Decay.eps}
   \caption{(Color online) Solitonic solution to KdV-Burgers showing
     decay as a function of time.
     Values used were $\mathcal{A}=\AVal$, $\mathcal{B}=\BVal$,
@@ -2161,7 +2166,8 @@ producers of entropy.
 
 \begin{figure*}
   \centering
-  \pgfimage{Entropy}
+%  \pgfimage{Entropy}
+  \includegraphics{Entropy.eps}
   \caption{(Color online) The entropy production $\partial_{\mu}
     s^{\mu}$ (a) and soliton charge density $n_1$ (b) at select times.
     Values used were $\mathcal{A}=\AVal$, $\mathcal{B}=\BVal$,
@@ -2173,7 +2179,8 @@ producers of entropy.
 
 \begin{figure*}
   \centering
-  \pgfimage{Int-Entropy}
+%  \pgfimage{Int-Entropy}
+  \includegraphics{Int-Entropy.eps}
   \caption{(Color online) The instantaneous entropy production
     $\partial_{\mu} s^{\mu}$ as a function of time.
     Values used were $\mathcal{A}=\AVal$, $\mathcal{B}=\BVal$,
@@ -2367,7 +2374,8 @@ electrons.
 
 \begin{figure}
   \centering
-  \input{Schematic.tikz}
+%  \input{Schematic.tikz}
+  \includegraphics{Schematic.eps}
   \caption{(Color online) Side view of the proposed experimental setup;
     the graphene is sandwiched between two layers of dielectric, further
     sandwiched between two conducting gates.
