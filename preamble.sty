@@ -165,10 +165,3 @@
 
 % Allow SIrange or numrange to be used in math mode
 \sisetup{mode=text,range-phrase = {\text{~to~}}}
-
-% Define command to import pgf figure from subdirectory
-\newcommand\inputpgf[2]{{
-%\let\pgfimageWithoutPath\pgfimage
-%\renewcommand{\pgfimage}[2][]{\pgfimageWithoutPath[##1]{#1/##2}}
-\input{#2}
-}}
