@@ -15,11 +15,6 @@ plot_snapshots = False
 plot_entropy = False
 plot_int_entropy = False
 
-### Set runtime options
-plt.rc('text', usetex=True)
-plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
-        '\\usepackage{physics}']
-
 ### Set global parameters
 ## Conversion factors
 um_to_cm = 1e-4 # um to cm
