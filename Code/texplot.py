@@ -60,8 +60,6 @@ pgf_with_latex = {                      # setup matplotlib to use latex
     "font.monospace": [],
     "figure.figsize": figsize(0.9),     # default fig size of 0.9
                                         # textwidth
-    "figure.autolayout": True,          # allow matplotlib to re-arrange
-                                        # objects
     "pgf.preamble": [
         r"\usepackage[utf8x]{inputenc}", # use utf8 fonts
         r"\usepackage[T1]{fontenc}",     # plots will be generated using
@@ -77,31 +75,29 @@ mpl.rcParams.update(pgf_with_latex)
 import matplotlib.pyplot as plt
 
 # Create a new figure
-def newfig(width, nrows=1, ncols=1,sharex=False,sharey=True,
+def newfig(width,nrows=1,ncols=1,pad=0,sharex=False,sharey=True,
         orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
     fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
         orientation=orientation,columnWidth=columnWidth),
         sharex=sharex,sharey=sharey,*args,**kargs)
+    # Set padding
+    fig.set_tight_layout({'pad':pad})
     return fig, ax
 
 # Create a new 3D figure
-def new3Dfig(width, nrows=1, ncols=1,sharex=False,sharey=True,
+def new3Dfig(width,nrows=1,ncols=1,pad=0,sharex=False,sharey=True,
         orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
     fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
         orientation=orientation,columnWidth=columnWidth),
         sharex=sharex,sharey=sharey,
         subplot_kw={'projection': '3d'},*args,**kargs)
+    # Set padding
+    fig.set_tight_layout({'pad':pad})
     return fig, ax
 
 # Save a pdf and pgf version of the figure
-def savefig(fig,filename,tight=True,*args,**kargs):
-    if tight:
-        bbox_inches = 'tight'
-        pad_inches = 0
-    else:
-        bbox_inches = None
-        pad_inches = None
-    fig.savefig('{}.pgf'.format(filename),bbox_inches=bbox_inches,pad_inches=pad_inches,facecolor=fig.get_facecolor(),*args,**kargs)
-    fig.savefig('{}.pdf'.format(filename),bbox_inches=bbox_inches,pad_inches=pad_inches,facecolor=fig.get_facecolor(),*args,**kargs)
+def savefig(fig,filename,*args,**kargs):
+    fig.savefig('{}.pgf'.format(filename),facecolor=fig.get_facecolor(),*args,**kargs)
+    fig.savefig('{}.pdf'.format(filename),facecolor=fig.get_facecolor(),*args,**kargs)
