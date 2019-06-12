@@ -45,7 +45,7 @@ def figsize(scale,golden=True,orientation='landscape',columnWidth=False):
 pgf_with_latex = {                      # setup matplotlib to use latex
                                         # for output
     "pgf.texsystem": "pdflatex",        # change this if using xetex or
-                                        # lautex
+                                        # luatex
     "text.usetex": True,                # use LaTeX to write all text
     "pgf.rcfonts": False,               # Disable automatic choosing of
                                         # fonts
