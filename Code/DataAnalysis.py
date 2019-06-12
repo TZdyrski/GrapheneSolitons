@@ -161,7 +161,7 @@ if(plot_decay):
     ax.set_proj_type('ortho')
 
     # Move exponential offset into label
-    fig.savefig('{}.eps'.format('../Decay')) # Draw figure to generate offsetText
+    fig.savefig('{}.pgf'.format('../Decay')) # Draw figure to generate offsetText
     ax.zaxis.offsetText.set_visible(False)
     offset = ax.zaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -195,7 +195,7 @@ if(plot_snapshots):
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
     # Move exponential offset into label
-    fig.savefig('{}.eps'.format('../Snapshots')) # Draw figure to generate offsetText
+    fig.savefig('{}.pgf'.format('../Snapshots')) # Draw figure to generate offsetText
     ax.yaxis.offsetText.set_visible(False)
     offset = ax.yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
@@ -218,25 +218,22 @@ if(plot_entropy):
     ax[1].plot(xUnits_um*x,nUnits_per_cm_sq*sol[:,entropy_ts_indxs])
 
     # Move exponential offset into label
-    fig.savefig('{}.eps'.format('../Entropy')) # Draw figure to generate offsetText
+    fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
     ax[0].yaxis.offsetText.set_visible(False)
     offset = ax[0].yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum0 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     # Move exponential offset into label
-    fig.savefig('{}.eps'.format('../Entropy')) # Draw figure to generate offsetText
+    fig.savefig('{}.pgf'.format('../Entropy')) # Draw figure to generate offsetText
     ax[1].yaxis.offsetText.set_visible(False)
     offset = ax[1].yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum1 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
     ax[1].set_xlabel(r'Distance $x$ (\si{\micro\meter})')
-    ax[0].set_ylabel(r'Entropy'+ '\n'
-                    r'Production $\partial_{\mu} s^{\mu}$' + '\n'
-                    r'$\bigl(\SI{'+offsetNum0+r'}{\joule\per\kelvin\per\centi\meter\cubed}\bigr)$')
-    ax[1].set_ylabel(r'Charge' + '\n' + r'Density $n$' + '\n'
-                    r'$\bigl(\SI{'+offsetNum1+r'}{\per\centi\meter\squared}\bigr)$')
+    ax[0].set_ylabel(r'\begin{tabular}{c}Entropy \\ Production $\partial_{\mu} s^{\mu}$ \\ $\bigl(\SI{'+offsetNum0+r'}{\joule\per\kelvin\per\centi\meter\cubed}\bigr)$\end{tabular}')
+    ax[1].set_ylabel(r'\begin{tabular}{c}Charge \\ Density $n$ \\ $\bigl(\SI{'+offsetNum1+r'}{\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax[0].set_title('Entropy Production and Charge Density')
 
     ax[0].legend(sp.around(tUnits_ns*ns_to_ps*entropy_ts,1), title=r'Time $t$ (\si{\pico\second})')
@@ -266,15 +263,14 @@ if(plot_int_entropy):
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
     # Move exponential offset into label
-    fig.savefig('{}.eps'.format('../Int-Entropy')) # Draw figure to generate offsetText
+    fig.savefig('{}.pgf'.format('../Int-Entropy')) # Draw figure to generate offsetText
     ax.yaxis.offsetText.set_visible(False)
     offset = ax.yaxis.get_offset_text().get_text()
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax.set_xlabel(r'Time $t$ (\si{\pico\second})')
-    ax.set_ylabel(r'Entropy Production $\int \partial_{\mu} s^{\mu} \dd{x}$'
-            '\n' + r'$\bigl(\SI{'+offsetNum+r'}{\joule\per\kelvin\per\centi\meter\squared}\bigr)$')
+    ax.set_xlabel( r'Time $t$ (\si{\pico\second})')
+    ax.set_ylabel(r'\begin{tabular}{c}Entropy Production $\int \partial_{\mu} s^{\mu} \dd{x}$ \\ $\bigl(\SI{'+offsetNum+r'}{\joule\per\kelvin\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Int-Entropy')

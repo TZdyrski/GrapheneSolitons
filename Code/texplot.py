@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib as mpl
 from mpl_toolkits.mplot3d.axes3d import Axes3D
 
-mpl.use('ps')
+mpl.use('pgf')
 
 # return figure size [width,height] for a given scale
 def figsize(scale,golden=True,orientation='landscape',columnWidth=False):
@@ -56,11 +56,11 @@ pgf_with_latex = {                      # setup matplotlib to use latex
     "font.sans-serif": [],
     "font.size": 10,                    # text size must be specified
                                         # (for spacing)
-    "ps.usedistiller": 'xpdf',          # Don't rasterize text
+
     "font.monospace": [],
     "figure.figsize": figsize(0.9),     # default fig size of 0.9
                                         # textwidth
-    "text.latex.preamble": [
+    "pgf.preamble": [
         r"\usepackage[T1]{fontenc}",     # plots will be generated using
                                          # this preamble
         r"\usepackage{siunitx}",         # typsetting units
@@ -74,7 +74,7 @@ mpl.rcParams.update(pgf_with_latex)
 import matplotlib.pyplot as plt
 
 # Create a new figure
-def newfig(width,nrows=1,ncols=1,pad=0.2,sharex=False,sharey=True,
+def newfig(width,nrows=1,ncols=1,pad=0.1,sharex=False,sharey=True,
         orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
     fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
@@ -85,7 +85,7 @@ def newfig(width,nrows=1,ncols=1,pad=0.2,sharex=False,sharey=True,
     return fig, ax
 
 # Create a new 3D figure
-def new3Dfig(width,nrows=1,ncols=1,pad=0.2,sharex=False,sharey=True,
+def new3Dfig(width,nrows=1,ncols=1,pad=0.1,sharex=False,sharey=True,
         orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
     fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
@@ -98,5 +98,5 @@ def new3Dfig(width,nrows=1,ncols=1,pad=0.2,sharex=False,sharey=True,
 
 # Save a pdf and pgf version of the figure
 def savefig(fig,filename,*args,**kargs):
-    fig.savefig('{}.eps'.format(filename),facecolor=fig.get_facecolor(),*args,**kargs)
-#    fig.savefig('{}.pdf'.format(filename),facecolor=fig.get_facecolor(),*args,**kargs)
+    fig.savefig('{}.pgf'.format(filename),facecolor=fig.get_facecolor(),*args,**kargs)
+    fig.savefig('{}.pdf'.format(filename),facecolor=fig.get_facecolor(),*args,**kargs)
