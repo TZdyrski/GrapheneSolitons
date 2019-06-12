@@ -75,7 +75,7 @@ mpl.rcParams.update(pgf_with_latex)
 import matplotlib.pyplot as plt
 
 # Create a new figure
-def newfig(width,nrows=1,ncols=1,pad=0,sharex=False,sharey=True,
+def newfig(width,nrows=1,ncols=1,pad=0.1,sharex=False,sharey=True,
         orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
     fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
@@ -86,7 +86,7 @@ def newfig(width,nrows=1,ncols=1,pad=0,sharex=False,sharey=True,
     return fig, ax
 
 # Create a new 3D figure
-def new3Dfig(width,nrows=1,ncols=1,pad=0,sharex=False,sharey=True,
+def new3Dfig(width,nrows=1,ncols=1,pad=0.1,sharex=False,sharey=True,
         orientation='landscape',columnWidth=False, *args, **kargs):
     plt.clf()
     fig, ax = plt.subplots(nrows,ncols,figsize=figsize(width,
