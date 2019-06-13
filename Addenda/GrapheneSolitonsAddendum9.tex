@@ -1,0 +1,271 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{supplemental_addenda_preamble}
+\usepackage{preamble}
+
+\usepackage{authblk} % allow author/affiliation-style in author block
+\usepackage{multicol} % allow multiple columns of text
+\usepackage[backend=biber,
+% PHYS
+            style=phys,
+            articletitle=false,
+            biblabel=brackets,
+            chaptertitle=false,
+            pageranges=false,
+            sorting=none,
+            url=false,
+            bibencoding=utf8]{biblatex} % improved bibliography
+
+\newcommand\twocolprintbibliography[2][0pt]{%
+  \begingroup\setlength{\multicolsep}{#1}%
+  \begin{multicols}{2}[{\printbibheading[title={#2}]}]
+  \printbibliography[heading=none]
+  \end{multicols}\endgroup}
+
+% Add references
+\addbibresource{./references.bib}
+\addbibresource{./supplemental_addenda_references.bib}
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 8}
+
+\author[1]{Tom Zdyrski}
+\affil[1]{Department of Physics, University of California San Diego}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{multicols}{2}
+
+\section{Entropy production}
+One minor concern is the entropy production we calculated previously.
+We had found that
+\[
+  \partial_{\mu} s^{\mu} =
+  - (\partial_x n_1)^2 \left[ \frac{\eta v_0^2}{T_0 n_0^2}
+    - \sigma_Q A \frac{\pi n_0}{12 T_0 \ln{2}} \frac{d-2}{d} \right]
+    + \order{\epsilon^7}
+\]
+The concerning aspect is that, using this old normalization, only
+$\sigma_Q$ entered our equations (to sub-leading order); $\eta$ was not
+present.
+This means that, if we now took the dissipationless limit $\sigma_Q \to
+0$, the equations of motion are conservative.
+However, we find that $\partial_{\mu} s^{\mu} \propto \eta > 0$.
+This is rather concerning.
+One possible solution is that, taking $d=2$, the $\eta$ term drops out
+and we are left with only $\partial_{\mu} s^{\mu}$ as expected.
+While the problem remains for $d \neq 2$, this equation isn't strictly
+valid for $d \neq 2$ since we have already inserted the electric field
+$E$ for $d=2$.
+Further investigation is required in this regard.
+
+\section{Analytic Approximation to KdV-Burgers solution}
+The KdV equation,
+\[
+  \mathcal{A} \partial_{t}f + \mathcal{C} \partial^3_x f + \mathcal{B}
+  f \partial_x f = \mathcal{G} \partial^2_x f.
+\]
+with $\mathcal{G} = 0$ has a well-known soliton solution:
+\begin{equation}
+  f(x,t) = c_1^2 \sgn{\mathcal{B}} \sech[2](c_1 \sqrt{\frac{
+    \abs{\mathcal{B}}}{12 \mathcal{C}}} \left(x - \frac{c_1^2
+    \mathcal{B}}{3 \mathcal{A}} t\right)).
+  \label{eq:soliton_sol}
+\end{equation}
+with arbitrary constant $c_1$.
+However, the KdV-Burgers equation with $\mathcal{G} \neq 0$ does not
+appear to have an analytic, soliton-like solution.
+However, if $\mathcal{G} \ll 1$, then an approximate solution is given
+by but with time-dependent $c_1$, governed
+by~\autocite{kivshar1989dynamics}
+\[
+  \dv{c_1}{t}  = -\frac{16}{15} \mathcal{G}
+  \frac{\abs{\mathcal{B}}}{12\mathcal{C}} c_1^3.
+\]
+Note: there might be an error in the exact $\mathcal{B}$ and
+$\mathcal{C}$ dependence: the source material normalized these
+parameters out, and it will take further effort to verify this solution.
+However, the functional form is correct.
+
+This equation has solutions
+\[
+  c_1(t) = \frac{c_1(0)}{\sqrt{1 + \frac{32}{15} \mathcal{G}
+    \frac{\abs{\mathcal{B}}}{12\mathcal{C}} c_1(0)^2 t}}.
+\]
+That is, $c_1 \sim t^{-1/2}$.
+Thus, soliton-like solution with weak damping has a decaying amplitude,
+a growing width, and a gradual slowing.
+
+\section{Experimental Realization: Redux}
+Given that we have derived a decaying soliton solution to the
+KdV-Burgers equation, the question of measurements remains.
+The dissipative terms cause two measurable effects: a change in the
+propagation speed and a decay of the soliton's height.
+It may be possible to measure velocity accurately enough to determine
+the shear viscosity $\eta$.
+In particular, if the particular values chosen ensure the change is
+velocity is large, this might be viable.
+
+However, this method will be somewhat complicated by the fact that the
+velocity is time dependent: $\delta v \sim 1/\sqrt{\mathcal{G} t}$.
+Additionally, if the experimental parameters are such that $\delta v$ is
+small, the change in propagation velocity may not be noticeable before
+the soliton reaches the edge of the sample.
+
+An alternative method is to measure the height as a function of time;
+determining the decay rate will also fix $\eta$.
+However measuring the soliton height while it's propagating at
+approximately the sound speed $v_F/\sqrt{2}$ could prove challenging.
+
+A way to mitigate this is to impose a counter-current in the opposite
+direction of propagation.
+This way, the sum of soliton propagation and background flow will cause
+the soliton to be nearly stationary.
+The use of a counter-current could even make the timing measurement
+easier to perform.
+
+Here we quickly outline the derivation with a uniform current.
+In fact, this derivation is somewhat simpler than the original
+derivation in that multiple time scales are no longer needed.
+The same nondimensionalizations will be taken except for that of the
+time derivatives.
+Previously, we imposed $\partial_t \sim \partial_x$, but now we will
+require $\partial_t \sim \epsilon \partial_x$ so that all the
+measurable quantities are slowly varying (rather than varying like
+$l_{ee}/v_F$).
+Additionally, we will now allow a finite, uniform current $u_0(x,t) =
+u_0$ with the normalization $u = u' v_F$ (so that $u_0$ the same order
+as $v_F$).
+
+Then, the equations are
+\end{multicols}
+\[
+\begin{array}{l c}
+  \text{Leading Order}:&\\
+  &\begin{aligned}
+    \pdv{x}(\gamma^2 n_0 u_1 + u_0 n_1) &= 0,\\
+    \pdv{x}(\gamma u_0 (\energy_1 + P_1) + \gamma^3 (\energy_0 + P_0)(1 +
+    u_0^2) u_1 + A n_0 u_0 n_1 ) &= 0,\\
+    \pdv{x}(\gamma P_1 + u_0 \gamma^3 (\energy_0 + P_0) u_1 + A n_0 n_1
+    ) &= 0,
+    \end{aligned}\\
+  \text{Sub-leading Order}:&\\
+  &\begin{aligned}
+    \pdv{x}(\gamma^2 n_0 u_2 + u_0 n_2) &= \text{RHS},\\
+    \pdv{x}(\gamma u_0 (\energy_2 + P_2) + \gamma^3 (\energy_0 + P_0)(1 +
+    u_0^2) u_2 + A n_0 u_0 n_2 ) &= \text{RHS},\\
+    \pdv{x}(\gamma P_2 + u_0 \gamma^3 (\energy_0 + P_0) u_2 + A n_0 n_2
+    ) &= \text{RHS},
+    \end{aligned}
+\end{array}
+\]
+\begin{multicols}{2}
+with $\gamma = 1/\sqrt{1-u_0^2}$ and RHS representing terms on the
+right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and $P_1$.
+Notice that, aside from the inclusion of $u_0$ terms, this only differs
+from the original equations in that the leading order equations lack all
+$\partial_t$ terms.
+That is, to leading order, the solutions should be stationary, as
+expected.
+
+\subsection{Leading Order Equations}
+Using the thermodynamic relation $\energy = P d$, the leading order
+equations can be manipulated to write
+\begin{align*}
+  0 &= A n_0 d (1) + (2) - (d+1)u_0(3) \\
+    & \qquad = \left(\gamma P_0 (d+1) ( 1 - u_0^2 d) + A n_0^2 d \right)
+    u_1
+\end{align*}
+Since we don't want $u_1 = 0$, we require the terms in parentheses to
+vanish.
+We see that this gives an equation for $u_0$ (recall $\gamma =
+1/\sqrt{1-u_0^2}$ as well) required to make the leading order solutions
+time-independent.
+This makes sense, as only a very specific background current $u_0$ will
+exactly cancel the free propagation speed.
+
+Additionally, if we wish to prevent solutions with terms proportional to
+$x$ (\ie restricting to solutions bounded in $x$), we can require each
+term inside $\partial_x$ to be zero, giving
+\begin{gather*}
+  u_1 = - \frac{u_0}{\gamma^2 n_0}n_1\\
+  P_1 = \left( \frac{u_0^2 (d+1) P_0}{n_0} - A \frac{n_0}{\gamma}
+    \right) n_1
+\end{gather*}
+It is interesting to note that $u_1 \propto - n_1$ whereas previously
+$u_1 \propto + n_1$.
+
+\subsection{Sub-leading Order Equations}
+Now, we can do the same for the sub-leading order equations.
+Manipulating them as before gives
+\begin{align*}
+  & A n_0 d (1) + (2) - (d+1)u_0(3) = \left(\gamma P_0 (d+1) ( 1 -
+  u_0^2 d) + A n_0^2 d \right) u_2 \\
+  &\qquad = \text{RHS}
+\end{align*}
+With the right-hand side depending only on $n_1$, $u_1$, $\energy_1$ and
+$P_1$.
+However, inserting our solution for $u_0$ causes the left-hand side to
+vanish, giving us our desired compatibility condition on $n_1$.
+This turns out to be the KdV-Burgers equation once more.
+The coefficient are messy and are still being worked out.
+
+\subsection{Experimental implications}
+By removing the $t_0$ dependence, we ensured the propagation velocity
+$v_1$ was order $\order{\epsilon} v_F$.
+This means we've slowed the soliton, making measurement easier.
+We can still do better; suppose we have a travelling solution $n(x- v_1
+t, \tau)$ (where we allowed an additional time-dependence $\tau$ to account for
+decaying).
+Then, it must satisfy the KdV-Burgers equation
+\[
+  \mathcal{A} (-v_1 \partial_x + \partial_{\tau}) n + \mathcal{B} n
+  \partial n + \mathcal{C} \partial_x^3 n = \mathcal{G} \partial_x^2 n.
+\]
+However, a non-travelling solution $n'(x,\tau) + v_1$ with a constant
+offset also satisfies the KdV-Burgers equation.
+Therefore, we can \emph{additionally} remove the slower propagation
+velocity.
+Thus, to the accuracy of our expansion ($\order{\epsilon^2}$), the
+soliton is \emph{stationary}.
+This would make measurements much easier.
+
+Physically, this constant offset $v_1$ of $n_1$ corresponds to a
+constant $u_1$ background current (recall $u_1 \propto - n_1$).
+So, just like our large background current $u_0$ that cancelled the
+$\order{1}$ propagation speed, we have a small background current $u_1$
+to cancel the $\order{\epsilon}$ propagation speed.
+
+One small detail is that, as shown above, $v_1$ decays over time if
+dissipation is included ($\mathcal{G} \neq 0$).
+Thus, in order for the soliton to remain strictly stationary, the
+constant offset $v_1$ would have to be varied as $t^{-1/2}$ to
+compensate.
+
+\end{multicols}
+
+\twocolprintbibliography{References}
+
+\end{document}

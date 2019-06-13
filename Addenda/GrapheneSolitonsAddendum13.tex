@@ -1,0 +1,134 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% Import custom style file containing common packages and options
+\usepackage{preamble}
+
+% Add references
+\graphicspath{{./Figures/}}
+
+% Define custom commands
+\newcommand{\energy}{\varepsilon}
+\newcommand{\rhs}{\text{rhs}}
+\newcommand{\proj}{\mathcal{P}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+
+% Right-justify section headers
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\raggedright
+                                    \normalfont\Large\bfseries}}
+\makeatother
+
+
+\title{Solitons in the Dirac Regime of Graphene: Addendum 13}
+
+\author{Tom Zdyrski}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Check on Scaling of Solution}
+One concern just arisen regarding the consistency of our
+nondimensionalization.
+Consider the non-dissipative KdV equation
+\[
+  \mathcal{A}' \pdv{n'_1}{t'} + \mathcal{B}' n'_1 \pdv{n'_1}{{x'}} +
+  \mathcal{C}' \pdv[3]{n'_1}{{x'}} = 0.
+\]
+where nondimensional variables are denoted by primes.
+This has solution
+\begin{align*}
+  n'_1(x',t') &= c'_1 \sgn{(\mathcal{B'C'})} \sech^2 \Bigg(\sqrt{\frac{c'_1
+    \abs{\mathcal{B}'}}{12 \abs{\mathcal{C}'}}} \Big( x' \\
+  &\qquad - \frac{c'_1 \mathcal{B}'}{3 \mathcal{A}'}
+    \sgn{(\mathcal{B'C'})} t'\Big)\Bigg).
+\end{align*}
+for order-1 constant $c'_1 > 0$.
+
+While this solution satisfies the KdV equation for any $c'_1>0$, our
+perturbation expansion puts severe restrictions on it.
+Namely, since we nondimensionalized $\partial_x = \partial_{x'}
+l_{ee}^{-1} \epsilon^{7/4}$, we require that the nondimensional
+quantity $\partial_{x'}$ be order-1 $\partial_{x'} = \order{1}$.
+This requires taking $c'_1 \to 12 c'_1 \abs{\mathcal{C}}/\abs{\mathcal{B}}$,
+giving
+\[
+  n'_1(x,t) = 12 c'_1 \frac{\mathcal{C}'}{\mathcal{B}'}
+  \sech[2](\sqrt{c'_1}\qty(x' - \frac{4 c'_1
+  \mathcal{C}'}{\mathcal{A}'} t')).
+\]
+
+Furthermore, our perturbation expansion $n' = n'_0 + \epsilon n'_1 + \ldots$
+required that each $n'_0$, $n'_1$, \etc be order unity.
+We see from the prefactor that $n'_1 = \order{\mathcal{C}'/\mathcal{B}'}$.
+Parameters can be chosen such that the nondimensional
+coefficients $\mathcal{B}'$ and $\mathcal{C}'$ are order unity.
+So far, our nondimensionalization appears to be consistent.
+
+However, upon redimensionalizing, we see $\mathcal{B} =
+\order{\epsilon^{-11/4}}$ and $\mathcal{C} = \order{\epsilon^{-5/4}}$.
+This implies $n_1 = \order{\epsilon}^{3/2} l_{ee}^{-d} n'_1$.
+More specifically,
+\[
+  \epsilon^{-1} n_1 = \epsilon^{3/2} \frac{12 c'_1 \mathcal{C}'}{l_{ee}^2 \mathcal{B}'}
+  \sech[2](\frac{\epsilon^{7/4} c'_1}{l_{ee}}
+  \qty(x - \epsilon^2 \frac{4 c'_1 \mathcal{C}'}{v_F \mathcal{A}'} t)).
+\]
+with all primed, nondimensional variables order unity.
+Now, we see that $l_{ee} \partial_{x} = \epsilon^{7/4}$ as we originally
+required.
+Given that $n = n_0 + \epsilon n_1$, we expect $n_1/n_0 \sim \order{1}$.
+However, we find $n_1/n_0 \sim \order{\epsilon}^{3/2} \ll \order{1}$.
+Now, the question is whether this a problem.
+
+Furthermore, a full nondimensionalization analysis shows these two
+requirements---that $\partial_{x'} = \order{1}$ and $n_1 / n_0 =
+\order{1}$---are incompatible with having dissipative terms appear at
+sub-leading order.
+Put another way, there does not appear to exist any normalization
+including dissipation at second order that is compatible with our
+derivative expansion and perturbation expansion (\ie the requirement
+$l_{ee} \partial_x = \epsilon^{1/2}$).
+
+Therefore, the main question is: \textbf{is this a flaw (major) in the
+derivation}?
+
+\hrule
+
+\section{Resolution}
+Luckily, it seems this is not a flaw, but rather a misunderstanding.
+As stated, the nondimensionalized equation is fine since all the
+quantities are (or can be chosen to be) order unity.
+Then, the concern arose when the coefficient $\mathcal{C}'/\mathcal{B}'$
+was re-dimensionalized to $\epsilon^{3/2}$, seemingly multiplying
+$\sech^2$ by a small quantity and bringing the order of $n_1$ down from
+the expected order $\epsilon$ to $\epsilon^{5/2}$.
+
+However, this analysis assumes---incorrectly---that the
+\emph{dimensionful} $\mathcal{B}/\mathcal{C} = \order{1}$.
+Indeed, we know from re-dimensionalizing that $\mathcal{B}/\mathcal{C} =
+\epsilon^{-3/2}$; this is precisely how we were able to
+redimensionalize.
+Therefore, the coefficient of $\sech^2$ is in fact order-1 and $n_1 \sim
+\order{\epsilon}$, as required.
+
+The key takeaway from this discussion is to always work in
+nondimensional units.
+We must keep in mind that dimensionalful variables can be
+quite large or small; it is of little use comparing the magnitude of
+quantities in dimensional form.
+After nondimensionalizing out factors of $\epsilon$ (like $n = \epsilon
+n' l_{ee}^{-d}$) so that each quantity is order-1, don't worry about the
+size of terms.
+If there is a problem with the nondimensionalization, it will appear as
+an inconsistent equation like $0=1$.
+Otherwise, all terms are order-1, so one should not worry about their
+relative magnitudes.
+
+\end{document}

@@ -43,6 +43,7 @@
 \usepackage{tikz} % allow programatically-created graphics
 \usetikzlibrary{positioning} % add positioning commands to tikz
 \usetikzlibrary{calc} % add complex coordinate calculations to tikz
+%\usetikzlibrary{external} % allow pre-compilation of tikz
 %\usetikzlibrary{patterns} % allow patterns/shading in tikz
 %\usepackage{pgfplots} % improve Tikz plot handling
 %\pgfplotsset{compat=1.15} % use newer features
@@ -165,10 +166,3 @@
 
 % Allow SIrange or numrange to be used in math mode
 \sisetup{mode=text,range-phrase = {\text{~to~}}}
-
-% Define command to import pgf figure from subdirectory
-\newcommand\inputpgf[2]{{
-%\let\pgfimageWithoutPath\pgfimage
-%\renewcommand{\pgfimage}[2][]{\pgfimageWithoutPath[##1]{#1/##2}}
-\input{#2}
-}}

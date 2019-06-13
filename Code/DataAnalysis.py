@@ -6,7 +6,7 @@ from cycler import cycler
 from scipy.fftpack import diff as psdiff
 from scipy.integrate import trapz, solve_ivp
 import matplotlib.pyplot as plt
-from matplotlib.ticker import StrMethodFormatter
+from matplotlib.ticker import StrMethodFormatter,MultipleLocator
 import texplot
 
 ### Debug options
@@ -15,12 +15,26 @@ plot_snapshots = False
 plot_entropy = False
 plot_int_entropy = False
 
-### Set runtime options
-plt.rc('text', usetex=True)
-plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
-        '\\usepackage{physics}']
-
 ### Set global parameters
+## Conversion factors
+um_to_cm = 1e-4 # um to cm
+ns_to_ps = 1e3 # ns to ps
+
+## Physical parameters from calculation of coeffs (for printing units)
+c1 = 1.0
+eps = 0.1
+vF_um_ns = 1e3 # 10^6 m/s in um/ns
+k_B_J_per_K = 1.3806e-23 # boltzmann constant in J/K
+
+lRef_um = 0.5 # 500 nm = 0.5 um
+entropy_div_coeff = 0.0431 # dimensionless coefficient (eg v0^2/n0^2/T0*eta) of partial_x n_1 for entropy
+
+xUnits_um = eps**(-7/4)*lRef_um # characteristic length in um
+tUnits_ns = eps**(-7/4)*lRef_um/vF_um_ns # characteristic time in ns
+nUnits_per_cm_sq = eps/(lRef_um*um_to_cm)**2 # characteristic density in cm^(-2)
+sDivUnits_J_per_K_per_cm_cub = eps**(21/4)/(lRef_um*um_to_cm)**3*k_B_J_per_K # characteristic entropy density divergence in J/K/cm^3
+sDivIntUnits_J_per_K_per_cm_sq = eps**(7/2)/(lRef_um*um_to_cm)**2*k_B_J_per_K # characteristic entropy density in J/K/cm^2
+
 ## Physical parameters
 
 # sqrt(C/B) = width
@@ -28,11 +42,11 @@ plt.rcParams['text.latex.preamble'] = ['\\usepackage{siunitx}',
 # A/G*C/B = decay time
 # G/sqrt(B*C) = travel time/decay time
 
-A=1
-B=-0.4
-C=-0.8
-G=0.3
-F=-0.3
+A=0.88
+B=-0.70
+C=-0.060
+G=0.53
+F=-1.1
 
 ## Relevant timescales
 decay_time = abs(sp.float64(A)/G*C/B)
@@ -49,6 +63,7 @@ tNum = 501 # Number of time points
 ## Plotting parameters
 snapshot_ts = sp.array([0,3,6,9,12])*char_time # Times to plot snapshots
 entropy_ts = sp.array([0,3,6,9,12])*char_time # Times to plot entropy
+xWin = sp.array([-17.5,20])*sp.sqrt(abs(C)/abs(B))+xOffset # [xMin, xMax]
 
 # Mathcal_B values
 mathcal_B_d = 2 # spatial dimension
@@ -103,17 +118,22 @@ def kdv_solution(u0, t, xMax):
     return sol
 
 
-# Set the initial conditions.
-# Not exact for two solitons on a periodic domain, but close enough...
-u0 = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
+# Set the initial conditions of the disturbance
+nDistInit = 1/sp.cosh(sp.sqrt(abs(B)/abs(C)/12)*x)**2*sp.sign(B*C)
 
 print("Computing the solution.")
-sol = kdv_solution(u0, t, xMax)
+# Calculate solution, n1(t), and add to n0
+n1 = c1*kdv_solution(nDistInit, t, xMax)
+sol = 1+eps*n1
 
 print("Computing the entropy.")
-entropy = sp.gradient(sol,dx,axis=0)**2
+# Use n1 since we've already accounted for factors of epsilon in sDivUnits_J_per_K_per_cm_cub
+entropy = entropy_div_coeff*sp.gradient(n1,dx,axis=0)**2
 
 int_entropy = sp.integrate.trapz(entropy,dx=dx,axis=0)
+
+# Set x limits
+x = sp.ma.masked_outside(x,*xWin)
 
 print("Plotting.")
 
@@ -121,17 +141,44 @@ if(plot_decay):
 
     # Generate mesh
     T,X = np.meshgrid(t,x)
+    tmask,xmask = np.meshgrid(sp.ma.getmaskarray(t),sp.ma.getmaskarray(x))
 
     # Initialize figure
     fig, ax = texplot.new3Dfig(0.9)
 
-    ax.plot_surface(T,X,sol,rstride=5,cstride=30)
-    ax.set_xlabel('Time $t$')
-    ax.set_ylabel('Distance $x$')
-    ax.set_zlabel('Charge Density $n$')
+    # Manually apply mask; surface plots don't respect masked x/y
+    # coordinates
+    sol_ma = sol
+    sol_ma[sp.where(xmask | tmask)] = sp.nan
+    # Also mask coordinates so limits readjust
+    T[sp.where(xmask | tmask)] = sp.nan
+    X[sp.where(xmask | tmask)] = sp.nan
+
+    # Make axis panes completely opaque to prevent rasterization
+    ax.w_xaxis.set_pane_color((0.95,0.95,0.95,1))
+    ax.w_yaxis.set_pane_color((0.95,0.95,0.95,1))
+    ax.w_zaxis.set_pane_color((0.95,0.95,0.95,1))
+
+    ax.plot_wireframe(tUnits_ns*ns_to_ps*T,xUnits_um*X,
+            nUnits_per_cm_sq*sol_ma)
+
+    ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
+    ax.set_proj_type('ortho')
+
+    # Move exponential offset into label
+    fig.savefig('{}.eps'.format('../Decay')) # Draw figure to generate offsetText
+    ax.zaxis.offsetText.set_visible(False)
+    offset = ax.zaxis.get_offset_text().get_text()
+    # Convert string $\times10^{x}$ to $ex$ for sinuitx
+    offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
+
+    ax.set_xlabel(r'Time $t$ (\si{\pico\second})',labelpad=7)
+    ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})',labelpad=7)
+    ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$',labelpad=5)
     ax.set_title('Decay of KdV-Burgers Soliton')
 
-    ax.ticklabel_format(axis='x',style='sci',scilimits=(-2,-2))
+    # Decrease the number of major tick marks to prevent overcrowding
+    ax.yaxis.set_major_locator(MultipleLocator(75))
 
     # Zoom out slightly so labels aren't cut off
     ax.dist = 11
@@ -147,16 +194,23 @@ if(plot_snapshots):
     figsize = fig.get_size_inches()
     fig.set_size_inches([figsize[0],figsize[1]*0.75])
 
-    ax.plot(x,sol[:,snapshot_ts_indxs])
+    ax.plot(xUnits_um*x,nUnits_per_cm_sq*sol[:,snapshot_ts_indxs])
     ax.annotate('$u_0$', xy=(0.1,0.8), xycoords="axes fraction")
     ax.annotate('', xy=(0.2,0.7), xytext=(0.02,0.7),
             xycoords="axes fraction", arrowprops={'arrowstyle': '<-'})
 
-    ax.set_xlabel('Distance $x$')
-    ax.set_ylabel('Charge Density $n$')
+    # Move exponential offset into label
+    fig.savefig('{}.eps'.format('../Snapshots')) # Draw figure to generate offsetText
+    ax.yaxis.offsetText.set_visible(False)
+    offset = ax.yaxis.get_offset_text().get_text()
+    # Convert string $\times10^{x}$ to $ex$ for sinuitx
+    offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
+
+    ax.set_xlabel(r'Distance $x$ (\si{\micro\meter})')
+    ax.set_ylabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
     ax.set_title('Density Profile at Successive Times')
 
-    ax.legend(snapshot_ts, title='Time $t$')
+    ax.legend(sp.around(tUnits_ns*ns_to_ps*snapshot_ts,1), title=r'Time $t$ (\si{\pico\second})')
 
     texplot.savefig(fig,'../Snapshots')
 
@@ -165,15 +219,29 @@ if(plot_entropy):
     # Initialize figure
     fig, ax = texplot.newfig(0.9, 2,sharex=True,sharey=False)
 
-    ax[0].plot(x,entropy[:,entropy_ts_indxs])
-    ax[1].plot(x,sol[:,entropy_ts_indxs])
+    ax[0].plot(xUnits_um*x,sDivUnits_J_per_K_per_cm_cub*entropy[:,entropy_ts_indxs])
+    ax[1].plot(xUnits_um*x,nUnits_per_cm_sq*sol[:,entropy_ts_indxs])
 
-    ax[1].set_xlabel('Distance $x$')
-    ax[0].set_ylabel('Entropy\nProduction $\partial_{\\mu} s^{\\mu}$')
-    ax[1].set_ylabel('Charge\nDensity $n$')
+    # Move exponential offset into label
+    fig.savefig('{}.eps'.format('../Entropy')) # Draw figure to generate offsetText
+    ax[0].yaxis.offsetText.set_visible(False)
+    offset = ax[0].yaxis.get_offset_text().get_text()
+    # Convert string $\times10^{x}$ to $ex$ for sinuitx
+    offsetNum0 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
+
+    # Move exponential offset into label
+    fig.savefig('{}.eps'.format('../Entropy')) # Draw figure to generate offsetText
+    ax[1].yaxis.offsetText.set_visible(False)
+    offset = ax[1].yaxis.get_offset_text().get_text()
+    # Convert string $\times10^{x}$ to $ex$ for sinuitx
+    offsetNum1 = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
+
+    ax[1].set_xlabel(r'Distance $x$ (\si{\micro\meter})')
+    ax[0].set_ylabel(r'\begin{tabular}{c}Entropy \\ Production $\partial_{\mu} s^{\mu}$ \\ $\bigl(\SI{'+offsetNum0+r'}{\joule\per\kelvin\per\centi\meter\cubed}\bigr)$\end{tabular}')
+    ax[1].set_ylabel(r'\begin{tabular}{c}Charge \\ Density $n$ \\ $\bigl(\SI{'+offsetNum1+r'}{\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax[0].set_title('Entropy Production and Charge Density')
 
-    ax[0].legend(entropy_ts, title='Time $t$')
+    ax[0].legend(sp.around(tUnits_ns*ns_to_ps*entropy_ts,1), title=r'Time $t$ (\si{\pico\second})')
 
     ax[0].annotate('a)', xy=(0.02,0.8), xycoords="axes fraction")
 
@@ -196,11 +264,18 @@ if(plot_int_entropy):
     figsize = fig.get_size_inches()
     fig.set_size_inches([figsize[0],figsize[1]*0.75])
 
-    ax.plot(t,int_entropy)
+    ax.plot(tUnits_ns*ns_to_ps*t,sDivIntUnits_J_per_K_per_cm_sq*int_entropy)
     ax.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
-    ax.set_xlabel('Time $t$')
-    ax.set_ylabel('Entropy Production $\\int \\partial_{\\mu} s^{\\mu} \\dd{x}$')
+    # Move exponential offset into label
+    fig.savefig('{}.eps'.format('../Int-Entropy')) # Draw figure to generate offsetText
+    ax.yaxis.offsetText.set_visible(False)
+    offset = ax.yaxis.get_offset_text().get_text()
+    # Convert string $\times10^{x}$ to $ex$ for sinuitx
+    offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
+
+    ax.set_xlabel( r'Time $t$ (\si{\pico\second})')
+    ax.set_ylabel(r'\begin{tabular}{c}Entropy Production $\int \partial_{\mu} s^{\mu} \dd{x}$ \\ $\bigl(\SI{'+offsetNum+r'}{\joule\per\kelvin\per\centi\meter\squared}\bigr)$\end{tabular}')
     ax.set_title('Total Instantaneous Entropy Production')
 
     texplot.savefig(fig,'../Int-Entropy')
