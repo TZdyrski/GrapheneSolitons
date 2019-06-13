@@ -578,8 +578,8 @@ v1equals0 := false: # choose U1 such that v1=0
 v1HalfEquals0 := false: # choose U1 such that it is half the required value for v1=0 (this can give a nicer plot)
 
 ## Printing options
-print_num_values := true: # Print numerical values of variables
-print_dimensional := true: # Print dimensional form of variables
+print_num_values := false: # Print numerical values of variables
+print_dimensional := false: # Print dimensional form of variables
 print_coeffs_of_dim_vars := false: # Print KdVB coeffs using dimensional variables
 print_observables_without_free_param := false: # Print observables after eliminating free param c1
 verify_full_sol := false: # Verify final form of fullly substituted solution
