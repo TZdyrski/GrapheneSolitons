@@ -172,9 +172,9 @@ if(plot_decay):
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax.set_xlabel(r'Time $t$ (\si{\pico\second})')
-    ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})')
-    ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$')
+    ax.set_xlabel(r'Time $t$ (\si{\pico\second})',labelpad=7)
+    ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})',labelpad=7)
+    ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$',labelpad=5)
     ax.set_title('Decay of KdV-Burgers Soliton')
 
     # Decrease the number of major tick marks to prevent overcrowding
