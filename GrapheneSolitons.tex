@@ -780,7 +780,7 @@ which are negligible.
 Equivalently, this process can be viewed through the lens of
 dimensional analysis.
 Our system has seventeen variables (six dynamic $n$, $u$, $\energy$,
-$P$, $\mu$, and $k_B T$; nine static: $x$, $t$, $d_i$,
+$P$, $\mu$, and $k_B T$; ten static: $x$, $t$, $d_i$,
 $\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and $l_{\text{ref}}$;
 and the previously defined perturbation scale $\epsilon$).
 In total, there are three independent physical units (mass, length, and
@@ -796,6 +796,14 @@ Furthermore, we have not yet specialized to solitons:
 in \cref{sec:nondim}, we will use dominant balance to impose four
 additional restrictions arising from our conservation equations,
 \crefrange{eq:charge_cons}{eq:mom_cons}.
+% Note: we count $d_i$ as one variable rather than two ($d_1$ and
+% $d_2$).
+% If we chose to count it as two variables, we would have an additional
+% nondim parameter, $d_1/d_2$.
+% However, we have implicitly assumed $\order{d_1} = \order{d_2} in the
+% nondim derivation.
+% Hence, we would have to include an additional restriction (five
+% total), giving the same seven independent quantities.
 This leaves a total of seven independent nondimensional parameters:
 $\epsilon$, $m$, $p$, $q$, $\order{\sigma_Q \hbar}$,
 $\order{\eta l_{\text{ref}}^d/\hbar}$, and $\order{\zeta l_{\text{ref}}^d/\hbar}$, as
