@@ -476,8 +476,8 @@ phonons (with speed $v_s = \SI{2e4}{\meter\per\second}$) is given
 by~\citep{stauber2007electronic}
 \begin{equation}
   t^{(p)}_{\text{e-ph}} \sim
-    \frac{\SI{10}{\pico\second}}{\pqty{\frac{T}{\SI{100}{\kelvin}}}
-    \sqrt{\frac{n}{\SI{e12}{\per\centi\meter\squared}}}} \,.
+    \frac{\SI{10}{\pico\second}}{\pqty{T/\SI{100}{\kelvin}}
+    \sqrt{n/(\SI{e12}{\per\centi\meter\squared})}} \,.
 \end{equation}
 This yields $t^{(p)}_{\text{e-ph}} = \tPhDim$.
 Therefore, we see that we have $t_{\text{ee}} \ll t_{\text{char}} \ll
@@ -711,8 +711,7 @@ Furthermore, we have replaced $4 \pi e^2/\hbar v_F$ with $\alpha(T)$, the
 renormalized coupling constant; this accounts for the effect of
 screening and is given by~\citep{lucas2018hydrodynamics}
 \begin{equation}
-  \alpha(T) = \frac{4}{\frac{4}{\alpha_0} +
-    \ln{\frac{\SI{e4}{\kelvin}}{T}}} \,,
+  \alpha(T) = \frac{4}{(4/\alpha_0) + \ln(\SI{e4}{\kelvin}/T)} \,,
   \label{eq:alpha_renorm}
 \end{equation}
 with $\alpha_0 \approx 1$ depending on the graphene's substrate.
