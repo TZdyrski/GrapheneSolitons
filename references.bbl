@@ -69,13 +69,14 @@
   {Lifshitz}},\ }\bibfield  {title} {\bibinfo {title} {Fluid mechanics, 1959},\
   }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Course of
   theoretical physics}\ } (\bibinfo {year} {1959})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Landau}(1959)}]{landau1959theory}%
+\bibitem [{\citenamefont {Landau}(1956)}]{landau1956theory}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
-  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {On the theory of the fermi
-  liquid},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Sov.
-  Phys. JETP}\ }\textbf {\bibinfo {volume} {8}},\ \bibinfo {pages} {70}
-  (\bibinfo {year} {1959})}\BibitemShut {NoStop}%
+  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {The theory of a fermi
+  liquid},\ }\href {http://www.jetp.ac.ru/cgi-bin/dn/e_003_06_0920.pdf}
+  {\bibfield  {journal} {\bibinfo  {journal} {J Exp Theor Phys}\ }\textbf
+  {\bibinfo {volume} {3}},\ \bibinfo {pages} {920} (\bibinfo {year}
+  {1956})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Novoselov}\ \emph {et~al.}(2005)\citenamefont
   {Novoselov}, \citenamefont {Geim}, \citenamefont {Morozov}, \citenamefont
   {Jiang}, \citenamefont {Katsnelson}, \citenamefont {Grigorieva},
