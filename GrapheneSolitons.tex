@@ -163,7 +163,7 @@ strongly interacting; hydrodynamics is a useful tool to study strongly
 interacting systems not amenable to ordinary perturbation methods.
 Hydrodynamics is applicable when systems rapidly thermalize and when
 both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are
-short compared to relevant length scales of the
+short compared to the relevant length and time scales of the
 problem~\citep{landau1959fluid}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
@@ -2477,7 +2477,7 @@ appropriate, allowing for large $u_0$ counter-current.
 \subsubsection{No Background Current}
 If graphene instead possesses a no-slip boundary condition, a
 different experimental method will be needed.
-For this setup, we will not use a background flow $u_0 = 0$.
+For this setup, we will not use a background flow, $u_0 = 0$.
 Then, the boundary conditions are mostly irrelevant, since the
 fluid velocity is now of order $\order{u_1} = \epsilon v_F$ and can
 therefore be made small.
@@ -2750,7 +2750,7 @@ Here, we have defined four parameters~%
   Owing to the thermodynamic relations, $m < -1$ implies that $T_1$ will
   depend on density and pressure of the form $n_{1+\abs{m}}$ and
   $P_{1+\abs{m}}$.
-  We are able manipulate the results for $m=-1$ (\cf
+  We are able to manipulate the results for $m=-1$ (\cf
   \cref{sec:MMS_first_order_adi}) to handle these $n_2$ and $P_2$ terms.
   However, for $m < -1$, these terms cannot be eliminated.
   If $q > 0$, then $\mu_1$ and $T_1$ do not appear in our first-order
@@ -2767,13 +2767,12 @@ and represents the ``Dirac'' or ``Fermi'' quality of the system: $m>0$
 corresponds to increasingly strong ``Dirac''-character while $m<0$ is
 more ``Fermi''-like.
 The parameter $p$ measures the importance of the shear terms $\eta$: if
-$p=0$, the shear terms enter our first-order correction equations, while
-$p>0$ enters at the $(p+1)$-order correction equations and thus are not
-considered in our analysis.
+$p=0$, the shear terms enter our first-order correction equations while,
+for $p>0$, it enters at the $(p+1)$-order correction equations and thus
+are not considered in our analysis.
 Likewise, the parameter $q$ measures the importance of the conductive
-terms $\sigma_Q$: if
-$q=0$, the conductive terms enter our first-order correction equations,
-while $q>0$ are higher order.
+terms $\sigma_Q$: if $q=0$, the conductive terms enter our first-order
+correction equations, but they are higher order for $q>0$.
 
 The KdV-Burgers coefficients specified in
 \cref{sec:kdv_burgers,sec:kdv_burgers_adi} and throughout the paper
@@ -2832,7 +2831,7 @@ $\order{\kappa} = 1$, consistent with our choice of $\kappa = \kappaDim$.
 
 \subsection{Entropy Divergence}
 In \cref{sec:entropy}, we found that the entropy divergence only
-depended on the $\eta$ and $\zeta$ terms to this order.
+depended on the $\eta$ and $\zeta$ terms, to this order.
 Using our expressions for the generalized nondimensionalization, we can
 investigate what occurs for different parameter regimes.
 
@@ -3279,7 +3278,7 @@ Now considering the first-order corrections, preventing
 secular growth of the higher-order terms (\ie $n_2$, $u_2$, \etc)
 requires imposing a compatibility condition on the lower-order terms
 (\ie $n_1$, $u_1$, \etc).
-We can manipulate the system to obtain
+We can manipulate the system as
 \begin{align*}
   & \pqty{\pdv{t_0}+u_0\pdv{x}}\Biggl\{A d n_0 \gamma^2 \pdv{x}
     \mbox{$\bigl[$\cref{eq:MMS_charge_2_adi}$\bigr]$} \\
