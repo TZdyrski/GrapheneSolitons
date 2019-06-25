@@ -553,7 +553,7 @@ while the electrons have energy density $\energy$.
 Recall that we require the electron-electron momentum exchange rate
 $\dot{p}_{ee}$ to be much greater than the electron-phonon momentum
 relaxation rate $\dot{p}_{\text{e-ph}}$ in order for hydrodynamics to be
-valid: $\hat{p}_{ee} \gg \hat{p}_{\text{e-ph}}$.
+valid: $\dot{p}_{ee} \gg \dot{p}_{\text{e-ph}}$.
 However, multiplying by $v_s$ and re-writing in terms of the energy
 exchange rates yields $\dot{\energy}_{ee} u v_s / v_F^2 \gg
 \dot{\energy}_{\text{e-ph}}$.
@@ -2567,7 +2567,7 @@ $\Li_{d}$ the polylogarithm of order-$d+1$.
 Note that the sum over species runs over spin/valley degeneracy (giving
 a factor of 4) as well as electrons/holes with $q_A = \pm 1$.
 More specifically, $\sum_A \ln(\mathcal{Z}_A) = 4
-\ln(\mathcal{Z}_A(\mu,T)) + 4 \ln(\mathcal{Z}_A(-\mu,T))$.
+\ln(\mathcal{Z}_1(\mu,T)) + 4 \ln(\mathcal{Z}_1(-\mu,T))$.
 
 Likewise, the carrier density is given by
 \begin{align}
@@ -3491,7 +3491,7 @@ In the last line, we used the fact that $n_1^{(0)}$ satisfies the
 $\eval{\text{KdVB}}_{\tilde{\sigma}_Q=0}$ equation to simplify the
 right-hand side.
 Integrating twice and dropping constants of integration (we want
-$n_1^{(0)} =n_1^{(1)}$ to be a solution) gives
+$n_1^{(0)} =n_1^{(1)}=0$ to be a solution) gives
 \begin{equation}
   \begin{aligned}
     \mathcal{L}_1 n_1^{(1)} &\coloneqq \mathcal{A}' \partial_{\tau_0}
