@@ -318,7 +318,7 @@
 \bibitem [{Note3()}]{Note3}%
   \BibitemOpen
   \bibinfo {note} {The Stefan-Boltzmann law would give a power loss rate of
-  $P_r = \sigma \epsilon \qty [(T_0+ T_1)^4-T_0^4] \approx 4 \sigma \epsilon
+  $P_r = \sigma \epsilon \bqty {(T_0+ T_1)^4-T_0^4} \approx 4 \sigma \epsilon
   T_0^3 T_1$, with $\sigma = \SI {5.67e-8}{\watt \per \meter \squared \per
   \kelvin \tothe {4}}$ and $\epsilon \le 1$ graphene's emissivity. Using
   $\epsilon \approx \SI {1}{\percent }$~\protect \citep {freitag2010thermal},
@@ -481,13 +481,13 @@
   \beta _0^2 (3-4 \xi )}{(1+\nu )^2} \protect \tmspace +\thinmuskip {.1667em}.
   \end {aligned} \end {equation} In the KdV equation, Eq.{} (27), the
   coefficient of the $\nu \partial _{\zeta } \nu $ term should be \begin
-  {equation} (1-\xi ) \qty (2\protect \mathaccentV {tilde}07E{s}_0^2-\protect
-  \frac {4}{3}\xi +4\beta _0^2) \protect \tmspace +\thinmuskip {.1667em}. \end
+  {equation} (1-\xi ) \pqty {2\protect \mathaccentV {tilde}07E{s}_0^2-\protect
+  \frac {4}{3}\xi +4\beta _0^2} \protect \tmspace +\thinmuskip {.1667em}. \end
   {equation} Also, the solution to the KdV equation, Eq.{} (28), should be
   \begin {equation} \delta n(z) = \delta n_{\protect \text {max}} \cosh
-  ^{-2}\qty [\protect \frac {z}{2} \protect \sqrt {\protect \frac {\protect \bm
-  {2}}{d_1 d_2} \protect \frac {s_0^2}{2 s_0^2-v_F^2}\protect \frac {\delta
-  n_{\protect \text {max}}}{n_0}}] \protect \tmspace +\thinmuskip {.1667em},
+  ^{-2}\bqty {\protect \frac {z}{2} \protect \sqrt {\protect \frac {\protect
+  \bm {2}}{d_1 d_2} \protect \frac {s_0^2}{2 s_0^2-v_F^2}\protect \frac {\delta
+  n_{\protect \text {max}}}{n_0}}} \protect \tmspace +\thinmuskip {.1667em},
   \end {equation} with Eq.{} (29) changed to \begin {equation} \delta
   n_{\protect \text {max}} = \protect \bm {3} \protect \frac {n_0}{2} \protect
   \frac {u_0^2-s_0^2}{s_0^2} \protect \tmspace +\thinmuskip {.1667em}, \end
@@ -496,8 +496,8 @@
   multiplying the $u_0 \partial _x \delta u$ term. Furthermore, the dispersion
   relation, Eq.(36), should read \begin {equation} \scriptstyle s_{\pm } =
   \protect \frac {u_0 (2-2 \xi _0+\gamma ) \pm \protect \sqrt {s_0^2(1+\gamma )
-  + u_0^2 \qty [(2-2\xi _0+\gamma )^2 -(1+\gamma )\qty (3-\protect \frac
-  {10}{3}\xi _0+\gamma )] }}{1+\gamma } \protect \tmspace +\thinmuskip
+  + u_0^2 \bqty {(2-2\xi _0+\gamma )^2 -(1+\gamma )\pqty {3-\protect \frac
+  {10}{3}\xi _0+\gamma }} }}{1+\gamma } \protect \tmspace +\thinmuskip
   {.1667em}. \end {equation}}\BibitemShut {NoStop}%
 \bibitem [{Note11()}]{Note11}%
   \BibitemOpen
