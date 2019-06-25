@@ -271,8 +271,8 @@
 \bibitem [{Note2()}]{Note2}%
   \BibitemOpen
   \bibinfo {note} {Note that, as mentioned previously, $\delta \sim \partial $;
-  the factor of $l_{ee}$ is implicit in the definitions of the dissipative
-  coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
+  the factor of $l_{\protect \text {ee}}$ is implicit in the definitions of the
+  dissipative coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
   {lucas2018hydrodynamics}.}\BibitemShut {Stop}%
 \bibitem [{\citenamefont {Gurzhi}(1963)}]{gurzhi1963minimum}%
   \BibitemOpen

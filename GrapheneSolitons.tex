@@ -162,8 +162,9 @@ In certain thermodynamic regimes, the electrons in graphene become
 strongly interacting; hydrodynamics is a useful tool to study strongly
 interacting systems not amenable to ordinary perturbation methods.
 Hydrodynamics is applicable when systems rapidly thermalize and when
-both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are
-short compared to the relevant length and time scales of the
+both the mean-free path ($l_{\text{ee}}$) and mean-free time
+($\tau_{\text{ee}}$) are short compared to the relevant length and time
+scales of the
 problem~\citep{landau1959fluid}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
@@ -182,10 +183,10 @@ Though weak interactions imply long mean-free paths, graphene can
 actually exhibit hydrodynamic effects in this regime.
 The electrons in graphene only weakly interact with phonons (which
 typically disrupt the hydrodynamic signature), so it is still possible
-to have $l_{ee} \ll l_{phonon}$.
+to have $l_{\text{ee}} \ll l_{phonon}$.
 Likewise, graphene samples can be made very pure; therefore, the
 impurity scattering distances can be made large compared to the
-mean-free path as well ($l_{ee} \ll l_{imp}$).
+mean-free path as well ($l_{\text{ee}} \ll l_{imp}$).
 
 In the opposite limit---\ie when $\mu \ll k_B T$---graphene enters a
 strongly coupled state known as a Dirac fluid (also known as a ``quantum
@@ -335,19 +336,19 @@ conventional quantities such as the fluid 3-velocity $\vec{u}$ and the
 n_{hol})$, with $n_{el}$ ($n_{hol}$) the number density of electrons
 (holes).
 To do so, $J^{\mu}$ and $T^{\mu \nu}$ are expanded in the small
-parameter $l_{ee} \delta$.
-In this equation, $l_{ee}$ is the electron-electron scattering mean free
-path and $\delta$ is a characteristic inverse length scale of the
+parameter $l_{\text{ee}} \delta$.
+In this equation, $l_{\text{ee}}$ is the electron-electron scattering mean
+free path and $\delta$ is a characteristic inverse length scale of the
 observables.
 Since $\delta \sim \partial$ (with the partial derivative acting on slow
 observables) this is called the derivative expansion: see
 \citet{lucas2018hydrodynamics} for more details.
 
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ become unwieldy at
-higher orders, but truncating at order $l_{ee} \delta$~%
+higher orders, but truncating at order $l_{\text{ee}} \delta$~%
 \footnote{
   Note that, as mentioned previously, $\delta \sim \partial$; the factor
-  of $l_{ee}$ is implicit in the definitions of the dissipative
+  of $l_{\text{ee}}$ is implicit in the definitions of the dissipative
   coefficients $\sigma_Q$, $\eta$, and
   $\zeta$~\citep{lucas2018hydrodynamics}.
 }
@@ -488,8 +489,8 @@ relaxation can be neglected from \cref{eq:mom_cons}.
 Importantly, as shown in recent
 experiments~\citep{crossno2016observation}, there does appear to
 exist an experimentally realizable regime where the requisite
-hydrodynamic condition $t_{ee} \ll t_{char} \ll t^{(p)}_{\text{e-ph}}$
-holds.
+hydrodynamic condition $t_{\text{ee}} \ll t_{char} \ll
+t^{(p)}_{\text{e-ph}}$ holds.
 Indeed, these experiments motivate us to suggest that such an
 approximation might be valid.
 Nevertheless, it would be useful to have a more refined estimate of the
@@ -541,7 +542,7 @@ environment~\citep{ong2011effect,chen2017coupled}.
 In order for the isothermal condition to be applicable, the electrons
 must quickly lose energy to the environment: that is, the
 energy-relaxation time $t^{(\energy)}_{\text{e-ph}}$ must satisfy
-$t^{(\energy)}_{\text{e-ph}} \le t_{ee} \ll t_{\text{char}} \ll
+$t^{(\energy)}_{\text{e-ph}} \le t_{\text{ee}} \ll t_{\text{char}} \ll
 t^{(p)}_{\text{e-ph}}$.
 However, single-phonon interactions are unlikely to extract heat quickly
 enough.
@@ -551,15 +552,15 @@ electron fluid has momentum density $u (\energy+P)/v_F^2 \sim u
 Likewise, phonons have energy $\hbar k v_s$ with sound speed $v_s$,
 while the electrons have energy density $\energy$.
 Recall that we require the electron-electron momentum exchange rate
-$\dot{p}_{ee}$ to be much greater than the electron-phonon momentum
+$\dot{p}_{\text{ee}}$ to be much greater than the electron-phonon momentum
 relaxation rate $\dot{p}_{\text{e-ph}}$ in order for hydrodynamics to be
-valid: $\dot{p}_{ee} \gg \dot{p}_{\text{e-ph}}$.
+valid: $\dot{p}_{\text{ee}} \gg \dot{p}_{\text{e-ph}}$.
 However, multiplying by $v_s$ and re-writing in terms of the energy
-exchange rates yields $\dot{\energy}_{ee} u v_s / v_F^2 \gg
+exchange rates yields $\dot{\energy}_{\text{ee}} u v_s / v_F^2 \gg
 \dot{\energy}_{\text{e-ph}}$.
 Given that $v_s \approx \SI{2e4}{\meter\per\second} \ll v_F$ for
 acoustic phonons~\citep{virtanen2014energy} and $u \approx \uDim \sim
-v_F$ for our system, we see that $\dot{\energy}_{ee} \gg
+v_F$ for our system, we see that $\dot{\energy}_{\text{ee}} \gg
 \dot{\energy}_{\text{e-ph}}$.
 Hence, if phonon-induced momentum relaxation can be neglected, so can
 phonon-induced energy relaxation.
@@ -572,7 +573,7 @@ However, under the assumption of weak phonon coupling, we can ignore the
 influence of multiphonon processes.
 Therefore, in the absence of other energy-relaxation mechanisms, it
 appears that adiabatic conditions are more appropriate for our system,
-with $t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}} \ll
+with $t_{\text{ee}} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}} \ll
 t^{(\energy)}_{\text{e-ph}}$.
 
 In the body of this paper, we will use isothermal conditions: these are
@@ -902,7 +903,8 @@ $\zeta = \epsilon^0 \hat{\zeta} \hbar l_{\text{ref}}^{-d}$ as well.
 We can safely take $\hat{\zeta} \to 0$ without affecting the derivation.
 
 In performing a derivative expansion, it is assumed that the relevant
-variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg l_{ee}$.
+variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
+l_{\text{ee}}$.
 If we normalize the length scales by $\xi$ as $x = \hat{x}
 \xi$, then the derivatives are normalized according to \cref{sec:nondim}
 as
