@@ -3808,7 +3808,15 @@ with
 
 %% Bibliography
 
-%\bibliography{references.bib}
-\input{GrapheneSolitons.bbl}
+% Note: to submit to journals or arXiv, generate bbl file (pdflatex ->
+% bibtex -> pdflatex -> bibtex -> pdflatex -> pdflatex)
+% Then, comment out \bibliography{references.bib} and uncomment
+% \input{GrapheneSolitons.bbl} . Submit GrapheneSolitons.bbl with the
+% other source files. To compile in this manner (as the journals will
+% do), just run pdflatex twice (ie, don't run bibtex).
+
+\bibliography{references.bib}
+%\input{GrapheneSolitons.bbl}
+
 
 \end{document}
