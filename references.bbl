@@ -92,8 +92,8 @@
   {\bibfnamefont {A.~A.}\ \bibnamefont {Firsov}},\ }\bibfield  {title}
   {\bibinfo {title} {Two-dimensional gas of massless dirac fermions in
   graphene},\ }\href {https://doi.org/10.1038/nature04233} {\bibfield
-  {journal} {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {438}},\
-  \bibinfo {pages} {197} (\bibinfo {year} {2005})},\ \Eprint
+  {journal} {\bibinfo  {journal} {Nature (London)}\ }\textbf {\bibinfo {volume}
+  {438}},\ \bibinfo {pages} {197} (\bibinfo {year} {2005})},\ \Eprint
   {https://arxiv.org/abs/cond-mat/0509330} {cond-mat/0509330} \BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Crossno}\ \emph {et~al.}(2016)\citenamefont
@@ -271,8 +271,8 @@
 \bibitem [{Note2()}]{Note2}%
   \BibitemOpen
   \bibinfo {note} {Note that, as mentioned previously, $\delta \sim \partial $;
-  the factor of $l_{ee}$ is implicit in the definitions of the dissipative
-  coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
+  the factor of $l_{\protect \text {ee}}$ is implicit in the definitions of the
+  dissipative coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
   {lucas2018hydrodynamics}.}\BibitemShut {Stop}%
 \bibitem [{\citenamefont {Gurzhi}(1963)}]{gurzhi1963minimum}%
   \BibitemOpen
@@ -453,7 +453,7 @@
   removed for brevity.}\BibitemShut {Stop}%
 \bibitem [{Note9()}]{Note9}%
   \BibitemOpen
-  \bibinfo {note} {Hence, $c_1$ is the normalized, order-unity analogue of
+  \bibinfo {note} {Hence, $c_1$ is the normalized, order-unity analog of
   $n_{\protect \text {max}}$.}\BibitemShut {Stop}%
 \bibitem [{\citenamefont {Svintsov}\ \emph {et~al.}(2012)\citenamefont
   {Svintsov}, \citenamefont {Vyurkov}, \citenamefont {Yurchenko}, \citenamefont
@@ -473,9 +473,9 @@
 \bibitem [{Note10()}]{Note10}%
   \BibitemOpen
   \bibinfo {note} {The sign of the $\beta ^2$ term multiplying $u \partial _x
-  u$ in \protect \citet [Eq.{} (16)][]{svintsov2013hydrodynamic} should be
-  flipped. Additionally, the expression for $F(\nu )$ in Eq.{} (26) should read
-  \begin {equation} \begin {aligned} F(\nu ) &= \protect \mathaccentV
+  u$ in Eq.{} (16) of Ref.\ \protect \citep {svintsov2013hydrodynamic} should
+  be flipped. Additionally, the expression for $F(\nu )$ in Eq.{} (26) should
+  read \begin {equation} \begin {aligned} F(\nu ) &= \protect \mathaccentV
   {tilde}07E{s}_0^2 -\protect \frac {\beta ^2}{2} -\protect \frac {\beta
   _0^2}{1+\nu } \\ &\hskip 2em\relax - \protect \frac {\beta _0^2 \beta
   ^2}{(1+\nu )^2} \protect \frac {5-6\xi }{1-\beta ^2} + \protect \frac {\nu

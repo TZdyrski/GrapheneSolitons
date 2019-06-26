@@ -65,8 +65,8 @@ def figsize(scale,golden=True,orientation='landscape',columnWidth=False):
     text_height_pt = 672.0                # Get this from LaTeX
                                                  #using \the\textheight
 
-    column_width_pt = 225.8775                   # Get this from LaTeX
-                                                 #using \the\textheight
+    column_width_pt = 8.5/2.54*72.27             # Column width (8.5cm)
+                                                 # in pt
 
     inches_per_pt = 1.0/72.27                    # Convert pt to inch
     golden_mean = (np.sqrt(5.0)-1.0)/2.0         # Aesthetic ratio (you

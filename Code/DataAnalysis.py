@@ -144,7 +144,11 @@ if(plot_decay):
     tmask,xmask = np.meshgrid(sp.ma.getmaskarray(t),sp.ma.getmaskarray(x))
 
     # Initialize figure
-    fig, ax = texplot.new3Dfig(0.9)
+    fig, ax = texplot.new3Dfig(1.0,columnWidth=True)
+
+    lineWidth = plt.rcParams['lines.linewidth']
+    axLineWidth = plt.rcParams['axes.linewidth']
+    gridLineWidth = plt.rcParams['grid.linewidth']
 
     # Manually apply mask; surface plots don't respect masked x/y
     # coordinates
@@ -160,7 +164,7 @@ if(plot_decay):
     ax.w_zaxis.set_pane_color((0.95,0.95,0.95,1))
 
     ax.plot_wireframe(tUnits_ns*ns_to_ps*T,xUnits_um*X,
-            nUnits_per_cm_sq*sol_ma)
+            nUnits_per_cm_sq*sol_ma,rcount=50,ccount=50,linewidth=0.5*lineWidth)
 
     ax.ticklabel_format(axis='z',style='sci',scilimits=(8,8))
     ax.set_proj_type('ortho')
@@ -172,19 +176,44 @@ if(plot_decay):
     # Convert string $\times10^{x}$ to $ex$ for sinuitx
     offsetNum = offset.replace('$','').replace(r'\times','').replace('{','').replace('}','').replace(r'10^','e')
 
-    ax.set_xlabel(r'Time $t$ (\si{\pico\second})',labelpad=7)
-    ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})',labelpad=7)
-    ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$',labelpad=5)
+    ax.set_xlabel(r'Time $t$ (\si{\pico\second})',labelpad=0)
+    ax.set_ylabel(r'Distance $x$ (\si{\micro\meter})',labelpad=0)
+    ax.set_zlabel(r'Charge Density $n$ $\bigl(\SI{'+offsetNum+r'}{\per\centi\meter\squared}\bigr)$',labelpad=-4)
     ax.set_title('Decay of KdV-Burgers Soliton')
 
-    # Decrease the number of major tick marks to prevent overcrowding
-    ax.yaxis.set_major_locator(MultipleLocator(75))
+    # Decrease grid line thickness by 0.5
+    ax.xaxis._axinfo['grid']['linewidth'] = 0.5*gridLineWidth
+    ax.yaxis._axinfo['grid']['linewidth'] = 0.5*gridLineWidth
+    ax.zaxis._axinfo['grid']['linewidth'] = 0.5*gridLineWidth
 
-    # Zoom out slightly so labels aren't cut off
-    ax.dist = 11
+    # Decrease axis line thickness by 0.5
+    ax.xaxis.line.set_linewidth(0.5*axLineWidth)
+    ax.yaxis.line.set_linewidth(0.5*axLineWidth)
+    ax.zaxis.line.set_linewidth(0.5*axLineWidth)
+
+    # Decrease tick line thickness by 0.5
+    ax.xaxis._axinfo['tick']['linewidth'] = 0.5*lineWidth
+    ax.yaxis._axinfo['tick']['linewidth'] = 0.5*lineWidth
+    ax.zaxis._axinfo['tick']['linewidth'] = 0.5*lineWidth
+
+    # Decrease padding between axis and ticks
+    ax.xaxis.set_tick_params(pad=-2)
+    ax.yaxis.set_tick_params(pad=-2)
+    ax.zaxis.set_tick_params(pad=-1)
+
+    # Raise z-axis ticks
+    for lab in ax.zaxis.get_ticklabels():
+        lab.set_verticalalignment('center')
+
+    # Zoom in slightly
+    ax.dist = 9.5
+
+    fig.set_tight_layout({'rect':(-0.14,0.02,0.91,1.06)})
+
+    # Decrease the number of major tick marks to prevent overcrowding
+    ax.yaxis.set_major_locator(MultipleLocator(100))
 
     texplot.savefig(fig,'../Decay')
-
 
 if(plot_snapshots):
     # Initialize figure

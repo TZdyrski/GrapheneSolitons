@@ -162,8 +162,9 @@ In certain thermodynamic regimes, the electrons in graphene become
 strongly interacting; hydrodynamics is a useful tool to study strongly
 interacting systems not amenable to ordinary perturbation methods.
 Hydrodynamics is applicable when systems rapidly thermalize and when
-both the mean-free path ($l_{ee}$) and mean-free time ($\tau_{ee}$) are
-short compared to the relevant length and time scales of the
+both the mean-free path ($l_{\text{ee}}$) and mean-free time
+($\tau_{\text{ee}}$) are short compared to the relevant length and time
+scales of the
 problem~\citep{landau1959fluid}.
 When a system is in this regime, the main observables are conserved
 quantities: these are precisely the objects tracked by hydrodynamics.
@@ -182,10 +183,10 @@ Though weak interactions imply long mean-free paths, graphene can
 actually exhibit hydrodynamic effects in this regime.
 The electrons in graphene only weakly interact with phonons (which
 typically disrupt the hydrodynamic signature), so it is still possible
-to have $l_{ee} \ll l_{phonon}$.
+to have $l_{\text{ee}} \ll l_{phonon}$.
 Likewise, graphene samples can be made very pure; therefore, the
 impurity scattering distances can be made large compared to the
-mean-free path as well ($l_{ee} \ll l_{imp}$).
+mean-free path as well ($l_{\text{ee}} \ll l_{imp}$).
 
 In the opposite limit---\ie when $\mu \ll k_B T$---graphene enters a
 strongly coupled state known as a Dirac fluid (also known as a ``quantum
@@ -335,19 +336,19 @@ conventional quantities such as the fluid 3-velocity $\vec{u}$ and the
 n_{hol})$, with $n_{el}$ ($n_{hol}$) the number density of electrons
 (holes).
 To do so, $J^{\mu}$ and $T^{\mu \nu}$ are expanded in the small
-parameter $l_{ee} \delta$.
-In this equation, $l_{ee}$ is the electron-electron scattering mean free
-path and $\delta$ is a characteristic inverse length scale of the
+parameter $l_{\text{ee}} \delta$.
+In this equation, $l_{\text{ee}}$ is the electron-electron scattering mean
+free path and $\delta$ is a characteristic inverse length scale of the
 observables.
 Since $\delta \sim \partial$ (with the partial derivative acting on slow
 observables) this is called the derivative expansion: see
 \citet{lucas2018hydrodynamics} for more details.
 
 The expansions for $T^{\mu \nu}$ and $J^{\mu}$ become unwieldy at
-higher orders, but truncating at order $l_{ee} \delta$~%
+higher orders, but truncating at order $l_{\text{ee}} \delta$~%
 \footnote{
   Note that, as mentioned previously, $\delta \sim \partial$; the factor
-  of $l_{ee}$ is implicit in the definitions of the dissipative
+  of $l_{\text{ee}}$ is implicit in the definitions of the dissipative
   coefficients $\sigma_Q$, $\eta$, and
   $\zeta$~\citep{lucas2018hydrodynamics}.
 }
@@ -396,7 +397,7 @@ For instance, $J^{\mu}$ is
 where $D \coloneqq \partial_t + \vec{u} \vdot \grad$ is a material
 derivative.
 
-In order to facilitate comparison with the existing literature, it is
+To facilitate comparison with the existing literature, it is
 useful to re-write the spacelike components as $v_F \partial_{\nu} T^{i
 \nu} - u^i \partial_{\nu} T^{0 \nu} = v_F F^{\mu i} J_{\mu} - u^i
 F^{\mu 0} J_{\mu}$.
@@ -454,7 +455,7 @@ momentum-relaxation time $t^{(p)}_{\text{e-ph}}$ is much longer than the
 other timescales of interest, $t_{\text{ee}} \ll t_{d} \ll t_d \ll
 t^{(p)}_{\text{e-ph}}$.
 
-In order to support the claim that such a regime exists, we now present
+To support the claim that such a regime exists, we now present
 sample numerical values that satisfy such a timescale hierarchy.
 Nevertheless, we stress that this is simply an example; the derivation
 in the remainder of the paper will be valid over a wide range of
@@ -488,8 +489,8 @@ relaxation can be neglected from \cref{eq:mom_cons}.
 Importantly, as shown in recent
 experiments~\citep{crossno2016observation}, there does appear to
 exist an experimentally realizable regime where the requisite
-hydrodynamic condition $t_{ee} \ll t_{char} \ll t^{(p)}_{\text{e-ph}}$
-holds.
+hydrodynamic condition $t_{\text{ee}} \ll t_{char} \ll
+t^{(p)}_{\text{e-ph}}$ holds.
 Indeed, these experiments motivate us to suggest that such an
 approximation might be valid.
 Nevertheless, it would be useful to have a more refined estimate of the
@@ -538,10 +539,10 @@ Indeed, if the graphene is placed on a substrate, phonons are
 responsible for the majority of the heat transfer to the
 environment~\citep{ong2011effect,chen2017coupled}.
 
-In order for the isothermal condition to be applicable, the electrons
+For the isothermal condition to be applicable, the electrons
 must quickly lose energy to the environment: that is, the
 energy-relaxation time $t^{(\energy)}_{\text{e-ph}}$ must satisfy
-$t^{(\energy)}_{\text{e-ph}} \le t_{ee} \ll t_{\text{char}} \ll
+$t^{(\energy)}_{\text{e-ph}} \le t_{\text{ee}} \ll t_{\text{char}} \ll
 t^{(p)}_{\text{e-ph}}$.
 However, single-phonon interactions are unlikely to extract heat quickly
 enough.
@@ -551,20 +552,20 @@ electron fluid has momentum density $u (\energy+P)/v_F^2 \sim u
 Likewise, phonons have energy $\hbar k v_s$ with sound speed $v_s$,
 while the electrons have energy density $\energy$.
 Recall that we require the electron-electron momentum exchange rate
-$\dot{p}_{ee}$ to be much greater than the electron-phonon momentum
+$\dot{p}_{\text{ee}}$ to be much greater than the electron-phonon momentum
 relaxation rate $\dot{p}_{\text{e-ph}}$ in order for hydrodynamics to be
-valid: $\dot{p}_{ee} \gg \dot{p}_{\text{e-ph}}$.
+valid: $\dot{p}_{\text{ee}} \gg \dot{p}_{\text{e-ph}}$.
 However, multiplying by $v_s$ and re-writing in terms of the energy
-exchange rates yields $\dot{\energy}_{ee} u v_s / v_F^2 \gg
+exchange rates yields $\dot{\energy}_{\text{ee}} u v_s / v_F^2 \gg
 \dot{\energy}_{\text{e-ph}}$.
 Given that $v_s \approx \SI{2e4}{\meter\per\second} \ll v_F$ for
 acoustic phonons~\citep{virtanen2014energy} and $u \approx \uDim \sim
-v_F$ for our system, we see that $\dot{\energy}_{ee} \gg
+v_F$ for our system, we see that $\dot{\energy}_{\text{ee}} \gg
 \dot{\energy}_{\text{e-ph}}$.
 Hence, if phonon-induced momentum relaxation can be neglected, so can
 phonon-induced energy relaxation.
 
-In order for isothermal conditions to be applicable, other thermalization
+For isothermal conditions to be applicable, other thermalization
 pathways must be available.
 For instance, multiphonon supercollisions~\citep{virtanen2014energy} can
 increase the energy flux relative to the momentum flux.
@@ -572,7 +573,7 @@ However, under the assumption of weak phonon coupling, we can ignore the
 influence of multiphonon processes.
 Therefore, in the absence of other energy-relaxation mechanisms, it
 appears that adiabatic conditions are more appropriate for our system,
-with $t_{ee} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}} \ll
+with $t_{\text{ee}} \ll t_{\text{char}} \ll t^{(p)}_{\text{e-ph}} \ll
 t^{(\energy)}_{\text{e-ph}}$.
 
 In the body of this paper, we will use isothermal conditions: these are
@@ -593,7 +594,7 @@ gives the pressure as $P = \energy d$, with $d$ the dimension of the
 system ($d=2$ for graphene)~\citep{lucas2018hydrodynamics}.
 Graphene has a natural energy scale at which the band structure's
 curvature becomes relevant.
-However, for temperatures much lower than this scale $\Lambda \sim
+However, for temperatures much lower than this scale, $\Lambda \sim
 \SI{e4}{\kelvin}$, there are only two energy scales in the problem: $k_B
 T$ and $\mu$.
 Therefore, from dimensional analysis, the pressure must be expressed
@@ -778,21 +779,20 @@ Indeed, this choice dictates which terms and processes are relevant and
 which are negligible.
 Equivalently, this process can be viewed through the lens of
 dimensional analysis.
-Our system has seventeen variables (five dynamic $n$, $u$, $\energy$,
-$P$, and $\mu$; eleven static: $x$, $t$, $k_B T$, $d_i$,
-$\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and $l_{\text{ref}}$;
+Our system has seventeen variables (5 dynamic $n$, $u$, $\energy$,
+$P$, and $\mu$; 11 static: $x$, $t$, $k_B T$, $d_i$,
+$\kappa$, $\sigma_Q/e^2$, $\eta$, $\zeta$, $\hbar$, $v_F$, and
+$l_{\text{ref}}$;
 and the previously defined perturbation scale $\epsilon$).
-In total, there are three independent physical units (mass, length, and
-time).
-Therefore, the Buckingham Pi theorem implies there are fourteen
-dimensionless parameters.
+In total, there are 3 independent physical units (mass, length, and time).
+Therefore, the Buckingham Pi theorem implies there are 14 dimensionless
+parameters.
 
-However, these fourteen dimensionless parameters are not all
-independent.
-Our three thermodynamic equations ($\energy = Pd$, as well as the
-definitions of $P$ and $n$) reduce this number to eleven.
+However, these 14 dimensionless parameters are not all independent.
+Our 3 thermodynamic equations ($\energy = Pd$, as well as the
+definitions of $P$ and $n$) reduce this number to 11.
 Furthermore, we have not yet specialized to solitons:
-in \cref{sec:nondim}, we will use dominant balance to impose four
+in \cref{sec:nondim}, we will use dominant balance to impose 4
 additional restrictions arising from our conservation equations,
 \crefrange{eq:charge_cons}{eq:mom_cons}.
 % Note: we count $d_i$ as one variable rather than two ($d_1$ and
@@ -803,7 +803,7 @@ additional restrictions arising from our conservation equations,
 % nondim derivation.
 % Hence, we would have to include an additional restriction (five
 % total), giving the same seven independent quantities.
-This leaves a total of seven independent nondimensional parameters:
+This leaves a total of 7 independent nondimensional parameters:
 $\epsilon$, $m$, $p$, $q$, $\order{\sigma_Q \hbar}$,
 $\order{\eta l_{\text{ref}}^d/\hbar}$, and $\order{\zeta l_{\text{ref}}^d/\hbar}$, as
 defined in \cref{sec:nondim}~%
@@ -832,7 +832,7 @@ The nondimensionalization utilized in the Fermi regime is laid out in
 \cref{sec:param_choice}.
 
 \subsection{Dirac Nondimensionalization}
-We will denote nondimensional variables with a hat.
+We will denote nondimensional variables with a caret.
 Restricting to the Dirac regime and using a bit of foresight, we will
 choose to nondimensionalize the dynamical and thermodynamic variables as
 follows:
@@ -865,7 +865,7 @@ in place.
 
 The gating distance will be normalized as $d_i = l_{\text{ref}} \hat{d}_i
 \epsilon^{-(d+3)/4}$.
-The electrostatic coefficient $A$ (defined for $d=2$ in \cref{eq:A_def})
+The electrostatic coefficient $A$ [defined for $d=2$ in \cref{eq:A_def}]
 is normalized as $A = \hat{A} \epsilon^{-(d+3)/4} \hbar l_{\text{ref}}^{d-1} v_F$.
 
 The dissipative ``intrinsic'' conductivity $\sigma_Q \hbar/e^2$
@@ -902,7 +902,8 @@ $\zeta = \epsilon^0 \hat{\zeta} \hbar l_{\text{ref}}^{-d}$ as well.
 We can safely take $\hat{\zeta} \to 0$ without affecting the derivation.
 
 In performing a derivative expansion, it is assumed that the relevant
-variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg l_{ee}$.
+variables ($n$, $\energy$, \etc) vary on length scales $\xi \gg
+l_{\text{ee}}$.
 If we normalize the length scales by $\xi$ as $x = \hat{x}
 \xi$, then the derivatives are normalized according to \cref{sec:nondim}
 as
@@ -911,7 +912,7 @@ as
   \frac{1}{l_{\text{ref}}} \pdv{\hat{x}} = \epsilon^{(d+5)/4} \frac{1}{l_{\text{ref}}}
   \pdv{\hat{x}} \,.
 \end{equation}
-For the remainder of this paper, hats denoting normalized variables
+For the remainder of this paper, carets denoting normalized variables
 will be dropped for convenience.
 
 Note that, in addition to our perturbation expansion in terms of
@@ -923,7 +924,7 @@ and $(\mu/T)^2$ are of order $\epsilon$, so all perturbation expansions
 in the problem have the same accuracy.
 
 \section{\label{sec:stationary} Perturbation Expansion}
-In order to analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
+To analyze \crefrange{eq:charge_cons}{eq:mom_cons}, it will be
 useful to expand the dependent variables in a perturbation series:
 \begin{align}
   \vec{u} &= \vec{u}_0 + \epsilon \vec{u}_1 + \epsilon^2 \vec{u}_2 +
@@ -1039,7 +1040,7 @@ modulus $B$ to pressure $P$; that is, $K_0 = B_0 / P_0$.
 \subsection{Conservation Equations}
 First, let us investigate a scenario with a constant, uniform background
 flow $u_0 \neq 0$ chosen such that the perturbations are stationary in
-the lab frame.
+the laboratory frame.
 This will both simplify the mathematics and be experimentally
 interesting.
 To accomplish this, we will only permit variations on long timescales
@@ -1228,7 +1229,7 @@ and
   W = \sqrt{\frac{12 \abs{\mathcal{C}}}{c_1 \abs{\mathcal{B}}}} \,.
 \end{equation}
 
-Let us seek a soliton which is stationary in the lab frame; we have
+Let us seek a soliton which is stationary in the laboratory frame; we have
 already accomplished $\partial_{t_0} n_1 = 0$ by a choice of $u_0$; we
 can similarly set $\partial_{t_1} n_1 = 0$ by an appropriate choice of
 $U_1$.
@@ -1250,8 +1251,8 @@ For clarity, we can factor out this smallness as $\mathcal{G} = \delta
 order as $\mathcal{A}$.
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
-In order to be consistent with our original perturbation series, we
-require that $\epsilon \ll \delta \ll 1$.
+To be consistent with our original perturbation series, we require that
+$\epsilon \ll \delta \ll 1$.
 
 As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
 $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
@@ -1341,7 +1342,7 @@ That is, the soliton slowly decays as it progresses.
   \label{fig:soliton}
 \end{figure*}
 
-\begin{figure*}
+\begin{figure}
   \centering
   \includegraphics{Decay.eps}
   \caption{(Color online) Solitonic solution to KdV-Burgers showing
@@ -1351,7 +1352,7 @@ That is, the soliton slowly decays as it progresses.
     with the height normalized to \solitonHeightDim{}.
     }
   \label{fig:soliton3d}
-\end{figure*}
+\end{figure}
 
 \section{\label{sec:multiple_scales} Multiple Scales Expansion}
 Now, we wish to study the previous solitonic solution in more
@@ -1507,7 +1508,7 @@ Then, the leading order charge conservation equation
 n_1 = 0$; \ie charge density perturbations are simply advected along by
 the background flow.
 That is, the density perturbations lack any dynamic propagation and are
-``frozen-in''.
+``frozen-in.''
 Since the other dependent variables are proportional to $n_1$, we see
 $P_1$ and $u_1$ are similarly affected.
 Hence, if we want a dynamic disturbance, we require $\mu_0 \neq 0$;
@@ -1535,11 +1536,11 @@ which gives
     &\quad -2 \gamma^2 P_0 u_0 (d+1-K_0) \pdv{u_2}{t_0}{x} \\
     &\quad + \Bqty{ A n_0^2 + \gamma^2 P_0 \bqty{-u_0^2 (d+1) + K_0} }
     \pdv[2]{u_2}{x} \Biggr) \\
-    & = \text{L.O.T.} \,,
+    & = \text{LOT} \,,
   \end{aligned}
   \label{eq:HOT_inhom}
 \end{equation}
-where L.O.T.\ represents lower-order terms (\ie $n_1$, $u_1$, \etc).
+where LOT represents lower-order terms (\ie $n_1$, $u_1$, \etc).
 
 It is instructive here to change variables to
 $\chi^{(\pm)}_0=x+v_0^{(\pm)} t_0$.
@@ -1548,14 +1549,14 @@ Then, the equation becomes
   \begin{aligned}
     &\gamma^4 P_0 d \pqty{d+1-u_0^2 K_0} \pqty{v_0^{(+)}-v_0^{(-)}}^2 \\
     &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
-    & = \text{L.O.T.}
+    & = \text{LOT}
   \end{aligned}
 \end{equation}
 This is where we encounter an apparent problem.
 Upon inserting our solutions for the lower-order terms, we find the
 right-hand side depends on products and derivatives of
 $f\pqty{\chi^{(+)}_0}$.
-This implies that the L.O.T.\ is solely a function of $\chi^{(+)}_0$.
+This implies that the LOT are solely functions of $\chi^{(+)}_0$.
 
 However, we see that functions of the form $f(\chi^{(+)})$ are also
 solutions to the homogeneous equation in \cref{eq:HOT_inhom} due to the
@@ -1568,7 +1569,7 @@ rise to solutions of the form $\chi^{(-)}_0 f^{(3)}\pqty{\chi^{(+)}_0}$.
 This grows unbounded in $\chi^{(-)}_0$---and hence, in time $t$.
 This will eventually cause $\abs{u_2} > \abs{u_1}$, invalidating the
 perturbation expansion.
-Thus, unless L.O.T.\ vanishes identically, it will give rise to
+Thus, unless the LOT vanish identically, they will give rise to
 $\chi^{(\pm)}_0$-secular terms in $u_2$---\ie solutions growing
 unbounded in $t_0$ or $x$.
 
@@ -1658,12 +1659,12 @@ The amplitude is simply given by
 We can use $n_{\text{max}}$ to eliminate $c_1$ in the following
 expressions~%
 \footnote{
-  Hence, $c_1$ is the normalized, order-unity analogue of
+  Hence, $c_1$ is the normalized, order-unity analog of
   $n_{\text{max}}$.
 }.
 Furthermore, we will factor out the explicit factors of $\epsilon$ and
 $l_{\text{ref}}$ from the KdV-Burgers coefficients; we will denote the
-original, order unity, coefficients with a hat.
+original, order unity, coefficients with a caret.
 Then, we can write the speed as
 \begin{align}
   v &\coloneqq v_0 - \epsilon v_F \pqty{ \frac{c_1
@@ -1731,15 +1732,15 @@ If the contribution of holes is included in their thermodynamic
 quantities, then our results are in agreement in both Fermi regimes,
 $\abs{\mu/T} \gg 1$.
 
-Nevertheless, the leading order Dirac regime speed $v_0$ used by
+Nevertheless, the leading-order Dirac-regime speed $v_0$ used by
 \citet{svintsov2013hydrodynamic} and derived in
 \citet{svintsov2012hydrodynamic} has a minor error.
 There, the terms $i k^2 \Sigma_j^2 v_F/\omega \langle p_j^{-1} \rangle$,
 with $j = e$ or $h$ for electrons/holes, appear in
-\citet[\eqsname{} (28) and (29)][]{svintsov2012hydrodynamic}.
+\eqsname{} (28) and (29) of Ref.\ \citep{svintsov2012hydrodynamic}.
 These terms arise from the $\grad (v_F \langle p_j \rangle)/2$ terms in
-the momentum conservation equation, \citet[\eqname{} (8) and
-(9)][]{svintsov2012hydrodynamic}.
+the momentum conservation equations, \eqname{} (8) and
+(9) of Ref.\ \citep{svintsov2012hydrodynamic}.
 This corresponds to our pressure terms $\grad P_j$ (though we combine
 $P_e$ and $P_h$ as $P = P_e + P_h$).
 The issue arises when \citet{svintsov2012hydrodynamic} restricts to
@@ -1775,7 +1776,8 @@ agreement.
 A few typographical errors~%
 \footnote{
   The sign of the $\beta^2$ term multiplying $u \partial_x u$ in
-  \citet[\eqname{} (16)][]{svintsov2013hydrodynamic} should be flipped.
+  \eqname{} (16) of Ref.\ \citep{svintsov2013hydrodynamic} should be
+  flipped.
   Additionally, the expression for $F(\nu)$ in \eqname{} (26) should
   read
   \begin{equation}
@@ -1834,12 +1836,12 @@ this assumption is utilized when stating the formula~%
   \frac{\dd{T}}{T} \,,
 \end{equation}
 with $\xi \coloneqq n^2/\energy \langle\energy^{-1}\rangle$, and
-$\langle \energy^{-1} \rangle \neq \energy^{-1}$ the average inverse
+$\langle \energy^{-1} \rangle \neq \energy^{-1}$ is the average inverse
 energy.
 While $\energy$ depends on both $n$ and $T$ the corresponding formula
 for $\dd{\energy}/\energy$ in \citet{svintsov2013hydrodynamic} only has
 the $\dd{n}/n$ term.
-In the Fermi regime $\abs{\mu/T} \gg 1$ and $\xi = 3/4$, so this is a
+In the Fermi regime, $\abs{\mu/T} \gg 1$ and $\xi = 3/4$, so this is a
 valid simplification.
 However, in the Dirac regime, $\xi \ll 1$, and the $\dd{T}/T$ term
 cannot be neglected unless the system is isothermal, $\dd{T} = 0$.
@@ -1867,14 +1869,14 @@ Fermi regime with no background flow~%
   the quasiparticle excitations~\citep{mccann2006landau}.
 }.
 While \citet{akbari2013universal} also derived solitonic solutions,
-a number of their properties differed markedly from those derived here.
+a number of the properties differed markedly from those derived here.
 
-First, \citet{akbari2013universal} found there exists a critical
+First, \citet{akbari2013universal} found that there exists a critical
 propagation velocity $v_c$ that separates periodic, wavelike solutions
 ($v<v_c$) and solitonic solutions ($v>v_c$).
 This was found to be $v_c = 3/\sqrt{38}$ for $d=2$ and $v_c = 2/3$ for
 $d=3$.
-However, there appears to be small error in the derivation:
+However, there appears to be a small error in the derivation:
 \eqname{} (7) for $\phi$ involves a term $n^{-2/3}$ which should be
 $n^{-3/2}$.
 Repeating the derivation with this change shows that the
@@ -1952,7 +1954,7 @@ Thus, for $\abs{u_0} < 1$, we find that $n_1/n_0 > 0$, and only bright
 solitons are permitted.
 Note that the adiabatic $\mathcal{B}'$ and $\mathcal{C}'$ coefficients
 in \cref{sec:kdv_burgers_adi} are identical to their isothermal Fermi
-counterparts: therefore the same reasoning shows the adiabatic system
+counterparts: therefore, the same reasoning shows the adiabatic system
 only has bright solutions, too.
 
 Thus, it appears that a number of our findings are directly opposed to
@@ -1976,7 +1978,8 @@ electric field's magnitude.
 The potential without gates is $\hat{\phi} \propto -\hat{n}/k^2$, so
 large $k$-modes \emph{decrease} the electric field's magnitude.
 Given that this is the only difference between the setup of the two
-problems, it appears this is the origin of the differences in results~%
+problems, it appears that this is the origin of the differences in
+the results~%
 \footnote{
   A number of other minor differences exist between our work and
   that of \citet{akbari2013universal}: there, velocities were normalized
@@ -2116,8 +2119,8 @@ for the adiabatic regime~%
   \cf \cref{eq:dirac_n0_adi}.
 }.
 
-In order to further investigate the soliton's decay, it is
-helpful to analyze entropy generation.
+To further investigate the soliton's decay, it is helpful to analyze
+entropy generation.
 \Citet{lucas2018hydrodynamics} provide the following formula~%
 \footnote{
   Note that we have added an additional factor to the $\sigma_Q$ term in
@@ -2255,8 +2258,8 @@ We require a larger gate distance of $d_i = \dDim$ corresponding to
 $\hat{d}_i = \dVal$.
 The static dielectric constant $\kappa$ must be chosen relative to $d_1$
 and $d_2$.
-In order for the remaining normalizations to be consistent, we require
-$\kappa \approx \kappaDim$.
+For the remaining normalizations to be consistent, we require $\kappa
+\approx \kappaDim$.
 That is, the graphene should be suspended from its contacts with vacuum
 filling the gap between the graphene sheet and the conducting gates.
 
@@ -2324,9 +2327,9 @@ time of
 Inserting the previously chosen values for these coefficients, we find
 $t_d \approx \tdDim$.
 
-In order to estimate the magnitude of the signal, we first calculate the
-background chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F
-l_{\text{ref}}^{-1} \hat{\mu}_0 = \muDim$.
+To estimate the magnitude of the signal, we first calculate the background
+chemical potential $\mu_0 = \epsilon^{3/4} \hbar v_F l_{\text{ref}}^{-1}
+\hat{\mu}_0 = \muDim$.
 From this, we find the background voltage $V_0 = \mu_0/e =
 \voltageDim$.
 Then, the signal voltage $V_1 = \mu_1/e$ would be a factor of $\epsilon
@@ -2381,8 +2384,8 @@ electrons.
 %  \input{Schematic.tikz}
   \includegraphics{Schematic.eps}
   \caption{(Color online) Side view of the proposed experimental setup;
-    the graphene is sandwiched between two layers of dielectric, further
-    sandwiched between two conducting gates.
+    the graphene is sandwiched between two layers of dielectric, and
+    further sandwiched between two conducting gates.
     A source and sink on either edge of the graphene generate the
     background current $u_0$.
     The pulse generator produces the soliton and the detector detects
@@ -2443,8 +2446,8 @@ Such a fast propagation speed could make measurement difficult.
 One way to mitigate this is to impose a counter-current $u_0$ in the
 opposite direction of propagation; as detailed in \cref{sec:stationary},
 it is possible to choose a background current $u_0 + \epsilon U_1$ such
-that the soliton is stationary in the lab frame $v_0 + \epsilon v_1 =
-0$.
+that the soliton is stationary in the laboratory frame $v_0 + \epsilon v_1
+= 0$.
 Doing this should make obtaining the height measurements much easier.
 In fact, the speed measurements are still feasible in this setup since
 the dissipation causes $v_1$, and hence the control current $U_1$, to
@@ -2564,7 +2567,7 @@ function is separable over modes ($A$ and $\vec{p}$): $\mathcal{Z} =
 Additionally, we have the excitation energy $\energy_A(\vec{p}) = v_F
 \abs{\vec{p}}$, $\Omega_{d-1} = 2 \pi^{d/2}/\Gamma(d/2)$ the surface
 area of a unit $(d-1)$-sphere, $\Gamma$ is the gamma function, and
-$\Li_{d}$ the polylogarithm of order-$d+1$.
+$\Li_{d}$ the polylogarithm of order $d+1$.
 Note that the sum over species runs over spin/valley degeneracy (giving
 a factor of 4) as well as electrons/holes with $q_A = \pm 1$.
 More specifically, $\sum_A \ln(\mathcal{Z}_A) = 4
@@ -2707,13 +2710,13 @@ Depending on the physical regime of interest (Fermi \vs Dirac) as well
 as the relative size of terms (\eg how large $\epsilon$ is compared to
 $\sigma_Q \hbar/e^2$), different nondimensionalization choices may be
 appropriate.
-In order to elucidate the relationship between these various schemes a
-single, general nondimensionalization can be performed.
-In this section, we will use a unit system where $\hbar = v_F = k_B =
+To elucidate the relationship between these various schemes a single,
+general nondimensionalization can be performed.
+In this section, we will use a unit system in which $\hbar = v_F = k_B =
 l_{\text{ref}} = e = 1$.
 Note: we are only nondimensionalizing ($\hbar = 1$, \etc), but not
 normalizing; \ie we are not requiring that all quantities are unity
-(unlike the quantities denoted earlier by hats).
+(unlike the quantities denoted earlier by carets).
 
 For convenience, the main results are collected here:
 \begin{equation}
@@ -2929,7 +2932,7 @@ These results follow from the application of dominant balance.
 First, we define a small nondimensional parameter $\epsilon \ll 1$ as
 our expansion parameter: that is, all terms will be expanded in integer
 powers of $\epsilon$ as $y = y_0 + \epsilon y_1 + \ldots$.
-Further, we will assume that all leading order quantities are uniform in
+Further, we will assume that all leading-order quantities are uniform in
 space and constant in time (\ie $y(x,t) = y_0 + \epsilon y_1(x,t) +
 \ldots$).
 This implies that derivatives will always generate one extra factor of
@@ -2997,7 +3000,7 @@ requirement.
 
 Moving onto the shear- and bulk-viscosity terms, we introduce a second
 parameter $p \in \mathbb{N} \ge 0$.
-This parameter is defined such that $p=0$ ensures the shear/bulk
+This parameter is defined such that $p=0$ ensures that the shear/bulk
 viscosities appear in our first-order correction equations, $p=1$ would
 push these terms to second-order corrections, and so on.
 Since we are only concerned with first-order corrections, this means
@@ -3308,11 +3311,11 @@ to obtain
       \frac{\mu_0^3}{T_0^2}\pqty{\pdv{x}+u_0\pdv{t_0}}^2 \Biggr] \\
     &\qquad \times \pqty{v_0^{(+)} \pdv{x} - \pdv{t_0}} \pqty{v_0^{(-)}
       \pdv{x} - \pdv{t_0}} u_2 \\
-    & = \text{L.O.T.} \,,
+    & = \text{LOT} \,,
   \end{aligned}
   \label{eq:HOT_inhom_adi}
 \end{equation}
-where L.O.T.\ represents lower-order terms (\ie $n_1$, $u_1$, \etc).
+where LOT represents lower-order terms (\ie $n_1$, $u_1$, \etc).
 
 It is instructive here to change variables to
 $\chi^{(\pm)}_0=x+v_0^{(\pm)} t_0$.
@@ -3327,14 +3330,14 @@ Then, the equation becomes
       \frac{\mu_0^3}{T_0^2}\bqty{\sum_{\pm} \pqty{1+u_0 v_0^{(\pm)}}
       \pdv{\chi_0^{(\pm)}}}^2 \Biggr\} \\
     &\qquad \times \pdv{\chi^{(-)}_0} \pdv{\chi^{(+)}_0} u_2 \\
-    & = \text{L.O.T.}
+    & = \text{LOT}
   \end{aligned}
 \end{equation}
 This is where we encounter an apparent problem.
 Upon inserting our solutions for the lower-order terms, we find the
 right-hand side depends on products and derivatives of
 $f\pqty{\chi^{(+)}_0}$.
-This implies that the L.O.T.\ is solely a function of $\chi^{(+)}_0$.
+This implies that the LOT is solely a function of $\chi^{(+)}_0$.
 
 However, we see that functions of the form $f(\chi^{(+)})$ are also
 solutions to the homogeneous equation in \cref{eq:HOT_inhom_adi} due to
@@ -3347,7 +3350,7 @@ rise to solutions of the form $\chi^{(-)}_0 f^{(3)}\pqty{\chi^{(+)}_0}$.
 This grows unbounded in $\chi^{(-)}_0$---and hence, in time $t$.
 This will eventually cause $\abs{u_2} > \abs{u_1}$, invalidating the
 perturbation expansion.
-Thus, unless L.O.T.\ vanishes identically, it will give rise to
+Thus, unless LOT vanishes identically, it will give rise to
 $\chi^{(\pm)}_0$-secular terms in $u_2$---\ie solutions growing
 unbounded in $t_0$ or $x$.
 
@@ -3409,8 +3412,8 @@ $\delta$.
 
 Then, another short multiple scales expansion for $n_1$ can be done in
 $\delta = \order{\mathcal{G}/\mathcal{A}}$.
-In order to be consistent with our original perturbation series, we
-require that $\epsilon \ll \delta \ll 1$.
+To be consistent with our original perturbation series, we require that
+$\epsilon \ll \delta \ll 1$.
 As usual, we expand $n_1$ as $n_1 = n_1^{(0)} + \delta n_1^{(1)}$ and
 $\partial_{t_1} = \partial_{\tau_0} + \delta \partial_{\tau_1}$.
 Then, to leading order, we have
