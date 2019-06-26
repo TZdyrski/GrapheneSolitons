@@ -69,13 +69,14 @@
   {Lifshitz}},\ }\bibfield  {title} {\bibinfo {title} {Fluid mechanics, 1959},\
   }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Course of
   theoretical physics}\ } (\bibinfo {year} {1959})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Landau}(1959)}]{landau1959theory}%
+\bibitem [{\citenamefont {Landau}(1956)}]{landau1956theory}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
-  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {On the theory of the fermi
-  liquid},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Sov.
-  Phys. JETP}\ }\textbf {\bibinfo {volume} {8}},\ \bibinfo {pages} {70}
-  (\bibinfo {year} {1959})}\BibitemShut {NoStop}%
+  {Landau}},\ }\bibfield  {title} {\bibinfo {title} {The theory of a fermi
+  liquid},\ }\href {http://www.jetp.ac.ru/cgi-bin/dn/e_003_06_0920.pdf}
+  {\bibfield  {journal} {\bibinfo  {journal} {J Exp Theor Phys}\ }\textbf
+  {\bibinfo {volume} {3}},\ \bibinfo {pages} {920} (\bibinfo {year}
+  {1956})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Novoselov}\ \emph {et~al.}(2005)\citenamefont
   {Novoselov}, \citenamefont {Geim}, \citenamefont {Morozov}, \citenamefont
   {Jiang}, \citenamefont {Katsnelson}, \citenamefont {Grigorieva},
@@ -91,8 +92,8 @@
   {\bibfnamefont {A.~A.}\ \bibnamefont {Firsov}},\ }\bibfield  {title}
   {\bibinfo {title} {Two-dimensional gas of massless dirac fermions in
   graphene},\ }\href {https://doi.org/10.1038/nature04233} {\bibfield
-  {journal} {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {438}},\
-  \bibinfo {pages} {197} (\bibinfo {year} {2005})},\ \Eprint
+  {journal} {\bibinfo  {journal} {Nature (London)}\ }\textbf {\bibinfo {volume}
+  {438}},\ \bibinfo {pages} {197} (\bibinfo {year} {2005})},\ \Eprint
   {https://arxiv.org/abs/cond-mat/0509330} {cond-mat/0509330} \BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Crossno}\ \emph {et~al.}(2016)\citenamefont
@@ -270,8 +271,8 @@
 \bibitem [{Note2()}]{Note2}%
   \BibitemOpen
   \bibinfo {note} {Note that, as mentioned previously, $\delta \sim \partial $;
-  the factor of $l_{ee}$ is implicit in the definitions of the dissipative
-  coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
+  the factor of $l_{\protect \text {ee}}$ is implicit in the definitions of the
+  dissipative coefficients $\sigma _Q$, $\eta $, and $\zeta $~\protect \citep
   {lucas2018hydrodynamics}.}\BibitemShut {Stop}%
 \bibitem [{\citenamefont {Gurzhi}(1963)}]{gurzhi1963minimum}%
   \BibitemOpen
@@ -318,7 +319,7 @@
 \bibitem [{Note3()}]{Note3}%
   \BibitemOpen
   \bibinfo {note} {The Stefan-Boltzmann law would give a power loss rate of
-  $P_r = \sigma \epsilon \qty [(T_0+ T_1)^4-T_0^4] \approx 4 \sigma \epsilon
+  $P_r = \sigma \epsilon \bqty {(T_0+ T_1)^4-T_0^4} \approx 4 \sigma \epsilon
   T_0^3 T_1$, with $\sigma = \SI {5.67e-8}{\watt \per \meter \squared \per
   \kelvin \tothe {4}}$ and $\epsilon \le 1$ graphene's emissivity. Using
   $\epsilon \approx \SI {1}{\percent }$~\protect \citep {freitag2010thermal},
@@ -452,7 +453,7 @@
   removed for brevity.}\BibitemShut {Stop}%
 \bibitem [{Note9()}]{Note9}%
   \BibitemOpen
-  \bibinfo {note} {Hence, $c_1$ is the normalized, order-unity analogue of
+  \bibinfo {note} {Hence, $c_1$ is the normalized, order-unity analog of
   $n_{\protect \text {max}}$.}\BibitemShut {Stop}%
 \bibitem [{\citenamefont {Svintsov}\ \emph {et~al.}(2012)\citenamefont
   {Svintsov}, \citenamefont {Vyurkov}, \citenamefont {Yurchenko}, \citenamefont
@@ -472,22 +473,22 @@
 \bibitem [{Note10()}]{Note10}%
   \BibitemOpen
   \bibinfo {note} {The sign of the $\beta ^2$ term multiplying $u \partial _x
-  u$ in \protect \citet [Eq.{} (16)][]{svintsov2013hydrodynamic} should be
-  flipped. Additionally, the expression for $F(\nu )$ in Eq.{} (26) should read
-  \begin {equation} \begin {aligned} F(\nu ) &= \protect \mathaccentV
+  u$ in Eq.{} (16) of Ref.\ \protect \citep {svintsov2013hydrodynamic} should
+  be flipped. Additionally, the expression for $F(\nu )$ in Eq.{} (26) should
+  read \begin {equation} \begin {aligned} F(\nu ) &= \protect \mathaccentV
   {tilde}07E{s}_0^2 -\protect \frac {\beta ^2}{2} -\protect \frac {\beta
   _0^2}{1+\nu } \\ &\hskip 2em\relax - \protect \frac {\beta _0^2 \beta
   ^2}{(1+\nu )^2} \protect \frac {5-6\xi }{1-\beta ^2} + \protect \frac {\nu
   \beta _0^2 (3-4 \xi )}{(1+\nu )^2} \protect \tmspace +\thinmuskip {.1667em}.
   \end {aligned} \end {equation} In the KdV equation, Eq.{} (27), the
   coefficient of the $\nu \partial _{\zeta } \nu $ term should be \begin
-  {equation} (1-\xi ) \qty (2\protect \mathaccentV {tilde}07E{s}_0^2-\protect
-  \frac {4}{3}\xi +4\beta _0^2) \protect \tmspace +\thinmuskip {.1667em}. \end
+  {equation} (1-\xi ) \pqty {2\protect \mathaccentV {tilde}07E{s}_0^2-\protect
+  \frac {4}{3}\xi +4\beta _0^2} \protect \tmspace +\thinmuskip {.1667em}. \end
   {equation} Also, the solution to the KdV equation, Eq.{} (28), should be
   \begin {equation} \delta n(z) = \delta n_{\protect \text {max}} \cosh
-  ^{-2}\qty [\protect \frac {z}{2} \protect \sqrt {\protect \frac {\protect \bm
-  {2}}{d_1 d_2} \protect \frac {s_0^2}{2 s_0^2-v_F^2}\protect \frac {\delta
-  n_{\protect \text {max}}}{n_0}}] \protect \tmspace +\thinmuskip {.1667em},
+  ^{-2}\bqty {\protect \frac {z}{2} \protect \sqrt {\protect \frac {\protect
+  \bm {2}}{d_1 d_2} \protect \frac {s_0^2}{2 s_0^2-v_F^2}\protect \frac {\delta
+  n_{\protect \text {max}}}{n_0}}} \protect \tmspace +\thinmuskip {.1667em},
   \end {equation} with Eq.{} (29) changed to \begin {equation} \delta
   n_{\protect \text {max}} = \protect \bm {3} \protect \frac {n_0}{2} \protect
   \frac {u_0^2-s_0^2}{s_0^2} \protect \tmspace +\thinmuskip {.1667em}, \end
@@ -496,8 +497,8 @@
   multiplying the $u_0 \partial _x \delta u$ term. Furthermore, the dispersion
   relation, Eq.(36), should read \begin {equation} \scriptstyle s_{\pm } =
   \protect \frac {u_0 (2-2 \xi _0+\gamma ) \pm \protect \sqrt {s_0^2(1+\gamma )
-  + u_0^2 \qty [(2-2\xi _0+\gamma )^2 -(1+\gamma )\qty (3-\protect \frac
-  {10}{3}\xi _0+\gamma )] }}{1+\gamma } \protect \tmspace +\thinmuskip
+  + u_0^2 \bqty {(2-2\xi _0+\gamma )^2 -(1+\gamma )\pqty {3-\protect \frac
+  {10}{3}\xi _0+\gamma }} }}{1+\gamma } \protect \tmspace +\thinmuskip
   {.1667em}. \end {equation}}\BibitemShut {NoStop}%
 \bibitem [{Note11()}]{Note11}%
   \BibitemOpen
@@ -687,20 +688,20 @@
   [cond-mat]} \BibitemShut {NoStop}%
 \bibitem [{Note19()}]{Note19}%
   \BibitemOpen
-  \bibinfo {note} {\label {foot:disallowed_params} Note that one combination of
-  parameters is not allowed in this derivation: $m < -1$ and $q=0$. Owing to
-  the thermodynamic relations, $m < -1$ implies that $T_1$ will depend on
-  density and pressure of the form $n_{1+\abs {m}}$ and $P_{1+\abs {m}}$. We
-  are able manipulate the results for $m=-1$ (\protect \cf \protect \cref
-  {sec:MMS_first_order_adi}) to handle these $n_2$ and $P_2$ terms. However,
-  for $m < -1$, these terms cannot be eliminated. If $q > 0$, then $\mu _1$ and
-  $T_1$ do not appear in our first-order corrections, so this is acceptable; if
-  $q = 0$, we would have these $n_{1+\abs {m}}$ and $P_{1+\abs {m}}$ terms
-  which cannot be eliminated.}\BibitemShut {Stop}%
+  \bibinfo {note} {Note that one combination of parameters is not allowed in
+  this derivation: $m < -1$ and $q=0$. Owing to the thermodynamic relations, $m
+  < -1$ implies that $T_1$ will depend on density and pressure of the form
+  $n_{1+\abs {m}}$ and $P_{1+\abs {m}}$. We are able to manipulate the results
+  for $m=-1$ (\protect \cf \protect \cref {sec:MMS_first_order_adi}) to handle
+  these $n_2$ and $P_2$ terms. However, for $m < -1$, these terms cannot be
+  eliminated. If $q > 0$, then $\mu _1$ and $T_1$ do not appear in our
+  first-order corrections, so this is acceptable; if $q = 0$, we would have
+  these $n_{1+\abs {m}}$ and $P_{1+\abs {m}}$ terms which cannot be
+  eliminated.}\BibitemShut {Stop}%
 \bibitem [{Note20()}]{Note20}%
   \BibitemOpen
-  \bibinfo {note} {Furthermore, $m<-1$ precludes the choice of $q=0$; see \ref
-  {foot:disallowed_params}.}\BibitemShut {Stop}%
+  \bibinfo {note} {Furthermore, $m<-1$ precludes the choice of $q=0$; see
+  footnote{} \cite {Note19}}\BibitemShut {NoStop}%
 \bibitem [{Note21()}]{Note21}%
   \BibitemOpen
   \bibinfo {note} {Note that the expression for $\sigma _Q$ in the Fermi regime
