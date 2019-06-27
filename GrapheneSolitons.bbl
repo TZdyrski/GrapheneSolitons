@@ -74,9 +74,9 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
   {Landau}},\ }\bibfield  {title} {\bibinfo {title} {The theory of a fermi
   liquid},\ }\href {http://www.jetp.ac.ru/cgi-bin/dn/e_003_06_0920.pdf}
-  {\bibfield  {journal} {\bibinfo  {journal} {J Exp Theor Phys}\ }\textbf
-  {\bibinfo {volume} {3}},\ \bibinfo {pages} {920} (\bibinfo {year}
-  {1956})}\BibitemShut {NoStop}%
+  {\bibfield  {journal} {\bibinfo  {journal} {Journal of Experimental and
+  Theoretical Physics}\ }\textbf {\bibinfo {volume} {3}},\ \bibinfo {pages}
+  {920} (\bibinfo {year} {1956})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Novoselov}\ \emph {et~al.}(2005)\citenamefont
   {Novoselov}, \citenamefont {Geim}, \citenamefont {Morozov}, \citenamefont
   {Jiang}, \citenamefont {Katsnelson}, \citenamefont {Grigorieva},
@@ -280,8 +280,9 @@
   {Gurzhi}},\ }\bibfield  {title} {\bibinfo {title} {Minimum of resistance in
   impurity-free conductors},\ }\href
   {http://www.jetp.ac.ru/cgi-bin/dn/e_017_02_0521.pdf} {\bibfield  {journal}
-  {\bibinfo  {journal} {J Exp Theor Phys}\ }\textbf {\bibinfo {volume} {17}},\
-  \bibinfo {pages} {521} (\bibinfo {year} {1963})}\BibitemShut {NoStop}%
+  {\bibinfo  {journal} {Journal of Experimental and Theoretical Physics}\
+  }\textbf {\bibinfo {volume} {17}},\ \bibinfo {pages} {521} (\bibinfo {year}
+  {1963})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bandurin}\ \emph {et~al.}(2018)\citenamefont
   {Bandurin}, \citenamefont {Shytov}, \citenamefont {Levitov}, \citenamefont
   {Kumar}, \citenamefont {Berdyugin}, \citenamefont {Shalom}, \citenamefont
