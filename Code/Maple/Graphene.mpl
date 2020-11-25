@@ -229,10 +229,66 @@ export
   UnitTests,
   Graphene:
 
-UnitTests := proc()
-#local
+UnitTests := proc(
+{
+quiet_tests::truefalse:=false, # display test results
+## Specify factors of epsilon (see writeup for meaning of m, p, q, etc)
+nondim_orders::set:={m=1,p=0,q=0,sigma_Q_order=1/2,eta_order=0,zeta_order=0},
+## Adiabatic or isothermal conditions
+adiabatic::truefalse:=false,
+# Frame choice
+v0equals0::truefalse:=true, # choose u0 such that v0:=0
+v1equals0::truefalse:=false, # choose U1 such that v1:=0
+v1HalfEquals0::truefalse:=false, # choose U1 such that it is half the required value for v1:=0 (this can give a nicer plot)
+## Printing options
+print_num_values::truefalse:=false, # Print numerical values of variables
+print_dimensional::truefalse:=false, # Print dimensional form of variables
+print_coeffs_of_dim_vars::truefalse:=false, # Print KdVB coeffs using dimensional variables
+print_observables_without_free_param::truefalse:=false, # Print observables after eliminating free param c1
+verify_full_sol::truefalse:=false # Verify final form of fullly substituted solution
+}
+)
+local
 #  PhysicsProcTest,
-#  MetricBugTest:
+#  MetricBugTest,
+  pdes,
+  delta__def,
+  indicator,
+  deltas,
+  clean_pdes,
+  entropy_div,
+  calculated_entropy_div,
+  min_order,
+  adiabatic_local,
+  comb_result,
+  comb_clean,
+  DiracEq,
+  FermiTerms,
+  result_assume,
+  coefficients,
+  KdVB,
+  compat_assume,
+  coefficients_adi,
+  coefficients_iso,
+  sigma_q_terms,
+  result_gen,
+  KdVB__deriv,
+  U2,
+  HOT,
+  compat_gen,
+  result_HOT,
+  cleaner_HOT,
+  sol,
+  physical_units,
+  LL,
+  kappa__norm,
+  nondim_vals,
+  thermo_coeffs,
+  dim_to_nondim,
+  physical_constants,
+  nondim_to_dim,
+  char_units,
+  common_factor:
 
 description "Run unit tests.":
 
@@ -281,310 +337,7 @@ description "Run unit tests.":
 #  -diff(n(X),x1)*u(X),
 #  label="Physics metric Bug Fix Test"):
 
-# Test Dissipationless equations
-CodeTools:-Test(expand(Graphene(1)),
-[[D[1](n__0)(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*u__1(x,t__0)+D[1](n__0)(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)^2*u__1(x,t__0)+u__0(x,t__0)*D[1]( n__1)(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)+n__0(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)^2*D[1](u__1)(x,t__0)+3*D[1](u__0)(x,t__0)*n__0(x,t__0)/(1- u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)*u__1(x,t__0)+3*D[1](u__0)(x,t__0)*u__0(x,t__0)^3*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(5/2)*u__1(x,t__0)+D[1](u__0)(x, t__0)*u__0(x,t__0)^2*n__1(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)+n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*D[1](u__1)(x,t__0)+D[1](u__0)(x,t__0)*n__1(x,t__0)/( 1-u__0(x,t__0)^2)^(1/2)+D[2](n__0)(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)*u__1(x,t__0)+D[2](n__1)(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)+n__0(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)*D[2](u__1)(x,t__0)+D[2](u__0)(x,t__0)*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__1(x,t__0)+3*D[2](u__0)(x,t__0) *n__0(x,t__0)/(1-u__0(x,t__0)^2)^(5/2)*u__0(x,t__0)^2*u__1(x,t__0)+D[2](u__0)(x,t__0)*u__0(x,t__0)*n__1(x,t__0)/(1-u__0(x,t__0)^2)^(3/2) = 0, 2/(-1+ u__0(x,t__0)^2)^2*u__0(x,t__0)^2*D[1](u__1)(x,t__0)*e__0(x,t__0)+2/(-1+u__0(x,t__0)^2)^2*u__0(x,t__0)^2*D[1](u__1)(x,t__0)*P__0(x,t__0)+2*D[1](u__0)( x,t__0)*u__0(x,t__0)^2/(-1+u__0(x,t__0)^2)^2*e__1(x,t__0)+2*D[1](u__0)(x,t__0)*u__0(x,t__0)^2/(-1+u__0(x,t__0)^2)^2*P__1(x,t__0)+2/(-1+u__0(x,t__0)^2)^2*u__0(x,t__0)*D[2](u__1)(x,t__0)*e__0(x,t__0)+2/(-1+u__0(x,t__0)^2)^2*u__0(x,t__0)*D[2](u__1)(x,t__0)*P__0(x,t__0)+2*D[2](u__0)(x,t__0)/(-1+u__0(x ,t__0)^2)^2*u__1(x,t__0)*e__0(x,t__0)+2*D[2](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)^2*u__1(x,t__0)*P__0(x,t__0)+2*D[2](u__0)(x,t__0)*u__0(x,t__0)/(-1+u__0 (x,t__0)^2)^2*e__1(x,t__0)+2*D[2](u__0)(x,t__0)*u__0(x,t__0)/(-1+u__0(x,t__0)^2)^2*P__1(x,t__0)+1/(1-u__0(x,t__0)^2)*u__1(x,t__0)*D[1](e__0)(x,t__0)+ 1/(1-u__0(x,t__0)^2)*u__1(x,t__0)*D[1](P__0)(x,t__0)+1/(1-u__0(x,t__0)^2)*u__0(x,t__0)*D[1](e__1)(x,t__0)+1/(1-u__0(x,t__0)^2)*u__0(x,t__0)*D[1](P__1)(x,t__0)+1/(1-u__0(x,t__0)^2)*D[1](u__1)(x,t__0)*e__0(x,t__0)+1/(1-u__0(x,t__0)^2)*D[1](u__1)(x,t__0)*P__0(x,t__0)+1/(1-u__0(x,t__0)^2)*D[1](u__0)(x ,t__0)*e__1(x,t__0)+1/(1-u__0(x,t__0)^2)*D[1](u__0)(x,t__0)*P__1(x,t__0)+1/(1-u__0(x,t__0)^2)*D[2](e__1)(x,t__0)+1/(1-u__0(x,t__0)^2)*D[2](P__1)(x, t__0)-8*D[2](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)^3*u__0(x,t__0)^2*u__1(x,t__0)*e__0(x,t__0)-8*D[2](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)^3*u__0(x,t__0)^2* u__1(x,t__0)*P__0(x,t__0)-2/(1-u__0(x,t__0)^2)*u__0(x,t__0)^2/(-1+u__0(x,t__0)^2)*u__1(x,t__0)*D[1](e__0)(x,t__0)-2/(1-u__0(x,t__0)^2)*u__0(x,t__0)^2 /(-1+u__0(x,t__0)^2)*u__1(x,t__0)*D[1](P__0)(x,t__0)+4*D[1](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)^2*u__0(x,t__0)*u__1(x,t__0)*e__0(x,t__0)+4*D[1](u__0)(x ,t__0)/(-1+u__0(x,t__0)^2)^2*u__0(x,t__0)*u__1(x,t__0)*P__0(x,t__0)-8*D[1](u__0)(x,t__0)*u__0(x,t__0)^3/(-1+u__0(x,t__0)^2)^3*u__1(x,t__0)*e__0(x, t__0)-8*D[1](u__0)(x,t__0)*u__0(x,t__0)^3/(-1+u__0(x,t__0)^2)^3*u__1(x,t__0)*P__0(x,t__0)-2/(1-u__0(x,t__0)^2)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)*u__1( x,t__0)*D[2](e__0)(x,t__0)-2/(1-u__0(x,t__0)^2)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)*u__1(x,t__0)*D[2](P__0)(x,t__0)-2/(1-u__0(x,t__0)^2)*D[1](u__0)(x, t__0)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)*u__1(x,t__0)*e__0(x,t__0)-2/(1-u__0(x,t__0)^2)*D[1](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)*u__1(x,t__0)*P__0(x,t__0)-D[2](P__1)(x,t__0) = AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*u__0(x,t__0)*d1*d2*D[1,1,1](n__0)(x,t__0)+AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*u__0(x,t__0)*D[1](n__1)(x,t__0)+D[1](n__0)(x,t__0)*AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*u__1(x,t__0)+D[1](n__0)(x,t__0)*AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)^2*u__1(x,t__0)+D[1](n__0)(x,t__0)*u__0(x,t__0)*AA*n__1(x,t__0)/(1-u__0(x,t__0)^2)^(1/2), 1/(1-u__0(x,t__0)^2) *u__0(x,t__0)*D[1](u__0)(x,t__0)*e__1(x,t__0)+e__0(x,t__0)/(1-u__0(x,t__0)^2)*u__0(x,t__0)*D[1](u__1)(x,t__0)+e__0(x,t__0)*D[1](u__0)(x,t__0)/(1-u__0 (x,t__0)^2)*u__1(x,t__0)-2*e__0(x,t__0)*D[1](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)^2*u__1(x,t__0)/(1-u__0(x,t__0)^2)+1/(1-u__0(x,t__0)^2)* u__0(x,t__0)*D[1](u__0)(x,t__0)*P__1(x,t__0)+P__0(x,t__0)/(1-u__0(x,t__0)^2)*u__0(x,t__0)*D[1](u__1)(x,t__0)+P__0(x,t__0)*D[1](u__0)(x,t__0)/(1-u__0( x,t__0)^2)*u__1(x,t__0)-2*P__0(x,t__0)*D[1](u__0)(x,t__0)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)^2*u__1(x,t__0)/(1-u__0(x,t__0)^2)+1/(1-u__0(x,t__0)^2)*D[2 ](u__0)(x,t__0)*e__1(x,t__0)+e__0(x,t__0)/(1-u__0(x,t__0)^2)*D[2](u__1)(x,t__0)-2*e__0(x,t__0)/(-1+u__0(x,t__0)^2)*u__0(x,t__0)*u__1(x,t__0)/(1-u__0( x,t__0)^2)*D[2](u__0)(x,t__0)+1/(1-u__0(x,t__0)^2)*D[2](u__0)(x,t__0)*P__1(x,t__0)+P__0(x,t__0)/(1-u__0(x,t__0)^2)*D[2](u__1)(x,t__0)-2*P__0(x,t__0)/ (-1+u__0(x,t__0)^2)*u__0(x,t__0)*u__1(x,t__0)/(1-u__0(x,t__0)^2)*D[2](u__0)(x,t__0)+D[2](P__0)(x,t__0)*u__1(x,t__0)+D[2](P__1)(x,t__0)*u__0(x,t__0)+D [1](P__1)(x,t__0) = -AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*D[1,1,1](n__0)(x,t__0)*u__0(x,t__0)^2*d1*d2+AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*d1 *d2*D[1,1,1](n__0)(x,t__0)-2*AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*D[1](n__0)(x,t__0)*u__0(x,t__0)*u__1(x,t__0)-AA*n__0(x,t__0)/(1-u__0(x,t__0)^2) ^(1/2)*D[1](n__1)(x,t__0)*u__0(x,t__0)^2+AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*D[1](n__1)(x,t__0)-AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x, t__0)^3*u__1(x,t__0)*D[1](n__0)(x,t__0)+AA*n__0(x,t__0)/(1-u__0(x,t__0)^2)^(3/2)*u__0(x,t__0)*u__1(x,t__0)*D[1](n__0)(x,t__0)-AA*n__1(x,t__0)/(1-u__0 (x,t__0)^2)^(1/2)*D[1](n__0)(x,t__0)*u__0(x,t__0)^2+AA*n__1(x,t__0)/(1-u__0(x,t__0)^2)^(1/2)*D[1](n__0)(x,t__0)]],
-label="1st-Order Dissipationless Code Generation"):
-
-end proc:
-
-Graphene := proc(
-  e_order::integer:=1, # highest order in epsilon to keep (leading order is e_order 1)
-  {leading_order_eqs::integer:=1, # Leading order of perturbation expansion for dependent variable
-   nondim_orders::Or(list,set)(name=numeric):={m=1,p=0,q=0,sigma_Q_order=0,eta_order=0,zeta_order=0}, # List or set of the form name=numeric with a name for each of the following: {m,p,q,sigma_Q_order,eta_order,zeta_order} ; additionally, m must be a non-zero integer, and p and q must be non-negative integers
-   t_num::integer:=e_order-leading_order_eqs+1, # number of time scales to implement
-   MMS::truefalse:=false}, # if true (default: false), use the method of
-                           # multiple scales instead of the Poincare-Lindstedt method
-  $)
-local
-  entropy_div,
-  PDEs,
-  cleaner_PDES,
-  ts,
-  constraints,
-  trial_functions,
-  multiplier,
-  j,
-  orth_basis,
-  tsZero,
-  ICs,
-  l,
-  const,
-  exclude_vars,
-  ind_vars,
-  assumptions,
-  constantsToReplace,
-  unit,
-  pdes,
-  IndDefs,
-  DepDefs,
-  new_ind_vars:
-
-# Load packages
-read("MultipleScales.mpl"):
-
-interface(ansi=true, errorbreak=2):
-
-# Define our system of equations
-PDEs :=
-[(-((temp(x,t)*Gamma(x,t)^2-temp(x,t))*diff(diff(chempot_on_temp(x,t),t),t)+temp(x,t)*(u(x,t)^2*Gamma(x,t)^2+1)*diff(diff(chempot_on_temp(x,t),x),x)+
-2*u(x,t)*temp(x,t)*Gamma(x,t)^2*diff(diff(chempot_on_temp(x,t),t),x)+(2*u(x,t)*temp(x,t)*Gamma(x,t)*diff(Gamma(x,t),t)+2*u(x,t)^2*temp(x,t)*Gamma(x,t
-)*diff(Gamma(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(temp(x,t),t)+(u(x,t)^2*Gamma(x,t)^2+1)*diff(temp(x,t),x)+2*Gamma(x,t)^2*temp(x,t)*(u(x,t)*diff(u(x,t),x
-)+1/2*diff(u(x,t),t)))*diff(chempot_on_temp(x,t),x)+2*diff(chempot_on_temp(x,t),t)*(temp(x,t)*Gamma(x,t)*diff(Gamma(x,t),t)+u(x,t)*temp(x,t)*Gamma(x,
-t)*diff(Gamma(x,t),x)+(1/2*Gamma(x,t)^2-1/2)*diff(temp(x,t),t)+1/2*Gamma(x,t)^2*(u(x,t)*diff(temp(x,t),x)+temp(x,t)*diff(u(x,t),x))))*sigma_Q*epsilon
-^(q+1/2*m+1/2*abs(m)+1)+(u(x,t)*Gamma(x,t)*epsilon^(q+1)*diff(diff(phi(x,t),t),x)*sigma_Q+Gamma(x,t)*epsilon^(q+1)*sigma_Q*diff(diff(phi(x,t),x),x)+
-diff(phi(x,t),x)*sigma_Q*(u(x,t)*diff(Gamma(x,t),t)+Gamma(x,t)*diff(u(x,t),t)+diff(Gamma(x,t),x))*epsilon^(q+1)+(n(x,t)*diff(Gamma(x,t),t)+n(x,t)*
-diff(Gamma(x,t),x)*u(x,t)+Gamma(x,t)*(u(x,t)*diff(n(x,t),x)+n(x,t)*diff(u(x,t),x)+diff(n(x,t),t)))*ee)*ee)/ee^2 = 0, (-zeta*d*((Gamma(x,t)^2-1)*diff(
-diff(Gamma(x,t),t),t)+(2*u(x,t)*Gamma(x,t)^2-u(x,t))*diff(diff(Gamma(x,t),t),x)+(Gamma(x,t)^3-Gamma(x,t))*diff(diff(u(x,t),t),x)+diff(diff(Gamma(x,t)
-,x),x)*u(x,t)^2*Gamma(x,t)^2+diff(diff(u(x,t),x),x)*u(x,t)*Gamma(x,t)^3+2*diff(Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)+(4*u(x,t)*Gamma(x,t)*diff(Gamma(x,
-t),t)+5*u(x,t)*Gamma(x,t)^2*diff(u(x,t),x)+diff(u(x,t),t)*(Gamma(x,t)^2-1))*diff(Gamma(x,t),x)+2*diff(Gamma(x,t),t)^2*Gamma(x,t)+diff(u(x,t),x)*(4*
-Gamma(x,t)^2-1)*diff(Gamma(x,t),t)+diff(u(x,t),x)^2*Gamma(x,t)^3)*epsilon^(-eta_order+p+1+zeta_order)-2*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(-d*u(x,t)
-^2+2*d-2)*Gamma(x,t)^2-d+1)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),t)-4*u(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(-1/4*d*u(x,t)^2+5/4*d-2)*Gamma(
-x,t)^2-1/4*d+1/2)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),x)-4*Gamma(x,t)*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^4+(-1/4*d*u(x,t)^2+1/4*d-1)*Gamma(x,t)
-^2-1/4*d+1/2)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),x)-2*(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)*Gamma(x,t)^4+((3/2*d-2)*u(x,t)^2-1/2*d)*Gamma(x,t)^2+1
-/2*d)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),x),x)-2*((1+(d-1)*u(x,t)^2)*Gamma(x,t)^2+d-2)*u(x,t)*Gamma(x,t)^3*epsilon^(p+1)*eta*diff(diff(u(x,t),x),
-x)-2*d*u(x,t)*Gamma(x,t)^3*epsilon^(p+1)*eta*(Gamma(x,t)-1)*(Gamma(x,t)+1)*diff(diff(u(x,t),t),t)-8*(Gamma(x,t)*(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)
-*Gamma(x,t)^2+(-1+3/4*d)*u(x,t)^2-1/4*d)*diff(Gamma(x,t),x)^2+(2*u(x,t)*Gamma(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2-1/8*d*u(x,t)^2+5/8*d-1)*diff(
-Gamma(x,t),t)+9/4*u(x,t)*Gamma(x,t)^2*(((d-1)*u(x,t)^2-2/9*d+7/9)*Gamma(x,t)^2+2/3*d-10/9)*diff(u(x,t),x)+2*(((d-3/8)*u(x,t)^2-1/8*d+1/8)*Gamma(x,t)^
-4+(-3/16*d*u(x,t)^2+5/16*d-1/4)*Gamma(x,t)^2-1/16*d+1/8)*diff(u(x,t),t))*diff(Gamma(x,t),x)+Gamma(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2+d-1/2*d*u(x
-,t)^2-1)*diff(Gamma(x,t),t)^2+((((2*d-2)*u(x,t)^2+3/2-1/4*d)*Gamma(x,t)^4+(-2+3/8*d-3/8*d*u(x,t)^2)*Gamma(x,t)^2-1/8*d+1/4)*diff(u(x,t),x)+7/4*u(x,t)
-*Gamma(x,t)^2*diff(u(x,t),t)*((d-2/7)*Gamma(x,t)^2-5/7*d))*diff(Gamma(x,t),t)+3/4*Gamma(x,t)^3*(((1/3+(d-1)*u(x,t)^2)*Gamma(x,t)^2+1/3*d-2/3)*diff(u(
-x,t),x)^2+4/3*u(x,t)*diff(u(x,t),t)*((d-1/2)*Gamma(x,t)^2-1/4*d)*diff(u(x,t),x)+1/3*d*diff(u(x,t),t)^2*(Gamma(x,t)-1)*(Gamma(x,t)+1)))*eta*epsilon^(p
-+1)+2*d*(u(x,t)*Gamma(x,t)*(e(x,t)+P(x,t))*diff(Gamma(x,t),x)+Gamma(x,t)*(e(x,t)+P(x,t))*diff(Gamma(x,t),t)+1/2*Gamma(x,t)^2*(e(x,t)+P(x,t))*diff(u(x
-,t),x)+(1/2*Gamma(x,t)^2-1/2)*diff(P(x,t),t)+1/2*Gamma(x,t)^2*(diff(P(x,t),x)*u(x,t)+diff(e(x,t),x)*u(x,t)+diff(e(x,t),t))))/d = -diff(phi(x,t),x)*((
-(u(x,t)^2*Gamma(x,t)^2+1)*diff(chempot_on_temp(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(chempot_on_temp(x,t),t))*temp(x,t)*sigma_Q*epsilon^(q+1/2*m+1/2*abs(m
-)+1)-Gamma(x,t)*ee*(u(x,t)*ee*n(x,t)+diff(phi(x,t),x)*sigma_Q*epsilon^(q+1)))/ee, (-zeta*d*((u(x,t)^2+1)*diff(diff(Gamma(x,t),t),x)+u(x,t)*diff(diff(
-Gamma(x,t),t),t)+u(x,t)*diff(diff(Gamma(x,t),x),x)+diff(diff(u(x,t),t),x)*u(x,t)*Gamma(x,t)+Gamma(x,t)*diff(diff(u(x,t),x),x)+u(x,t)*Gamma(x,t)^3*
-diff(u(x,t),x)^2+(Gamma(x,t)^3*diff(u(x,t),t)+(u(x,t)^2*Gamma(x,t)^2+2)*diff(Gamma(x,t),x)+u(x,t)*diff(Gamma(x,t),t)*(Gamma(x,t)^2+1))*diff(u(x,t),x)
-+(u(x,t)*(Gamma(x,t)^2+1)*diff(Gamma(x,t),x)+Gamma(x,t)^2*diff(Gamma(x,t),t))*diff(u(x,t),t))*epsilon^(-eta_order+p+1+zeta_order)-((d*u(x,t)^2-d)*
-Gamma(x,t)^2+d-2)*(u(x,t)^2+1)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),x)-((d*u(x,t)^2-d)*Gamma(x,t)^2+d-2)*u(x,t)*epsilon^(p+1)*eta*diff(diff(
-Gamma(x,t),t),t)-((d*u(x,t)^2-d)*Gamma(x,t)^2+d-2)*u(x,t)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),x),x)-u(x,t)*Gamma(x,t)*(d*(u(x,t)^2+3)*Gamma(x,t)^2
-+d-2)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),x)-2*Gamma(x,t)*epsilon^(p+1)*eta*(d*u(x,t)^2*Gamma(x,t)^2+d-1)*diff(diff(u(x,t),x),x)-(-1+(u(x,t)^2+1)*
-Gamma(x,t)^2)*d*Gamma(x,t)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),t)-2*(((1+(d-1)*u(x,t)^2)*Gamma(x,t)^2+3*d-2)*u(x,t)*Gamma(x,t)^3*diff(u(x,t),x)^2+(
-2*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^2+1/2*d*u(x,t)^2+d-1)*Gamma(x,t)^3*diff(u(x,t),t)+(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)*Gamma(x,t)^4+((6*d-2)*u(
-x,t)^2-d)*Gamma(x,t)^2+2*d-2)*diff(Gamma(x,t),x)+u(x,t)*diff(Gamma(x,t),t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(3/2*d*u(x,t)^2+7/2*d-2)*Gamma(x,t)^2+1
-/2*d-1))*diff(u(x,t),x)+d*u(x,t)*Gamma(x,t)^5*diff(u(x,t),t)^2+(u(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(3/2*d*u(x,t)^2+7/2*d-2)*Gamma(x,t)^2+1/2*d
--1)*diff(Gamma(x,t),x)+(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(2*d*u(x,t)^2+3*d-2)*Gamma(x,t)^2-d)*diff(Gamma(x,t),t))*diff(u(x,t),t)+d*Gamma(x,t)*(u(x,t
-)-1)*(u(x,t)+1)*(u(x,t)*diff(Gamma(x,t),t)+diff(Gamma(x,t),x))*(u(x,t)*diff(Gamma(x,t),x)+diff(Gamma(x,t),t)))*eta*epsilon^(p+1)+d*(u(x,t)*Gamma(x,t)
-^2*(e(x,t)+P(x,t))*diff(u(x,t),x)+Gamma(x,t)^2*(e(x,t)+P(x,t))*diff(u(x,t),t)+u(x,t)*diff(P(x,t),t)+diff(P(x,t),x)))/d = ((1+(u(x,t)^2-1)*Gamma(x,t)^
-2)*(u(x,t)*diff(chempot_on_temp(x,t),x)+diff(chempot_on_temp(x,t),t))*temp(x,t)*sigma_Q*epsilon^(q+1/2*m+1/2*abs(m)+1)-Gamma(x,t)*n(x,t)*ee^2*(u(x,t)
--1)*(u(x,t)+1))*diff(phi(x,t),x)/ee, diff(s(x,t),x)*epsilon = (-2*d*sigma_Q*temp(x,t)*Gamma(x,t)*diff(phi(x,t),x)*ee*(u(x,t)*diff(chempot_on_temp(x,t
-),t)+diff(chempot_on_temp(x,t),x))*epsilon^(-min(p,q,p+zeta_order-eta_order)+1/2*abs(m)+1/2*m+q)+zeta*d*(u(x,t)*diff(Gamma(x,t),x)+Gamma(x,t)*diff(u(
-x,t),x)+diff(Gamma(x,t),t))*((1+(u(x,t)^2-1)*Gamma(x,t)^2)*u(x,t)*diff(Gamma(x,t),x)+(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),t)+Gamma(x,t)*((u(
-x,t)^2*Gamma(x,t)^2+1)*diff(u(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(u(x,t),t)))*ee^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+p-eta_order+zeta_order)+((
-Gamma(x,t)^2-1)*diff(chempot_on_temp(x,t),t)^2+2*u(x,t)*Gamma(x,t)^2*diff(chempot_on_temp(x,t),t)*diff(chempot_on_temp(x,t),x)+diff(chempot_on_temp(x
-,t),x)^2*(u(x,t)^2*Gamma(x,t)^2+1))*d*sigma_Q*temp(x,t)^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+abs(m)+m+q)-(-2*eta*((u(x,t)^2*(u(x,t)-1)*(u(x,t)
-+1)*(d-1)*Gamma(x,t)^2+(d-1)*u(x,t)^2-1/2*d)*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),x)^2+(2*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*(((d-1)*u(x,t)^2-d+1
-)*Gamma(x,t)^2+1/2*d-1)*u(x,t)*diff(Gamma(x,t),t)+2*Gamma(x,t)*(((u(x,t)+1)*(u(x,t)-1)*(1/2+(d-1)*u(x,t)^2)*Gamma(x,t)^4+2*(u(x,t)^2-1/2)*(d-1)*Gamma
-(x,t)^2+d-1)*u(x,t)*diff(u(x,t),x)+((u(x,t)+1)*(u(x,t)-1)*(d-1/2)*u(x,t)^2*Gamma(x,t)^4+((3/2*d-1)*u(x,t)^2-1/2*d)*Gamma(x,t)^2+1/2*d)*diff(u(x,t),t)
-))*diff(Gamma(x,t),x)+(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2+d-1/2*d*u(x,t)^2-1)*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),t)^2+2*Gamma(x,t)*((-1+(u(
-x,t)+1)*(u(x,t)-1)*(1/2+(d-1)*u(x,t)^2)*Gamma(x,t)^4+(1+(d-2)*u(x,t)^2)*Gamma(x,t)^2)*diff(u(x,t),x)+((u(x,t)+1)*(u(x,t)-1)*(d-1/2)*Gamma(x,t)^4+(-1/
-2*d*u(x,t)^2+3/2*d-1)*Gamma(x,t)^2-1/2*d)*diff(u(x,t),t)*u(x,t))*diff(Gamma(x,t),t)+Gamma(x,t)^2*(((1+(d-1)*u(x,t)^2)*u(x,t)^2*Gamma(x,t)^4+2*(d-1)*u
-(x,t)^2*Gamma(x,t)^2+d-1)*diff(u(x,t),x)^2+2*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^2+d-1)*Gamma(x,t)^2*diff(u(x,t),t)*u(x,t)*diff(u(x,t),x)+d*diff(u(x,t
-),t)^2*(-1/2+u(x,t)^2*Gamma(x,t)^4+(-1/2*u(x,t)^2+1/2)*Gamma(x,t)^2)))*epsilon^(-min(p,q,p+zeta_order-eta_order)+p)+d*sigma_Q*Gamma(x,t)^2*diff(phi(x
-,t),x)^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+q)*(u(x,t)-1)*(u(x,t)+1))*ee^2)/temp(x,t)/d/ee^2]:
-
-# Test that nondim_orders contains the correct definitions
-eval({abs(m),p,q,sigma_Q_order,eta_order,zeta_order}, nondim_orders):
-if not type(%,set(numeric)) then
-  error("Parameter 'nondim_orders' must be a set/list of the form name=numeric with a name for each of the following: {m,p,q,sigma_Q_order,eta_order,zeta_order}"):
-end if:
-
-# Test that abs(m), p, and q are non-negative integers
-eval({abs(m),p,q}, nondim_orders):
-if not type(%,set(nonnegint)) then
-  error("The parameter 'm' in 'nondim_orders' must be a non-zero integer, and the parameters 'p' and 'q' in 'nondim_orders' must by non-negative integers"):
-end if:
-
-# Test that m \neq 0
-eval(m, nondim_orders):
-if % = 0 then
-  error("'m' in 'nondim_orders' must be non-zero integer."):
-end if:
-
-eval(zeta_order-eta_order, nondim_orders):
-if % < 0 then
-  error("Equations were derived under the assumption 'zeta_order' \ge 'eta_order'"):
-end if:
-
-eval([m, q], nondim_orders):
-if %[1] < -1 and %[2] = 0 then
-  error("'nondim_orders' with m < -1 and q = 0 is not supported; thermodynamics would require T_1 to depend on n_(1+abs(m)) and P_(1+abs(m)), which breaks the multiple scales approach for abs(m)>1"):
-end if:
-
-# Apply nondim_orders to epsilon orders in PDEs
-PDEs := simplify(eval(PDEs, nondim_orders)):
-
-cleaner_PDES := [
-diff(n(x,t)*Gamma(x,t),t)+diff(n(x,t)*u(x,t)*Gamma(x,t),x) = 0,
-diff(Gamma(x,t)^2*(e(x,t)+P(x,t)),t)+diff(Gamma(x,t)^2*u(x,t)*(e(x,t)+P(x,t)),x)-diff(P(x,t),t)=Gamma(x,t)*(-ee*n(x,t))*u(x,t)*E(x,t),
-Gamma(x,t)^2*(e(x,t)+P(x,t))*(diff(u(x,t),t)+u(x,t)*diff(u(x,t),x))+(u(x,t)*diff(P(x,t),t)+diff(P(x,t),x))=Gamma(x,t)*(-ee*n(x,t))*(E(x,t)-u(x,t)^2*E(x,t))]:
-
-cleaner_PDES := eval(%,
-{E=((x,t)->-diff(phi(x,t),x))}):
-
-# Remove dissipation
-eval(PDEs[1..3], {sigma_Q = 0, eta=0, zeta=0}):
-
-expand(% - cleaner_PDES):
-
-CodeTools:-Test(%, [0,0,0], label="Verify form of PDEs", quiet=true):
-
-# Insert electric potential
-phi = unapply(AA/(-ee)*(Gamma(x,t)*n(x,t) + 1/3*epsilon*d1*d2*diff(Gamma(x,t)*n(x,t),x,x)),x,t):
-PDEs := eval(PDEs,%):
-
-# Insert definition of Gamma
-Gamma = unapply(1/sqrt(1-u(x,t)^2),x,t):
-PDEs := eval(PDEs,%):
-
-# Insert definition of chempot_on_temp
-chempot_on_temp = unapply(chempot(x,t)/temp(x,t),x,t):
-PDEs := eval(PDEs, %):
-
-# AA:=4*Pi*ee^2*d1*d2/kappa/(d1+d2):
-
-# Choose units where ee=1 (we already set hbar=k__B=v__F=1); don't do this
-# earlier since it's useful (in top "calculate equations") section to see where
-# ee is, especially since it can sometime be unclear if ee is postive or
-# negative.
-PDEs := eval(PDEs,ee=1):
-
-ind_vars := {x}:
-
-pdes, IndDefs, DepDefs, new_ind_vars := MultipleScales:-GenEqns(PDEs,
-  e_order, ':-scales'=t, ':-scales_order'=t_num,
-  ':-leading_order_eqs'=leading_order_eqs, ':-ind_vars'=ind_vars)[1..4]:
-
-return pdes:
-
-# Generate time scales
-ts := op(MultipleScales:-IndName(
-  MultipleScales:-IndGen(t, t_num))):
-
-# Create constraints
-constraints := {`PC__1,1` <> 0, `PS__1,1` = 0}:
-
-# Define trial functions
-unassign('l','multiplier'):
-trial_functions := {}:
-multiplier:=0:
-for j from leading_order_eqs to e_order do
-  multiplier := multiplier + 1:
-
-  cat(`Pcons__`,j)+
-  add(cat(`PC__`,j,`,`,l)*cos(l*(x+tau(ts))),l=1..multiplier)+
-  add(cat(`PS__`,j,`,`,l)*sin(l*(x+tau(ts))),l=1..multiplier):
-  convert(%,expsincos):
-  trial_functions := trial_functions union {cat(P__,j)(ts,x) = %}:
-
-  cat(`ucons__`,j)+
-  add(cat(`uC__`,j,`,`,l)*cos(l*(x+tau(ts))),l=1..multiplier)+
-  add(cat(`uS__`,j,`,`,l)*sin(l*(x+tau(ts))),l=1..multiplier):
-  convert(%,expsincos):
-  trial_functions := trial_functions union {cat(u__,j)(ts,x) = %}:
-
-  cat(`ncons__`,j)+
-  add(cat(`nC__`,j,`,`,l)*cos(l*(x+tau(ts))),l=1..multiplier)+
-  add(cat(`nS__`,j,`,`,l)*sin(l*(x+tau(ts))),l=1..multiplier):
-  convert(%,expsincos):
-  trial_functions := trial_functions union {cat(n__,j)(ts,x) = %}:
-end do:
-trial_functions := remove((x,y) -> member(lhs(x),y), trial_functions,
-  {P__0(ts,x),u__0(ts,x),n__0(ts,x)}):
-trial_functions := trial_functions union {P__0(ts,x) = P0, u__0(ts,x)=0,
-  n__0(ts,x) = n0}:
-
-orth_basis := {}:
-multiplier:=0:
-# Generate orthogonal basis
-for j from leading_order_eqs to e_order do
-  multiplier := multiplier + 1:
-  orth_basis := orth_basis union
-    {seq(cos(j*tau(ts)),j=1..multiplier),
-     seq(sin(j*tau(ts)),j=1..multiplier)}:
-end do:
-# Add constant
-unit := t -> 1:
-orth_basis := orth_basis union {'unit'(tau(ts))}:
-
-# Generate initial conditions
-tsZero := seq(0,j=0..t_num-1):
-ICs := {}:
-for j from leading_order_eqs to e_order do
-  # Initial velocities (with respect to t__0)
-  ICs := ICs union {D[1](cat(y__,j))(tsZero)=0}:
-end do:
-# Change leading order IC
-ICs := ICs minus {cat(y__,leading_order_eqs)(tsZero)=0}:
-# The Graphene oscillator has a unique limit cycle; since
-# Poincare-Lindstedt can only find the limit cycles, we won't specify
-# the initial position, y__0(tsZero)
-ICs := {}:
-
-const := {d, d1, d2, ee, P0, n0, kappa}:
-exclude_vars := {tau(ts)}:
-ind_vars := {x}:
-
-assumptions := {}:
-
-# Change from Poincare-Lindstedt to method of multiple scales (except
-# for leading order, as they are equivalent)
-if MMS and e_order-leading_order_eqs > 0 then
-   # Determine all constants
-  constantsToReplace := indets(trial_functions, 'assignable'(name)) minus
-    const minus {ts}:
-  # Replace constants with slow-time-dependent functions
-  trial_functions := subsindets(trial_functions, {map(identical,
-    constantsToReplace)}, x -> x(ts[2])):
-  constraints := subsindets(constraints, {map(identical,
-    constantsToReplace)}, x -> x(ts[2])):
-
-  # For method of multiple scales, we cannot apply ICs to highest order
-  # solution
-  ICs := remove((x,y) -> has(lhs(x),y), ICs, cat(y__,e_order)):
-end if:
-
-# Solve equations
-MultipleScales:-CompleteSystem(PDEs, e_order,
-  trial_functions, orth_basis, ':-scales'=t,
-  ':-leading_order_eqs'=leading_order_eqs, ':-const'=const,
-  'constraints'=constraints, ':-ind_vars'=ind_vars,
-  'exclude_vars'=exclude_vars, 'ICs'=ICs, ':-assumptions'=assumptions,
-  'extract_type'="innerProduct",
-  'scales_order'=t_num):
-
-return %:
-
-end proc:
-
-end module:
-
-local Latex := proc(eq::equation)
-  convert(eq,diff):
-  latex(%):
-  printf(`\\\\\n`):
-end proc:
-
-## Specify factors of epsilon (see writeup for meaning of m, p, q, etc)
-nondim_orders := {m=1,p=0,q=0,sigma_Q_order=1/2,eta_order=0,zeta_order=0}:
-
-## Adiabatic or isothermal conditions
-adiabatic := false:
-
-# Frame choice
-v0equals0 := true: # choose u0 such that v0=0
-v1equals0 := false: # choose U1 such that v1=0
-v1HalfEquals0 := false: # choose U1 such that it is half the required value for v1=0 (this can give a nicer plot)
-
-## Printing options
-print_num_values := false: # Print numerical values of variables
-print_dimensional := false: # Print dimensional form of variables
-print_coeffs_of_dim_vars := false: # Print KdVB coeffs using dimensional variables
-print_observables_without_free_param := false: # Print observables after eliminating free param c1
-verify_full_sol := false: # Verify final form of fullly substituted solution
-
-Graphene:-Graphene(2, 't_num'=2, ':-nondim_orders'=nondim_orders):
+Graphene(2, 't_num'=2, ':-nondim_orders'=nondim_orders):
 pdes := %:
 
 # Define a Kronecker delta function
@@ -647,7 +400,11 @@ convert(%,diff):
 eval(%, Gamma=1/sqrt(1-u0^2)):
 map2(map, x->lhs(x)-rhs(x), %):
 radnormal(%):
-CodeTools:-Test(%, [[0,0,0],[0,0,0]], label="Check Form of Equations", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%, [[0,0,0],[0,0,0]], label="Check Form of Equations", quiet=true):
+else
+        CodeTools:-Test(%, [[0,0,0],[0,0,0]], label="Check Form of Equations"):
+end if:
 
 # Separate entropy divergence from pdes
 entropy_div := [pdes[1,4],pdes[2,4]]:
@@ -677,7 +434,11 @@ eval(%, nondim_orders): # Apply nondim_orders
 eval(%, delta__def): # Apply definition of delta
 
 verify(lhs(%)-rhs(%),0,simplify):
-CodeTools:-Test(%, true, label="Check Entropy Divergence", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%, true, label="Check Entropy Divergence", quiet=true):
+else
+        CodeTools:-Test(%, true, label="Check Entropy Divergence"):
+end if:
 
 ## Check cleaner form of first-order solutions
 
@@ -725,12 +486,19 @@ eval(%, nondim_orders): # Apply nondim_orders
 # Move to lhs
 pdes := map2(map,x -> lhs(x) - rhs(x) = 0, %):
 
+# For some reason, maple evaluates arguments like adiabatic in the set
+# definitions, but doesn't evaluate local variables.
+# Also, it doesn't like the eval['recurse'](pdes[1]),%) statement when
+# the argument adiabatic is already evaluated to true/false, so replace
+# the argument with a local variable to delay evluation
+adiabatic_local := adiabatic:
+
 {Gamma = 1/sqrt(1-u0^2),
-K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0),
-v0 = (-u0*(d-1)/(d-u0^2)+sqrt(d)/Gamma^2/(d-u0^2)*sqrt(1+AA*Gamma^2*n0^2/P0/(d+1)*(d-u0^2)))*indicator(adiabatic)
-        + (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)*indicator(not adiabatic),
-n__1 = ((x,t__0,t__1) -> n1(x+v0*t__0,t__1)+_F3(t__1)+_F4(x-u0*t__0,t__1)*indicator(adiabatic)),
-P__1 = ((x,t__0,t__1) -> P0*(d+1)/d/n0*n1(x+v0*t__0,t__1)+_F2(t__1)-AA*n0*Gamma^2*_F4(x-u0*t__0,t__1)), # only applied for adiabatic since, for isothermal, P__1 substitution was already made
+K0 = (d+1)/d*indicator(adiabatic_local or eval(m,nondim_orders)<0),
+v0 = (-u0*(d-1)/(d-u0^2)+sqrt(d)/Gamma^2/(d-u0^2)*sqrt(1+AA*Gamma^2*n0^2/P0/(d+1)*(d-u0^2)))*indicator(adiabatic_local)
+        + (u0*(K0-(d+1))+1/Gamma*sqrt(K0*(d+1)/Gamma^2+AA*n0^2/P0*(d+1-K0*u0^2)))/(d+1-u0^2*K0)*indicator(not adiabatic_local),
+n__1 = ((x,t__0,t__1) -> n1(x+v0*t__0,t__1)+_F3(t__1)+_F4(x-u0*t__0,t__1)*indicator(adiabatic_local)),
+P__1 = ((x,t__0,t__1) -> P0*(d+1)/d/n0*n1(x+v0*t__0,t__1)+_F2(t__1)-AA*n0*Gamma^2*_F4(x-u0*t__0,t__1)), # only applied for adiabatic_local since, for isothermal, P__1 substitution was already made
 u__1 = ((x,t__0,t__1) -> -1/n0/Gamma^2*(v0+u0)/(1+u0*v0)*n1(x+v0*t__0,t__1)+_F1(t__1))}:
 
 eval['recurse'](pdes[1],%):
@@ -740,7 +508,11 @@ expand(%):
 simplify(%):
 
 convert(%,set):
-CodeTools:-Test(%,{0=0},label="Check cleaner form of first-order solutions", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%,{0=0},label="Check cleaner form of first-order solutions", quiet=true):
+else
+        CodeTools:-Test(%,{0=0},label="Check cleaner form of first-order solutions"):
+end if:
 
 ## Check combination of first-order equations
 pdes[1]:
@@ -774,7 +546,11 @@ radnormal(%):
 expand(%):
 simplify(%):
 
-CodeTools:-Test(%,0,label="Check combination of first-order equations", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%,0,label="Check combination of first-order equations", quiet=true):
+else
+        CodeTools:-Test(%,0,label="Check combination of first-order equations"):
+end if:
 
 ## Verify cleaner form is equivalent (assuming n__2,u__2,P__2 right moving waves at speed v0)
 
@@ -894,7 +670,11 @@ eval(%, Gamma = 1/sqrt(1-u0^2)):
 radnormal(%):
 expand(%):
 simplify(%):
-CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (assuming right-moving)", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (assuming right-moving)", quiet=true):
+else
+        CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (assuming right-moving)"):
+end if:
 
 ## Check relation between adiabatic and isothermal coefficients
 
@@ -929,12 +709,12 @@ coefficients_iso := eval(%, K0 = (d+1)/d*Heaviside(-m)):
 # Apply Dirac m=1 to G's sigma_Q terms
 eval(coefficients_iso[5], sigma_Q=0):
 coefficients_iso[5]-%:
-temp := eval(%, m=1):
+sigma_q_terms := eval(%, m=1):
 
 # Apply Fermi m=-1 to G's eta/zeta (ie, all other) terms
 eval(coefficients_iso[5], sigma_Q=0):
 eval(%, m=-1):
-% + temp:
+% + sigma_q_terms:
 coefficients_iso := [op(1..4,coefficients_iso), %]:
 
 coefficients_iso := eval(coefficients_iso, m=-1): # Apply Fermi m=-1 to all other coefficients
@@ -952,7 +732,7 @@ expand(%):
 simplify(%) assuming d>1, u0^2<1:
 convert(%, set):
 
-CodeTools:-Test(%, {0}, label="Check relation between adiabatic and isothermal coefficients", quiet=true):
+CodeTools:-Test(%, {0}, label="Check relation between adiabatic and isothermal coefficients", quiet=quiet_tests):
 
 # Verify cleaner form is equivalent (w/o assuming n__2,u__2,P__2 right moving waves at speed v0)
 
@@ -1058,7 +838,11 @@ expand(%):
 
 simplify(%):
 
-CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (w/o assuming right-moving)", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (w/o assuming right-moving)", quiet=true):
+else
+        CodeTools:-Test(%, 0=0, label="Check cleaner form of KdV (w/o assuming right-moving)"):
+end if:
 
 ## Check diff eq for HOT in terms of left and right moving coordinates, chi_0^(+) and chi_0^(-)
 if adiabatic then
@@ -1104,7 +888,11 @@ eval(%, Gamma = 1/sqrt(1-u0^2)):
 
 radnormal(%):
 expand(%):
-CodeTools:-Test(%, 0, label="Check diff eq for HOT in terms of left and right moving coordinates", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%, 0, label="Check diff eq for HOT in terms of left and right moving coordinates", quiet=true):
+else
+        CodeTools:-Test(%, 0, label="Check diff eq for HOT in terms of left and right moving coordinates"):
+end if:
 
 ## Generate solution
 
@@ -1510,9 +1298,196 @@ eval(%, eval(coefficients, nondim_orders)):
 eval(%, K0 = (d+1)/d*indicator(adiabatic or eval(m,nondim_orders)<0)):
 eval(%, nondim_orders): # Apply nondim_orders
 verify(%,0,simplify):
-CodeTools:-Test(%, true, label="Verify Soliton Solution", quiet=true):
+if quiet_tests then
+        CodeTools:-Test(%, true, label="Verify Soliton Solution", quiet=true):
+else
+        CodeTools:-Test(%, true, label="Verify Soliton Solution"):
+end if:
 
 # Show soliton
 print(`Soliton Solution`):
 print(sol):
 end if:
+end proc:
+
+Graphene := proc(
+  e_order::integer:=1, # highest order in epsilon to keep (leading order is e_order 1)
+  {leading_order_eqs::integer:=1, # Leading order of perturbation expansion for dependent variable
+   nondim_orders::Or(list,set)(name=numeric):={m=1,p=0,q=0,sigma_Q_order=0,eta_order=0,zeta_order=0}, # List or set of the form name=numeric with a name for each of the following: {m,p,q,sigma_Q_order,eta_order,zeta_order} ; additionally, m must be a non-zero integer, and p and q must be non-negative integers
+   t_num::integer:=e_order-leading_order_eqs+1, # number of time scales to implement
+   MMS::truefalse:=false}, # if true (default: false), use the method of
+                           # multiple scales instead of the Poincare-Lindstedt method
+  $)
+local
+  entropy_div,
+  PDEs,
+  cleaner_PDES,
+  ts,
+  constraints,
+  trial_functions,
+  multiplier,
+  j,
+  orth_basis,
+  tsZero,
+  ICs,
+  l,
+  const,
+  exclude_vars,
+  ind_vars,
+  assumptions,
+  constantsToReplace,
+  unit,
+  pdes,
+  IndDefs,
+  DepDefs,
+  new_ind_vars:
+
+# Load packages
+read("MultipleScales.mpl"):
+
+interface(ansi=true, errorbreak=2):
+
+# Define our system of equations
+PDEs :=
+[(-((temp(x,t)*Gamma(x,t)^2-temp(x,t))*diff(diff(chempot_on_temp(x,t),t),t)+temp(x,t)*(u(x,t)^2*Gamma(x,t)^2+1)*diff(diff(chempot_on_temp(x,t),x),x)+
+2*u(x,t)*temp(x,t)*Gamma(x,t)^2*diff(diff(chempot_on_temp(x,t),t),x)+(2*u(x,t)*temp(x,t)*Gamma(x,t)*diff(Gamma(x,t),t)+2*u(x,t)^2*temp(x,t)*Gamma(x,t
+)*diff(Gamma(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(temp(x,t),t)+(u(x,t)^2*Gamma(x,t)^2+1)*diff(temp(x,t),x)+2*Gamma(x,t)^2*temp(x,t)*(u(x,t)*diff(u(x,t),x
+)+1/2*diff(u(x,t),t)))*diff(chempot_on_temp(x,t),x)+2*diff(chempot_on_temp(x,t),t)*(temp(x,t)*Gamma(x,t)*diff(Gamma(x,t),t)+u(x,t)*temp(x,t)*Gamma(x,
+t)*diff(Gamma(x,t),x)+(1/2*Gamma(x,t)^2-1/2)*diff(temp(x,t),t)+1/2*Gamma(x,t)^2*(u(x,t)*diff(temp(x,t),x)+temp(x,t)*diff(u(x,t),x))))*sigma_Q*epsilon
+^(q+1/2*m+1/2*abs(m)+1)+(u(x,t)*Gamma(x,t)*epsilon^(q+1)*diff(diff(phi(x,t),t),x)*sigma_Q+Gamma(x,t)*epsilon^(q+1)*sigma_Q*diff(diff(phi(x,t),x),x)+
+diff(phi(x,t),x)*sigma_Q*(u(x,t)*diff(Gamma(x,t),t)+Gamma(x,t)*diff(u(x,t),t)+diff(Gamma(x,t),x))*epsilon^(q+1)+(n(x,t)*diff(Gamma(x,t),t)+n(x,t)*
+diff(Gamma(x,t),x)*u(x,t)+Gamma(x,t)*(u(x,t)*diff(n(x,t),x)+n(x,t)*diff(u(x,t),x)+diff(n(x,t),t)))*ee)*ee)/ee^2 = 0, (-zeta*d*((Gamma(x,t)^2-1)*diff(
+diff(Gamma(x,t),t),t)+(2*u(x,t)*Gamma(x,t)^2-u(x,t))*diff(diff(Gamma(x,t),t),x)+(Gamma(x,t)^3-Gamma(x,t))*diff(diff(u(x,t),t),x)+diff(diff(Gamma(x,t)
+,x),x)*u(x,t)^2*Gamma(x,t)^2+diff(diff(u(x,t),x),x)*u(x,t)*Gamma(x,t)^3+2*diff(Gamma(x,t),x)^2*u(x,t)^2*Gamma(x,t)+(4*u(x,t)*Gamma(x,t)*diff(Gamma(x,
+t),t)+5*u(x,t)*Gamma(x,t)^2*diff(u(x,t),x)+diff(u(x,t),t)*(Gamma(x,t)^2-1))*diff(Gamma(x,t),x)+2*diff(Gamma(x,t),t)^2*Gamma(x,t)+diff(u(x,t),x)*(4*
+Gamma(x,t)^2-1)*diff(Gamma(x,t),t)+diff(u(x,t),x)^2*Gamma(x,t)^3)*epsilon^(-eta_order+p+1+zeta_order)-2*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(-d*u(x,t)
+^2+2*d-2)*Gamma(x,t)^2-d+1)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),t)-4*u(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(-1/4*d*u(x,t)^2+5/4*d-2)*Gamma(
+x,t)^2-1/4*d+1/2)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),x)-4*Gamma(x,t)*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^4+(-1/4*d*u(x,t)^2+1/4*d-1)*Gamma(x,t)
+^2-1/4*d+1/2)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),x)-2*(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)*Gamma(x,t)^4+((3/2*d-2)*u(x,t)^2-1/2*d)*Gamma(x,t)^2+1
+/2*d)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),x),x)-2*((1+(d-1)*u(x,t)^2)*Gamma(x,t)^2+d-2)*u(x,t)*Gamma(x,t)^3*epsilon^(p+1)*eta*diff(diff(u(x,t),x),
+x)-2*d*u(x,t)*Gamma(x,t)^3*epsilon^(p+1)*eta*(Gamma(x,t)-1)*(Gamma(x,t)+1)*diff(diff(u(x,t),t),t)-8*(Gamma(x,t)*(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)
+*Gamma(x,t)^2+(-1+3/4*d)*u(x,t)^2-1/4*d)*diff(Gamma(x,t),x)^2+(2*u(x,t)*Gamma(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2-1/8*d*u(x,t)^2+5/8*d-1)*diff(
+Gamma(x,t),t)+9/4*u(x,t)*Gamma(x,t)^2*(((d-1)*u(x,t)^2-2/9*d+7/9)*Gamma(x,t)^2+2/3*d-10/9)*diff(u(x,t),x)+2*(((d-3/8)*u(x,t)^2-1/8*d+1/8)*Gamma(x,t)^
+4+(-3/16*d*u(x,t)^2+5/16*d-1/4)*Gamma(x,t)^2-1/16*d+1/8)*diff(u(x,t),t))*diff(Gamma(x,t),x)+Gamma(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2+d-1/2*d*u(x
+,t)^2-1)*diff(Gamma(x,t),t)^2+((((2*d-2)*u(x,t)^2+3/2-1/4*d)*Gamma(x,t)^4+(-2+3/8*d-3/8*d*u(x,t)^2)*Gamma(x,t)^2-1/8*d+1/4)*diff(u(x,t),x)+7/4*u(x,t)
+*Gamma(x,t)^2*diff(u(x,t),t)*((d-2/7)*Gamma(x,t)^2-5/7*d))*diff(Gamma(x,t),t)+3/4*Gamma(x,t)^3*(((1/3+(d-1)*u(x,t)^2)*Gamma(x,t)^2+1/3*d-2/3)*diff(u(
+x,t),x)^2+4/3*u(x,t)*diff(u(x,t),t)*((d-1/2)*Gamma(x,t)^2-1/4*d)*diff(u(x,t),x)+1/3*d*diff(u(x,t),t)^2*(Gamma(x,t)-1)*(Gamma(x,t)+1)))*eta*epsilon^(p
++1)+2*d*(u(x,t)*Gamma(x,t)*(e(x,t)+P(x,t))*diff(Gamma(x,t),x)+Gamma(x,t)*(e(x,t)+P(x,t))*diff(Gamma(x,t),t)+1/2*Gamma(x,t)^2*(e(x,t)+P(x,t))*diff(u(x
+,t),x)+(1/2*Gamma(x,t)^2-1/2)*diff(P(x,t),t)+1/2*Gamma(x,t)^2*(diff(P(x,t),x)*u(x,t)+diff(e(x,t),x)*u(x,t)+diff(e(x,t),t))))/d = -diff(phi(x,t),x)*((
+(u(x,t)^2*Gamma(x,t)^2+1)*diff(chempot_on_temp(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(chempot_on_temp(x,t),t))*temp(x,t)*sigma_Q*epsilon^(q+1/2*m+1/2*abs(m
+)+1)-Gamma(x,t)*ee*(u(x,t)*ee*n(x,t)+diff(phi(x,t),x)*sigma_Q*epsilon^(q+1)))/ee, (-zeta*d*((u(x,t)^2+1)*diff(diff(Gamma(x,t),t),x)+u(x,t)*diff(diff(
+Gamma(x,t),t),t)+u(x,t)*diff(diff(Gamma(x,t),x),x)+diff(diff(u(x,t),t),x)*u(x,t)*Gamma(x,t)+Gamma(x,t)*diff(diff(u(x,t),x),x)+u(x,t)*Gamma(x,t)^3*
+diff(u(x,t),x)^2+(Gamma(x,t)^3*diff(u(x,t),t)+(u(x,t)^2*Gamma(x,t)^2+2)*diff(Gamma(x,t),x)+u(x,t)*diff(Gamma(x,t),t)*(Gamma(x,t)^2+1))*diff(u(x,t),x)
++(u(x,t)*(Gamma(x,t)^2+1)*diff(Gamma(x,t),x)+Gamma(x,t)^2*diff(Gamma(x,t),t))*diff(u(x,t),t))*epsilon^(-eta_order+p+1+zeta_order)-((d*u(x,t)^2-d)*
+Gamma(x,t)^2+d-2)*(u(x,t)^2+1)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),t),x)-((d*u(x,t)^2-d)*Gamma(x,t)^2+d-2)*u(x,t)*epsilon^(p+1)*eta*diff(diff(
+Gamma(x,t),t),t)-((d*u(x,t)^2-d)*Gamma(x,t)^2+d-2)*u(x,t)*epsilon^(p+1)*eta*diff(diff(Gamma(x,t),x),x)-u(x,t)*Gamma(x,t)*(d*(u(x,t)^2+3)*Gamma(x,t)^2
++d-2)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),x)-2*Gamma(x,t)*epsilon^(p+1)*eta*(d*u(x,t)^2*Gamma(x,t)^2+d-1)*diff(diff(u(x,t),x),x)-(-1+(u(x,t)^2+1)*
+Gamma(x,t)^2)*d*Gamma(x,t)*epsilon^(p+1)*eta*diff(diff(u(x,t),t),t)-2*(((1+(d-1)*u(x,t)^2)*Gamma(x,t)^2+3*d-2)*u(x,t)*Gamma(x,t)^3*diff(u(x,t),x)^2+(
+2*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^2+1/2*d*u(x,t)^2+d-1)*Gamma(x,t)^3*diff(u(x,t),t)+(u(x,t)^2*(u(x,t)-1)*(u(x,t)+1)*(d-1)*Gamma(x,t)^4+((6*d-2)*u(
+x,t)^2-d)*Gamma(x,t)^2+2*d-2)*diff(Gamma(x,t),x)+u(x,t)*diff(Gamma(x,t),t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(3/2*d*u(x,t)^2+7/2*d-2)*Gamma(x,t)^2+1
+/2*d-1))*diff(u(x,t),x)+d*u(x,t)*Gamma(x,t)^5*diff(u(x,t),t)^2+(u(x,t)*(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(3/2*d*u(x,t)^2+7/2*d-2)*Gamma(x,t)^2+1/2*d
+-1)*diff(Gamma(x,t),x)+(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^4+(2*d*u(x,t)^2+3*d-2)*Gamma(x,t)^2-d)*diff(Gamma(x,t),t))*diff(u(x,t),t)+d*Gamma(x,t)*(u(x,t
+)-1)*(u(x,t)+1)*(u(x,t)*diff(Gamma(x,t),t)+diff(Gamma(x,t),x))*(u(x,t)*diff(Gamma(x,t),x)+diff(Gamma(x,t),t)))*eta*epsilon^(p+1)+d*(u(x,t)*Gamma(x,t)
+^2*(e(x,t)+P(x,t))*diff(u(x,t),x)+Gamma(x,t)^2*(e(x,t)+P(x,t))*diff(u(x,t),t)+u(x,t)*diff(P(x,t),t)+diff(P(x,t),x)))/d = ((1+(u(x,t)^2-1)*Gamma(x,t)^
+2)*(u(x,t)*diff(chempot_on_temp(x,t),x)+diff(chempot_on_temp(x,t),t))*temp(x,t)*sigma_Q*epsilon^(q+1/2*m+1/2*abs(m)+1)-Gamma(x,t)*n(x,t)*ee^2*(u(x,t)
+-1)*(u(x,t)+1))*diff(phi(x,t),x)/ee, diff(s(x,t),x)*epsilon = (-2*d*sigma_Q*temp(x,t)*Gamma(x,t)*diff(phi(x,t),x)*ee*(u(x,t)*diff(chempot_on_temp(x,t
+),t)+diff(chempot_on_temp(x,t),x))*epsilon^(-min(p,q,p+zeta_order-eta_order)+1/2*abs(m)+1/2*m+q)+zeta*d*(u(x,t)*diff(Gamma(x,t),x)+Gamma(x,t)*diff(u(
+x,t),x)+diff(Gamma(x,t),t))*((1+(u(x,t)^2-1)*Gamma(x,t)^2)*u(x,t)*diff(Gamma(x,t),x)+(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),t)+Gamma(x,t)*((u(
+x,t)^2*Gamma(x,t)^2+1)*diff(u(x,t),x)+u(x,t)*Gamma(x,t)^2*diff(u(x,t),t)))*ee^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+p-eta_order+zeta_order)+((
+Gamma(x,t)^2-1)*diff(chempot_on_temp(x,t),t)^2+2*u(x,t)*Gamma(x,t)^2*diff(chempot_on_temp(x,t),t)*diff(chempot_on_temp(x,t),x)+diff(chempot_on_temp(x
+,t),x)^2*(u(x,t)^2*Gamma(x,t)^2+1))*d*sigma_Q*temp(x,t)^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+abs(m)+m+q)-(-2*eta*((u(x,t)^2*(u(x,t)-1)*(u(x,t)
++1)*(d-1)*Gamma(x,t)^2+(d-1)*u(x,t)^2-1/2*d)*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),x)^2+(2*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*(((d-1)*u(x,t)^2-d+1
+)*Gamma(x,t)^2+1/2*d-1)*u(x,t)*diff(Gamma(x,t),t)+2*Gamma(x,t)*(((u(x,t)+1)*(u(x,t)-1)*(1/2+(d-1)*u(x,t)^2)*Gamma(x,t)^4+2*(u(x,t)^2-1/2)*(d-1)*Gamma
+(x,t)^2+d-1)*u(x,t)*diff(u(x,t),x)+((u(x,t)+1)*(u(x,t)-1)*(d-1/2)*u(x,t)^2*Gamma(x,t)^4+((3/2*d-1)*u(x,t)^2-1/2*d)*Gamma(x,t)^2+1/2*d)*diff(u(x,t),t)
+))*diff(Gamma(x,t),x)+(((d-1)*u(x,t)^2-d+1)*Gamma(x,t)^2+d-1/2*d*u(x,t)^2-1)*(1+(u(x,t)^2-1)*Gamma(x,t)^2)*diff(Gamma(x,t),t)^2+2*Gamma(x,t)*((-1+(u(
+x,t)+1)*(u(x,t)-1)*(1/2+(d-1)*u(x,t)^2)*Gamma(x,t)^4+(1+(d-2)*u(x,t)^2)*Gamma(x,t)^2)*diff(u(x,t),x)+((u(x,t)+1)*(u(x,t)-1)*(d-1/2)*Gamma(x,t)^4+(-1/
+2*d*u(x,t)^2+3/2*d-1)*Gamma(x,t)^2-1/2*d)*diff(u(x,t),t)*u(x,t))*diff(Gamma(x,t),t)+Gamma(x,t)^2*(((1+(d-1)*u(x,t)^2)*u(x,t)^2*Gamma(x,t)^4+2*(d-1)*u
+(x,t)^2*Gamma(x,t)^2+d-1)*diff(u(x,t),x)^2+2*((1/2+(d-1/2)*u(x,t)^2)*Gamma(x,t)^2+d-1)*Gamma(x,t)^2*diff(u(x,t),t)*u(x,t)*diff(u(x,t),x)+d*diff(u(x,t
+),t)^2*(-1/2+u(x,t)^2*Gamma(x,t)^4+(-1/2*u(x,t)^2+1/2)*Gamma(x,t)^2)))*epsilon^(-min(p,q,p+zeta_order-eta_order)+p)+d*sigma_Q*Gamma(x,t)^2*diff(phi(x
+,t),x)^2*epsilon^(-min(p,q,p+zeta_order-eta_order)+q)*(u(x,t)-1)*(u(x,t)+1))*ee^2)/temp(x,t)/d/ee^2]:
+
+# Test that nondim_orders contains the correct definitions
+eval({abs(m),p,q,sigma_Q_order,eta_order,zeta_order}, nondim_orders):
+if not type(%,set(numeric)) then
+  error("Parameter 'nondim_orders' must be a set/list of the form name=numeric with a name for each of the following: {m,p,q,sigma_Q_order,eta_order,zeta_order}"):
+end if:
+
+# Test that abs(m), p, and q are non-negative integers
+eval({abs(m),p,q}, nondim_orders):
+if not type(%,set(nonnegint)) then
+  error("The parameter 'm' in 'nondim_orders' must be a non-zero integer, and the parameters 'p' and 'q' in 'nondim_orders' must by non-negative integers"):
+end if:
+
+# Test that m \neq 0
+eval(m, nondim_orders):
+if % = 0 then
+  error("'m' in 'nondim_orders' must be non-zero integer."):
+end if:
+
+eval(zeta_order-eta_order, nondim_orders):
+if % < 0 then
+  error("Equations were derived under the assumption 'zeta_order' \ge 'eta_order'"):
+end if:
+
+eval([m, q], nondim_orders):
+if %[1] < -1 and %[2] = 0 then
+  error("'nondim_orders' with m < -1 and q = 0 is not supported; thermodynamics would require T_1 to depend on n_(1+abs(m)) and P_(1+abs(m)), which breaks the multiple scales approach for abs(m)>1"):
+end if:
+
+# Apply nondim_orders to epsilon orders in PDEs
+PDEs := simplify(eval(PDEs, nondim_orders)):
+
+cleaner_PDES := [
+diff(n(x,t)*Gamma(x,t),t)+diff(n(x,t)*u(x,t)*Gamma(x,t),x) = 0,
+diff(Gamma(x,t)^2*(e(x,t)+P(x,t)),t)+diff(Gamma(x,t)^2*u(x,t)*(e(x,t)+P(x,t)),x)-diff(P(x,t),t)=Gamma(x,t)*(-ee*n(x,t))*u(x,t)*E(x,t),
+Gamma(x,t)^2*(e(x,t)+P(x,t))*(diff(u(x,t),t)+u(x,t)*diff(u(x,t),x))+(u(x,t)*diff(P(x,t),t)+diff(P(x,t),x))=Gamma(x,t)*(-ee*n(x,t))*(E(x,t)-u(x,t)^2*E(x,t))]:
+
+cleaner_PDES := eval(%,
+{E=((x,t)->-diff(phi(x,t),x))}):
+
+# Remove dissipation
+eval(PDEs[1..3], {sigma_Q = 0, eta=0, zeta=0}):
+
+expand(% - cleaner_PDES):
+
+CodeTools:-Test(%, [0,0,0], label="Verify form of PDEs", quiet=true):
+
+# Insert electric potential
+phi = unapply(AA/(-ee)*(Gamma(x,t)*n(x,t) + 1/3*epsilon*d1*d2*diff(Gamma(x,t)*n(x,t),x,x)),x,t):
+PDEs := eval(PDEs,%):
+
+# Insert definition of Gamma
+Gamma = unapply(1/sqrt(1-u(x,t)^2),x,t):
+PDEs := eval(PDEs,%):
+
+# Insert definition of chempot_on_temp
+chempot_on_temp = unapply(chempot(x,t)/temp(x,t),x,t):
+PDEs := eval(PDEs, %):
+
+# AA:=4*Pi*ee^2*d1*d2/kappa/(d1+d2):
+
+# Choose units where ee=1 (we already set hbar=k__B=v__F=1); don't do this
+# earlier since it's useful (in top "calculate equations") section to see where
+# ee is, especially since it can sometime be unclear if ee is postive or
+# negative.
+PDEs := eval(PDEs,ee=1):
+
+ind_vars := {x}:
+
+pdes, IndDefs, DepDefs, new_ind_vars := MultipleScales:-GenEqns(PDEs,
+  e_order, ':-scales'=t, ':-scales_order'=t_num,
+  ':-leading_order_eqs'=leading_order_eqs, ':-ind_vars'=ind_vars)[1..4]:
+
+return pdes:
+
+end proc:
+
+end module:
+
+local Latex := proc(eq::equation)
+  convert(eq,diff):
+  latex(%):
+  printf(`\\\\\n`):
+end proc:
+
+#Graphene:-UnitTests(quiet_tests=true):
